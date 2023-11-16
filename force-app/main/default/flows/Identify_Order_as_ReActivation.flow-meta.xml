@@ -31,6 +31,13 @@
                     <elementReference>$Flow.CurrentDate</elementReference>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Record.Description_of_Product__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Flag_record_as_ReActivation</targetReference>
             </connector>
@@ -101,12 +108,6 @@
             <field>Reactivation__c</field>
             <value>
                 <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Subject</field>
-            <value>
-                <elementReference>NewComment</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
