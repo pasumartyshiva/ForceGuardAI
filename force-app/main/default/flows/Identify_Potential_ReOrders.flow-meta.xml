@@ -74,7 +74,7 @@
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.Account.Id</elementReference>
+                <elementReference>$Record.Patient__r.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -120,10 +120,10 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>AccountId</field>
+            <field>Patient__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.Account.Id</elementReference>
+                <elementReference>$Record.Patient__r.Id</elementReference>
             </value>
         </filters>
         <filters>
