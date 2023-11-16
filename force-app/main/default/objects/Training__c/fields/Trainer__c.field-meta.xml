@@ -5,10 +5,20 @@
     <description>List of active PSR 1s who have ‘Trainer’ flag set as True on the PSR profile</description>
     <externalId>false</externalId>
     <label>Trainer</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>ServiceResource.Trainer__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>ServiceResource</referenceTo>
     <relationshipLabel>Trainings</relationshipLabel>
     <relationshipName>Trainings</relationshipName>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
