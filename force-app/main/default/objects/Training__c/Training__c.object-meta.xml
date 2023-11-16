@@ -152,7 +152,7 @@
     <description>Custom object designated to allow PSR Candidates assignment to training.</description>
     <enableActivities>true</enableActivities>
     <enableBulkApi>true</enableBulkApi>
-    <enableFeeds>false</enableFeeds>
+    <enableFeeds>true</enableFeeds>
     <enableHistory>true</enableHistory>
     <enableLicensing>false</enableLicensing>
     <enableReports>true</enableReports>
@@ -163,6 +163,7 @@
     <label>Training</label>
     <nameField>
         <label>Training Name</label>
+        <trackFeedHistory>false</trackFeedHistory>
         <trackHistory>false</trackHistory>
         <type>Text</type>
     </nameField>
@@ -173,9 +174,12 @@
         <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <excludedStandardButtons>Import</excludedStandardButtons>
         <excludedStandardButtons>Accept</excludedStandardButtons>
-        <searchResultsAdditionalFields>Trainer__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Training_Type__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Training_Date__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Status__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Location_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Reservation_Number__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Trainer__c</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
