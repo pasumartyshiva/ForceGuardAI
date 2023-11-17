@@ -5,7 +5,7 @@
         <name>Any_Open_Orders</name>
         <label>Any Open Orders?</label>
         <locationX>182</locationX>
-        <locationY>719</locationY>
+        <locationY>611</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Existing_Open_Orders</name>
@@ -22,13 +22,6 @@
                 <operator>NotEqualTo</operator>
                 <rightValue>
                     <elementReference>Get_ReOrder_Record_Type.Id</elementReference>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.MO_Start_Date__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -61,34 +54,13 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>Get_Existing_Patient</name>
-        <label>Get Existing Patient</label>
-        <locationX>182</locationX>
-        <locationY>503</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_Orders_for_Patient</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Patient__r.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Get_Order_Record_Type</name>
         <label>Get Order Record Type</label>
         <locationX>182</locationX>
         <locationY>395</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Existing_Patient</targetReference>
+            <targetReference>Get_Orders_for_Patient</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -113,17 +85,17 @@
         <name>Get_Orders_for_Patient</name>
         <label>Get Orders for Patient</label>
         <locationX>182</locationX>
-        <locationY>611</locationY>
+        <locationY>503</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Any_Open_Orders</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Patient__c</field>
+            <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.Patient__r.Id</elementReference>
+                <elementReference>$Record.AccountId</elementReference>
             </value>
         </filters>
         <filters>
@@ -134,10 +106,17 @@
             </value>
         </filters>
         <filters>
-            <field>MO_Start_Date__c</field>
-            <operator>GreaterThan</operator>
+            <field>MO_Expiration_Date__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
             <value>
                 <elementReference>$Record.MO_Start_Date__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -176,7 +155,7 @@
         <name>Flag_as_ReOrder</name>
         <label>Flag as ReOrder</label>
         <locationX>50</locationX>
-        <locationY>827</locationY>
+        <locationY>719</locationY>
         <inputAssignments>
             <field>Possible_Reorder__c</field>
             <value>
@@ -191,6 +170,21 @@
         <connector>
             <targetReference>Get_ReOrder_Record_Type</targetReference>
         </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MO_Start_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <object>Case</object>
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
