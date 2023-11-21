@@ -115,7 +115,7 @@
                             <value>CASES.STATUS</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Prescriber_Name__c</value>
+                            <value>Prescribing_Physician__c</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -230,48 +230,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CT_DefinitiveName__c</fieldItem>
-                <identifier>RecordCT_DefinitiveName_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.CT_DefinitiveFormallyknownas__c</fieldItem>
-                <identifier>RecordCT_DefinitiveFormallyknownas_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Type</fieldItem>
-                <identifier>RecordTypeField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.HealthCloudGA__BirthDate__pc</fieldItem>
-                <identifier>RecordHealthCloudGA_BirthDate_pcField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Website</fieldItem>
-                <identifier>RecordWebsiteField</identifier>
+                <fieldItem>Record.HealthCloudGA__PreferredName__pc</fieldItem>
+                <identifier>RecordHealthCloudGA_PreferredName_pcField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -284,20 +244,40 @@
                 <identifier>RecordPersonPronounsField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-69ecb107-5168-49c9-abe9-3a15df858066</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.OwnerId</fieldItem>
-                <identifier>RecordOwnerIdField</identifier>
+                <fieldItem>Record.PersonBirthdate</fieldItem>
+                <identifier>RecordPersonBirthdateField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HealthCloudGA__PrimaryLanguage__pc</fieldItem>
+                <identifier>RecordHealthCloudGA_PrimaryLanguage_pcField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-69ecb107-5168-49c9-abe9-3a15df858066</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -324,6 +304,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Primary_Facility__c</fieldItem>
+                <identifier>RecordPrimary_Facility_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.CT_Territory__c</fieldItem>
                 <identifier>RecordCT_Territory_cField</identifier>
             </fieldInstance>
@@ -334,28 +324,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CT_AccountStatus__c</fieldItem>
-                <identifier>RecordCT_AccountStatus_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Description</fieldItem>
-                <identifier>RecordDescriptionField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Primary_Facility__c</fieldItem>
-                <identifier>RecordPrimary_Facility_cField</identifier>
+                <fieldItem>Record.LatestDownloadDateTime__c</fieldItem>
+                <identifier>RecordLatestDownloadDateTime_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5d63d9a7-2e2e-429e-a468-401b3b9bea10</name>
@@ -424,10 +394,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.LatestDownloadDateTime__c</fieldItem>
-                <identifier>RecordLatestDownloadDateTime_cField</identifier>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-0aa6171c-b460-4376-b676-f16df05df991</name>
