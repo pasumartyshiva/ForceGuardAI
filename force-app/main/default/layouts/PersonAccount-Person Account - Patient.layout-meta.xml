@@ -257,6 +257,16 @@
         <relatedList>MemberPlans</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>CASES.CASE_NUMBER</fields>
+        <fields>NAME</fields>
+        <fields>CASES.SUBJECT</fields>
+        <fields>CASES.PRIORITY</fields>
+        <fields>CASES.CREATED_DATE_DATE_ONLY</fields>
+        <fields>CASES.STATUS</fields>
+        <fields>OWNER_NAME</fields>
+        <relatedList>RelatedCaseList</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>Channel__c</fields>
         <fields>Incumbent__c</fields>
         <fields>Territory_Manager__c</fields>
@@ -282,6 +292,10 @@
         <fields>Primary_Address__c</fields>
         <fields>Address_Type__c</fields>
         <relatedList>Address__c.Patient__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>Content_Suite_Documents__c.Patient__c</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>MEMBER_NAME</fields>
