@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Until_Auth_Expiration__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Authorization_Expiration_Date__c),&quot; &quot;, IF(Authorization_Expiration_Date__c &gt; TODAY(), TEXT(Authorization_Expiration_Date__c - TODAY()), &quot;Authorization Expired&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Until Auth Expiration</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
