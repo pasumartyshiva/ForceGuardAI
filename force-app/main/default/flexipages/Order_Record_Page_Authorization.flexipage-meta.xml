@@ -85,7 +85,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Prescriber_Name__c</fieldItem>
+                <fieldItem>Record.Prescribing_Physician__c</fieldItem>
                 <identifier>RecordPrescriber_Name_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -351,6 +351,16 @@
                 <identifier>RecordAuthorizationRequired_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Expiration_Date__c</fieldItem>
+                <identifier>RecordAuthorization_Expiration_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-430605ff-59c1-46ae-816b-f69f4b9486ed</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -363,6 +373,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.AuthorizationStatus__c</fieldItem>
                 <identifier>RecordAuthorizationStatus_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Days_Until_Auth_Expiration__c</fieldItem>
+                <identifier>RecordDays_Until_Auth_Expiration_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-49f69e88-2f1f-4b80-aa6f-ccdf9e6f78e0</name>
@@ -719,6 +739,66 @@
         <type>Region</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Care_Preauths__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Name</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>MemberPlan</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Approval_Expiration__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Care Preauths</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList</identifier>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
