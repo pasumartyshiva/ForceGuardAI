@@ -4,6 +4,16 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <externalId>false</externalId>
     <label>Interpreting Physician</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Please select Provider Contact</errorMessage>
+        <filterItems>
+            <field>Contact.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Provider</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>Contact</referenceTo>
     <relationshipLabel>Cases (Interpreting Physician)</relationshipLabel>
     <relationshipName>Order</relationshipName>
