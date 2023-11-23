@@ -1552,7 +1552,142 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.FRS_Target_Account__c</fieldItem>
+                <identifier>RecordFRS_Target_Account_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Requirement__c</fieldItem>
+                <identifier>RecordAuthorization_Requirement_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Provider_Id__c</fieldItem>
+                <identifier>RecordProvider_Id_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_Portal_Registration_Instructions__c</fieldItem>
+                <identifier>RecordPayer_Portal_Registration_Instructions_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-31246d6b-695e-43b8-98fd-6492dc66c316</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.FRS_Assignee__c</fieldItem>
+                <identifier>RecordFRS_Assignee_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.FRS_Target_Account__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Caution_List_DCL__c</fieldItem>
+                <identifier>RecordDispensing_Caution_List_DCL_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Provider_Services_Phone_Number__c</fieldItem>
+                <identifier>RecordProvider_Services_Phone_Number_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-33970a57-a778-4350-94b9-2fe086352153</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-31246d6b-695e-43b8-98fd-6492dc66c316</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column27</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-33970a57-a778-4350-94b9-2fe086352153</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column28</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-6fc792b1-b6d5-42d8-8ee1-024d549ae80a</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-6fc792b1-b6d5-42d8-8ee1-024d549ae80a</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>PRC</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection14</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>active</name>
+                    <value>true</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>body</name>
                     <value>Facet-2f73869a-73a1-4455-b261-9f752af57494</value>
@@ -1565,7 +1700,959 @@
                 <identifier>flexipage_tab2</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>PRC</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab4</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-dedc8b07-b700-4a17-931b-400845008243</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DCL_Payer__c</fieldItem>
+                <identifier>RecordDCL_Payer_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_F2F_Required__c</fieldItem>
+                <identifier>RecordIs_F2F_Required_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_KX_Review_Required__c</fieldItem>
+                <identifier>RecordIs_KX_Review_Required_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Plan_always_covers_DME__c</fieldItem>
+                <identifier>RecordPlan_always_covers_DME_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructio__c</fieldItem>
+                <identifier>RecordAffiliate_Payer_TPA_Special_Instructio_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-ae5083b0-ced0-40d1-92f0-de0fe07c3323</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Medical_Order_Requirement__c</fieldItem>
+                <identifier>RecordMedical_Order_Requirement_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_DPC_Required__c</fieldItem>
+                <identifier>RecordIs_DPC_Required_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Criteria_Needed__c</fieldItem>
+                <identifier>RecordCriteria_Needed_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Forms_required_prior_to_dispense__c</fieldItem>
+                <identifier>RecordForms_required_prior_to_dispense_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Initial_Authorization_Required__c</fieldItem>
+                <identifier>RecordInitial_Authorization_Required_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-11f49bf6-be13-4a7f-bcfe-0b9e0b7e653e</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ae5083b0-ced0-40d1-92f0-de0fe07c3323</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column29</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-11f49bf6-be13-4a7f-bcfe-0b9e0b7e653e</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column30</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-a0ba930a-2879-44f9-b9eb-f90919401939</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Retro_Authorization_Allowed__c</fieldItem>
+                <identifier>RecordRetro_Authorization_Allowed_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Mode_Of_Submission__c</fieldItem>
+                <identifier>RecordMode_Of_Submission_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Special_Instructions__c</fieldItem>
+                <identifier>RecordSpecial_Instructions_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Follow_Up_Method__c</fieldItem>
+                <identifier>RecordFollow_Up_Method_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Medical_Policy_Link__c</fieldItem>
+                <identifier>RecordMedical_Policy_Link_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Claims_Submission_Address__c</fieldItem>
+                <identifier>RecordClaims_Submission_Address_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Provider_Manual_Link__c</fieldItem>
+                <identifier>RecordProvider_Manual_Link_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_specific_requirement_reorder__c</fieldItem>
+                <identifier>RecordPayer_specific_requirement_reorder_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-9d7d76dc-ab6e-427a-a7ef-c227d9b2d677</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Limited_Window__c</fieldItem>
+                <identifier>RecordLimited_Window_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Retro_Authorization_Allowed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes, limited window</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Unit_of_Time_for_Authorization__c</fieldItem>
+                <identifier>RecordUnit_of_Time_for_Authorization_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Fax_For_Submission__c</fieldItem>
+                <identifier>RecordFax_For_Submission_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Mode_Of_Submission__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Fax</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Website_For_Submission__c</fieldItem>
+                <identifier>RecordWebsite_For_Submission_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Mode_Of_Submission__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Online</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Address_For_Submission__c</fieldItem>
+                <identifier>RecordAddress_For_Submission_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Mode_Of_Submission__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Mail</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Phone_For_Submission__c</fieldItem>
+                <identifier>RecordPhone_For_Submission_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Mode_Of_Submission__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Phone</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Claims_Timely_Filing_Days__c</fieldItem>
+                <identifier>RecordClaims_Timely_Filing_Days_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Phone_For_Follow_Up__c</fieldItem>
+                <identifier>RecordPhone_For_Follow_Up_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Follow_Up_Method__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Phone</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Covered_while_in_SNF_Rehab__c</fieldItem>
+                <identifier>RecordCovered_while_in_SNF_Rehab_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_specific_requirement_reauth__c</fieldItem>
+                <identifier>RecordPayer_specific_requirement_reauth_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Insurance_Type__c</fieldItem>
+                <identifier>RecordInsurance_Type_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Discrepancy_Override__c</fieldItem>
+                <identifier>RecordAuthorization_Discrepancy_Override_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-274b7728-1bcf-4577-90d2-dc465269c7f0</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-9d7d76dc-ab6e-427a-a7ef-c227d9b2d677</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column31</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-274b7728-1bcf-4577-90d2-dc465269c7f0</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column32</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-515decab-7b27-4d2b-b385-9ff257b93b27</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1577,6 +2664,42 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-a0ba930a-2879-44f9-b9eb-f90919401939</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Dispensing Notes</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection15</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-515decab-7b27-4d2b-b385-9ff257b93b27</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Initial Authorization and Documentation Requirements</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection16</identifier>
             </componentInstance>
         </itemInstances>
         <name>main</name>
@@ -1635,6 +2758,78 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>PurchaserPlan.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>MemberPlans</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Member</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>MemberNumber</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>GroupNumber</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Status</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>EffectiveFrom</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>EffectiveTo</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Member Plans</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>
