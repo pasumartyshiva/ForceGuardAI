@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LetterNotAllowedValidation</fullName>
+    <active>true</active>
+    <description>Letters should not be allowed for Serial Number</description>
+    <errorConditionFormula>!REGEX( Serial_Number__c,&quot;[0-9]*&quot;)</errorConditionFormula>
+    <errorDisplayField>Serial_Number__c</errorDisplayField>
+    <errorMessage>Letters are not allowed for Serial Number</errorMessage>
+</ValidationRule>
