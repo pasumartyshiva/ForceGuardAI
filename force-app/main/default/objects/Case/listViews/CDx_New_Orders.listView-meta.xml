@@ -4,7 +4,7 @@
     <columns>CASES.CASE_NUMBER</columns>
     <columns>Order_Id__c</columns>
     <columns>Priority_Score__c</columns>
-    <columns>Prescriber_Name__c</columns>
+    <columns>Prescribing_Physician__c</columns>
     <columns>Status_Indicator__c</columns>
     <columns>OWNER_NAME</columns>
     <columns>Region__c</columns>
@@ -19,8 +19,9 @@
     <filters>
         <field>Description_of_Product__c</field>
         <operation>equals</operation>
-        <value>CDx</value>
+        <value>CEM,HFAMs,HST,MCT</value>
     </filters>
     <label>CDx New Orders</label>
+    <language>en_US</language>
     <queue>Dispensing_Queue</queue>
 </ListView>
