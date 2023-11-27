@@ -5,7 +5,7 @@
         <name>NewHealthConditionRecord</name>
         <label>NewHealthConditionRecord</label>
         <locationX>842</locationX>
-        <locationY>1598</locationY>
+        <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecord.Order__c</assignToReference>
             <operator>Assign</operator>
@@ -35,7 +35,7 @@
         <name>NewPMPRecord</name>
         <label>NewPMPRecord</label>
         <locationX>490</locationX>
-        <locationY>1598</locationY>
+        <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>NewPMP.Code_Set__c</assignToReference>
             <operator>Assign</operator>
@@ -72,7 +72,7 @@
         <name>SetCodeType</name>
         <label>SetCodeType</label>
         <locationX>578</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>FinalTypeSelected</assignToReference>
             <operator>Assign</operator>
@@ -88,7 +88,7 @@
         <name>SetExistingCodeSetIds</name>
         <label>SetExistingCodeSetIds</label>
         <locationX>842</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>ExistingCodeSets</assignToReference>
             <operator>Add</operator>
@@ -104,7 +104,7 @@
         <name>SetExistingProcedureCodeIds</name>
         <label>SetExistingProcedureCodeIds</label>
         <locationX>490</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>ExistingCodeSets</assignToReference>
             <operator>Add</operator>
@@ -117,10 +117,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>SetLVBoolean</name>
+        <label>SetLVBoolean</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>IsLV</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LVFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>NullAccountIdCheck</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetNewHealthConditionRecordList</name>
         <label>SetNewHealthConditionRecordList</label>
         <locationX>842</locationX>
-        <locationY>1706</locationY>
+        <locationY>1814</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecordList</assignToReference>
             <operator>Add</operator>
@@ -136,7 +152,7 @@
         <name>SetNewPMPRecordList</name>
         <label>SetNewPMPRecordList</label>
         <locationX>490</locationX>
-        <locationY>1706</locationY>
+        <locationY>1814</locationY>
         <assignmentItems>
             <assignToReference>NewPMPRecords</assignToReference>
             <operator>Add</operator>
@@ -149,24 +165,8 @@
         </connector>
     </assignments>
     <choices>
-        <name>Diagnosis</name>
-        <choiceText>Diagnosis</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Diagnosis</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>Indication</name>
-        <choiceText>Indication</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Indication</stringValue>
-        </value>
-    </choices>
-    <choices>
         <name>Procedure</name>
-        <choiceText>Procedure</choiceText>
+        <choiceText>Procedure Code</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Procedure</stringValue>
@@ -176,7 +176,7 @@
         <name>CheckCodeType</name>
         <label>CheckCodeType</label>
         <locationX>578</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <defaultConnector>
             <targetReference>GetExistingHealthConditionCodes</targetReference>
         </defaultConnector>
@@ -201,7 +201,7 @@
         <name>CheckCodeTypeForSave</name>
         <label>CheckCodeTypeForSave</label>
         <locationX>578</locationX>
-        <locationY>1382</locationY>
+        <locationY>1490</locationY>
         <defaultConnector>
             <targetReference>NewHealthConditionLoop</targetReference>
         </defaultConnector>
@@ -226,7 +226,7 @@
         <name>NullAccountIdCheck</name>
         <label>NullAccountIdCheck</label>
         <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Add_New_Codes</targetReference>
         </defaultConnector>
@@ -266,7 +266,12 @@
     <formulas>
         <name>FinalTypeFormula</name>
         <dataType>String</dataType>
-        <expression>IF({!LVTypeSelected} != null, {!LVTypeSelected}, {!TypeSelected})</expression>
+        <expression>IF({!CodeButtons.fire}, &quot;Diagnosis&quot;, IF({!CodeButtons.fire2}, &quot;Indication&quot;, &quot;Procedure&quot;))</expression>
+    </formulas>
+    <formulas>
+        <name>LVFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(ISPICKVAL({!GetOrderPatient.Service_Type__c}, &quot;CEM&quot;) || ISPICKVAL({!GetOrderPatient.Service_Type__c}, &quot;MCT&quot;) || ISPICKVAL({!GetOrderPatient.Service_Type__c}, &quot;HST&quot;) || ISPICKVAL({!GetOrderPatient.Service_Type__c}, &quot;HFMS&quot;), false, true)</expression>
     </formulas>
     <interviewLabel>Insert new Codes to Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Add New Codes to the Order</label>
@@ -274,7 +279,7 @@
         <name>ExistingCodeSetLoop</name>
         <label>ExistingCodeSetLoop</label>
         <locationX>754</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <collectionReference>GetExistingHealthConditionCodes</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -288,7 +293,7 @@
         <name>ExistingProcedureCodeLoop</name>
         <label>ExistingProcedureCodeLoop</label>
         <locationX>402</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <collectionReference>GetExistingProcedureCodes</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -302,7 +307,7 @@
         <name>NewHealthConditionLoop</name>
         <label>NewHealthConditionLoop</label>
         <locationX>754</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -316,7 +321,7 @@
         <name>NewProcedureCodeLoop</name>
         <label>NewProcedureCodeLoop</label>
         <locationX>402</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -349,21 +354,21 @@
         <name>CreateHelathConditionRecords</name>
         <label>CreateHelathConditionRecords</label>
         <locationX>754</locationX>
-        <locationY>1898</locationY>
+        <locationY>2006</locationY>
         <inputReference>NewHCRecordList</inputReference>
     </recordCreates>
     <recordCreates>
         <name>CreateNewPMPRecords</name>
         <label>CreateNewPMPRecords</label>
         <locationX>402</locationX>
-        <locationY>1898</locationY>
+        <locationY>2006</locationY>
         <inputReference>NewPMPRecords</inputReference>
     </recordCreates>
     <recordLookups>
         <name>GetAvailableCodeSets</name>
         <label>GetAvailableCodeSets</label>
         <locationX>578</locationX>
-        <locationY>1166</locationY>
+        <locationY>1274</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Select_New_Code</targetReference>
@@ -403,7 +408,7 @@
         <name>GetExistingHealthConditionCodes</name>
         <label>GetExistingHealthConditionCodes</label>
         <locationX>754</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ExistingCodeSetLoop</targetReference>
@@ -433,7 +438,7 @@
         <name>GetExistingProcedureCodes</name>
         <label>GetExistingProcedureCodes</label>
         <locationX>402</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ExistingProcedureCodeLoop</targetReference>
@@ -466,7 +471,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>NullAccountIdCheck</targetReference>
+            <targetReference>SetLVBoolean</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -487,7 +492,7 @@
         <name>Update</name>
         <label>LinkPatientToOrder</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -509,7 +514,7 @@
         <name>Add_New_Codes</name>
         <label>Add New Codes</label>
         <locationX>578</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -517,84 +522,81 @@
             <targetReference>SetCodeType</targetReference>
         </connector>
         <fields>
-            <name>TypeSelected</name>
-            <choiceReferences>Diagnosis</choiceReferences>
-            <choiceReferences>Indication</choiceReferences>
-            <choiceReferences>Procedure</choiceReferences>
-            <dataType>String</dataType>
-            <defaultSelectedChoiceReference>Diagnosis</defaultSelectedChoiceReference>
-            <fieldText>Please select Code Type</fieldText>
-            <fieldType>RadioButtons</fieldType>
+            <name>CodeButtons</name>
+            <extensionName>c:navigationButtonFSC</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fire</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Diagnosis Code</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label2</name>
+                <value>
+                    <stringValue>Indication Code</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label3</name>
+                <value>
+                    <stringValue>Procedure Code</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fire2</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fire3</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>variantType</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>variantType2</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>variantType3</name>
+                <value>
+                    <stringValue>brand</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>disabledFlag2</name>
+                <value>
+                    <elementReference>IsLV</elementReference>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
-            <visibilityRule>
-                <conditionLogic>or</conditionLogic>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>MCT</stringValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>CEM</stringValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>HFMS</stringValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>HST</stringValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <fields>
-            <name>LVTypeSelected</name>
-            <choiceReferences>Diagnosis</choiceReferences>
-            <choiceReferences>Procedure</choiceReferences>
-            <dataType>String</dataType>
-            <defaultSelectedChoiceReference>Diagnosis</defaultSelectedChoiceReference>
-            <fieldText>Please select Code Type</fieldText>
-            <fieldType>RadioButtons</fieldType>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <visibilityRule>
-                <conditionLogic>or</conditionLogic>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>LifeVest</stringValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>GetOrderPatient.Service_Type__c</leftValueReference>
-                    <operator>IsNull</operator>
-                    <rightValue>
-                        <booleanValue>true</booleanValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
-        <showFooter>true</showFooter>
+        <showFooter>false</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
         <name>MessageScreen</name>
         <label>MessageScreen</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -652,7 +654,7 @@
         <name>Select_New_Code</name>
         <label>Select New Code</label>
         <locationX>578</locationX>
-        <locationY>1274</locationY>
+        <locationY>1382</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -746,6 +748,16 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>IsLV</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
     <variables>
         <name>NewHCRecord</name>
