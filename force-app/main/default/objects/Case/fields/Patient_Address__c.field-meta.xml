@@ -2,11 +2,11 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Patient_Address__c</fullName>
     <externalId>false</externalId>
-    <formula>if(LEN(Account.ShippingStreet)&gt;0, Account.ShippingStreet &amp; BR(), &quot;&quot; ) &amp;
-if(LEN(Account.ShippingCity)&gt;0, Account.ShippingCity&amp; &quot;, &quot; , &quot;&quot; )&amp;
-if(LEN(Account.ShippingState)&gt;0, Account.ShippingState&amp; &quot; &quot; , &quot;&quot; )&amp;
-if(LEN(Account.ShippingPostalCode)&gt;0, Account.ShippingPostalCode &amp; BR(), &quot;&quot;) &amp;
-If(LEN(Account.ShippingCountry) &gt;0, Account.ShippingCountry, &quot;&quot;)</formula>
+    <formula>if(LEN(Account.PersonMailingStreet)&gt;0, Account.PersonMailingStreet &amp; BR(), &quot;&quot; ) &amp;
+if(LEN(Account.PersonMailingCity)&gt;0, Account.PersonMailingCity&amp; &quot;, &quot; , &quot;&quot; )&amp;
+if(LEN(Account.PersonMailingState)&gt;0, Account.PersonMailingState&amp; &quot; &quot; , &quot;&quot; )&amp;
+if(LEN(Account.PersonMailingPostalCode)&gt;0, Account.PersonMailingPostalCode &amp; BR(), &quot;&quot;) &amp;
+If(LEN(Account.PersonMailingCountry) &gt;0, Account.PersonMailingCountry, &quot;&quot;)</formula>
     <label>Patient Address</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
