@@ -544,13 +544,30 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Epworth__c</fieldItem>
-                <identifier>RecordEpworth_cField</identifier>
+                <fieldItem>Record.Is_Epworth_Recorded__c</fieldItem>
+                <identifier>RecordIs_Epworth_Recorded_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HST</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Epworth__c</fieldItem>
+                <identifier>RecordEpworth_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Is_Epworth_Recorded__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -710,26 +727,9 @@
                 <identifier>RecordBMI_35_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <leftValue>{!Record.Is_Epworth_Recorded__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>HST</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.STOP_Bang__c</fieldItem>
-                <identifier>RecordSTOP_Bang_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>HST</rightValue>
+                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -742,6 +742,23 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Neck_Circumference_16_in__c</fieldItem>
                 <identifier>RecordNeck_Circumference_16_in_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Is_Epworth_Recorded__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.STOP_Bang__c</fieldItem>
+                <identifier>RecordSTOP_Bang_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
