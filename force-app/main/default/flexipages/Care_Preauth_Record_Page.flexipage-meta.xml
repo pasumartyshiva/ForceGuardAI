@@ -277,10 +277,21 @@
                 <fieldItem>Record.Caller_Name__c</fieldItem>
                 <identifier>RecordCaller_Name_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND ( 2 OR 3 )</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Method_of_Communication__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Phone</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Denied</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Withdrawn/Cancelled</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -316,6 +327,29 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.End_Date_of_Authorization__c</fieldItem>
                 <identifier>RecordEnd_Date_of_Authorization_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Denied</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Withdrawn/Cancelled</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Appeal_information__c</fieldItem>
+                <identifier>RecordAppeal_information_cField</identifier>
                 <visibilityRule>
                     <booleanFilter>1 OR 2</booleanFilter>
                     <criteria>
@@ -367,10 +401,21 @@
                 <fieldItem>Record.Call_Reference_Number__c</fieldItem>
                 <identifier>RecordCall_Reference_Number_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND ( 2 OR 3 )</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Method_of_Communication__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Phone</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Denied</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Withdrawn/Cancelled</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
