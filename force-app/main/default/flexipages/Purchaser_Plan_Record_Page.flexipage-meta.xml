@@ -1192,6 +1192,88 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SourceSystem</fieldItem>
+                <identifier>RecordSourceSystemField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SourceSystemIdentifier</fieldItem>
+                <identifier>RecordSourceSystemIdentifierField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LastModifiedById</fieldItem>
+                <identifier>RecordLastModifiedByIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-47e54322-024e-4d95-95b2-e471a7c79709</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SourceSystemModified</fieldItem>
+                <identifier>RecordSourceSystemModifiedField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CreatedById</fieldItem>
+                <identifier>RecordCreatedByIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-3cc1f05b-c15d-4b47-81de-7d2b237c3164</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-47e54322-024e-4d95-95b2-e471a7c79709</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column19</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-3cc1f05b-c15d-4b47-81de-7d2b237c3164</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column20</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-9a5a545c-c3f8-4e52-9af5-c3df74ca11ed</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
@@ -1477,6 +1559,24 @@
                 <identifier>flexipage_fieldSection9</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-9a5a545c-c3f8-4e52-9af5-c3df74ca11ed</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>System</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection10</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-2f73869a-73a1-4455-b261-9f752af57494</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1497,8 +1597,15 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Authorization_Requirement__c</fieldItem>
-                <identifier>RecordAuthorization_Requirement_cField</identifier>
+                <fieldItem>Record.FRS_Assignee__c</fieldItem>
+                <identifier>RecordFRS_Assignee_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.FRS_Target_Account__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1531,15 +1638,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.FRS_Assignee__c</fieldItem>
-                <identifier>RecordFRS_Assignee_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.FRS_Target_Account__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <fieldItem>Record.Authorization_Requirement__c</fieldItem>
+                <identifier>RecordAuthorization_Requirement_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1587,64 +1687,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-6fc792b1-b6d5-42d8-8ee1-024d549ae80a</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-6fc792b1-b6d5-42d8-8ee1-024d549ae80a</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>PRC</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection14</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>active</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-2f73869a-73a1-4455-b261-9f752af57494</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Standard.Tab.detail</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab2</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>PRC</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab4</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-dedc8b07-b700-4a17-931b-400845008243</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1844,8 +1886,25 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Mode_Of_Submission__c</fieldItem>
-                <identifier>RecordMode_Of_Submission_cField</identifier>
+                <fieldItem>Record.Retro_Authorization_Window__c</fieldItem>
+                <identifier>RecordLimited_Window_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Retro_Authorization_Allowed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes, limited window</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Unit_of_Time_for_Authorization__c</fieldItem>
+                <identifier>RecordUnit_of_Time_for_Authorization_cField</identifier>
                 <visibilityRule>
                     <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
                     <criteria>
@@ -1988,44 +2047,13 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Medical_Policy_Link__c</fieldItem>
-                <identifier>RecordMedical_Policy_Link_cField</identifier>
+                <fieldItem>Record.Phone_For_Follow_Up__c</fieldItem>
+                <identifier>RecordPhone_For_Follow_Up_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
                     <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <leftValue>{!Record.Follow_Up_Method__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>Yes</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes - Primary Only</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                        <rightValue>Phone</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -2182,6 +2210,44 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Address_For_Submission__c</fieldItem>
                 <identifier>RecordAddress_For_Submission_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-9d7d76dc-ab6e-427a-a7ef-c227d9b2d677</name>
@@ -2194,25 +2260,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Retro_Authorization_Window__c</fieldItem>
-                <identifier>RecordLimited_Window_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Retro_Authorization_Allowed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Yes, limited window</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Unit_of_Time_for_Authorization__c</fieldItem>
-                <identifier>RecordUnit_of_Time_for_Authorization_cField</identifier>
+                <fieldItem>Record.Mode_Of_Submission__c</fieldItem>
+                <identifier>RecordMode_Of_Submission_cField</identifier>
                 <visibilityRule>
                     <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
                     <criteria>
@@ -2375,13 +2424,44 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Phone_For_Follow_Up__c</fieldItem>
-                <identifier>RecordPhone_For_Follow_Up_cField</identifier>
+                <fieldItem>Record.Medical_Policy_Link__c</fieldItem>
+                <identifier>RecordMedical_Policy_Link_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</booleanFilter>
                     <criteria>
-                        <leftValue>{!Record.Follow_Up_Method__c}</leftValue>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>Phone</rightValue>
+                        <rightValue>Yes</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Submission Required Prior To fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; Authorization Approval Required Prior to Fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary Only</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes - Primary &amp; Secondary</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; LOMN &amp; Authorization Submission Required Prior to fit</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Initial_Authorization_Required__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Yes; PAF Required, No SMA Allowed when prescribed for primary prevention indications; Criteria Review Before Fit</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -2607,95 +2687,21 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SourceSystem</fieldItem>
-                <identifier>RecordSourceSystemField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SourceSystemIdentifier</fieldItem>
-                <identifier>RecordSourceSystemIdentifierField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.LastModifiedById</fieldItem>
-                <identifier>RecordLastModifiedByIdField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-47e54322-024e-4d95-95b2-e471a7c79709</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.SourceSystemModified</fieldItem>
-                <identifier>RecordSourceSystemModifiedField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.CreatedById</fieldItem>
-                <identifier>RecordCreatedByIdField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-3cc1f05b-c15d-4b47-81de-7d2b237c3164</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-47e54322-024e-4d95-95b2-e471a7c79709</value>
+                    <name>columns</name>
+                    <value>Facet-6fc792b1-b6d5-42d8-8ee1-024d549ae80a</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column19</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
                 <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-3cc1f05b-c15d-4b47-81de-7d2b237c3164</value>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column20</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-9a5a545c-c3f8-4e52-9af5-c3df74ca11ed</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
                 <componentInstanceProperties>
-                    <name>tabs</name>
-                    <value>Facet-dedc8b07-b700-4a17-931b-400845008243</value>
+                    <name>label</name>
+                    <value>PRC</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:tabset</componentName>
-                <identifier>flexipage_tabset</identifier>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection14</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -2719,6 +2725,20 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 16px;&quot;&gt;Fields in below section only displays if &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 16px;&quot;&gt;Initial Authorization Required&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 16px;&quot;&gt; Field indicates Yes&lt;/span&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>columns</name>
                     <value>Facet-515decab-7b27-4d2b-b385-9ff257b93b27</value>
                 </componentInstanceProperties>
@@ -2734,22 +2754,54 @@
                 <identifier>flexipage_fieldSection16</identifier>
             </componentInstance>
         </itemInstances>
+        <name>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-9a5a545c-c3f8-4e52-9af5-c3df74ca11ed</value>
+                    <name>active</name>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
+                    <name>body</name>
+                    <value>Facet-2f73869a-73a1-4455-b261-9f752af57494</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>label</name>
-                    <value>System</value>
+                    <name>title</name>
+                    <value>Standard.Tab.detail</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection10</identifier>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ab7a1bcd-9458-4d6e-9548-dd1375090ecb</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>PRC</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-dedc8b07-b700-4a17-931b-400845008243</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-dedc8b07-b700-4a17-931b-400845008243</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>flexipage_tabset</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
