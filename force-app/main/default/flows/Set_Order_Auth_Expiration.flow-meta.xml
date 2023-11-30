@@ -42,8 +42,9 @@
         <connector>
             <targetReference>Update_related_Order</targetReference>
         </connector>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.End_Date_of_Authorization__c})</filterFormula>
         <object>CarePreauth</object>
-        <recordTriggerType>Create</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
