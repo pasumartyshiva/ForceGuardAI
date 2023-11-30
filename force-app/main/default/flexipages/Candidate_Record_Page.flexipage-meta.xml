@@ -7,9 +7,6 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
-                            <value>Edit</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>Candidate__c.Assign_to_Training</value>
                             <visibilityRule>
                                 <criteria>
@@ -18,6 +15,9 @@
                                     <rightValue>Unassigned</rightValue>
                                 </criteria>
                             </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Clone</value>
@@ -38,7 +38,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>hideChatterActions</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
@@ -135,6 +135,19 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Fingerprinting_Verified__c</fieldItem>
                 <identifier>RecordFingerprinting_Verified_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Address__StateCode__s}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>OH</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Address__StateCode__s}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>FL</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
