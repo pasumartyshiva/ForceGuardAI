@@ -30,7 +30,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>tempTrainingEquipment.Name</assignToReference>
+            <assignToReference>tempTrainingEquipment.Training_Class__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>InputTrainingId</elementReference>
@@ -87,7 +87,7 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Name</field>
+            <field>Training_Class__c</field>
             <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
@@ -194,7 +194,7 @@
             <targetReference>Get_Training_Record</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>collTrainingEquipmentToUpdate</name>
         <dataType>SObject</dataType>
