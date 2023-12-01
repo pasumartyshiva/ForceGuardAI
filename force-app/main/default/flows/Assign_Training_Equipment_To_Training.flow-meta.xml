@@ -130,7 +130,7 @@
         <label>Screen1</label>
         <locationX>176</locationX>
         <locationY>350</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
@@ -184,6 +184,7 @@
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+        <nextOrFinishButtonLabel>Assign Training Equipment</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -202,6 +203,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Training_Equipment__c</objectType>
+    </variables>
+    <variables>
+        <name>InputCandidateId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>InputTrainingId</name>
