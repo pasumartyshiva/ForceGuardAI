@@ -4,6 +4,27 @@
 
 package.xml
 
+# These metadata files are ignored when promoting (deploying)
+**/destructiveChanges/**
+**/fieldRestrictionRules/**
+**/objectTranslations/**
+**/profiles/**
+**/profilePasswordPolicy/**
+**/profileSessionSetting/**
+**/settings/**
+**/sharingRules/**
+**/AuthProvider/**
+
+# These metadata files are ignored when pulling (retrieving)
+*.destructiveChanges
+*.fieldRestrictionRules
+*.objectTranslation
+*.profile
+*.profilePasswordPolicy
+*.profileSessionSetting
+*.sharingRules
+*.AuthProvider
+
 # LWC configuration files
 **/jsconfig.json
 **/.eslintrc.json
