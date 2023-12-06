@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelationshipGraphDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isActive>true</isActive>
+    <isTemplate>false</isTemplate>
+    <masterLabel>Patient Relationship</masterLabel>
+    <relationshipGraphDefVersions>
+        <graphDefinition>{
+  &quot;graph&quot; : {
+    &quot;rootNode&quot; : {
+      &quot;sortFields&quot; : [ {
+        &quot;field&quot; : {
+          &quot;field&quot; : &quot;LastModifiedDate&quot;,
+          &quot;whichEntity&quot; : &quot;TARGET&quot;
+        },
+        &quot;order&quot; : &quot;DESC&quot;
+      } ],
+      &quot;id&quot; : &quot;95f5cfe4-471a-496d-be24-aa505bbc1378&quot;,
+      &quot;object&quot; : {
+        &quot;entity&quot; : &quot;PersonAccount&quot;
+      },
+      &quot;configurationType&quot; : &quot;Primary&quot;,
+      &quot;nodeUiConfig&quot; : {
+        &quot;label&quot; : &quot;Account&quot;,
+        &quot;fieldsToDisplay&quot; : [ ],
+        &quot;showFieldLabels&quot; : true,
+        &quot;actions&quot; : { },
+        &quot;isAnchorNode&quot; : true
+      },
+      &quot;childRelationships&quot; : [ {
+        &quot;ManyToMany&quot; : {
+          &quot;targetObjectNode&quot; : {
+            &quot;sortFields&quot; : [ {
+              &quot;field&quot; : {
+                &quot;field&quot; : &quot;LastModifiedDate&quot;,
+                &quot;whichEntity&quot; : &quot;TARGET&quot;
+              },
+              &quot;order&quot; : &quot;DESC&quot;
+            } ],
+            &quot;id&quot; : &quot;cd613573-97ce-442d-83c4-394841fe780b&quot;,
+            &quot;object&quot; : {
+              &quot;entity&quot; : &quot;Account&quot;
+            },
+            &quot;configurationType&quot; : &quot;Custom&quot;,
+            &quot;nodeUiConfig&quot; : {
+              &quot;label&quot; : &quot;Related Accounts&quot;,
+              &quot;recordActionsLabel&quot; : &quot;&quot;,
+              &quot;isAnchorNode&quot; : false,
+              &quot;fieldsToDisplay&quot; : [ {
+                &quot;field&quot; : &quot;Roles&quot;,
+                &quot;whichEntity&quot; : &quot;JUNCTION&quot;,
+                &quot;labelOverride&quot; : &quot;Role&quot;
+              } ],
+              &quot;showFieldLabels&quot; : true,
+              &quot;actions&quot; : {
+                &quot;containerActions&quot; : [ {
+                  &quot;action&quot; : &quot;AddRelation&quot;
+                } ],
+                &quot;recordActions&quot; : [ ],
+                &quot;junctionRecordActions&quot; : [ {
+                  &quot;action&quot; : &quot;RemoveRelation&quot;
+                } ]
+              },
+              &quot;junctionActionsLabel&quot; : &quot;&quot;
+            },
+            &quot;childRelationships&quot; : [ ]
+          },
+          &quot;relationshipUiConfig&quot; : { },
+          &quot;filter&quot; : {
+            &quot;filterCriteria&quot; : [ ],
+            &quot;booleanFilter&quot; : &quot;&quot;
+          },
+          &quot;junctionObject&quot; : {
+            &quot;entity&quot; : &quot;AccountContactRelation&quot;
+          },
+          &quot;sourceField&quot; : {
+            &quot;field&quot; : &quot;ContactId&quot;
+          },
+          &quot;targetField&quot; : {
+            &quot;field&quot; : &quot;AccountId&quot;
+          }
+        }
+      }, {
+        &quot;ManyToMany&quot; : {
+          &quot;targetObjectNode&quot; : {
+            &quot;sortFields&quot; : [ {
+              &quot;field&quot; : {
+                &quot;field&quot; : &quot;LastModifiedDate&quot;,
+                &quot;whichEntity&quot; : &quot;TARGET&quot;
+              },
+              &quot;order&quot; : &quot;DESC&quot;
+            } ],
+            &quot;id&quot; : &quot;5b92eb05-5efb-46a7-ac09-96abfc95bc06&quot;,
+            &quot;object&quot; : {
+              &quot;entity&quot; : &quot;Contact&quot;
+            },
+            &quot;configurationType&quot; : &quot;Primary&quot;,
+            &quot;nodeUiConfig&quot; : {
+              &quot;label&quot; : &quot;Related Contacts&quot;,
+              &quot;recordActionsLabel&quot; : &quot;&quot;,
+              &quot;isAnchorNode&quot; : false,
+              &quot;fieldsToDisplay&quot; : [ {
+                &quot;field&quot; : &quot;Emergency_Contact__c&quot;,
+                &quot;whichEntity&quot; : &quot;JUNCTION&quot;
+              }, {
+                &quot;field&quot; : &quot;Roles__c&quot;,
+                &quot;whichEntity&quot; : &quot;JUNCTION&quot;
+              }, {
+                &quot;field&quot; : &quot;Authorized_to_access_PHI__c&quot;,
+                &quot;whichEntity&quot; : &quot;JUNCTION&quot;
+              } ],
+              &quot;showFieldLabels&quot; : true,
+              &quot;actions&quot; : {
+                &quot;containerActions&quot; : [ {
+                  &quot;action&quot; : &quot;New&quot;
+                } ],
+                &quot;recordActions&quot; : [ ],
+                &quot;junctionRecordActions&quot; : [ ]
+              },
+              &quot;junctionActionsLabel&quot; : &quot;&quot;
+            },
+            &quot;childRelationships&quot; : [ ]
+          },
+          &quot;relationshipUiConfig&quot; : { },
+          &quot;filter&quot; : {
+            &quot;filterCriteria&quot; : [ ],
+            &quot;booleanFilter&quot; : &quot;&quot;
+          },
+          &quot;junctionObject&quot; : {
+            &quot;entity&quot; : &quot;HealthCloudGA__ContactContactRelation__c&quot;
+          },
+          &quot;sourceField&quot; : {
+            &quot;field&quot; : &quot;HealthCloudGA__RelatedContact__c&quot;
+          },
+          &quot;targetField&quot; : {
+            &quot;field&quot; : &quot;HealthCloudGA__Contact__c&quot;
+          }
+        }
+      }, {
+        &quot;OneToMany&quot; : {
+          &quot;targetObjectNode&quot; : {
+            &quot;sortFields&quot; : [ {
+              &quot;field&quot; : {
+                &quot;field&quot; : &quot;LastModifiedDate&quot;,
+                &quot;whichEntity&quot; : &quot;TARGET&quot;
+              },
+              &quot;order&quot; : &quot;DESC&quot;
+            } ],
+            &quot;id&quot; : &quot;8fe5b76d-77aa-4869-b318-ed3e6b2af468&quot;,
+            &quot;object&quot; : {
+              &quot;entity&quot; : &quot;Case&quot;
+            },
+            &quot;configurationType&quot; : &quot;Primary&quot;,
+            &quot;nodeUiConfig&quot; : {
+              &quot;label&quot; : &quot;Orders&quot;,
+              &quot;recordActionsLabel&quot; : &quot;&quot;,
+              &quot;isAnchorNode&quot; : false,
+              &quot;fieldsToDisplay&quot; : [ {
+                &quot;field&quot; : &quot;Prescribing_Physician__c&quot;,
+                &quot;whichEntity&quot; : &quot;TARGET&quot;
+              }, {
+                &quot;field&quot; : &quot;Interpreting_Physician_Formula__c&quot;,
+                &quot;whichEntity&quot; : &quot;TARGET&quot;
+              } ],
+              &quot;showFieldLabels&quot; : true,
+              &quot;actions&quot; : {
+                &quot;containerActions&quot; : [ ],
+                &quot;recordActions&quot; : [ ]
+              }
+            },
+            &quot;childRelationships&quot; : [ ]
+          },
+          &quot;relationshipUiConfig&quot; : { },
+          &quot;filter&quot; : {
+            &quot;filterCriteria&quot; : [ ],
+            &quot;booleanFilter&quot; : &quot;&quot;
+          },
+          &quot;targetObjectField&quot; : {
+            &quot;field&quot; : &quot;AccountId&quot;,
+            &quot;whichEntity&quot; : &quot;TARGET&quot;
+          }
+        }
+      } ]
+    },
+    &quot;globalUiConfig&quot; : {
+      &quot;allowRuntimeCustomizations&quot; : false
+    }
+  }
+}</graphDefinition>
+        <graphType>HorizontalHierarchy</graphType>
+    </relationshipGraphDefVersions>
+</RelationshipGraphDefinition>

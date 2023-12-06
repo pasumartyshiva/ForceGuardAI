@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verification_for_FL_OH</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status__c),
+    OR(
+        ISPICKVAL(Status__c, &apos;Pending Training Dates&apos;),
+        ISPICKVAL(Status__c, &apos;Awaiting Training&apos;)
+    ),
+    ISPICKVAL(PRIORVALUE(Status__c), &apos;Unassigned&apos;),
+    NOT(Fingerprinting_Verified__c),
+    OR(
+        ISPICKVAL( Address__StateCode__s , &apos;OH&apos;),
+        ISPICKVAL( Address__StateCode__s , &apos;FL&apos;)
+    )
+)</errorConditionFormula>
+    <errorMessage>Candidate States from OH or FL must have fingerprint verified. Please make sure candidate is verified and checkbox is checked.
+
+‘Fingerprinting Verified’ checkbox field value not selected</errorMessage>
+</ValidationRule>

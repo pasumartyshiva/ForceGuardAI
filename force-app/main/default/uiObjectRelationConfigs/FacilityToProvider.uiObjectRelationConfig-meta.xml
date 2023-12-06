@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIObjectRelationConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Contact Name</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;Contact_Name__c&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[]}</queryText>
+        <rowOrder>1</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Territory Name</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;CT_Territory_Name__c&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[{&quot;destinationObjectEnumOrId&quot;:&quot;Account&quot;,&quot;fieldEnumOrId&quot;:&quot;AccountId&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;},{&quot;destinationObjectEnumOrId&quot;:&quot;CT_Territory_Hierarchy__c&quot;,&quot;fieldEnumOrId&quot;:&quot;CT_Territory__c&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;}]}</queryText>
+        <rowOrder>2</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Region Name</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;CT_Region_Name__c&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[{&quot;destinationObjectEnumOrId&quot;:&quot;Account&quot;,&quot;fieldEnumOrId&quot;:&quot;AccountId&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;},{&quot;destinationObjectEnumOrId&quot;:&quot;CT_Territory_Hierarchy__c&quot;,&quot;fieldEnumOrId&quot;:&quot;CT_Territory__c&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;}]}</queryText>
+        <rowOrder>3</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <contextObject>Account</contextObject>
+    <contextObjectRecordType>Facility</contextObjectRecordType>
+    <directRelationshipField>AccountId</directRelationshipField>
+    <isActive>true</isActive>
+    <masterLabel>FacilityToProvider</masterLabel>
+    <relatedObject>Contact</relatedObject>
+    <relatedObjectRecordType>Provider</relatedObjectRecordType>
+    <relationshipType>InverseDirect</relationshipType>
+</UIObjectRelationConfig>
