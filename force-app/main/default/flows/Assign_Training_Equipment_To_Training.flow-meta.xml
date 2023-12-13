@@ -1,57 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Redirect_to_Training_Record</name>
+        <label>Redirect to Training Record</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Toast</name>
+        <label>Show Toast</label>
+        <locationX>50</locationX>
+        <locationY>974</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>success</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>Training Equipment(s) have been assigned successfully to this Training</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Toast_No_Equipments</name>
+        <label>Show Toast - No Equipments</label>
+        <locationX>578</locationX>
+        <locationY>458</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Redirect_to_Training_Record</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>info</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>No available Training Equipments were found</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
-        <name>Add_Dummy_to_Collection</name>
-        <label>Add Dummy to Collection</label>
-        <locationX>264</locationX>
+        <name>Get_Training_Equipment_IDs</name>
+        <label>Get Training Equipment IDs</label>
+        <locationX>138</locationX>
         <locationY>674</locationY>
         <assignmentItems>
-            <assignToReference>collTrainingEquipmentToUpdate</assignToReference>
+            <assignToReference>TrainingEquipmentIDs</assignToReference>
             <operator>Add</operator>
             <value>
-                <elementReference>tempTrainingEquipment</elementReference>
+                <elementReference>Loop_selections.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>loop_selections</targetReference>
+            <targetReference>Loop_selections</targetReference>
         </connector>
     </assignments>
-    <assignments>
-        <name>Create_Dummy_Record</name>
-        <label>Create Dummy Record</label>
-        <locationX>264</locationX>
-        <locationY>566</locationY>
-        <assignmentItems>
-            <assignToReference>tempTrainingEquipment.Id</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>loop_selections.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>tempTrainingEquipment.Training_Class__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>InputTrainingId</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Add_Dummy_to_Collection</targetReference>
-        </connector>
-    </assignments>
+    <decisions>
+        <name>Check_if_Training_Equipments_were_found</name>
+        <label>Check if Training Equipments were found</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Show_Toast_No_Equipments</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Training_Equipments_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Equipment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Available_Equipment_Screen</targetReference>
+            </connector>
+            <label>Training Equipments Found</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Assign Training Equipment To Candidate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Assign Training Equipment To Training</label>
     <loops>
-        <name>loop_selections</name>
-        <label>loop selections</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
-        <collectionReference>DT1.selectedRows</collectionReference>
+        <name>Loop_selections</name>
+        <label>Loop selections</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <collectionReference>Datatable_TrainingEquipments.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Create_Dummy_Record</targetReference>
+            <targetReference>Get_Training_Equipment_IDs</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Update_selected_Equipment</targetReference>
@@ -79,11 +150,11 @@
     <recordLookups>
         <name>Get_Equipment</name>
         <label>Get Equipment</label>
-        <locationX>176</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Screen1</targetReference>
+            <targetReference>Check_if_Training_Equipments_were_found</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -100,7 +171,7 @@
     <recordLookups>
         <name>Get_Training_Record</name>
         <label>Get Training Record</label>
-        <locationX>176</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -111,7 +182,7 @@
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>InputTrainingId</elementReference>
+                <elementReference>recordId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -121,23 +192,48 @@
     <recordUpdates>
         <name>Update_selected_Equipment</name>
         <label>Update selected Equipment</label>
-        <locationX>176</locationX>
+        <locationX>50</locationX>
         <locationY>866</locationY>
-        <inputReference>collTrainingEquipmentToUpdate</inputReference>
+        <connector>
+            <targetReference>Show_Toast</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>TrainingEquipmentIDs</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Training_Class__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Training_Equipment__c</object>
     </recordUpdates>
     <screens>
-        <name>Screen1</name>
-        <label>Screen1</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <name>Available_Equipment_Screen</name>
+        <label>Available Equipment Screen</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
-            <targetReference>loop_selections</targetReference>
+            <targetReference>Loop_selections</targetReference>
         </connector>
         <fields>
-            <name>DT1</name>
+            <name>Training_Equipment_Screen_Message</name>
+            <fieldText>&lt;p&gt;Please select one or more Training Equipments:&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Datatable_TrainingEquipments</name>
             <dataTypeMappings>
                 <typeName>T</typeName>
                 <typeValue>Training_Equipment__c</typeValue>
@@ -186,10 +282,26 @@
         </fields>
         <nextOrFinishButtonLabel>Assign Training Equipment</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Fault_Screen</name>
+        <label>Fault Screen</label>
+        <locationX>314</locationX>
+        <locationY>974</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Fault_Message</name>
+            <fieldText>&lt;p&gt;An error occurred, please try again.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Training_Record</targetReference>
@@ -197,33 +309,17 @@
     </start>
     <status>Active</status>
     <variables>
-        <name>collTrainingEquipmentToUpdate</name>
-        <dataType>SObject</dataType>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TrainingEquipmentIDs</name>
+        <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-        <objectType>Training_Equipment__c</objectType>
-    </variables>
-    <variables>
-        <name>InputCandidateId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>InputTrainingId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>tempTrainingEquipment</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Training_Equipment__c</objectType>
     </variables>
 </Flow>
