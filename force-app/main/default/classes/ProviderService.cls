@@ -50,7 +50,7 @@ global with sharing class ProviderService {
 		// Query Facilities related to Providers through HealthCloudPractitionerFacility
         Map<Id, List<HealthcarePractitionerFacility>> providerFacilitiesMap = new Map<Id, List<HealthcarePractitionerFacility>>();
        
-        for (HealthcarePractitionerFacility practitionerFacility : [SELECT PractitionerId, Account.Name, Account.BillingStreet, Account.Phone, Account.Fax, AccountId
+        for (HealthcarePractitionerFacility practitionerFacility : [SELECT PractitionerId, Account.Name, Account.BillingAddress, Account.Phone, Account.Fax, AccountId
                                                                         FROM HealthcarePractitionerFacility
                                                                         WHERE PractitionerId IN :providerIds]) {
             if (!providerFacilitiesMap.containsKey(practitionerFacility.PractitionerId)) {
@@ -74,16 +74,21 @@ global with sharing class ProviderService {
 
             // Query Facilities related to the Provider through HealthcarePractitionerFacility
             List<HealthcarePractitionerFacility> practitionerFacilities = new List<HealthcarePractitionerFacility>();
-            practitionerFacilities = providerFacilitiesMap.get(provider.Id);
-
+            if(providerFacilitiesMap.get(provider.Id) !=null){
+                practitionerFacilities = providerFacilitiesMap.get(provider.Id);
+            }else{
+                responseMap.put('facilities', 'No facilities asssociated with this provider');
+                responseList.add(responseMap);
+            }
             // Initialize list for facilities in the response
             List<Map<String, Object>> facilitiesList = new List<Map<String, Object>>();
 
             // Populate facility information in the response
-            for (HealthcarePractitionerFacility  practitionerFacility : practitionerFacilities) {
+            if(!practitionerFacilities.isempty()){
+                for (HealthcarePractitionerFacility  practitionerFacility : practitionerFacilities) {
                 Map<String, Object> facilityMap = new Map<String, Object>();
                 facilityMap.put('facilityName', practitionerFacility.Account.Name);
-                facilityMap.put('address', practitionerFacility.Account.BillingStreet);
+                facilityMap.put('address', practitionerFacility.Account.BillingAddress);
                 facilityMap.put('phone', practitionerFacility.Account.Phone);
                 facilityMap.put('fax', practitionerFacility.Account.Fax);
                 facilityMap.put('sfFacilityRecordId', practitionerFacility.AccountId);
@@ -95,6 +100,8 @@ global with sharing class ProviderService {
 
             // Add the response map to the list
             responseList.add(responseMap);
+            }
+            
         }
 
         // Convert response list to JSON
