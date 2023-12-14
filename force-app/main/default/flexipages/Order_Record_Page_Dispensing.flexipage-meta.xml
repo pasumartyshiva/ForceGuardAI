@@ -114,6 +114,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Status}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>New</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -971,6 +978,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Authorization_Expiration_Date__c</fieldItem>
                 <identifier>RecordAuthorization_Expiration_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Approval_Number__c</fieldItem>
+                <identifier>RecordAuthorization_Approval_Number_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-0a3964f1-4762-4df2-8ffd-f4a7068a3da2</name>
