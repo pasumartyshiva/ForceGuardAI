@@ -55,16 +55,6 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Name</fieldItem>
-                <identifier>RecordNameField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Authorization_Reference_Number__c</fieldItem>
@@ -89,16 +79,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Auth_Approval_Number_s__c</fieldItem>
                 <identifier>RecordAuth_Approval_Number_s_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Approval_Expiration__c</fieldItem>
-                <identifier>RecordApproval_Expiration_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8cd33cd8-04a4-491d-874b-14a1a832a9d1</name>
@@ -131,18 +118,15 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Diagnosis_Codes__c</fieldItem>
-                <identifier>RecordDiagnosis_Codes_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Procedure_Codes__c</fieldItem>
-                <identifier>RecordProcedure_Codes_cField</identifier>
+                <fieldItem>Record.Approval_Expiration__c</fieldItem>
+                <identifier>RecordApproval_Expiration_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-f02ee47a-3ecf-4b43-bdb2-8ba6890d72ad</name>
@@ -578,7 +562,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Care Preauth Information</value>
+                    <value>Care Auth Information</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection</identifier>
