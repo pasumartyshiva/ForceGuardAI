@@ -17,13 +17,6 @@
                     <stringValue>ReOrder</stringValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>$Record.ParentId</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <elementReference>$Record__Prior.ParentId</elementReference>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>Update_Parent_Order_Record</targetReference>
             </connector>
@@ -34,7 +27,7 @@
     <formulas>
         <name>MOExpirationDate</name>
         <dataType>Date</dataType>
-        <expression>IF({!$Record.MO_Expiration_Date__c} &gt;{!$Record.Parent.MO_Expiration_Date__c}, {!$Record.MO_Expiration_Date__c},{!$Record.Parent.MO_Expiration_Date__c})</expression>
+        <expression>IF(ISNULL({!$Record.Parent.MO_Expiration_Date__c}), {!$Record.MO_Expiration_Date__c}, IF({!$Record.MO_Expiration_Date__c} &gt;{!$Record.Parent.MO_Expiration_Date__c} , {!$Record.MO_Expiration_Date__c},{!$Record.Parent.MO_Expiration_Date__c}))</expression>
     </formulas>
     <interviewLabel>Update Parent Order with child ReOrder details {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Parent Order with child ReOrder details</label>
@@ -170,8 +163,15 @@
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>ParentId</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <object>Case</object>
-        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
