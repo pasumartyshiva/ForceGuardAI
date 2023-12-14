@@ -598,6 +598,19 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>cfCandidatesTrainingCard</componentName>
+                <identifier>c_cfCandidatesTrainingCard</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Awaiting Date Selection</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>parentFieldApiName</name>
                     <value>Training__c.Id</value>
