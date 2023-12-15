@@ -3,6 +3,7 @@
     <fullName>Order</fullName>
     <active>true</active>
     <businessProcess>OrderProcessing</businessProcess>
+    <compactLayoutAssignment>Case_Compact_Layout</compactLayoutAssignment>
     <description>An Order for ZOLL product - typically created via Integration from OCC</description>
     <label>Order</label>
     <picklistValues>
@@ -100,7 +101,15 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Deny Deny</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Deny</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -238,6 +247,13 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Management_Approval__c</picklist>
+        <values>
+            <fullName>Area Directors</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Order_Type__c</picklist>
         <values>
             <fullName>Chart order</fullName>
@@ -369,6 +385,125 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Specific_Reason_for_Denial__c</picklist>
+        <values>
+            <fullName>Additional Testing Requested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth Approval Before Fit - No SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth Approval Before Fit - VP Approval Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth Approval Before Fit Req - AD Approval Req</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth Submission  Before Fit Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth approval prior to fit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth sub prior to fit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Charity Care Documents Invalid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coverage International Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensable Order Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Does not Meet Payer Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forms Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HPA Required To Dispense - No SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incarcerated Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial Testing Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Does Not Cover LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Information Missing or Incomplete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance does not cover equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid MO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicaid Prescriber Not Enrolled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No insurance info rcvd</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAF Required Before Fit NO SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Asset Recovery And Collections Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending PAP Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Patient Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Same%2Fsimilar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uninsured Patient</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>SubStatus__c</picklist>
         <values>
             <fullName>Authorization</fullName>
@@ -457,6 +592,45 @@
         </values>
         <values>
             <fullName>Zip to NPI</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>WIP_State__c</picklist>
+        <values>
+            <fullName>01 Initial Intake</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 Pending Medicaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12 HPA Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 KX Review - KX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 Confirmation Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47 Pap Confirmation Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appeals %28HFMS Denials%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EOU Report Pending %28MCT%2FCEM%2FHST%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Baseline %28HFMS%29</fullName>
             <default>false</default>
         </values>
     </picklistValues>
