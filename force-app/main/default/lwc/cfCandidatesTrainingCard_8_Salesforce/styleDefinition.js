@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0block_element7":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-border_top slds-border_right slds-border_bottom slds-p-around_x-small  slds-size_1-of-12  ","style":"     border-top: #000000 1px solid;border-right: #000000 1px solid;border-bottom: #000000 1px solid; \n         ","styleProperties":{}}}]};
+  export default styleDefinition
