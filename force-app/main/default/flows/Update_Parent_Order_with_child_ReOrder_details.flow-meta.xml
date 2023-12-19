@@ -1,33 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
-    <decisions>
-        <name>Check_Record_Type</name>
-        <label>Check Record Type</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
-        <rules>
-            <name>ReOrder_Record_Type</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>ReOrder</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Update_Parent_Order_Record</targetReference>
-            </connector>
-            <label>ReOrder Record Type</label>
-        </rules>
-    </decisions>
     <environments>Default</environments>
     <formulas>
         <name>MOExpirationDate</name>
         <dataType>Date</dataType>
-        <expression>IF(ISNULL({!$Record.Parent.MO_Expiration_Date__c}), {!$Record.MO_Expiration_Date__c}, IF({!$Record.MO_Expiration_Date__c} &gt;{!$Record.Parent.MO_Expiration_Date__c} , {!$Record.MO_Expiration_Date__c},{!$Record.Parent.MO_Expiration_Date__c}))</expression>
+        <expression>IF(ISPICKVAL({!$Record.Estimated_Length_Of_Need_Units__c}, &quot;Months&quot;), ADDMONTHS({!$Record.MO_Start_Date__c}, {!$Record.Estimated_Length_Of_Need__c}) - 1, {!$Record.MO_Start_Date__c} + {!$Record.Estimated_Length_Of_Need__c} - 1)</expression>
     </formulas>
     <interviewLabel>Update Parent Order with child ReOrder details {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Parent Order with child ReOrder details</label>
@@ -53,8 +31,8 @@
     <recordUpdates>
         <name>Update_Parent_Order_Record</name>
         <label>Update Parent Order Record</label>
-        <locationX>50</locationX>
-        <locationY>431</locationY>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -126,7 +104,7 @@
         <inputAssignments>
             <field>MO_Expiration_Date__c</field>
             <value>
-                <elementReference>MOExpirationDate</elementReference>
+                <elementReference>$Record.MO_Expiration_Date__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -150,28 +128,14 @@
         <object>Case</object>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Check_Record_Type</targetReference>
+            <targetReference>Update_Parent_Order_Record</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>ParentId</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>ParentId</field>
-            <operator>IsChanged</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &quot;ReOrder&quot; &amp;&amp; !ISNULL({!$Record.ParentId}) &amp;&amp;(ISNEW() || ISCHANGED({!$Record.ParentId}))</filterFormula>
         <object>Case</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>

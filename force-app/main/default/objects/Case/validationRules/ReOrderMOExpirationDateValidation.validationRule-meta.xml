@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReOrderMOExpirationDateValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>RecordType.DeveloperName  = &quot;ReOrder&quot;  &amp;&amp;  Parent.MO_Expiration_Date__c &gt;  MO_Expiration_Date__c</errorConditionFormula>
+    <errorMessage>Selected Order&apos;s MO Expiration Date is later than ReOrder&apos;s MO Expiration Date.</errorMessage>
+</ValidationRule>
