@@ -39,7 +39,7 @@ public without sharing class WorkOrderTriggerHandler {
                             }
                         }
                     }
-                    newWorkOrder.Requires_Fit_By__c = Datetime.newInstance(convertedDate.addDays(daysToAdd), Time.newInstance(12,0,0,0));
+                    newWorkOrder.Requires_Fit_By__c = Datetime.newInstance(convertedDate.addDays(daysToAdd), Time.newInstance(11,0,0,0));
                 }
             }
         }
