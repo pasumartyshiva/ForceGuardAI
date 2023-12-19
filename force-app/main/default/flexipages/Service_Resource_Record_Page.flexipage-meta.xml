@@ -23,9 +23,9 @@
                             <value>ServiceResource.Deactivate</value>
                             <visibilityRule>
                                 <criteria>
-                                    <leftValue>{!Record.IsActive}</leftValue>
+                                    <leftValue>{!Record.HasDeactivationDate__c}</leftValue>
                                     <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
+                                    <rightValue>false</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
