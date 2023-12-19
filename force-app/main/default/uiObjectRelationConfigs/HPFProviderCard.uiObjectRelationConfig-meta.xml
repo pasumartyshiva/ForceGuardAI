@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIObjectRelationConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Full Name</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;Name&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[]}</queryText>
+        <rowOrder>1</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>NPI</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;NPI__c&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[]}</queryText>
+        <rowOrder>2</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Email</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;Email&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[]}</queryText>
+        <rowOrder>3</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <contextObject>Account</contextObject>
+    <contextObjectRecordType>Facility</contextObjectRecordType>
+    <indirectObjectContextField>AccountId</indirectObjectContextField>
+    <indirectObjectRelatedField>PractitionerId</indirectObjectRelatedField>
+    <indirectRelationshipObject>HealthcarePractitionerFacility</indirectRelationshipObject>
+    <isActive>true</isActive>
+    <masterLabel>HPF - Provider Card</masterLabel>
+    <relatedObject>Contact</relatedObject>
+    <relatedObjectRecordType>Provider</relatedObjectRecordType>
+    <relationshipType>Indirect</relationshipType>
+</UIObjectRelationConfig>
