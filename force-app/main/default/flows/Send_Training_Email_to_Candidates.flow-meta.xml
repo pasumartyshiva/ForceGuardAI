@@ -19,30 +19,6 @@
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
-        <name>Show_Toast</name>
-        <label>Show Toast</label>
-        <locationX>50</locationX>
-        <locationY>974</locationY>
-        <actionName>c:LightningToast</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>type</name>
-            <value>
-                <stringValue>success</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>message</name>
-            <value>
-                <stringValue>Email was sent successfully to the selected Candidates</stringValue>
-            </value>
-        </inputParameters>
-        <nameSegment>c:LightningToast</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>Show_Toast_No_Candidates</name>
         <label>Show Toast - No Candidates</label>
         <locationX>578</locationX>
@@ -195,7 +171,7 @@
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
-            <operator>EqualTo</operator>
+            <operator>StartsWith</operator>
             <value>
                 <stringValue>Candidate_In_Person_Training_Request_Availability_and_Follow_Up</stringValue>
             </value>
@@ -292,12 +268,9 @@
         <label>Review Email</label>
         <locationX>50</locationX>
         <locationY>866</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Show_Toast</targetReference>
-        </connector>
+        <allowPause>false</allowPause>
         <fields>
             <name>EmailComposer</name>
             <extensionName>Email_Composer:FlowEmailComposer</extensionName>
@@ -348,7 +321,8 @@
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <showFooter>false</showFooter>
+        <nextOrFinishButtonLabel>Finish</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
