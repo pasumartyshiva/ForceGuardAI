@@ -54,6 +54,11 @@
                 <label>Dispensable Order Not Received</label>
             </value>
             <value>
+                <fullName>Does not Meet Payer Criteria</fullName>
+                <default>false</default>
+                <label>Does not Meet Payer Criteria</label>
+            </value>
+            <value>
                 <fullName>Forms Required</fullName>
                 <default>false</default>
                 <label>Forms Required</label>
@@ -139,11 +144,6 @@
                 <label>No coverage</label>
             </value>
             <value>
-                <fullName>Does not Meet Payer Criteria</fullName>
-                <default>false</default>
-                <label>Does not Meet Payer Criteria</label>
-            </value>
-            <value>
                 <fullName>No insurance info rcvd</fullName>
                 <default>false</default>
                 <label>No insurance info rcvd</label>
@@ -190,6 +190,14 @@
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Dispensable Order Not Received</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Does not Meet Payer Criteria</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -273,13 +281,6 @@
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
             <valueName>No coverage</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>MCT</controllingFieldValue>
-            <controllingFieldValue>CEM</controllingFieldValue>
-            <controllingFieldValue>HFMS</controllingFieldValue>
-            <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Does not Meet Payer Criteria</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
