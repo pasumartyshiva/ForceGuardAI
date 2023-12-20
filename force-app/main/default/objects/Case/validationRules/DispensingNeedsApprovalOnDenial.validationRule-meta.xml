@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>DispensingNeedsApprovalOnDenial</fullName>
-    <active>true</active>
-    <description>Any time a Reason for Denial is chosen,”Able to Dispense” is not available unless there’s a Management Approval selected.</description>
-    <errorConditionFormula>NOT(ISPICKVAL(Specific_Reason_for_Denial__c, &quot;&quot;)) &amp;&amp;  ISPICKVAL( Management_Approval__c, &quot;&quot;) &amp;&amp;  ISPICKVAL( Dispensing_Decision__c, &quot;Able to dispense&quot;)</errorConditionFormula>
-    <errorMessage>”Able to Dispense” is not available unless there’s a Management Approval selected.</errorMessage>
-</ValidationRule>
