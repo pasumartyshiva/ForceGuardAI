@@ -4,7 +4,7 @@
         <name>Redirect_to_Service_Resource</name>
         <label>Redirect to Service Resource</label>
         <locationX>314</locationX>
-        <locationY>2186</locationY>
+        <locationY>2294</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -23,7 +23,7 @@
         <name>Assign_Candidate_Status_to_Contracted</name>
         <label>Assign Candidate Status to Contracted</label>
         <locationX>314</locationX>
-        <locationY>1862</locationY>
+        <locationY>1970</locationY>
         <assignmentItems>
             <assignToReference>Get_Candidate.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -46,7 +46,7 @@
         <description>Check if lookup field Service_Resource__c is populated. If yes, Candidate has already been contracted</description>
         <name>Check_if_Candidate_is_already_contracted</name>
         <label>Check if Candidate is already contracted</label>
-        <locationX>644</locationX>
+        <locationX>1007</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Check_if_Training_is_associated</targetReference>
@@ -69,9 +69,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_if_Service_Territory_is_missing</name>
+        <label>Check if Service Territory is missing</label>
+        <locationX>1238</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>Territory_Missing_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Missing Service Territory</defaultConnectorLabel>
+        <rules>
+            <name>Service_Territory_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Candidate.Territory__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Flow_Info_Screen</targetReference>
+            </connector>
+            <label>Service Territory Present</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_if_Training_is_associated</name>
         <label>Check if Training is associated</label>
-        <locationX>1238</locationX>
+        <locationX>1964</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>No_Training_Screen</targetReference>
@@ -95,9 +120,31 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Flow_Info_Screen</targetReference>
+                <targetReference>Check_if_Service_Territory_is_missing</targetReference>
             </connector>
             <label>Has Training Record</label>
+        </rules>
+        <rules>
+            <name>Training_Record_Missing_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Candidate.Training__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Candidate.Training__r.Training_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Training_Date_Missing_Screen</targetReference>
+            </connector>
+            <label>Training Record Missing Date</label>
         </rules>
     </decisions>
     <description>This flow created a Service Resource record and its related record when a Candidate has been contracted by ZOLL</description>
@@ -138,7 +185,7 @@
         <name>Assign_Primary_STM</name>
         <label>Assign Primary STM</label>
         <locationX>314</locationX>
-        <locationY>1754</locationY>
+        <locationY>1862</locationY>
         <connector>
             <targetReference>Assign_Candidate_Status_to_Contracted</targetReference>
         </connector>
@@ -208,7 +255,7 @@
         <name>Create_Contact</name>
         <label>Create Contact</label>
         <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <connector>
             <targetReference>Contact_Created_Screen</targetReference>
         </connector>
@@ -283,7 +330,7 @@
         <name>Create_Permission_Set_Group_Assignment</name>
         <label>Create Permission Set Group Assignment</label>
         <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationY>1430</locationY>
         <connector>
             <targetReference>Permissions_Assigned_Screen</targetReference>
         </connector>
@@ -311,7 +358,7 @@
         <name>Create_Service_Resource</name>
         <label>Create Service Resource</label>
         <locationX>314</locationX>
-        <locationY>1538</locationY>
+        <locationY>1646</locationY>
         <connector>
             <targetReference>SR_Created_Screen</targetReference>
         </connector>
@@ -447,7 +494,7 @@
         <name>Create_User</name>
         <label>Create User</label>
         <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationY>1106</locationY>
         <connector>
             <targetReference>User_Created_Screen</targetReference>
         </connector>
@@ -540,7 +587,7 @@
         <name>Get_Account</name>
         <label>Get Account</label>
         <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Contact</targetReference>
@@ -561,7 +608,7 @@
         <description>Gets the candidate record</description>
         <name>Get_Candidate</name>
         <label>Get Candidate</label>
-        <locationX>644</locationX>
+        <locationX>1007</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -583,7 +630,7 @@
         <name>Get_Permission_Set_Group</name>
         <label>Get Permission Set Group</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1322</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Permission_Set_Group_Assignment</targetReference>
@@ -605,7 +652,7 @@
         <name>Get_Profile</name>
         <label>Get Profile</label>
         <locationX>314</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_User</targetReference>
@@ -628,7 +675,7 @@
         <name>Update_Candidate_Status</name>
         <label>Update Candidate Status</label>
         <locationX>314</locationX>
-        <locationY>1970</locationY>
+        <locationY>2078</locationY>
         <connector>
             <targetReference>Candidate_Updated_Screen</targetReference>
         </connector>
@@ -659,7 +706,7 @@
         <name>Candidate_Updated_Screen</name>
         <label>Candidate Updated Screen</label>
         <locationX>314</locationX>
-        <locationY>2078</locationY>
+        <locationY>2186</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -679,7 +726,7 @@
         <name>Contact_Created_Screen</name>
         <label>Contact Created Screen</label>
         <locationX>314</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -698,7 +745,7 @@
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
         <locationX>578</locationX>
-        <locationY>2078</locationY>
+        <locationY>2186</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -715,7 +762,7 @@
         <name>Flow_Info_Screen</name>
         <label>Flow_Info_Screen</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -777,14 +824,14 @@
     <screens>
         <name>No_Training_Screen</name>
         <label>No Training Screen</label>
-        <locationX>2162</locationX>
+        <locationX>2690</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>NoTrainingText</name>
-            <fieldText>&lt;p&gt;This Candidate record is not associated with any Training. Please assign to a Training record and try again&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;This Candidate record is not associated with any Training. &lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Please assign to a Training record with a Training Date and try again.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -794,7 +841,7 @@
         <name>Permissions_Assigned_Screen</name>
         <label>Permissions Assigned Screen</label>
         <locationX>314</locationX>
-        <locationY>1430</locationY>
+        <locationY>1538</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -813,7 +860,7 @@
         <name>SR_Created_Screen</name>
         <label>SR_Created Screen</label>
         <locationX>314</locationX>
-        <locationY>1646</locationY>
+        <locationY>1754</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -829,10 +876,42 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Territory_Missing_Screen</name>
+        <label>Territory Missing Screen</label>
+        <locationX>2162</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Copy_1_of_Copy_1_of_NoTrainingText</name>
+            <fieldText>&lt;p&gt;There is no Territory defined on the Candidate record.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Please add a Territory and try again.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Training_Date_Missing_Screen</name>
+        <label>Training Date Missing Screen</label>
+        <locationX>2426</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>TrainingDateMissingText</name>
+            <fieldText>&lt;p&gt;There is no Training Date specified on the Training associated with the Candidate.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Please add a Training Date and try again.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>User_Created_Screen</name>
         <label>User Created Screen</label>
         <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationY>1214</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -848,7 +927,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>518</locationX>
+        <locationX>881</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Candidate</targetReference>
