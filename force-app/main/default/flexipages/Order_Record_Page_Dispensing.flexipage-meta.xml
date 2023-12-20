@@ -1601,10 +1601,26 @@
                 <fieldItem>Record.Specific_Reason_for_Denial__c</fieldItem>
                 <identifier>RecordSpecific_Reason_for_Denial_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Status}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Dispensing</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Dispensing Denied</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Deny Deny</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Pending Deny</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
