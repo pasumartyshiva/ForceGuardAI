@@ -7,6 +7,9 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+                            <value>Edit</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Candidate__c.Assign_to_Training</value>
                             <visibilityRule>
                                 <criteria>
@@ -17,7 +20,14 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Edit</value>
+                            <value>Candidate__c.Create_Service_Resource</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Status__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Completed Training</rightValue>
+                                </criteria>
+                            </visibilityRule>
                         </valueListItems>
                         <valueListItems>
                             <value>Clone</value>
@@ -188,6 +198,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Reason__c</fieldItem>
                 <identifier>RecordReason_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Service_Resource__c</fieldItem>
+                <identifier>RecordService_Resource_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-3304fe59-5b3c-4d2e-b21c-6018adee789b</name>
