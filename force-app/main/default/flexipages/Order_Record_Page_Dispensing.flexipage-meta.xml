@@ -115,7 +115,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND ( 3 OR 4)</booleanFilter>
+                    <booleanFilter>(1 AND 2) AND ( 3 OR 4 OR 5)</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Status}</leftValue>
                         <operator>NE</operator>
@@ -136,6 +136,11 @@
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
                 </visibilityRule>
             </fieldInstance>
         </itemInstances>
@@ -148,7 +153,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField3</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Status}</leftValue>
                         <operator>NE</operator>
@@ -161,6 +166,11 @@
                     </criteria>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>false</rightValue>
                     </criteria>
@@ -1406,13 +1416,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Explant_Patient__c</fieldItem>
                 <identifier>RecordExplant_Patient_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1424,12 +1427,7 @@
                 <fieldItem>Record.Decision_Date__c</fieldItem>
                 <identifier>RecordDecision_Date_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND ( 3 OR 4 )</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
+                    <booleanFilter>1 AND ( 2 OR 3 OR 4)</booleanFilter>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.Trainees}</leftValue>
                         <operator>EQUAL</operator>
@@ -1442,6 +1440,11 @@
                     </criteria>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
@@ -1459,17 +1462,17 @@
                 <visibilityRule>
                     <booleanFilter>1 AND 2 AND 3</booleanFilter>
                     <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                    <criteria>
                         <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>false</rightValue>
                     </criteria>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>false</rightValue>
                     </criteria>
@@ -1484,13 +1487,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.WIP_State__c</fieldItem>
                 <identifier>RecordWIP_State_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1501,13 +1497,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Comments_Notes__c</fieldItem>
                 <identifier>RecordComments_Notes_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-63e1b947-c626-45c0-8fcf-4114935585e2</name>
@@ -1522,13 +1511,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Management_Approval__c</fieldItem>
                 <identifier>RecordManagement_Approval_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1540,12 +1522,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField2</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) AND (3 OR 4)</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
+                    <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.Trainees}</leftValue>
                         <operator>EQUAL</operator>
@@ -1558,6 +1535,11 @@
                     </criteria>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
@@ -1575,17 +1557,17 @@
                 <visibilityRule>
                     <booleanFilter>1 AND 2 AND 3</booleanFilter>
                     <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
-                    <criteria>
                         <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>false</rightValue>
                     </criteria>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>false</rightValue>
                     </criteria>
@@ -1601,12 +1583,7 @@
                 <fieldItem>Record.Specific_Reason_for_Denial__c</fieldItem>
                 <identifier>RecordSpecific_Reason_for_Denial_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
-                    </criteria>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1634,16 +1611,10 @@
                 <fieldItem>Record.PAP_Percentage_Approved__c</fieldItem>
                 <identifier>RecordPAP_Percentage_Approved_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Able to Dispense</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Status}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -1966,9 +1937,15 @@
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection3</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Order_Id__c}</leftValue>
                         <operator>NE</operator>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Status}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Dispensing</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
