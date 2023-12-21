@@ -36,6 +36,14 @@
         <type>Flexipage</type>
         <pageOrSobjectType>PatientMedicalProcedure</pageOrSobjectType>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <content>Account_Coordinator_Home</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>standard-home</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
@@ -84,16 +92,25 @@
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
+    <tabs>standard-home</tabs>
     <tabs>FSL__FieldService</tabs>
+    <tabs>standard-Case</tabs>
     <tabs>standard-WorkOrder</tabs>
     <tabs>standard-ServiceAppointment</tabs>
     <tabs>standard-ServiceTerritory</tabs>
+    <tabs>standard-Location</tabs>
     <tabs>standard-report</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>Account_Coordination_UtilityBar</utilityBar>
     <workspaceConfig>
         <mappings>
             <tab>FSL__FieldService</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-Case</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-Location</tab>
         </mappings>
         <mappings>
             <fieldName>ParentRecordId</fieldName>
@@ -104,6 +121,9 @@
         </mappings>
         <mappings>
             <tab>standard-WorkOrder</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-home</tab>
         </mappings>
         <mappings>
             <tab>standard-report</tab>
