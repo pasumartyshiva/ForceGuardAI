@@ -5,7 +5,7 @@
         <name>Flag_Order_as_Reactivation</name>
         <label>Flag Order as Reactivation</label>
         <locationX>270</locationX>
-        <locationY>827</locationY>
+        <locationY>935</locationY>
         <assignmentItems>
             <assignToReference>OrderReactivationFlag</assignToReference>
             <operator>Assign</operator>
@@ -21,7 +21,7 @@
         <name>Set_Order_EOU_to_compare_by</name>
         <label>Set Order EOU to compare by</label>
         <locationX>402</locationX>
-        <locationY>611</locationY>
+        <locationY>719</locationY>
         <assignmentItems>
             <assignToReference>CurrentOrderEOU</assignToReference>
             <operator>Assign</operator>
@@ -37,7 +37,7 @@
         <name>Is_Order_EOU_Within_30_Days_Ago</name>
         <label>Is Order EOU Within 30 Days Ago?</label>
         <locationX>182</locationX>
-        <locationY>1103</locationY>
+        <locationY>1211</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Order_should_be_Reactivation</name>
@@ -73,7 +73,7 @@
         <name>Is_Order_Within_30_Days_of_EOU</name>
         <label>Is Order Within 30 Days of EOU?</label>
         <locationX>402</locationX>
-        <locationY>719</locationY>
+        <locationY>827</locationY>
         <defaultConnector>
             <targetReference>Review_All_Existing_Orders_for_Patient</targetReference>
         </defaultConnector>
@@ -118,7 +118,7 @@
         <name>Review_All_Existing_Orders_for_Patient</name>
         <label>Review All Existing Orders for Patient</label>
         <locationX>182</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <collectionReference>Get_Existing_Records_For_Patient</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -151,7 +151,7 @@
         <name>Get_Existing_Records_For_Patient</name>
         <label>Get Existing Records For Patient</label>
         <locationX>182</locationX>
-        <locationY>395</locationY>
+        <locationY>503</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Review_All_Existing_Orders_for_Patient</targetReference>
@@ -193,7 +193,7 @@
         <name>Get_Order_Record_Type</name>
         <label>Get Order Record Type</label>
         <locationX>182</locationX>
-        <locationY>287</locationY>
+        <locationY>395</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Existing_Records_For_Patient</targetReference>
@@ -221,7 +221,7 @@
         <name>Flag_record_as_ReActivation</name>
         <label>Flag record as ReActivation</label>
         <locationX>50</locationX>
-        <locationY>1211</locationY>
+        <locationY>1319</locationY>
         <inputAssignments>
             <field>Reactivation__c</field>
             <value>
@@ -230,11 +230,48 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>UpdateMCTCEMFields</name>
+        <label>UpdateMCT/CEMFields</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <connector>
+            <targetReference>Get_Order_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Service_Type__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>MCT</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Service_Type__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>CEM</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bradycardia_Trigger__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tachycardia_Trigger__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_Order_Record_Type</targetReference>
+            <targetReference>UpdateMCTCEMFields</targetReference>
         </connector>
         <object>Case</object>
         <recordTriggerType>Create</recordTriggerType>
