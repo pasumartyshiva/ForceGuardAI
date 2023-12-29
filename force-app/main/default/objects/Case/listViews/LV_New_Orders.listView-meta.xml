@@ -8,9 +8,8 @@
     <columns>Status_Indicator__c</columns>
     <columns>OWNER_NAME</columns>
     <columns>Region__c</columns>
-    <columns>Territory__c</columns>
     <columns>Medical_Order_Received_Date__c</columns>
-    <filterScope>Queue</filterScope>
+    <filterScope>Everything</filterScope>
     <filters>
         <field>CASES.STATUS</field>
         <operation>equals</operation>
@@ -22,5 +21,7 @@
         <value>LifeVest</value>
     </filters>
     <label>LV New Orders</label>
-    <queue>Dispensing_Queue</queue>
+    <sharedTo>
+        <group>LV_Dispensing</group>
+    </sharedTo>
 </ListView>
