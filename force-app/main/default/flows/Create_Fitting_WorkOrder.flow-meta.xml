@@ -70,6 +70,13 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+            <assignToReference>WorkOrderRecord.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>WorkOrderRecord.Fee_for_Service__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -174,6 +181,27 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>$Record.Facility__r.ShippingCity</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Fitting_Address__StateCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Facility__r.ShippingStateCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Fitting_Address__PostalCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Facility__r.ShippingPostalCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Fitting_Address__CountryCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Facility__r.ShippingCountryCode</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -411,7 +439,7 @@ TEXT({!$Record__Prior.Service_Type__c}) != &apos;LifeVest&apos;
     <textTemplates>
         <name>WorkOrderSubject_WithFacility</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>New LifeVest Fitting from {!$Record.Facility__r.Name}</text>
+        <text>New LifeVest Fitting in {!$Record.Facility__r.CT_Territory__r.Name} from {!$Record.Facility__r.Name}</text>
     </textTemplates>
     <variables>
         <name>WorkOrderRecord</name>
