@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NPI_Cannot_Be_Changed_after_Creation</fullName>
+    <active>true</active>
+    <description>NPI Number cannot be modified after record creation</description>
+    <errorConditionFormula>AND(
+NOT(RecordType.Name = &quot;PSR&quot;),
+ISCHANGED( NPI__c ),
+NOT(ISNEW()))</errorConditionFormula>
+    <errorDisplayField>NPI__c</errorDisplayField>
+    <errorMessage>NPI number cannot be modified after record creation</errorMessage>
+</ValidationRule>
