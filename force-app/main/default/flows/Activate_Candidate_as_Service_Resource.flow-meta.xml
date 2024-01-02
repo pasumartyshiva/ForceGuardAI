@@ -4,7 +4,7 @@
         <name>Redirect_to_Service_Resource</name>
         <label>Redirect to Service Resource</label>
         <locationX>314</locationX>
-        <locationY>2294</locationY>
+        <locationY>2402</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -23,7 +23,7 @@
         <name>Assign_Candidate_Status_to_Contracted</name>
         <label>Assign Candidate Status to Contracted</label>
         <locationX>314</locationX>
-        <locationY>1970</locationY>
+        <locationY>2078</locationY>
         <assignmentItems>
             <assignToReference>Get_Candidate.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -185,7 +185,7 @@
         <name>Assign_Primary_STM</name>
         <label>Assign Primary STM</label>
         <locationX>314</locationX>
-        <locationY>1862</locationY>
+        <locationY>1970</locationY>
         <connector>
             <targetReference>Assign_Candidate_Status_to_Contracted</targetReference>
         </connector>
@@ -255,7 +255,7 @@
         <name>Create_Contact</name>
         <label>Create Contact</label>
         <locationX>314</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <connector>
             <targetReference>Contact_Created_Screen</targetReference>
         </connector>
@@ -323,6 +323,12 @@
                 <elementReference>Get_Candidate.Address__Street__s</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -330,7 +336,7 @@
         <name>Create_Permission_Set_Group_Assignment</name>
         <label>Create Permission Set Group Assignment</label>
         <locationX>314</locationX>
-        <locationY>1430</locationY>
+        <locationY>1538</locationY>
         <connector>
             <targetReference>Permissions_Assigned_Screen</targetReference>
         </connector>
@@ -358,7 +364,7 @@
         <name>Create_Service_Resource</name>
         <label>Create Service Resource</label>
         <locationX>314</locationX>
-        <locationY>1646</locationY>
+        <locationY>1754</locationY>
         <connector>
             <targetReference>SR_Created_Screen</targetReference>
         </connector>
@@ -494,7 +500,7 @@
         <name>Create_User</name>
         <label>Create User</label>
         <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationY>1214</locationY>
         <connector>
             <targetReference>User_Created_Screen</targetReference>
         </connector>
@@ -590,7 +596,7 @@
         <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Create_Contact</targetReference>
+            <targetReference>Get_Record_Type</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -602,6 +608,8 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>RecordType_DevName__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -630,7 +638,7 @@
         <name>Get_Permission_Set_Group</name>
         <label>Get Permission Set Group</label>
         <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationY>1430</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Permission_Set_Group_Assignment</targetReference>
@@ -652,7 +660,7 @@
         <name>Get_Profile</name>
         <label>Get Profile</label>
         <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationY>1106</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_User</targetReference>
@@ -670,12 +678,35 @@
         <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Record_Type</name>
+        <label>Get Record Type</label>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Contact</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>PSR</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <description>Set the status of the Candidate to Contracted</description>
         <name>Update_Candidate_Status</name>
         <label>Update Candidate Status</label>
         <locationX>314</locationX>
-        <locationY>2078</locationY>
+        <locationY>2186</locationY>
         <connector>
             <targetReference>Candidate_Updated_Screen</targetReference>
         </connector>
@@ -706,7 +737,7 @@
         <name>Candidate_Updated_Screen</name>
         <label>Candidate Updated Screen</label>
         <locationX>314</locationX>
-        <locationY>2186</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -726,7 +757,7 @@
         <name>Contact_Created_Screen</name>
         <label>Contact Created Screen</label>
         <locationX>314</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -745,7 +776,7 @@
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
         <locationX>578</locationX>
-        <locationY>2186</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -841,7 +872,7 @@
         <name>Permissions_Assigned_Screen</name>
         <label>Permissions Assigned Screen</label>
         <locationX>314</locationX>
-        <locationY>1538</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -860,7 +891,7 @@
         <name>SR_Created_Screen</name>
         <label>SR_Created Screen</label>
         <locationX>314</locationX>
-        <locationY>1754</locationY>
+        <locationY>1862</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -911,7 +942,7 @@
         <name>User_Created_Screen</name>
         <label>User Created Screen</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1322</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -939,6 +970,13 @@
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>RecordTypeId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
 </Flow>
