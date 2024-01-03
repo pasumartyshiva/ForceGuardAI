@@ -1855,6 +1855,39 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>WorkOrders</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>relatedListComponentOverride</name>
                     <value>NONE</value>
                 </componentInstanceProperties>
@@ -1953,15 +1986,52 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>ObjectType</name>
-                    <value>| Order</value>
+                    <name>LWCTitle</name>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>fieldName</name>
-                    <value>Order_Id__c</value>
+                    <name>backgroundColor</name>
+                    <value>white</value>
                 </componentInstanceProperties>
-                <componentName>lightningConsoleLabelChanger</componentName>
-                <identifier>c_lightningConsoleLabelChanger</identifier>
+                <componentInstanceProperties>
+                    <name>currentValueField</name>
+                    <value>Days_Remaining_Until_Expiration_Text__c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fontColor</name>
+                    <value>red</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fontSize</name>
+                    <value>3em</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>percentWidth</name>
+                    <value>100</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>simpleHelpText</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>simpleIcon</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>txtAlign</name>
+                    <value>center</value>
+                </componentInstanceProperties>
+                <componentName>simpleBigText</componentName>
+                <identifier>c_simpleBigText</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Days_Remaining_Until_Expiration_Text__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Days_Remaining_Until_Expiration__c}</leftValue>
+                        <operator>LE</operator>
+                        <rightValue>21</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1972,6 +2042,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>ObjectType</name>
+                    <value>| Order</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fieldName</name>
+                    <value>Order_Id__c</value>
+                </componentInstanceProperties>
+                <componentName>lightningConsoleLabelChanger</componentName>
+                <identifier>c_lightningConsoleLabelChanger</identifier>
             </componentInstance>
         </itemInstances>
         <name>rightcol</name>
