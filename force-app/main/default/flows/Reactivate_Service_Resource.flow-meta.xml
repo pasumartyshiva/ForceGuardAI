@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Show_Toast</name>
-        <label>Show Toast</label>
+        <name>Show_Toast_User_Reactivation</name>
+        <label>Show Toast - User Reactivation</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
+        <connector>
+            <targetReference>Update_Service_Resource</targetReference>
+        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>type</name>
-            <value>
-                <stringValue>success</stringValue>
-            </value>
-        </inputParameters>
         <inputParameters>
             <name>message</name>
             <value>
@@ -29,7 +26,7 @@
         <name>Assign_Variables</name>
         <label>Assign Variables</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>Get_Service_Resource.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -52,8 +49,15 @@
             <assignToReference>Get_Service_Resource.Deactivation_Reason__c</assignToReference>
             <operator>Assign</operator>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_User.IsActive</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Resource</targetReference>
+            <targetReference>Update_User</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -110,7 +114,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Reactivate_Screen</targetReference>
+            <targetReference>Get_User</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -124,25 +128,57 @@
         <object>ServiceResource</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_User</name>
+        <label>Get User</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Reactivate_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Service_Resource.RelatedRecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Update_Service_Resource</name>
         <label>Update Service Resource</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
-        <connector>
-            <targetReference>Show_Toast</targetReference>
-        </connector>
+        <locationY>782</locationY>
         <faultConnector>
             <targetReference>Fault_Screen</targetReference>
         </faultConnector>
         <inputReference>Get_Service_Resource</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_User</name>
+        <label>Update User</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <connector>
+            <targetReference>Show_Toast_User_Reactivation</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputReference>Get_User</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
         <locationX>440</locationX>
-        <locationY>566</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -158,7 +194,7 @@
         <name>Reactivate_Screen</name>
         <label>Reactivate Screen</label>
         <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
