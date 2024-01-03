@@ -761,6 +761,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Contact__c</fieldItem>
+                <identifier>RecordContact_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Subscriber__c</fieldItem>
                 <identifier>RecordSubscriber_cField</identifier>
             </fieldInstance>
@@ -1070,7 +1080,7 @@
                 <fieldItem>Record.LOA_Required__c</fieldItem>
                 <identifier>RecordLOA_Required_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1081,6 +1091,18 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Required__c</fieldItem>
+                <identifier>RecordLOA_Required_cField2</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1098,7 +1120,7 @@
                 <fieldItem>Record.LOA_Received__c</fieldItem>
                 <identifier>RecordLOA_Received_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1109,6 +1131,35 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Received__c</fieldItem>
+                <identifier>RecordLOA_Received_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Medicaid_Insurance</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Fax_to_send_to__c</fieldItem>
+                <identifier>RecordFax_to_send_to_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1186,7 +1237,7 @@
                 <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
                 <identifier>RecordLOA_Fully_Executed_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1197,6 +1248,35 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
+                <identifier>RecordLOA_Fully_Executed_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Medicaid_Insurance</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Email_or_Address_to_send_to__c</fieldItem>
+                <identifier>RecordEmail_or_Address_to_send_to_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
