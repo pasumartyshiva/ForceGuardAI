@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Show_Toast</name>
         <label>Show Toast</label>
-        <locationX>446</locationX>
-        <locationY>1130</locationY>
+        <locationX>314</locationX>
+        <locationY>998</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -27,7 +27,50 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
+    <actionCalls>
+        <name>Show_Toast_Reactive</name>
+        <label>Show Toast - Reactive</label>
+        <locationX>1106</locationX>
+        <locationY>1106</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Update_User_to_Inactive</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>success</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <elementReference>ToastMessage</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>ActiveFlagAssignmenttoFalse</name>
+        <label>Active Flag Assignment to False</label>
+        <locationX>1106</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>Get_User.IsActive</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Show_Toast_Reactive</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Proactive_Update_Future</name>
         <label>Proactive Update - Future</label>
@@ -77,7 +120,7 @@
     <assignments>
         <name>Reactive_Update</name>
         <label>Reactive Update</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>Get_Service_Resource.Deactivation_Date__c</assignToReference>
@@ -130,7 +173,7 @@
     <assignments>
         <name>Toast_Message_Reactive</name>
         <label>Toast Message - Reactive</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>ToastMessage</assignToReference>
@@ -140,7 +183,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Resource</targetReference>
+            <targetReference>Update_Service_Resource_Reactive</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -156,13 +199,14 @@
             </value>
         </assignmentItems>
         <connector>
+            <isGoTo>true</isGoTo>
             <targetReference>Update_Service_Resource</targetReference>
         </connector>
     </assignments>
     <decisions>
         <name>Check_Deactivation_Date</name>
         <label>Check Deactivation Date</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Reactive_Update</targetReference>
@@ -300,8 +344,8 @@
     <recordLookups>
         <name>Get_Email_Template</name>
         <label>Get Email Template</label>
-        <locationX>446</locationX>
-        <locationY>1238</locationY>
+        <locationX>578</locationX>
+        <locationY>1454</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Email_Preview_Screen</targetReference>
@@ -321,7 +365,7 @@
     <recordLookups>
         <name>Get_Record_Type</name>
         <label>Get Record Type</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -349,7 +393,7 @@
     <recordLookups>
         <name>Get_Service_Resource</name>
         <label>Get Service Resource</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -367,11 +411,32 @@
         <object>ServiceResource</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_User</name>
+        <label>Get User</label>
+        <locationX>1106</locationX>
+        <locationY>890</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ActiveFlagAssignmenttoFalse</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Service_Resource.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Update_Service_Resource</name>
         <label>Update Service Resource</label>
-        <locationX>446</locationX>
-        <locationY>1022</locationY>
+        <locationX>314</locationX>
+        <locationY>890</locationY>
         <connector>
             <targetReference>Show_Toast</targetReference>
         </connector>
@@ -380,11 +445,39 @@
         </faultConnector>
         <inputReference>Get_Service_Resource</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_Service_Resource_Reactive</name>
+        <label>Update Service Resource - Reactive</label>
+        <locationX>1106</locationX>
+        <locationY>782</locationY>
+        <connector>
+            <targetReference>Get_User</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputReference>Get_Service_Resource</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_User_to_Inactive</name>
+        <label>Update User to Inactive</label>
+        <locationX>1106</locationX>
+        <locationY>1214</locationY>
+        <connector>
+            <targetReference>Get_Email_Template</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputReference>Get_User</inputReference>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Deactivate_Screen</name>
         <label>Deactivate Screen</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -449,8 +542,8 @@
     <screens>
         <name>Email_Preview_Screen</name>
         <label>Email Preview Screen</label>
-        <locationX>446</locationX>
-        <locationY>1346</locationY>
+        <locationX>578</locationX>
+        <locationY>1562</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -505,8 +598,8 @@
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>1106</locationX>
-        <locationY>1130</locationY>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -519,7 +612,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>320</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Service_Resource</targetReference>
