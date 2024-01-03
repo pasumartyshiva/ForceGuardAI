@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Depot_Inventory_Is_For__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <label>Depot Inventory Is For</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Please select Inventory Location with Depot Type</errorMessage>
+        <filterItems>
+            <field>Location.IsInventoryLocation</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>Location.IsMobile</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </filterItems>
+        <filterItems>
+            <field>Location.LocationType</field>
+            <operation>equals</operation>
+            <value>Depot</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Location</referenceTo>
+    <relationshipLabel>Sales Orders</relationshipLabel>
+    <relationshipName>Sales_Orders_Depot</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
