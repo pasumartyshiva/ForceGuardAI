@@ -5,7 +5,7 @@
         <name>SetDepotAddress</name>
         <label>SetDepotAddress</label>
         <locationX>842</locationX>
-        <locationY>719</locationY>
+        <locationY>827</locationY>
         <assignmentItems>
             <assignToReference>FinalCity</assignToReference>
             <operator>Assign</operator>
@@ -49,7 +49,7 @@
         <name>SetDepotId</name>
         <label>SetDepotId</label>
         <locationX>842</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>DepotId</assignToReference>
             <operator>Assign</operator>
@@ -65,7 +65,7 @@
         <name>SetPatientAddress</name>
         <label>SetPatientAddress</label>
         <locationX>50</locationX>
-        <locationY>611</locationY>
+        <locationY>719</locationY>
         <assignmentItems>
             <assignToReference>FinalCity</assignToReference>
             <operator>Assign</operator>
@@ -116,7 +116,7 @@
         <name>SetPSRAddress</name>
         <label>SetPSRAddress</label>
         <locationX>578</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>FinalCity</assignToReference>
             <operator>Assign</operator>
@@ -167,7 +167,7 @@
         <name>SetSelfDepotId</name>
         <label>SetSelfDepotId</label>
         <locationX>1106</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>DepotId</assignToReference>
             <operator>Assign</operator>
@@ -184,7 +184,7 @@
         <name>SetSelfPSRAddress</name>
         <label>SetSelfPSRAddress</label>
         <locationX>314</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>FinalCity</assignToReference>
             <operator>Assign</operator>
@@ -235,7 +235,7 @@
         <name>CheckForWhereToSend</name>
         <label>CheckForWhereToSend</label>
         <locationX>710</locationX>
-        <locationY>395</locationY>
+        <locationY>503</locationY>
         <defaultConnector>
             <targetReference>UpdateAccount</targetReference>
         </defaultConnector>
@@ -419,7 +419,7 @@
         <name>GetContactPointAddress</name>
         <label>GetContactPointAddress</label>
         <locationX>50</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SetPatientAddress</targetReference>
@@ -447,7 +447,7 @@
         <name>GetDepotAddress</name>
         <label>GetDepotAddress</label>
         <locationX>842</locationX>
-        <locationY>611</locationY>
+        <locationY>719</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SetDepotAddress</targetReference>
@@ -467,10 +467,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>GetStandardPriceBookId</name>
+        <label>GetStandardPriceBookId</label>
+        <locationX>710</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CheckForWhereToSend</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Standard Price Book</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>GetUserDepartment</name>
         <label>GetUserDepartment</label>
         <locationX>710</locationX>
-        <locationY>1127</locationY>
+        <locationY>1235</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>UpdateDepartmentOnSalesOrder</targetReference>
@@ -494,7 +515,7 @@
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>CheckForWhereToSend</targetReference>
+            <targetReference>GetStandardPriceBookId</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -514,7 +535,7 @@
         <name>UpdateAccount</name>
         <label>UpdateAccount</label>
         <locationX>710</locationX>
-        <locationY>911</locationY>
+        <locationY>1019</locationY>
         <connector>
             <targetReference>UpdateAddressFromPatient</targetReference>
         </connector>
@@ -545,7 +566,7 @@
         <name>UpdateAddressFromPatient</name>
         <label>UpdateAddressFromPatient</label>
         <locationX>710</locationX>
-        <locationY>1019</locationY>
+        <locationY>1127</locationY>
         <connector>
             <targetReference>GetUserDepartment</targetReference>
         </connector>
@@ -593,7 +614,10 @@
         <name>UpdateDepartmentOnSalesOrder</name>
         <label>UpdateDepartmentOnSalesOrder</label>
         <locationX>710</locationX>
-        <locationY>1235</locationY>
+        <locationY>1343</locationY>
+        <connector>
+            <targetReference>UpdatePriceBookId</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Department__c</field>
@@ -606,6 +630,27 @@
             <field>Department__c</field>
             <value>
                 <elementReference>GetUserDepartment.Department__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdatePriceBookId</name>
+        <label>UpdatePriceBookId</label>
+        <locationX>710</locationX>
+        <locationY>1451</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Pricebook2Id</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>GetStandardPriceBookId.Id</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
