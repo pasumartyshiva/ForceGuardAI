@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Orders_Expiring_Within_21_Days</fullName>
-    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
     <columns>Order_Id_Clickable__c</columns>
     <columns>ACCOUNT.NAME</columns>
     <columns>Priority_Score__c</columns>
@@ -29,6 +29,11 @@
         <field>Days_Remaining_Until_Expiration__c</field>
         <operation>greaterOrEqual</operation>
         <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Order</value>
     </filters>
     <label>Orders Expiring Within 21 Days</label>
 </ListView>
