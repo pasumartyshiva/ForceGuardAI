@@ -9,16 +9,19 @@ public without sharing class SalesOrderProducts {
         Set<Id> existingSalesOrderProductsIdSet = new Set<Id>();
         Boolean orderHasFullSystemProduct = false;
         String regionCode;
-        Product2 ProductRec;
+        Product2 productRec;
         ProductsWrapper resultWrapper = new ProductsWrapper();
         List<ProductsWrapper> resultWrapperList = new List<ProductsWrapper>();
-        List<Product2> ProductList = new List<Product2>();
+        List<Product2> productList = new List<Product2>();
+        List<Product2> acProductList = new List<Product2>();
+        List<Product2> aacProductList = new List<Product2>();
+        List<Product2> tsProductList = new List<Product2>();
+        List<Product2> arProductList = new List<Product2>();
         List<PricebookEntry> pbeList = new List<PricebookEntry>();
         Boolean includeProduct = false;
         
         Order salesOrderRec = [Select Id, Pricebook2Id, Type, ShippingPostalCode, (Select Id, Product2.Name, Product2Id from OrderItems) from Order where Id IN :salesOrderIdList LIMIT 1];
         String orderType = salesOrderRec.Type;
-        String userDepartment = [Select Id, Department__c from User where Id = :UserInfo.getUserId() LIMIT 1].Department__c;
 
         for(OrderItem oi : salesOrderRec.OrderItems){
             existingSalesOrderProductsIdSet.add(oi.Product2Id);
@@ -44,9 +47,7 @@ public without sharing class SalesOrderProducts {
             pbeQuery = pbeQuery + ':standardPriceBookId order by Product2.Name';
         }
         for(PricebookEntry pbe : Database.query(pbeQuery)){
-            if((pbe.Product2.Name != 'Full system' || (pbe.Product2.Name == 'Full System' && existingSalesOrderProductsIdSet.isEmpty())) && 
-                ((!pbe.Product2.AAC__c && !pbe.Product2.AC__c && !pbe.Product2.AR__c && !pbe.Product2.TS__c) || (pbe.Product2.AR__c && userDepartment == 'SS-Asset Recovery') || 
-                (pbe.Product2.TS__c && userDepartment == 'SS-Technical Support') || (pbe.Product2.AC__c && userDepartment == 'SS-Account Coordinator')|| (pbe.Product2.AAC__c && userDepartment == 'SS-AAC'))){
+            if((pbe.Product2.Name != 'Full system' || (pbe.Product2.Name == 'Full System' && existingSalesOrderProductsIdSet.isEmpty()))){
                 includeProduct = false;
                 if(!String.isBlank(pbe.Product2.Region_Code__c) && !String.isBlank(regionCode)){
                     for(String productRC: pbe.Product2.Region_Code__c.split(',')){
@@ -59,14 +60,26 @@ public without sharing class SalesOrderProducts {
                     includeProduct = true;
                 }
                 if(includeProduct){
-                    ProductRec = new Product2();
-                    ProductRec.Id = pbe.Product2Id;
-                    ProductRec.Name = pbe.Product2.Name;
-                    ProductRec.ProductCode = pbe.Product2.ProductCode;
-                    ProductRec.Description = pbe.Product2.Description;
-                    ProductRec.Family = pbe.Product2.Family;
-                    ProductList.add(ProductRec);
+                    productRec = new Product2();
+                    productRec.Id = pbe.Product2Id;
+                    productRec.Name = pbe.Product2.Name;
+                    productRec.ProductCode = pbe.Product2.ProductCode;
+                    productRec.Description = pbe.Product2.Description;
+                    productRec.Family = pbe.Product2.Family;
+                    productList.add(productRec);
                     pbeList.add(pbe);
+                    if(pbe.Product2.AC__c){
+                        acProductList.add(productRec);
+                    }
+                    if(pbe.Product2.AAC__c){
+                        aacProductList.add(productRec);
+                    }
+                    if(pbe.Product2.TS__c){
+                        tsProductList.add(productRec);
+                    }
+                    if(pbe.Product2.AR__c){
+                        arProductList.add(productRec);
+                    }
                 }
             }
         }
@@ -75,9 +88,13 @@ public without sharing class SalesOrderProducts {
             resultWrapper.message = 'This Sales Order already has Full System Product added to it and hence no other Product can be added.';
             resultWrapperList.add(resultWrapper);
         }
-        else if(ProductList != null && !ProductList.isEmpty()){
-            resultWrapper.AvailableProductList = ProductList;
-            resultWrapper.PricebookEntryList = pbeList;
+        else if(productList != null && !productList.isEmpty()){
+            resultWrapper.availableProductList = productList;
+            resultWrapper.availableACProductList = acProductList;
+            resultWrapper.availableAACProductList = aacProductList;
+            resultWrapper.availableTSProductList = tsProductList;
+            resultWrapper.availableARProductList = arProductList;
+            resultWrapper.productPricebookEntryList = pbeList;
             resultWrapperList.add(resultWrapper);
         }
 
@@ -86,9 +103,17 @@ public without sharing class SalesOrderProducts {
 
     public class ProductsWrapper {
         @InvocableVariable(label = 'Available Products From Apex' description = 'Available Products From Apex')
-        public List<Product2> AvailableProductList;
-        @InvocableVariable(label = 'PricebookEntryList From Apex' description = 'Available Products From Apex')
-        public List<PricebookEntry> PricebookEntryList;
+        public List<Product2> availableProductList;
+        @InvocableVariable(label = 'Available AC Products From Apex' description = 'Available AC Products From Apex')
+        public List<Product2> availableACProductList;
+        @InvocableVariable(label = 'Available AAC Products From Apex' description = 'Available AAC Products From Apex')
+        public List<Product2> availableAACProductList;
+        @InvocableVariable(label = 'Available TS Products From Apex' description = 'Available Products From Apex')
+        public List<Product2> availableTSProductList;
+        @InvocableVariable(label = 'Available Products AR From Apex' description = 'Available AR Products From Apex')
+        public List<Product2> availableARProductList;
+        @InvocableVariable(label = 'PricebookEntryList From Apex' description = 'PricebookEntryList From Apex')
+        public List<PricebookEntry> productPricebookEntryList;
         @InvocableVariable(label = 'Error Message From Apex' description = 'Error Message From Apex')
         public String message;
     }
