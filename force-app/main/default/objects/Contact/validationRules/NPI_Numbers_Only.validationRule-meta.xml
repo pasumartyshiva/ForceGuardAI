@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NPI_Numbers_Only</fullName>
+    <active>false</active>
+    <description>Validation that NPI field is only numbers</description>
+    <errorConditionFormula>NOT(ISNUMBER(NPI__c)) &amp;&amp; NOT(ISBLANK(NPI__c))</errorConditionFormula>
+    <errorDisplayField>NPI__c</errorDisplayField>
+    <errorMessage>NPI field should only contain numbers</errorMessage>
+</ValidationRule>

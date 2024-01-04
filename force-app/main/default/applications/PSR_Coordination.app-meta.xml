@@ -36,6 +36,42 @@
         <type>Flexipage</type>
         <pageOrSobjectType>PatientMedicalProcedure</pageOrSobjectType>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Sales_Order_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Order</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Sales_Order_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Order</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>PSR_Contact_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>PSR_Contact_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
@@ -104,7 +140,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Account_Record_Facility_Page</content>
+        <content>Facility_Account_Record_Page</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
         <recordType>Account.Facility</recordType>
@@ -113,7 +149,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Account_Record_Facility_Page</content>
+        <content>Facility_Account_Record_Page</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
         <recordType>Account.Facility</recordType>
@@ -124,13 +160,21 @@
     <tabs>Training__c</tabs>
     <tabs>standard-ServiceResource</tabs>
     <tabs>standard-WorkOrder</tabs>
-    <tabs>standard-report</tabs>
     <tabs>Training_Equipment__c</tabs>
+    <tabs>Credential__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>End_Of_Use_Request__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>PSR_Coordination_UtilityBar</utilityBar>
     <workspaceConfig>
         <mappings>
             <tab>Candidate__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Credential__c</tab>
+        </mappings>
+        <mappings>
+            <tab>End_Of_Use_Request__c</tab>
         </mappings>
         <mappings>
             <tab>Training_Equipment__c</tab>
