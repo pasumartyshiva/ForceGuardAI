@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eligible_for_Scheduling__c</fullName>
+    <externalId>false</externalId>
+    <formula>OR(
+ISPICKVAL(Status__c, &apos;Active&apos;),
+ISPICKVAL(Status__c, &apos;In Training&apos;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Eligible for Scheduling</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
