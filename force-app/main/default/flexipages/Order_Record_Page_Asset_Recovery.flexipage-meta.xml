@@ -15,6 +15,42 @@
                         <valueListItems>
                             <value>FeedItem.ContentNote</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.Log_End_Of_Use</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR (2 AND (3 OR 4 OR 5 OR 6))</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.AC}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>New</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Dispensing</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Authorization Discrepancy</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Device Delivery</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -217,8 +253,28 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.MO_Received_Date_Time__c</fieldItem>
+                <identifier>RecordMO_Received_Date_Time_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Description_of_Product__c</fieldItem>
                 <identifier>RecordDescription_of_Product_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.End_of_Use_Date__c</fieldItem>
+                <identifier>RecordEnd_of_Use_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-1fabdc2b-2af9-4e1e-926f-b3d7b3c08d87</name>
@@ -263,6 +319,36 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.MO_Expiration_Date__c</fieldItem>
                 <identifier>RecordMO_Expiration_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requires_Fit_By__c</fieldItem>
+                <identifier>RecordRequires_Fit_By_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.End_Of_Use_Category__c</fieldItem>
+                <identifier>RecordEnd_Of_Use_Category_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Specific_End_Of_Use_Reason__c</fieldItem>
+                <identifier>RecordSpecific_End_Of_Use_Reason_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -351,7 +437,7 @@
                 <identifier>RecordAuthorizationRequired_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-2a81b1bc-573f-432c-9dbf-a2b5ebd08eb3</name>
+        <name>Facet-430605ff-59c1-46ae-816b-f69f4b9486ed</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -365,7 +451,7 @@
                 <identifier>RecordAuthorizationStatus_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-8b5e282b-dc99-4845-869b-aeb37180ee62</name>
+        <name>Facet-49f69e88-2f1f-4b80-aa6f-ccdf9e6f78e0</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -373,7 +459,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-2a81b1bc-573f-432c-9dbf-a2b5ebd08eb3</value>
+                    <value>Facet-430605ff-59c1-46ae-816b-f69f4b9486ed</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column10</identifier>
@@ -383,13 +469,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-8b5e282b-dc99-4845-869b-aeb37180ee62</value>
+                    <value>Facet-49f69e88-2f1f-4b80-aa6f-ccdf9e6f78e0</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column11</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-1938d66e-5905-43cf-bedb-b5be3474f537</name>
+        <name>Facet-146ea773-c86f-49a5-8ccc-a21119aaf398</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -625,7 +711,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-1938d66e-5905-43cf-bedb-b5be3474f537</value>
+                    <value>Facet-146ea773-c86f-49a5-8ccc-a21119aaf398</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -647,7 +733,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
@@ -665,7 +751,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
@@ -695,7 +781,7 @@
                 <identifier>runtime_sales_activities_activityPanel</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-6eefb15d-caa6-4426-bdff-c4ec2398efbe</name>
+        <name>Facet-e657ff5f-1234-4731-b747-d4ef5f592f18</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -721,14 +807,14 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-6eefb15d-caa6-4426-bdff-c4ec2398efbe</value>
+                    <value>Facet-e657ff5f-1234-4731-b747-d4ef5f592f18</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
                     <value>Standard.Tab.activity</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab</identifier>
+                <identifier>flexipage_tab3</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-6d99d144-1ed6-4873-a973-19c021bd61c6</name>
@@ -743,6 +829,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>ObjectType</name>
+                    <value>| Order</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fieldName</name>
+                    <value>Order_Id__c</value>
+                </componentInstanceProperties>
+                <componentName>lightningConsoleLabelChanger</componentName>
+                <identifier>c_lightningConsoleLabelChanger</identifier>
             </componentInstance>
         </itemInstances>
         <name>leftcol</name>
@@ -767,6 +867,145 @@
                 <identifier>force_relatedListContainer</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>RecordTypeName__c|EQUALS|ReOrder</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Cases</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>CASES.CASE_NUMBER</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CASES.SUBJECT</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CASES.PRIORITY</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CASES.CREATED_DATE</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CASES.STATUS</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>OWNER_NAME</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>ReOrder</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>End_Of_Use_Requests1__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>End_Of_Use_Category__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Reason_For_End_Of_Use__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>End_Of_Use_Date__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Request_Status__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>OWNER.FIRST_NAME</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>End Of Use Requests</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList2</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-844ac130-7f37-4dc2-8fce-222973a11f0c</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -777,7 +1016,7 @@
                 <identifier>forceChatter_recordFeedContainer</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-xq8h8unkzq</name>
+        <name>Facet-sb4gx5xu9go</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -803,14 +1042,14 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-xq8h8unkzq</value>
+                    <value>Facet-sb4gx5xu9go</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
                     <value>Standard.Tab.collaborate</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab3</identifier>
+                <identifier>flexipage_tab</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-bf614333-bdf8-47a1-83c6-61e351b6f2df</name>
@@ -875,20 +1114,6 @@
                 </componentInstanceProperties>
                 <componentName>flowruntime:interview</componentName>
                 <identifier>flowruntime_interview</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>ObjectType</name>
-                    <value>| Order</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>fieldName</name>
-                    <value>Order_Id__c</value>
-                </componentInstanceProperties>
-                <componentName>lightningConsoleLabelChanger</componentName>
-                <identifier>c_lightningConsoleLabelChanger</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
