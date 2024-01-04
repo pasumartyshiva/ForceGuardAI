@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Sub_Status__c</fullName>
+    <externalId>false</externalId>
+    <label>Escalation Sub Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Escalation_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Able To Dispense</fullName>
+                <default>false</default>
+                <label>Able To Dispense</label>
+            </value>
+            <value>
+                <fullName>Dispensing Denied</fullName>
+                <default>false</default>
+                <label>Dispensing Denied</label>
+            </value>
+            <value>
+                <fullName>Invalid Escalation</fullName>
+                <default>false</default>
+                <label>Invalid Escalation</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Resolved</controllingFieldValue>
+            <valueName>Able To Dispense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Resolved</controllingFieldValue>
+            <valueName>Dispensing Denied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <valueName>Invalid Escalation</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>
