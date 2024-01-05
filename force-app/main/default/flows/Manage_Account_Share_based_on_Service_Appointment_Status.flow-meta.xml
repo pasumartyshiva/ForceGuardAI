@@ -4,7 +4,7 @@
     <decisions>
         <name>Check_Account</name>
         <label>Check Account</label>
-        <locationX>380</locationX>
+        <locationX>479</locationX>
         <locationY>647</locationY>
         <defaultConnectorLabel>No Account</defaultConnectorLabel>
         <rules>
@@ -27,7 +27,7 @@
         <name>Check_Account_Share</name>
         <label>Check Account Share</label>
         <locationX>50</locationX>
-        <locationY>971</locationY>
+        <locationY>1079</locationY>
         <defaultConnector>
             <targetReference>Create_Account_Share</targetReference>
         </defaultConnector>
@@ -46,9 +46,31 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Assigned_Resource</name>
+        <label>Check Assigned Resource</label>
+        <locationX>248</locationX>
+        <locationY>863</locationY>
+        <defaultConnectorLabel>Assigned Resource Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Assigned_Resource_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Assigned_Resource</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Account_Share</targetReference>
+            </connector>
+            <label>Assigned Resource Found</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_WorkOrder</name>
         <label>Check WorkOrder</label>
-        <locationX>677</locationX>
+        <locationX>726</locationX>
         <locationY>431</locationY>
         <defaultConnectorLabel>No Work Order</defaultConnectorLabel>
         <rules>
@@ -67,6 +89,7 @@
             <label>Work Order Found</label>
         </rules>
     </decisions>
+    <description>This flow creates an AccountShare record when a Service Appointment is dispatched to the Service Resource</description>
     <environments>Default</environments>
     <interviewLabel>Manage AccountShare on ServiceAppointment {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Manage Account Share based on Service Appointment Status</label>
@@ -93,7 +116,7 @@
         <name>Create_Account_Share</name>
         <label>Create Account Share</label>
         <locationX>182</locationX>
-        <locationY>1079</locationY>
+        <locationY>1187</locationY>
         <inputAssignments>
             <field>AccountAccessLevel</field>
             <value>
@@ -124,7 +147,7 @@
     <recordLookups>
         <name>Get_Account</name>
         <label>Get Account</label>
-        <locationX>380</locationX>
+        <locationX>479</locationX>
         <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -146,7 +169,7 @@
         <name>Get_Account_Share</name>
         <label>Get Account Share</label>
         <locationX>50</locationX>
-        <locationY>863</locationY>
+        <locationY>971</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Account_Share</targetReference>
@@ -173,11 +196,11 @@
     <recordLookups>
         <name>Get_Assigned_Resource</name>
         <label>Get Assigned Resource</label>
-        <locationX>50</locationX>
+        <locationX>248</locationX>
         <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Account_Share</targetReference>
+            <targetReference>Check_Assigned_Resource</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -194,7 +217,7 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>677</locationX>
+        <locationX>726</locationX>
         <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -213,7 +236,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>551</locationX>
+        <locationX>600</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Order</targetReference>

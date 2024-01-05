@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Eligible_for_Scheduling__c</fullName>
+    <fullName>Weekly_Activity_Count_Met_or_Exceeded__c</fullName>
     <externalId>false</externalId>
-    <formula>OR(
-ISPICKVAL(Status__c, &apos;Active&apos;),
-ISPICKVAL(Status__c, &apos;In Training&apos;)
-)</formula>
+    <formula>Weekly_Activity_Count__c  &gt;= 10</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
-    <label>Eligible for Scheduling</label>
+    <label>Weekly Activity Count Met or Exceeded</label>
     <trackHistory>false</trackHistory>
     <type>Checkbox</type>
 </CustomField>
