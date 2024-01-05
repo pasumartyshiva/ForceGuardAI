@@ -126,6 +126,9 @@
         <assignmentItems>
             <assignToReference>NewObservationFittingWorkOrder.OwnerId</assignToReference>
             <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
         </assignmentItems>
         <connector>
             <targetReference>Create_Work_Order_Observation_Fitting</targetReference>
