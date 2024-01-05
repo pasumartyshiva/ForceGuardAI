@@ -1209,7 +1209,7 @@
                 <fieldItem>Record.LOA_Requested__c</fieldItem>
                 <identifier>RecordLOA_Requested_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1219,11 +1219,6 @@
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Medicaid_Insurance</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -1945,7 +1940,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructio__c</fieldItem>
+                <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructions__c</fieldItem>
                 <identifier>RecordAffiliate_Payer_TPA_Special_Instructio_cField</identifier>
             </fieldInstance>
         </itemInstances>
