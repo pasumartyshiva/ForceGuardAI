@@ -7,7 +7,7 @@
         <locationX>264</locationX>
         <locationY>647</locationY>
         <customErrorMessages>
-            <errorMessage>Patient should have only one {!$Record.PrimarySecondaryTertiary} Insurance Type</errorMessage>
+            <errorMessage>Patient should have only one Active {!$Record.PrimarySecondaryTertiary} Insurance Type</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
@@ -28,6 +28,13 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <elementReference>$Record.PrimarySecondaryTertiary</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -100,6 +107,13 @@
                 <stringValue></stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>MemberPlan</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -110,7 +124,7 @@
         <connector>
             <targetReference>GetMemberPlans</targetReference>
         </connector>
-        <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.PrimarySecondaryTertiary}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.MemberId}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)))</filterFormula>
+        <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.MemberId}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.Status}) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

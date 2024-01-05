@@ -81,16 +81,6 @@
                 <identifier>RecordServiceTypeField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Action_Plan_Template__c</fieldItem>
-                <identifier>RecordAction_Plan_Template_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-ebc1646b-9a1e-40eb-95a6-832e90a53fd0</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -103,26 +93,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.PlanStatus</fieldItem>
                 <identifier>RecordPlanStatusField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.FRS_Target_Account__c</fieldItem>
-                <identifier>RecordFRS_Target_Account_cField2</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.FRS_Assignee__c</fieldItem>
-                <identifier>RecordFRS_Assignee_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -153,6 +123,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Affiliation</fieldItem>
                 <identifier>RecordAffiliationField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Action_Plan_Template__c</fieldItem>
+                <identifier>RecordAction_Plan_Template_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-63a72126-b8e3-4971-b019-b9129703ead5</name>
@@ -761,6 +741,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Contact__c</fieldItem>
+                <identifier>RecordContact_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Subscriber__c</fieldItem>
                 <identifier>RecordSubscriber_cField</identifier>
             </fieldInstance>
@@ -1067,10 +1057,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.LOA_Required__c</fieldItem>
-                <identifier>RecordLOA_Required_cField</identifier>
+                <fieldItem>Record.LOA_Required_Commercial__c</fieldItem>
+                <identifier>RecordLOA_Required_Commercial_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1081,6 +1071,18 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Required__c</fieldItem>
+                <identifier>RecordLOA_Required_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1098,7 +1100,24 @@
                 <fieldItem>Record.LOA_Received__c</fieldItem>
                 <identifier>RecordLOA_Received_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Medicaid_Insurance</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Received_Commercial__c</fieldItem>
+                <identifier>RecordLOA_Received_Commercial_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1109,6 +1128,18 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Fax_to_send_to__c</fieldItem>
+                <identifier>RecordFax_to_send_to_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1158,7 +1189,7 @@
                 <fieldItem>Record.LOA_Requested__c</fieldItem>
                 <identifier>RecordLOA_Requested_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1169,6 +1200,18 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
+                <identifier>RecordLOA_Fully_Executed_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1183,10 +1226,10 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
-                <identifier>RecordLOA_Fully_Executed_cField</identifier>
+                <fieldItem>Record.LOA_Fully_Executed_Commercial__c</fieldItem>
+                <identifier>RecordLOA_Fully_Executed_Commercial_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1197,6 +1240,18 @@
                         <operator>CONTAINS</operator>
                         <rightValue>Commercial_Insurance</rightValue>
                     </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Email_or_Address_to_send_to__c</fieldItem>
+                <identifier>RecordEmail_or_Address_to_send_to_cField</identifier>
+                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>CONTAINS</operator>
@@ -1865,7 +1920,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructio__c</fieldItem>
+                <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructions__c</fieldItem>
                 <identifier>RecordAffiliate_Payer_TPA_Special_Instructio_cField</identifier>
             </fieldInstance>
         </itemInstances>

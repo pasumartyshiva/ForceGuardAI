@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <environments>Default</environments>
+    <formulas>
+        <name>MOExpirationDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Estimated_Length_Of_Need_Units__c}, &quot;Months&quot;), ADDMONTHS({!$Record.MO_Start_Date__c}, {!$Record.Estimated_Length_Of_Need__c}) - 1, {!$Record.MO_Start_Date__c} + {!$Record.Estimated_Length_Of_Need__c} )</expression>
+    </formulas>
+    <interviewLabel>Set ReOrder MO Expiration Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Set ReOrder MO Expiration Date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Triggering_ReOrder_Record</name>
+        <label>Update Triggering ReOrder Record</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>MO_Expiration_Date__c</field>
+            <value>
+                <elementReference>MOExpirationDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Triggering_ReOrder_Record</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.DeveloperName}=&quot;ReOrder&quot;  &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Estimated_Length_Of_Need__c}) || ISCHANGED({!$Record.Estimated_Length_Of_Need_Units__c}) || ISCHANGED({!$Record.MO_Start_Date__c}))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
