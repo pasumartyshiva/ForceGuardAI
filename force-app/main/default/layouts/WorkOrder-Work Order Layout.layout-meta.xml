@@ -92,6 +92,10 @@
                 <behavior>Edit</behavior>
                 <field>Requires_Fit_By__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ParentWorkOrderId</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -301,18 +305,23 @@
     </quickActionList>
     <relatedLists>
         <fields>Name</fields>
-        <fields>Contact</fields>
-        <fields>Account</fields>
         <fields>Status</fields>
         <fields>SchedStartTime</fields>
         <fields>SchedEndTime</fields>
         <fields>EarliestStartTime</fields>
+        <fields>LatestEndTime</fields>
         <relatedList>ServiceAppointments</relatedList>
     </relatedLists>
     <relatedLists>
-        <fields>Skill</fields>
-        <fields>SkillLevel</fields>
-        <relatedList>SkillRequirements</relatedList>
+        <excludeButtons>New</excludeButtons>
+        <fields>Name</fields>
+        <fields>WorkType</fields>
+        <fields>Status</fields>
+        <fields>CreatedDate</fields>
+        <fields>CreatedBy</fields>
+        <fields>Account</fields>
+        <fields>Contact</fields>
+        <relatedList>ChildWorkOrders</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>Name</fields>
