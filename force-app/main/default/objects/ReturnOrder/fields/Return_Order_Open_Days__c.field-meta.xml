@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_Order_Open_Days__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Status, &quot;Closed&quot;),  IF(Closed_Date__c  - DATEVALUE(CreatedDate) = 1, &quot;Open For 1 Day&quot;, &quot;Open For &quot; +TEXT(Closed_Date__c  - DATEVALUE(CreatedDate)) + &quot; Days&quot;), IF(today() -   DATEVALUE(CreatedDate) = 1, &quot;Open For 1 Day&quot;, &quot;Open For &quot; + TEXT(today() -   DATEVALUE(CreatedDate))  + &quot; Days&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Return Order Open Days</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
