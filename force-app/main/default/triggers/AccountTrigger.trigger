@@ -13,17 +13,11 @@ trigger AccountTrigger on Account (before delete , after insert , after update ,
     }
     if(trigger.isAfter && trigger.isUpdate){
         AccountTriggerHandler.countAccountUpdate(trigger.new,trigger.oldMap);
+        platformEventsTriggerHelper.captureAndPublishChanges('Account',Trigger.new, Trigger.oldMap);
     }
     
-    if(trigger.isAfter && (trigger.isUpdate || trigger.isInsert) ){
-        Id patientRecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByName().get('Patient').getRecordTypeId();
-        list<id> Ids = new list<id>();
-        for(Account Acc: trigger.new){
-            Ids.add(acc.recordtypeid);
-        }
-        if(Ids.contains(patientRecordTypeId)){
-            AccountTriggerHelper.captureAndPublishChanges(Trigger.new, Trigger.oldMap);
-        }
-        
+    if(trigger.isAfter && trigger.isInsert) {
+       platformEventsTriggerHelper.captureAndPublishChangesonInsert('Account',Trigger.new);
     }
+    
 }

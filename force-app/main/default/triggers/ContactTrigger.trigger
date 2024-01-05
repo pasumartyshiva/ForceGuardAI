@@ -4,7 +4,11 @@ trigger ContactTrigger on Contact (before delete, after insert, after update) {
             ContactTriggerHandler.onBeforeDelete(Trigger.old);
         }
     }
-    if(trigger.isAfter && (trigger.isUpdate || trigger.isInsert) ){
-        contactTriggerHelper.captureAndPublishChanges(Trigger.new, Trigger.oldMap);
+    
+    if(trigger.isAfter && trigger.isUpdate){
+        platformEventsTriggerHelper.captureAndPublishChanges('Contact',Trigger.new, Trigger.oldMap);
+    }
+    if(trigger.isAfter && trigger.isInsert) {
+       platformEventsTriggerHelper.captureAndPublishChangesonInsert('Contact',Trigger.new);
     }
 }
