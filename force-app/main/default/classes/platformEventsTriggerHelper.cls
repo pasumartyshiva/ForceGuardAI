@@ -209,6 +209,8 @@ public class platformEventsTriggerHelper {
         for(order obj: newRecords){
             if(obj.lastmodifiedbyId == integrationUserId){
                 mapUserOrder.put(obj,true);
+            }else{
+                mapUserOrder.put(obj,false);
             }
         }
         
@@ -236,11 +238,12 @@ public class platformEventsTriggerHelper {
             }
             orderToOrderItemsMap.get(orderItem.OrderId).add(orderItem);
         }
+        System.debug('mapUserOrder=' + mapUserOrder);
         List <OrderWrapper> OWlist = new list <OrderWrapper>();
         // Your logic to process Order and OrderItem records
         for (Order updatedOrder : updatedOrdersMap.values()) {
             Order oldRecord = oldRecordMap.get(updatedOrder.Id);
-            if(mapUserOrder.get(updatedOrder) == false){
+            if(mapUserOrder!=null || mapUserOrder.get(updatedOrder) == false){
                 if(oldRecord.status!=updatedOrder.status && updatedOrder.status == 'Activated'){
                     // Process updated Order record
                     OrderWrapper ow = new OrderWrapper();
