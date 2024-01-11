@@ -10,39 +10,13 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Delete</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>ChangeRecordType</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Add_Mgr_Approval</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND NOT(2)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!$User.UserRole.Name}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Area Director</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.UserRole.Name}</leftValue>
-                                    <operator>CONTAINS</operator>
-                                    <rightValue>VP</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Add_My_Approval</value>
-                            <visibilityRule>
-                                <booleanFilter>1 OR 2</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!$User.UserRole.Name}</leftValue>
-                                    <operator>CONTAINS</operator>
-                                    <rightValue>VP</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.UserRole.Name}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Area Director</rightValue>
-                                </criteria>
-                            </visibilityRule>
+                            <value>ChangeOwnerOne</value>
                         </valueListItems>
                         <valueListItems>
                             <value>FeedItem.ContentNote</value>
@@ -169,7 +143,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.IsEscalated</fieldItem>
-                <identifier>RecordIsEscalatedField2</identifier>
+                <identifier>RecordIsEscalatedField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d1499376-dbb7-43c2-823d-7e771c4ec90a</name>
@@ -349,16 +323,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Patient_Primary_Insurance_ID__c</fieldItem>
                 <identifier>RecordPatient_Primary_Insurance_ID_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Purchaser_Plan__c</fieldItem>
-                <identifier>RecordPurchaser_Plan_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-951f138d-e32b-4060-beeb-8c0bb31e480b</name>
@@ -845,6 +809,23 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.VT_Heart_Rate_BPM__c</fieldItem>
+                <identifier>RecordVT_Heart_Rate_BPM_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Energy1_Joules__c</fieldItem>
                 <identifier>RecordEnergy1_Joules_cField</identifier>
                 <visibilityRule>
@@ -854,61 +835,6 @@
                         <operator>EQUAL</operator>
                         <rightValue>LifeVest</rightValue>
                     </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>LifeVest</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Energy3_Joules__c</fieldItem>
-                <identifier>RecordEnergy3_Joules_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>LifeVest</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Energy5_Joules__c</fieldItem>
-                <identifier>RecordEnergy5_Joules_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>LifeVest</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-fb0b590e-1a24-4851-b737-942f426fd767</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.VT_Heart_Rate_BPM__c</fieldItem>
-                <identifier>RecordVT_Heart_Rate_BPM_cField</identifier>
-                <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -934,6 +860,27 @@
                 </visibilityRule>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-fb0b590e-1a24-4851-b737-942f426fd767</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Energy3_Joules__c</fieldItem>
+                <identifier>RecordEnergy3_Joules_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -942,6 +889,23 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Energy4_Joules__c</fieldItem>
                 <identifier>RecordEnergy4_Joules_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Energy5_Joules__c</fieldItem>
+                <identifier>RecordEnergy5_Joules_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
@@ -1305,6 +1269,20 @@
                 <identifier>force_recordDetailPanelMobile</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>ObjectType</name>
+                    <value>| Order</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fieldName</name>
+                    <value>Order_Id__c</value>
+                </componentInstanceProperties>
+                <componentName>lightningConsoleLabelChanger</componentName>
+                <identifier>c_lightningConsoleLabelChanger</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-81c15190-bfe2-4881-ba9a-5a603effd883</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1367,20 +1345,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>ObjectType</name>
-                    <value>| Order</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>fieldName</name>
-                    <value>Order_Id__c</value>
-                </componentInstanceProperties>
-                <componentName>lightningConsoleLabelChanger</componentName>
-                <identifier>c_lightningConsoleLabelChanger</identifier>
             </componentInstance>
         </itemInstances>
         <name>leftcol</name>
@@ -1474,23 +1438,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.PAP_Percentage_Approved__c</fieldItem>
-                <identifier>RecordPAP_Percentage_Approved_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Able to Dispense</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Comments_Notes__c</fieldItem>
                 <identifier>RecordComments_Notes_cField</identifier>
             </fieldInstance>
@@ -1499,6 +1446,16 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Management_Approval__c</fieldItem>
+                <identifier>RecordManagement_Approval_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -1592,30 +1549,17 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Manager_Approving__c</fieldItem>
-                <identifier>RecordManager_Approving_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Management_Approval_Date__c</fieldItem>
-                <identifier>RecordManagement_Approval_Date_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Management_Approval_Notes__c</fieldItem>
-                <identifier>RecordManagement_Approval_Notes_cField</identifier>
+                <fieldItem>Record.PAP_Percentage_Approved__c</fieldItem>
+                <identifier>RecordPAP_Percentage_Approved_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Able to Dispense</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-24e05912-d6e5-410f-aa2f-a5f4f3686ce8</name>
@@ -1961,7 +1905,7 @@
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer4</identifier>
+                <identifier>force_relatedListSingleContainer</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
@@ -2020,7 +1964,7 @@
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer</identifier>
+                <identifier>force_relatedListSingleContainer4</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -2101,77 +2045,6 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>lookupFieldName</name>
-                    <value>Case.Purchaser_Plan__c</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>titleFieldName</name>
-                    <value>Primary Insurance PRC</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>updateQuickActionName</name>
-                    <value>PurchaserPlan.PRC_Info</value>
-                </componentInstanceProperties>
-                <componentName>console:relatedRecord</componentName>
-                <identifier>console_relatedRecord</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>lookupFieldName</name>
-                    <value>Case.Purchaser_Plan__c</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>titleFieldName</name>
-                    <value>Dispensing Notes</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>updateQuickActionName</name>
-                    <value>PurchaserPlan.Dispensing_Notes</value>
-                </componentInstanceProperties>
-                <componentName>console:relatedRecord</componentName>
-                <identifier>console_relatedRecord2</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>lookupFieldName</name>
-                    <value>Case.Purchaser_Plan__c</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>titleFieldName</name>
-                    <value>Initial Authorization Requirements</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>updateQuickActionName</name>
-                    <value>PurchaserPlan.Initial_Authorization_Requirements</value>
-                </componentInstanceProperties>
-                <componentName>console:relatedRecord</componentName>
-                <identifier>console_relatedRecord3</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 AND 2</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Purchaser_Plan__r.Initial_Authorization_Required__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>No</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Purchaser_Plan__r.Initial_Authorization_Required__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Plan specific - Call to Verify</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-c47855c0-2513-4ef5-82e1-94e2be83a671</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
                 <componentName>forceChatter:recordFeedContainer</componentName>
                 <identifier>forceChatter_recordFeedContainer</identifier>
             </componentInstance>
@@ -2196,20 +2069,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab4</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-c47855c0-2513-4ef5-82e1-94e2be83a671</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>PRC</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab5</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
