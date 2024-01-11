@@ -9,7 +9,7 @@
     <columns>OWNER_NAME</columns>
     <columns>Region__c</columns>
     <columns>Medical_Order_Received_Date__c</columns>
-    <filterScope>Everything</filterScope>
+    <filterScope>Queue</filterScope>
     <filters>
         <field>CASES.STATUS</field>
         <operation>equals</operation>
@@ -21,6 +21,7 @@
         <value>LifeVest</value>
     </filters>
     <label>LV New Orders</label>
+    <queue>LV_Dispensing_Queue</queue>
     <sharedTo>
         <group>LV_Dispensing</group>
     </sharedTo>
