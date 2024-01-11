@@ -189,6 +189,18 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
             </value>
         </filters>
         <inputAssignments>
+            <field>Comments_Notes__c</field>
+            <value>
+                <elementReference>$Record.Reason_Note__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Decision_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Dispensing_Decision__c</field>
             <value>
                 <elementReference>OrderDispensingDecision</elementReference>
