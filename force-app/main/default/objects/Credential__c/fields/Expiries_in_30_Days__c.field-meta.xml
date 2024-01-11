@@ -2,7 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Expiries_in_30_Days__c</fullName>
     <externalId>false</externalId>
-    <formula>Expiration_Date__c = Today() + 30</formula>
+    <formula>AND
+(Expiration_Date__c &lt;= Today() + 30, 
+Expiration_Date__c &gt;= Today() + 10)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Expiries in 30 Days</label>
     <trackHistory>false</trackHistory>
