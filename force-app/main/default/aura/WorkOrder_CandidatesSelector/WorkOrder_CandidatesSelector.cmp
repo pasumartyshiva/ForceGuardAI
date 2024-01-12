@@ -25,7 +25,7 @@
                 <aura:set attribute="else">
                     <!-- Search Toolbox -->
                     <div class="slds-grid">
-                        <div class="slds-col slds-align-bottom slds-size--4-of-8">
+                        <div class="slds-col slds-align-bottom slds-size--3-of-8">
                             <lightning:select aura:id="SchedulingPolicy" value="{!v.SchedulingPolicyName}" onchange="{!c.loadAllCandidates}" name="SchedulingPolicy" label="Scheduling Policy">
                                 <aura:iteration items="{!v.SchedulingPolicyNames}" var="item">
                                     <aura:if isTrue="{!v.SchedulingPolicyName == item}">
@@ -38,9 +38,9 @@
                             </lightning:select>
                         </div>
                         &nbsp;
-                        <!--  <div class="slds-col slds-align-bottom slds-size-4-of-8">
-                            <lightning:button aura:id="submit" type="submit" label="{!$Label.c.CandidatesSelector_Assign}" onclick="{!c.ValidateCandidateToSelection}"/>
-                        </div> -->
+                        <div class="slds-col slds-align-bottom slds-size-3-of-8">
+                            <lightning:button aura:id="submit" type="submit" label="Refresh" variant="brand" onclick="{!c.loadAllCandidates}" />
+                        </div> 
                     </div>
                     <br/>
                     <aura:if isTrue="{!v.CandidatesListed}">
