@@ -40,31 +40,6 @@
         navEvt.fire();
     },
     
-    removeCandidateFromSelection : function (component, event, helper) {
-        var ServiceResourceId = event.getSource().get("v.value");
-        
-        helper.removeFromSelection(component, helper, ServiceResourceId);
-        helper.removeSelectedCandidate(component, helper, ServiceResourceId);
-    },
-    
-    AddCandidateToSelection : function (component, event, helper) {
-        var ServiceResourceId = event.getSource().get("v.value");
-        
-        helper.AddToSelection(component, helper, ServiceResourceId);
-        helper.addSelectedCandidate(component, helper, ServiceResourceId);
-    },
-    
- ValidateCandidateToSelection : function (component, event, helper) {
-        var SelectedList = component.get("v.CandidatesSelected");
-        
-        if (SelectedList.length > 1)
-            window.alert($A.get("$Label.c.CandidatesSelector_MaxmimumCandidate"));
-        else if (SelectedList.length < 1)
-            window.alert($A.get("$Label.c.CandidatesSelector_MinimumCandidate"));
-            else
-                helper.ValidateCandidateToSelection(component);
-    },
-    
     // this function automatic call by aura:waiting event  
     showSpinner: function(component, event, helper) {
         // make Spinner attribute true for display loading spinner 
