@@ -33,7 +33,7 @@
             <targetReference>For_Each_Open_Task</targetReference>
         </connector>
     </assignments>
-    <description>Removed Task update</description>
+    <description>Removed Task update, Updated Validation</description>
     <environments>Default</environments>
     <formulas>
         <name>TaskComments</name>
@@ -264,7 +264,7 @@
             <storeOutputAutomatically>true</storeOutputAutomatically>
             <validationRule>
                 <errorMessage>&lt;p&gt;Account Coordinators can only log End Of Use for Prefit Orders. Please select &lt;strong&gt;Prefit EOU&lt;/strong&gt; Category.&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Specific_End_Of_Use_Reason.topValue} == &quot;Prefit EOU&quot;</formulaExpression>
+                <formulaExpression>{!$Permission.Asset_Recovery} || ({!$Permission.AC} &amp;&amp; {!Specific_End_Of_Use_Reason.topValue} == &quot;Prefit EOU&quot;)</formulaExpression>
             </validationRule>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
