@@ -100,6 +100,7 @@
             <targetReference>GroupMembersLoop</targetReference>
         </connector>
     </assignments>
+    <description>ZCSI-549</description>
     <dynamicChoiceSets>
         <name>RMUserList</name>
         <collectionReference>GetRMUsers</collectionReference>
@@ -382,7 +383,7 @@
                     <inputParameters>
                         <name>required</name>
                         <value>
-                            <elementReference>IsADRequired</elementReference>
+                            <booleanValue>true</booleanValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
