@@ -33,6 +33,7 @@
             <targetReference>For_Each_Open_Task</targetReference>
         </connector>
     </assignments>
+    <description>Removed Task update</description>
     <environments>Default</environments>
     <formulas>
         <name>TaskComments</name>
@@ -52,7 +53,7 @@
             <targetReference>SetTaskComments</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>UpdateTasks</targetReference>
+            <targetReference>Update_Assets</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -127,7 +128,7 @@
         <name>Update_Assets</name>
         <label>Update Assets</label>
         <locationX>176</locationX>
-        <locationY>1082</locationY>
+        <locationY>974</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -163,32 +164,22 @@
         <inputAssignments>
             <field>End_Of_Use_Category__c</field>
             <value>
-                <elementReference>Order.End_Of_Use_Category__c</elementReference>
+                <elementReference>Specific_End_Of_Use_Reason.topValue</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>End_of_Use_Date__c</field>
             <value>
-                <elementReference>Order.End_of_Use_Date__c</elementReference>
+                <elementReference>End_of_Use_Date</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Specific_End_Of_Use_Reason__c</field>
             <value>
-                <elementReference>Order.Specific_End_Of_Use_Reason__c</elementReference>
+                <elementReference>Specific_End_Of_Use_Reason.middleValue</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>UpdateTasks</name>
-        <label>UpdateTasks</label>
-        <locationX>176</locationX>
-        <locationY>974</locationY>
-        <connector>
-            <targetReference>Update_Assets</targetReference>
-        </connector>
-        <inputReference>TaskList</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
@@ -271,6 +262,10 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Account Coordinators can only log End Of Use for Prefit Orders. Please select &lt;strong&gt;Prefit EOU&lt;/strong&gt; Category.&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Specific_End_Of_Use_Reason.topValue} == &quot;Prefit EOU&quot;</formulaExpression>
+            </validationRule>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>

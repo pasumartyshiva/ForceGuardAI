@@ -41,6 +41,7 @@
             <stringValue>Rejected</stringValue>
         </value>
     </choices>
+    <description>Removed Request status field</description>
     <environments>Default</environments>
     <interviewLabel>Request End Of Use Flow {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Request End Of Use flow</label>
@@ -285,16 +286,6 @@
                         <errorMessage>&lt;p&gt;{!ErrorMessage}&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!Direct_Communication_with_Prescriber}</formulaExpression>
                     </validationRule>
-                </fields>
-                <fields>
-                    <name>RequestStatusOption</name>
-                    <choiceReferences>Open</choiceReferences>
-                    <dataType>String</dataType>
-                    <defaultSelectedChoiceReference>Open</defaultSelectedChoiceReference>
-                    <fieldText>Request Status</fieldText>
-                    <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>

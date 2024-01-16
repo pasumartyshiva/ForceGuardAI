@@ -33,6 +33,7 @@
             <targetReference>For_Each_Open_Task</targetReference>
         </connector>
     </assignments>
+    <description>Removed Task update</description>
     <environments>Default</environments>
     <formulas>
         <name>TaskComments</name>
@@ -52,7 +53,7 @@
             <targetReference>SetTaskComments</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>UpdateTasks</targetReference>
+            <targetReference>Update_Assets</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -127,7 +128,7 @@
         <name>Update_Assets</name>
         <label>Update Assets</label>
         <locationX>176</locationX>
-        <locationY>1190</locationY>
+        <locationY>1082</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -203,16 +204,6 @@
             </value>
         </inputAssignments>
         <object>Case</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>UpdateTasks</name>
-        <label>UpdateTasks</label>
-        <locationX>176</locationX>
-        <locationY>1082</locationY>
-        <connector>
-            <targetReference>Update_Assets</targetReference>
-        </connector>
-        <inputReference>TaskList</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
