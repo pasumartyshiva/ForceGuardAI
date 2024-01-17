@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inventory_Low__c</fullName>
+    <externalId>false</externalId>
+    <formula>if( QuantityOnHand &lt;= Replenish_Threshold__c , TRUE, FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Inventory Low</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
