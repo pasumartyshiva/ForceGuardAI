@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Specific_Reason_for_Denial__c</fullName>
+    <fullName>SpecificReasonforDenial__c</fullName>
     <externalId>false</externalId>
     <label>Specific Reason for Denial</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
-    <type>Picklist</type>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <controllingField>Service_Type__c</controllingField>
         <restricted>true</restricted>
@@ -19,24 +19,24 @@
                 <label>Additional Testing Requested</label>
             </value>
             <value>
-                <fullName>Auth Approval Before Fit - No SMA Allowed</fullName>
+                <fullName>Auth App. Before Fit - No SMA Allowed</fullName>
                 <default>false</default>
-                <label>Auth Approval Before Fit - No SMA Allowed</label>
+                <label>Auth App. Before Fit - No SMA Allowed</label>
             </value>
             <value>
-                <fullName>Auth Approval Before Fit - VP Approval Required</fullName>
+                <fullName>Auth App. Before Fit - VP Approval Req</fullName>
                 <default>false</default>
-                <label>Auth Approval Before Fit - VP Approval Required</label>
+                <label>Auth App. Before Fit - VP Approval Req</label>
             </value>
             <value>
-                <fullName>Auth Approval Before Fit Req - AD Approval Req</fullName>
+                <fullName>Auth App. Before Fit - AD Approved Req</fullName>
                 <default>false</default>
-                <label>Auth Approval Before Fit Req - AD Approval Req</label>
+                <label>Auth App. Before Fit - AD Approved Req</label>
             </value>
             <value>
-                <fullName>Auth Submission  Before Fit Required</fullName>
+                <fullName>Auth Submission Before Fit Required</fullName>
                 <default>false</default>
-                <label>Auth Submission  Before Fit Required</label>
+                <label>Auth Submission Before Fit Required</label>
             </value>
             <value>
                 <fullName>Charity Care Documents Invalid</fullName>
@@ -64,9 +64,9 @@
                 <label>Forms Required</label>
             </value>
             <value>
-                <fullName>HPA Required To Dispense - No SMA Allowed</fullName>
+                <fullName>HPA Required - No SMA Allowed</fullName>
                 <default>false</default>
-                <label>HPA Required To Dispense - No SMA Allowed</label>
+                <label>HPA Required - No SMA Allowed</label>
             </value>
             <value>
                 <fullName>Incarcerated Patient</fullName>
@@ -84,9 +84,9 @@
                 <label>Insurance Does Not Cover LifeVest</label>
             </value>
             <value>
-                <fullName>Insurance Information Missing or Incomplete</fullName>
+                <fullName>Insurance Info Missing/Incomplete</fullName>
                 <default>false</default>
-                <label>Insurance Information Missing or Incomplete</label>
+                <label>Insurance Info Missing/Incomplete</label>
             </value>
             <value>
                 <fullName>Medicaid Prescriber Not Enrolled</fullName>
@@ -94,9 +94,9 @@
                 <label>Medicaid Prescriber Not Enrolled</label>
             </value>
             <value>
-                <fullName>Pending Asset Recovery And Collections Review</fullName>
+                <fullName>Pending Asset Recov./Collections Review</fullName>
                 <default>false</default>
-                <label>Pending Asset Recovery And Collections Review</label>
+                <label>Pending Asset Recov./Collections Review</label>
             </value>
             <value>
                 <fullName>Pending PAP Review</fullName>
@@ -165,19 +165,19 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Auth Approval Before Fit - No SMA Allowed</valueName>
+            <valueName>Auth App. Before Fit - No SMA Allowed</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Auth Approval Before Fit - VP Approval Required</valueName>
+            <valueName>Auth App. Before Fit - VP Approval Req</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Auth Approval Before Fit Req - AD Approval Req</valueName>
+            <valueName>Auth App. Before Fit - AD Approved Req</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Auth Submission  Before Fit Required</valueName>
+            <valueName>Auth Submission Before Fit Required</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -205,7 +205,7 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>HPA Required To Dispense - No SMA Allowed</valueName>
+            <valueName>HPA Required - No SMA Allowed</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -221,7 +221,7 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Insurance Information Missing or Incomplete</valueName>
+            <valueName>Insurance Info Missing/Incomplete</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -229,7 +229,7 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Pending Asset Recovery And Collections Review</valueName>
+            <valueName>Pending Asset Recov./Collections Review</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -304,4 +304,5 @@
             <valueName>Auth denied</valueName>
         </valueSettings>
     </valueSet>
+    <visibleLines>5</visibleLines>
 </CustomField>
