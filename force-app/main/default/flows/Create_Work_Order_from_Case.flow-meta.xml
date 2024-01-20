@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
-        <locationX>446</locationX>
-        <locationY>1898</locationY>
+        <locationX>842</locationX>
+        <locationY>1940</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Success_Toast</name>
         <label>Success Toast</label>
-        <locationX>446</locationX>
-        <locationY>1790</locationY>
+        <locationX>842</locationX>
+        <locationY>1832</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -49,8 +49,8 @@
     <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>160</locationX>
-        <locationY>1298</locationY>
+        <locationX>556</locationX>
+        <locationY>1340</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
@@ -65,8 +65,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>292</locationX>
-        <locationY>974</locationY>
+        <locationX>688</locationX>
+        <locationY>1016</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -116,8 +116,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>600</locationX>
-        <locationY>974</locationY>
+        <locationX>996</locationX>
+        <locationY>1016</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -167,8 +167,8 @@
     <assignments>
         <name>Work_Order_Assignment</name>
         <label>Work Order Assignment</label>
-        <locationX>446</locationX>
-        <locationY>1574</locationY>
+        <locationX>842</locationX>
+        <locationY>1616</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Street</assignToReference>
             <operator>Assign</operator>
@@ -293,9 +293,46 @@
         </connector>
     </assignments>
     <assignments>
+        <name>WorkOrder_Assignment_Document_Collection</name>
+        <label>WorkOrder Assignment - Document Collection</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Document_Collection_Work_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Fee_for_Service__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Document_Collection_Work_Type.Base_Fee__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Priority_Document_Collection</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>WorkOrder_Assignment_Follow_Up</name>
         <label>WorkOrder Assignment - Follow-Up</label>
-        <locationX>314</locationX>
+        <locationX>1106</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
@@ -346,6 +383,22 @@
         </connector>
     </assignments>
     <choices>
+        <name>chDocumentCollection</name>
+        <choiceText>Document Collection</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Document Collection</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chNormalPriority</name>
+        <choiceText>Normal</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Normal</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chRefit</name>
         <choiceText>Refit</choiceText>
         <dataType>String</dataType>
@@ -356,8 +409,8 @@
     <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>446</locationX>
-        <locationY>866</locationY>
+        <locationX>842</locationX>
+        <locationY>908</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
         </defaultConnector>
@@ -379,10 +432,37 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Refit_or_Document_Collection</name>
+        <label>Check Refit or Document Collection</label>
+        <locationX>710</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Document_Collection_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Document Collection</defaultConnectorLabel>
+        <rules>
+            <name>Refit</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_Refit_Or_DC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Refit</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Refit_Screen</targetReference>
+            </connector>
+            <label>Refit</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>292</locationX>
-        <locationY>1190</locationY>
+        <locationX>688</locationX>
+        <locationY>1232</locationY>
         <defaultConnector>
             <targetReference>Work_Order_Assignment</targetReference>
         </defaultConnector>
@@ -406,7 +486,7 @@
     <decisions>
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
-        <locationX>446</locationX>
+        <locationX>842</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>No_Permission</targetReference>
@@ -429,10 +509,75 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
-                <targetReference>Get_Refit_Work_Type</targetReference>
+                <targetReference>Refit_Screen</targetReference>
             </connector>
             <label>Refit Work Order Allowed</label>
+        </rules>
+        <rules>
+            <name>Document_Collection_Allowed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Document_Collection_Screen</targetReference>
+            </connector>
+            <label>Document Collection Allowed</label>
+        </rules>
+        <rules>
+            <name>Refit_and_Document_Collection_Allowed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Refit_Or_Document_Collection_Screen</targetReference>
+            </connector>
+            <label>Refit and Document Collection Allowed</label>
         </rules>
         <rules>
             <name>Follow_Up_Allowed</name>
@@ -451,13 +596,20 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Get_Follow_Up_Work_Type</targetReference>
             </connector>
             <label>Follow-Up Allowed</label>
         </rules>
         <rules>
-            <name>Both_Allowed</name>
+            <name>Refit_Followup_Allowed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
@@ -473,10 +625,17 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <label>Both Allowed</label>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Refit and Follow-Up Allowed</label>
         </rules>
     </decisions>
-    <description>This screen flow allows Account Coordination Managers and Tech Support to create Work Orders from Case</description>
+    <description>This screen flow allows creation of Refit, Follow-Up and Document Collection Work Orders from Case based on custom permissions</description>
     <dynamicChoiceSets>
         <name>WorkOrderPriority</name>
         <dataType>Picklist</dataType>
@@ -510,8 +669,8 @@
     <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>446</locationX>
-        <locationY>1682</locationY>
+        <locationX>842</locationX>
+        <locationY>1724</locationY>
         <connector>
             <targetReference>Success_Toast</targetReference>
         </connector>
@@ -520,8 +679,8 @@
     <recordLookups>
         <name>Get_Case</name>
         <label>Get Case</label>
-        <locationX>446</locationX>
-        <locationY>650</locationY>
+        <locationX>842</locationX>
+        <locationY>692</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Patient_Address</targetReference>
@@ -539,9 +698,30 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Document_Collection_Work_Type</name>
+        <label>Get Document Collection Work Type</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WorkOrder_Assignment_Document_Collection</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Document Collection</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Follow_Up_Work_Type</name>
         <label>Get Follow-Up Work Type</label>
-        <locationX>314</locationX>
+        <locationX>1106</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -562,8 +742,8 @@
     <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>446</locationX>
-        <locationY>758</locationY>
+        <locationX>842</locationX>
+        <locationY>800</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Facility</targetReference>
@@ -591,10 +771,10 @@
         <name>Get_Refit_Work_Type</name>
         <label>Get Refit Work Type</label>
         <locationX>50</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Priority_Screen</targetReference>
+            <targetReference>WorkOrder_Assignment_Refit</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -611,8 +791,8 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>292</locationX>
-        <locationY>1082</locationY>
+        <locationX>688</locationX>
+        <locationY>1124</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
@@ -629,32 +809,99 @@
         <object>ServiceTerritory</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Document_Collection_Screen</name>
+        <label>Document Collection Screen</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Document_Collection_Work_Type</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_Document_Collection</name>
+            <choiceReferences>chDocumentCollection</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chDocumentCollection</defaultSelectedChoiceReference>
+            <fieldText>Work Type:</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Priority_Document_Collection</name>
+            <choiceReferences>chNormalPriority</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chNormalPriority</defaultSelectedChoiceReference>
+            <fieldText>Work Order Priority:</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes</name>
+            <fieldText>Notes / Special Instructions:</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>No_Permission</name>
         <label>No Permission</label>
-        <locationX>842</locationX>
+        <locationX>1634</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>NoPermissionText</name>
-            <fieldText>&lt;p&gt;You do not have required access to create a Work Order from Case.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;You do not have required permissions to create a Work Order from Case.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>Priority_Screen</name>
-        <label>Priority Screen</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
+        <name>Refit_Or_Document_Collection_Screen</name>
+        <label>Refit Or Document Collection Screen</label>
+        <locationX>710</locationX>
+        <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>WorkOrder_Assignment_Refit</targetReference>
+            <targetReference>Check_Refit_or_Document_Collection</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_Refit_Or_DC</name>
+            <choiceReferences>chDocumentCollection</choiceReferences>
+            <choiceReferences>chRefit</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Work Type:</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Refit_Screen</name>
+        <label>Refit Screen</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Refit_Work_Type</targetReference>
         </connector>
         <fields>
             <name>Work_Type</name>
@@ -680,7 +927,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>320</locationX>
+        <locationX>716</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_User_Permission</targetReference>
