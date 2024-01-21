@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <assignments>
         <name>Assign_work_order_variables</name>
         <label>Assign work order variables</label>
@@ -13,16 +13,24 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>WorkOrder.Body_Type__c</assignToReference>
+            <assignToReference>WorkOrder.Body_Types__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WorkOrder.Body_Type__c</elementReference>
+                <elementReference>WorkOrder.Body_Types__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
             <targetReference>Update_Work_Order</targetReference>
         </connector>
     </assignments>
+    <dynamicChoiceSets>
+        <name>Body_Type</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Body_Types__c</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>BodyTypes</name>
         <dataType>String</dataType>
@@ -91,6 +99,7 @@
         <queriedFields>Id</queriedFields>
         <queriedFields>Chest_Measurement__c</queriedFields>
         <queriedFields>Body_Type__c</queriedFields>
+        <queriedFields>Body_Types__c</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Step</name>
@@ -147,10 +156,10 @@
             <isRequired>false</isRequired>
         </fields>
         <fields>
-            <name>Body_Types</name>
-            <choiceReferences>BodyTypes</choiceReferences>
+            <name>BodyTypePL</name>
+            <choiceReferences>Body_Type</choiceReferences>
             <dataType>String</dataType>
-            <fieldText>Body Types</fieldText>
+            <fieldText>Body Type</fieldText>
             <fieldType>RadioButtons</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
