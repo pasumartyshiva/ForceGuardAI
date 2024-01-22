@@ -15,7 +15,7 @@
                         <valueListItems>
                             <value>Case.Add_Mgr_Approval</value>
                             <visibilityRule>
-                                <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+                                <booleanFilter>((1 OR 2) AND 3) AND 4</booleanFilter>
                                 <criteria>
                                     <leftValue>{!$User.UserRole.Name}</leftValue>
                                     <operator>CONTAINS</operator>
@@ -30,6 +30,11 @@
                                     <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>Able to Dispense</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>LifeVest</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -86,6 +91,16 @@
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>flexcardName</name>
+                    <value>HighlightsPanelDispensing</value>
+                </componentInstanceProperties>
+                <componentName>runtime_omnistudio:flexcard</componentName>
+                <identifier>runtime_omnistudio_flexcard</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1725,6 +1740,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Manager_Approving__c</fieldItem>
                 <identifier>RecordManager_Approving_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1735,6 +1757,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Management_Approval_Date__c</fieldItem>
                 <identifier>RecordManagement_Approval_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1745,6 +1774,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Management_Approval_Notes__c</fieldItem>
                 <identifier>RecordManagement_Approval_Notes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-24e05912-d6e5-410f-aa2f-a5f4f3686ce8</name>
