@@ -91,16 +91,6 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>flexcardName</name>
-                    <value>HighlightsPanelDispensing</value>
-                </componentInstanceProperties>
-                <componentName>runtime_omnistudio:flexcard</componentName>
-                <identifier>runtime_omnistudio_flexcard</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
                     <name>hideUpdateButton</name>
                     <value>false</value>
                 </componentInstanceProperties>
@@ -1708,7 +1698,7 @@
                 <fieldItem>Record.SpecificReasonforDenial__c</fieldItem>
                 <identifier>RecordSpecificReasonforDenial_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
                         <operator>EQUAL</operator>
