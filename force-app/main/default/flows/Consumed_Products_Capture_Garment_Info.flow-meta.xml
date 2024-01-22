@@ -16,7 +16,7 @@
             <assignToReference>WorkOrder.Body_Types__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WorkOrder.Body_Types__c</elementReference>
+                <elementReference>BodyTypePL</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -30,30 +30,6 @@
         <object xsi:nil="true"/>
         <picklistField>Body_Types__c</picklistField>
         <picklistObject>WorkOrder</picklistObject>
-    </dynamicChoiceSets>
-    <dynamicChoiceSets>
-        <name>BodyTypes</name>
-        <dataType>String</dataType>
-        <displayField>Pic__c</displayField>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Link_to_pic__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <limit>10</limit>
-        <object>Body_Type__c</object>
-        <outputAssignments>
-            <assignToReference>selectedName</assignToReference>
-            <field>Name</field>
-        </outputAssignments>
-        <outputAssignments>
-            <assignToReference>WorkOrder.Body_Type__c</assignToReference>
-            <field>Pic__c</field>
-        </outputAssignments>
-        <valueField>Pic__c</valueField>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <interviewLabel>Consumed Products/Capture Garment Info {!$Flow.CurrentDateTime}</interviewLabel>
@@ -98,7 +74,6 @@
         <outputReference>WorkOrder</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>Chest_Measurement__c</queriedFields>
-        <queriedFields>Body_Type__c</queriedFields>
         <queriedFields>Body_Types__c</queriedFields>
     </recordLookups>
     <recordLookups>
