@@ -79,7 +79,7 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>CASES.RECORDTYPE|EQUALS|[&quot;CCR&quot;]</value>
+                            <value>CASES.RECORDTYPE|EQUALS|[&quot;LifeVest_CCR&quot;,&quot;CDx_CCR&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -103,10 +103,10 @@
                     <name>relatedListFieldAliases</name>
                     <valueList>
                         <valueListItems>
-                            <value>CASES.CASE_NUMBER</value>
+                            <value>CCR_Number_URL__c</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>CASES.SUBJECT</value>
+                            <value>Service_Type__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>CASES.STATUS</value>
@@ -1025,6 +1025,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>configuration</name>
+                    <value>DEPLOYMENT</value>
+                </componentInstanceProperties>
                 <componentName>industries_service_excellence:actionLauncher</componentName>
                 <identifier>industries_service_excellence_actionLauncher</identifier>
             </componentInstance>
