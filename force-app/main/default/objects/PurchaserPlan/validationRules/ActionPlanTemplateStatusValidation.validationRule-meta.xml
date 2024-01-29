@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ActionPlanTemplateStatusValidation</fullName>
     <active>true</active>
-    <errorConditionFormula>!ISPICKVAL(Authorization_Action_Plan_Template__r.Status,&apos;Published&apos;)</errorConditionFormula>
+    <errorConditionFormula>!ISPICKVAL(Authorization_Action_Plan_Template__r.Status,&apos;Published&apos;) &amp;&amp;  !ISPICKVAL(Authorization_Action_Plan_Template__r.Status,&apos;&apos;)</errorConditionFormula>
     <errorDisplayField>Authorization_Action_Plan_Template__c</errorDisplayField>
     <errorMessage>Selected Action Plan Template is not active.</errorMessage>
 </ValidationRule>
