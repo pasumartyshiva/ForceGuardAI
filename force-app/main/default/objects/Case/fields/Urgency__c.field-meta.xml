@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Urgency__c</fullName>
+    <externalId>false</externalId>
+    <label>Urgency</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Critical | Unprotected Patient, treatment event</fullName>
+                <default>false</default>
+                <label>Critical | Unprotected Patient, treatment event</label>
+            </value>
+            <value>
+                <fullName>Urgent | Continuous Alarms, PSR visit required</fullName>
+                <default>false</default>
+                <label>Urgent | Continuous Alarms, PSR visit required</label>
+            </value>
+            <value>
+                <fullName>Normal | Non-critical service codes</fullName>
+                <default>false</default>
+                <label>Normal | Non-critical service codes</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

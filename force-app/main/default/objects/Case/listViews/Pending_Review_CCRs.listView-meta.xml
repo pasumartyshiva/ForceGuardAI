@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Review_CCRs</fullName>
+    <columns>CCR_Number_URL__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Service_Type__c</columns>
+    <columns>Reported_By__c</columns>
+    <columns>Urgency__c</columns>
+    <columns>Relation__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.CDx_CCR,Case.LifeVest_CCR</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Review Needed</value>
+    </filters>
+    <label>Pending Review CCRs</label>
+</ListView>
