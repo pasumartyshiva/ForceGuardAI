@@ -76,6 +76,12 @@
                 <elementReference>recordId</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>GetCCRDetails.ContactId</elementReference>
+            </value>
+        </inputAssignments>
         <object>Task</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -100,6 +106,8 @@
         <object>Case</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>CCR_Number__c</queriedFields>
+        <queriedFields>AccountId</queriedFields>
+        <queriedFields>ContactId</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
