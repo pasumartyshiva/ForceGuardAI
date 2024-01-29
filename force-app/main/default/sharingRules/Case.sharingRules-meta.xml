@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Internal_Non_Sales</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Internal Non-Sales</label>
+        <sharedTo>
+            <role>Non_Sales</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Order,LifeVest CCR,Reactivation,CCR,ReOrder,CDx CCR</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>
