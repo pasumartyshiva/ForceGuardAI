@@ -10,7 +10,7 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>ChangeRecordType</value>
+                            <value>ChangeOwnerOne</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Case.Add_Mgr_Approval</value>
@@ -42,30 +42,7 @@
                             <value>FeedItem.ContentNote</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Create_Work_Order</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Able to Dispense</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>LifeVest</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Status}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Cancelled</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Status}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Complete</rightValue>
-                                </criteria>
-                            </visibilityRule>
+                            <value>ChangeRecordType</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -379,16 +356,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Patient_Primary_Insurance_ID__c</fieldItem>
                 <identifier>RecordPatient_Primary_Insurance_ID_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Purchaser_Plan__c</fieldItem>
-                <identifier>RecordPurchaser_Plan_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-951f138d-e32b-4060-beeb-8c0bb31e480b</name>
@@ -1527,6 +1494,42 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>OpenActivities</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>runtime_industries_actionplan:listCard</componentName>
+                <identifier>runtime_industries_actionplan_listCard</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-d486e8e5-a230-41ef-93c4-6b28887d9250</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -1554,6 +1557,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-d486e8e5-a230-41ef-93c4-6b28887d9250</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Order Tasks</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab5</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-6d99d144-1ed6-4873-a973-19c021bd61c6</name>
