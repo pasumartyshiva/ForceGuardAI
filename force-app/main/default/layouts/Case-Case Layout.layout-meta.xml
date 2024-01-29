@@ -88,6 +88,10 @@
                 <behavior>Edit</behavior>
                 <field>MO_Expiration_Date__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>IsEscalated</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>
@@ -108,6 +112,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Comments</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>SpecificReasonforDenial__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -283,6 +291,9 @@
         </relatedContentItems>
     </relatedContent>
     <relatedLists>
+        <relatedList>RelatedEmailMessageList</relatedList>
+    </relatedLists>
+    <relatedLists>
         <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
         <fields>Patient</fields>
@@ -323,7 +334,7 @@
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>TASK.WHO_NAME</fields>
+        <fields>Type__c</fields>
         <fields>ACTIVITY.TASK</fields>
         <fields>TASK.DUE_DATE</fields>
         <fields>TASK.STATUS</fields>
@@ -333,12 +344,39 @@
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>TASK.WHO_NAME</fields>
         <fields>ACTIVITY.TASK</fields>
         <fields>TASK.DUE_DATE</fields>
         <fields>CORE.USERS.FULL_NAME</fields>
         <fields>TASK.LAST_UPDATE</fields>
+        <fields>Type__c</fields>
         <relatedList>RelatedHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>New</excludeButtons>
+        <fields>Name</fields>
+        <fields>WorkType</fields>
+        <fields>Subject</fields>
+        <fields>Status</fields>
+        <fields>Priority</fields>
+        <fields>Requires_Fit_By__c</fields>
+        <relatedList>WorkOrders</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>ORDERS.ORDER_NUMBER</fields>
+        <fields>ORDERS.TYPE</fields>
+        <fields>ORDERS.EFFECTIVE_DATE</fields>
+        <fields>Sales_Order_Status__c</fields>
+        <fields>Who_is_the_Inventory_for__c</fields>
+        <fields>Where_should_it_be_sent__c</fields>
+        <relatedList>Order.Order__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>New</excludeButtons>
+        <fields>NAME</fields>
+        <fields>Problem_Code__c</fields>
+        <fields>Problem_Description__c</fields>
+        <fields>Critical__c</fields>
+        <relatedList>Problem_Code__c.Case__c</relatedList>
     </relatedLists>
     <relatedObjects>ContactId</relatedObjects>
     <relatedObjects>AccountId</relatedObjects>
