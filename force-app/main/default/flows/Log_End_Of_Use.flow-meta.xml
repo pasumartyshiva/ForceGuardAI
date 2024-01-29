@@ -2,10 +2,70 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Assign_Postfit_EOU_Variables</name>
+        <label>Assign Postfit EOU Variables</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Specific_End_Of_Use_Reason_PostFit.topValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.Specific_End_Of_Use_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Specific_End_Of_Use_Reason_PostFit.middleValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_of_Use_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_of_Use_Date_PostFit</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Prefit_EOU_Variables</name>
+        <label>Assign Prefit EOU Variables</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Specific_End_Of_Use_Reason_Prefit.topValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.Specific_End_Of_Use_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Specific_End_Of_Use_Reason_Prefit.middleValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_of_Use_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_of_Use_Date_PreFit</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetTaskComments</name>
         <label>SetTaskComments</label>
-        <locationX>264</locationX>
-        <locationY>674</locationY>
+        <locationX>270</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>For_Each_Open_Task.Description</assignToReference>
             <operator>Assign</operator>
@@ -20,8 +80,8 @@
     <assignments>
         <name>SetTaskListWithComments</name>
         <label>SetTaskListWithComments</label>
-        <locationX>264</locationX>
-        <locationY>782</locationY>
+        <locationX>270</locationX>
+        <locationY>1082</locationY>
         <assignmentItems>
             <assignToReference>TaskList</assignToReference>
             <operator>Add</operator>
@@ -33,20 +93,87 @@
             <targetReference>For_Each_Open_Task</targetReference>
         </connector>
     </assignments>
-    <description>Removed Task update, Updated Validation</description>
+    <choices>
+        <name>chPostFitEOU</name>
+        <choiceText>Post fit EOU</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Post fit EOU</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chPreFitEOU</name>
+        <choiceText>Prefit EOU</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Prefit EOU</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Assess_EOU_Category</name>
+        <label>Assess EOU Category</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Log_End_of_Use_PostFit</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Post-Fit EOU</defaultConnectorLabel>
+        <rules>
+            <name>Pre_Fit_EOU</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dispensing</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Authorization Discrepancy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Device Delivery</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Log_End_of_Use_Prefit</targetReference>
+            </connector>
+            <label>Pre-Fit EOU</label>
+        </rules>
+    </decisions>
+    <description>Updated to display EOU reasons based on allowed EOU Category, and default Pre-Fit EOU Date to MO Received Date</description>
     <environments>Default</environments>
+    <formulas>
+        <name>End_of_Use_Date_PreFit</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!Get_Case_Order.MO_Received_Date_Time__c})</expression>
+    </formulas>
     <formulas>
         <name>TaskComments</name>
         <dataType>String</dataType>
-        <expression>{!For_Each_Open_Task.Description} + &quot; ; End Of Use has been logged with Date : &quot; + TEXT({!End_of_Use_Date}) +&quot; and Reason : &quot;+ {!Specific_End_Of_Use_Reason.middleValue}</expression>
+        <expression>{!For_Each_Open_Task.Description} + &quot; ; End Of Use has been logged with Date : &quot; + TEXT({!Get_Case_Order.End_of_Use_Date__c}) +&quot; and Reason : &quot;+ TEXT({!Get_Case_Order.Specific_End_Of_Use_Reason__c})</expression>
     </formulas>
     <interviewLabel>Log End Of Use {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Log End Of Use</label>
     <loops>
         <name>For_Each_Open_Task</name>
         <label>For Each Open Task</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationX>182</locationX>
+        <locationY>866</locationY>
         <collectionReference>Get_Tasks</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -78,11 +205,11 @@
     <recordLookups>
         <name>Get_Case_Order</name>
         <label>Get Case(Order)</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Log_End_of_Use</targetReference>
+            <targetReference>Assess_EOU_Category</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -99,8 +226,8 @@
     <recordLookups>
         <name>Get_Tasks</name>
         <label>Get Tasks</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>For_Each_Open_Task</targetReference>
@@ -127,8 +254,8 @@
     <recordUpdates>
         <name>Update_Assets</name>
         <label>Update Assets</label>
-        <locationX>176</locationX>
-        <locationY>974</locationY>
+        <locationX>182</locationX>
+        <locationY>1274</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -140,61 +267,35 @@
         <inputAssignments>
             <field>UsageEndDate</field>
             <value>
-                <elementReference>End_of_Use_Date</elementReference>
+                <elementReference>Get_Case_Order.End_of_Use_Date__c</elementReference>
             </value>
         </inputAssignments>
         <object>Asset</object>
     </recordUpdates>
     <recordUpdates>
-        <name>Update_Order_Case</name>
-        <label>Update Case(Order)</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <name>Update_Case</name>
+        <label>Update Case</label>
+        <locationX>182</locationX>
+        <locationY>650</locationY>
         <connector>
             <targetReference>Get_Tasks</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>End_Of_Use_Category__c</field>
-            <value>
-                <elementReference>Specific_End_Of_Use_Reason.topValue</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>End_of_Use_Date__c</field>
-            <value>
-                <elementReference>End_of_Use_Date</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Specific_End_Of_Use_Reason__c</field>
-            <value>
-                <elementReference>Specific_End_Of_Use_Reason.middleValue</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
+        <inputReference>Get_Case_Order</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>Log_End_of_Use</name>
+        <name>Log_End_of_Use_PostFit</name>
         <label>Log End of Use</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Update_Order_Case</targetReference>
+            <targetReference>Assign_Postfit_EOU_Variables</targetReference>
         </connector>
         <fields>
-            <name>End_of_Use_Date</name>
+            <name>End_of_Use_Date_PostFit</name>
             <dataType>Date</dataType>
             <fieldText>End of Use Date</fieldText>
             <fieldType>InputField</fieldType>
@@ -202,7 +303,7 @@
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Specific_End_Of_Use_Reason</name>
+            <name>Specific_End_Of_Use_Reason_PostFit</name>
             <extensionName>flowruntime:dependentPicklists</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
@@ -238,7 +339,7 @@
             <inputParameters>
                 <name>topValue</name>
                 <value>
-                    <elementReference>EndOfUseCategoryValue</elementReference>
+                    <elementReference>chPostFitEOU</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -264,7 +365,88 @@
             <storeOutputAutomatically>true</storeOutputAutomatically>
             <validationRule>
                 <errorMessage>&lt;p&gt;Account Coordinators can only log End Of Use for Prefit Orders. Please select &lt;strong&gt;Prefit EOU&lt;/strong&gt; Category.&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!$Permission.Asset_Recovery} || ({!$Permission.AC} &amp;&amp; {!Specific_End_Of_Use_Reason.topValue} == &quot;Prefit EOU&quot;)</formulaExpression>
+                <formulaExpression>{!$Permission.Asset_Recovery} || ({!$Permission.AC} &amp;&amp; {!Specific_End_Of_Use_Reason_PostFit.topValue} == &quot;Prefit EOU&quot;)</formulaExpression>
+            </validationRule>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Log_End_of_Use_Prefit</name>
+        <label>Log End of Use</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Prefit_EOU_Variables</targetReference>
+        </connector>
+        <fields>
+            <name>Specific_End_Of_Use_Reason_Prefit</name>
+            <extensionName>flowruntime:dependentPicklists</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>dependencyWrapperApiName</name>
+                <value>
+                    <stringValue>Case</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>topPicklistApiName</name>
+                <value>
+                    <stringValue>End_Of_Use_Category__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>middlePicklistApiName</name>
+                <value>
+                    <stringValue>Specific_End_Of_Use_Reason__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>topLabel</name>
+                <value>
+                    <stringValue>End Of Use Category</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>topRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>topValue</name>
+                <value>
+                    <elementReference>chPreFitEOU</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>middleLabel</name>
+                <value>
+                    <stringValue>Specific End Of Use Reason</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>middleRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>middleValue</name>
+                <value>
+                    <elementReference>SpecificEndOfUseReasonvalue</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Account Coordinators can only log End Of Use for Prefit Orders. Please select &lt;strong&gt;Prefit EOU&lt;/strong&gt; Category.&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!$Permission.Asset_Recovery} || ({!$Permission.AC} &amp;&amp; {!Specific_End_Of_Use_Reason_Prefit.topValue} == &quot;Prefit EOU&quot;)</formulaExpression>
             </validationRule>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -272,7 +454,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Case_Order</targetReference>
@@ -319,14 +501,6 @@
         <value>
             <stringValue>End Of Use has been logged</stringValue>
         </value>
-    </variables>
-    <variables>
-        <name>Order</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Case</objectType>
     </variables>
     <variables>
         <name>recordId</name>

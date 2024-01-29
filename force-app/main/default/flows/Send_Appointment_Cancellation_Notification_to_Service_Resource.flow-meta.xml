@@ -66,7 +66,7 @@
         <defaultConnectorLabel>No Notification Needed</defaultConnectorLabel>
         <rules>
             <name>Notification_Needs_to_be_Sent</name>
-            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditionLogic>(1 OR 2 OR 4) AND 3</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.Status</leftValueReference>
                 <operator>EqualTo</operator>
@@ -86,6 +86,13 @@
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>On-Site</stringValue>
                 </rightValue>
             </conditions>
             <connector>
