@@ -45,7 +45,7 @@
         <name>CreateReviewTask</name>
         <label>CreateReviewTask</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <inputAssignments>
             <field>Description</field>
             <value>
@@ -79,7 +79,7 @@
         <inputAssignments>
             <field>WhoId</field>
             <value>
-                <elementReference>GetCCRDetails.ContactId</elementReference>
+                <elementReference>GetContactId.PersonContactId</elementReference>
             </value>
         </inputAssignments>
         <object>Task</object>
@@ -92,7 +92,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Request_for_Re_Open</targetReference>
+            <targetReference>GetContactId</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -111,10 +111,33 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>GetContactId</name>
+        <label>GetContactId</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Request_for_Re_Open</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetCCRDetails.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>PersonContactId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>GetTaskRecordTypeId</name>
         <label>GetTaskRecordTypeId</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CreateReviewTask</targetReference>
@@ -142,7 +165,7 @@
         <name>GetTier2DistQueueId</name>
         <label>GetTier2DistQueueId</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>GetTaskRecordTypeId</targetReference>
@@ -170,7 +193,7 @@
         <name>Request_for_Re_Open</name>
         <label>Request for Re-Open</label>
         <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
