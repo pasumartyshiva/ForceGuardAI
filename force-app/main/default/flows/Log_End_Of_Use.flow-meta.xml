@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>ChatterPostOnTask</name>
+        <label>ChatterPostOnTask</label>
+        <locationX>270</locationX>
+        <locationY>974</locationY>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
+        <connector>
+            <targetReference>For_Each_Open_Task</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>ChatterMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>For_Each_Open_Task.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
         <name>Assign_Postfit_EOU_Variables</name>
@@ -59,38 +86,6 @@
         </assignmentItems>
         <connector>
             <targetReference>Update_Case</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>SetTaskComments</name>
-        <label>SetTaskComments</label>
-        <locationX>270</locationX>
-        <locationY>974</locationY>
-        <assignmentItems>
-            <assignToReference>For_Each_Open_Task.Description</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>TaskComments</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>SetTaskListWithComments</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>SetTaskListWithComments</name>
-        <label>SetTaskListWithComments</label>
-        <locationX>270</locationX>
-        <locationY>1082</locationY>
-        <assignmentItems>
-            <assignToReference>TaskList</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>For_Each_Open_Task</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>For_Each_Open_Task</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -155,17 +150,12 @@
             <label>Pre-Fit EOU</label>
         </rules>
     </decisions>
-    <description>Updated to display EOU reasons based on allowed EOU Category, and default Pre-Fit EOU Date to MO Received Date</description>
+    <description>Updated to create chatter posts mentioning task owners</description>
     <environments>Default</environments>
     <formulas>
         <name>End_of_Use_Date_PreFit</name>
         <dataType>Date</dataType>
         <expression>DATEVALUE({!Get_Case_Order.MO_Received_Date_Time__c})</expression>
-    </formulas>
-    <formulas>
-        <name>TaskComments</name>
-        <dataType>String</dataType>
-        <expression>{!For_Each_Open_Task.Description} + &quot; ; End Of Use has been logged with Date : &quot; + TEXT({!Get_Case_Order.End_of_Use_Date__c}) +&quot; and Reason : &quot;+ TEXT({!Get_Case_Order.Specific_End_Of_Use_Reason__c})</expression>
     </formulas>
     <interviewLabel>Log End Of Use {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Log End Of Use</label>
@@ -177,7 +167,7 @@
         <collectionReference>Get_Tasks</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>SetTaskComments</targetReference>
+            <targetReference>ChatterPostOnTask</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Update_Assets</targetReference>
@@ -255,7 +245,7 @@
         <name>Update_Assets</name>
         <label>Update Assets</label>
         <locationX>182</locationX>
-        <locationY>1274</locationY>
+        <locationY>1166</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -461,6 +451,11 @@
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>ChatterMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!For_Each_Open_Task.OwnerId}] End Of Use has been logged on the order with Date :{!Get_Case_Order.End_of_Use_Date__c} and Reason : {!Get_Case_Order.Specific_End_Of_Use_Reason__c}</text>
+    </textTemplates>
     <variables>
         <name>ContentDocumentLink</name>
         <dataType>SObject</dataType>
@@ -522,13 +517,5 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>TaskList</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Task</objectType>
     </variables>
 </Flow>

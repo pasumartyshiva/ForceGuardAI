@@ -43,9 +43,6 @@
                             <value>Deactivate</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>ChangeOwnerOne</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>FeedItem.ContentPost</value>
                         </valueListItems>
                         <valueListItems>
@@ -56,9 +53,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Global.NewOpportunity</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>FeedItem.ContentNote</value>
                         </valueListItems>
                         <valueListItems>
                             <value>FeedItem.PollPost</value>
@@ -422,6 +416,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Carrier_Code__c</fieldItem>
                 <identifier>RecordCarrier_Code_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Type}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>CDx</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -432,6 +433,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Force_Ground__c</fieldItem>
                 <identifier>RecordForce_Ground_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Type}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>CDx</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-28f1fdf8-a464-4b23-a1d3-5096a6f5adf3</name>
@@ -446,6 +454,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Delivery_Date_On_or_Before__c</fieldItem>
                 <identifier>RecordDelivery_Date_On_or_Before_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Type}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>CDx</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-e8dfdcaf-f279-46c8-a656-69e8a190eba6</name>
@@ -552,6 +567,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.CreatedById</fieldItem>
                 <identifier>RecordCreatedByIdField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5f3998e6-d268-438a-a9d5-87f4a7306897</name>
@@ -666,6 +691,13 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection5</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Type}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>CDx</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>

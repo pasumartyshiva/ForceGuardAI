@@ -1,45 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>59.0</apiVersion>
-    <assignments>
-        <name>SetTaskComments</name>
-        <label>SetTaskComments</label>
+    <actionCalls>
+        <name>ChatterPostOnTask</name>
+        <label>ChatterPostOnTask</label>
         <locationX>264</locationX>
         <locationY>782</locationY>
-        <assignmentItems>
-            <assignToReference>For_Each_Open_Task.Description</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>TaskComments</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>SetTaskListWithComments</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>SetTaskListWithComments</name>
-        <label>SetTaskListWithComments</label>
-        <locationX>264</locationX>
-        <locationY>890</locationY>
-        <assignmentItems>
-            <assignToReference>TaskList</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>For_Each_Open_Task</elementReference>
-            </value>
-        </assignmentItems>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
         <connector>
             <targetReference>For_Each_Open_Task</targetReference>
         </connector>
-    </assignments>
-    <description>Removed Task update</description>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>ChatterMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>For_Each_Open_Task.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
     <environments>Default</environments>
-    <formulas>
-        <name>TaskComments</name>
-        <dataType>String</dataType>
-        <expression>{!For_Each_Open_Task.Description} + &quot; ; End Of Use has been logged with Date : &quot; + TEXT({!End_of_Use_Date}) +&quot; and Reason : &quot;+ {!Specific_End_Of_Use_Reason.middleValue}</expression>
-    </formulas>
     <interviewLabel>Log End Of Use from EOU {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Log End Of Use from EOU</label>
     <loops>
@@ -50,7 +39,7 @@
         <collectionReference>Get_Tasks</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>SetTaskComments</targetReference>
+            <targetReference>ChatterPostOnTask</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Update_Assets</targetReference>
@@ -128,7 +117,7 @@
         <name>Update_Assets</name>
         <label>Update Assets</label>
         <locationX>176</locationX>
-        <locationY>1082</locationY>
+        <locationY>974</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -302,6 +291,11 @@
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>ChatterMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!For_Each_Open_Task.OwnerId}]  End Of Use has been logged on the order with Date : {!End_of_Use_Date} and Reason : {!Specific_End_Of_Use_Reason.middleValue}</text>
+    </textTemplates>
     <variables>
         <name>ContentDocumentLink</name>
         <dataType>SObject</dataType>
@@ -327,6 +321,22 @@
         <value>
             <elementReference>Get_EOU.End_Of_Use_Category__c</elementReference>
         </value>
+    </variables>
+    <variables>
+        <name>feedItemRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>FeedItem</objectType>
+    </variables>
+    <variables>
+        <name>feedItemRecordCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>FeedItem</objectType>
     </variables>
     <variables>
         <name>ListOfContentDocLink</name>
@@ -377,13 +387,5 @@
         <value>
             <elementReference>Get_EOU.Reason_For_End_Of_Use__c</elementReference>
         </value>
-    </variables>
-    <variables>
-        <name>TaskList</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Task</objectType>
     </variables>
 </Flow>
