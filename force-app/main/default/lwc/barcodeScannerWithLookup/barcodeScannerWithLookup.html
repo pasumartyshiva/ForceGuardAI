@@ -1,0 +1,77 @@
+<template> 
+    <!-- Static help text -->
+    <div class="slds-text-color_weak slds-m-vertical_large slds-m-horizontal_medium">
+        <p>Tap <strong>Scan Barcode</strong> to open barcode scanner camera view. Position barcode in the scanner view to scan.</p>
+    </div>
+    
+    <div class="slds-align_absolute-center slds-m-vertical_large">
+      <lightning-button
+        variant="brand"
+        class="slds-var-m-left_x-small"
+        icon-name="utility:scan"
+        label="Scan Barcode"
+        title="Open a camera view and look for a barcode to scan"
+        onclick={handleBeginScanClick}>
+      </lightning-button>
+    </div>
+
+    <!-- If no Serialized Product was found, display an error message -->
+    <template if:true={errorMessage}>
+        <div class="slds-var-m-vertical_large slds-var-p-vertical_medium slds-text-align_center slds-border_top slds-border_bottom">
+          <strong>Error: </strong><span data-id="error">{errorMessage}</span>
+        </div>
+     </template>
+
+    <!-- If more than one Serialized Products were found, display a datatable with selection required -->
+    <template if:true={multipleResultMessage}>
+      <div class="slds-var-m-vertical_large slds-var-p-vertical_medium slds-text-align_center slds-border_top slds-border_bottom">
+        <strong>Action Needed: </strong><span data-id="manyresults">{multipleResultMessage}</span>
+      </div>
+
+      <div style=" height:30%">
+        <lightning-datatable key-field="Id" onrowselection={handleRowSelection}
+            data={serializedProducts} columns={columns}>
+        </lightning-datatable>
+      </div>
+    </template>
+
+    <!-- If one matching Serialized Products was found, display a datatable with no selection needed -->
+    <template if:true={singleResultMessage}>
+      <div class="slds-var-m-vertical_large slds-var-p-vertical_medium slds-text-align_center slds-border_top slds-border_bottom">
+        <strong>Success: </strong><span data-id="singleresult">{singleResultMessage}</span>
+      </div>
+
+      <div style="height:20%">
+        <lightning-datatable key-field="Id"
+            data={serializedProducts} columns={columns} hide-checkbox-column="true">
+        </lightning-datatable>
+      </div>
+    </template>
+           
+     <!-- Display button to add to inventory-->  
+    <template if:true={serializedProducts}>
+        <div class="slds-align_absolute-center slds-m-vertical_large">
+            <lightning-button
+              variant="brand"
+              class="slds-var-m-left_x-small"
+              icon-name="utility:product"
+              label="Add to My Inventory"
+              title="Add Serialized Product to Inventory"
+              onclick={handleBeginProductTransfer}>
+            </lightning-button>
+        </div>
+    </template> 
+      
+      <!--   <template if:true={row}>
+          <div style=" height:50%">
+          <lightning-datatable key-field="Id"
+            data={row} columns={columns}>
+          </lightning-datatable>
+        </div>
+      </template> -->
+      <template if:true={row}>
+        <div class="slds-var-m-vertical_large slds-var-p-vertical_medium slds-text-align_center slds-border_top slds-border_bottom">
+          Success: {row}
+        </div>
+      </template>
+  </template>
