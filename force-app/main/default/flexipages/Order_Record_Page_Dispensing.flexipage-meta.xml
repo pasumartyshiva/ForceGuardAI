@@ -44,86 +44,6 @@
                         <valueListItems>
                             <value>ChangeRecordType</value>
                         </valueListItems>
-                        <valueListItems>
-                            <value>Case.Request_ReReview</value>
-                            <visibilityRule>
-                                <booleanFilter>(1 OR 2 OR 3) AND (4 OR 5)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Deny Deny</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Dispensing Denied</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Pending Deny</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.AC}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.Intake_Leadership}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.OrderEscalationButton</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND (2 OR 3 OR 4) AND (5 OR 6) AND (7 OR 8)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Able_to_Escalate__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Dispensing Denied</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Deny Deny</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Pending Deny</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>LifeVest</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>HFMS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.CoPA_Custom_Permission}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.Territory_Manager_Custom_Permission}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Follow_Up_Next_Day</value>
-                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -747,16 +667,6 @@
                         <rightValue>HFMS</rightValue>
                     </criteria>
                 </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Follow_Up_Date__c</fieldItem>
-                <identifier>RecordFollow_Up_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1803,23 +1713,6 @@
                 <identifier>RecordComments_Notes_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ReReview_Reason_Note__c</fieldItem>
-                <identifier>RecordReReview_Reason_Note_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.SubStatus__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Field ReReview</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-63e1b947-c626-45c0-8fcf-4114935585e2</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1962,16 +1855,6 @@
                         <rightValue>LifeVest</rightValue>
                     </criteria>
                 </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Order_Review_Date__c</fieldItem>
-                <identifier>RecordOrder_Review_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-24e05912-d6e5-410f-aa2f-a5f4f3686ce8</name>
