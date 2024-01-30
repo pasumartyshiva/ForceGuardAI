@@ -4,7 +4,7 @@
         <name>OrderEscalationNotification</name>
         <label>OrderEscalationNotification</label>
         <locationX>50</locationX>
-        <locationY>863</locationY>
+        <locationY>971</locationY>
         <actionName>customNotificationAction</actionName>
         <actionType>customNotificationAction</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -68,7 +68,7 @@
         <name>SetRecipientIds</name>
         <label>SetRecipientIds</label>
         <locationX>50</locationX>
-        <locationY>755</locationY>
+        <locationY>863</locationY>
         <assignmentItems>
             <assignToReference>RecipientIdList</assignToReference>
             <operator>Add</operator>
@@ -97,7 +97,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>GetNotificationTypeId</targetReference>
+                <targetReference>UpdateOrderSubStatus</targetReference>
             </connector>
             <label>SubmitForApproval</label>
         </rules>
@@ -155,7 +155,7 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
         <name>GetNotificationTypeId</name>
         <label>GetNotificationTypeId</label>
         <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SetRecipientIds</targetReference>
@@ -172,6 +172,30 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
         <object>CustomNotificationType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>UpdateOrderSubStatus</name>
+        <label>UpdateOrderSubStatus</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>GetNotificationTypeId</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Order__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SubStatus__c</field>
+            <value>
+                <stringValue>Field ReReview</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <recordUpdates>
         <name>UpdateParentOrder</name>
         <label>UpdateParentOrder</label>
