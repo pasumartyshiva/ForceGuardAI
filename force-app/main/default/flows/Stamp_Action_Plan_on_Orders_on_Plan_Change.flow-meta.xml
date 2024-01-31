@@ -209,7 +209,7 @@
         <connector>
             <targetReference>Get_Open_Orders</targetReference>
         </connector>
-        <filterFormula>!ISNULL({!$Record.Plan.Authorization_Action_Plan_Template__c}) &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.PrimarySecondaryTertiary}) || ISCHANGED({!$Record.Status}))</filterFormula>
+        <filterFormula>!ISBLANK({!$Record.Plan.Authorization_Action_Plan_Template__c}) &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.PrimarySecondaryTertiary}) || ISCHANGED({!$Record.Status}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
