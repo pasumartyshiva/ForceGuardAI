@@ -37,7 +37,7 @@
         <name>Assign_new_values_to_work_order_collection</name>
         <label>Assign new values to work order collection</label>
         <locationX>264</locationX>
-        <locationY>863</locationY>
+        <locationY>755</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderColVar</assignToReference>
             <operator>Add</operator>
@@ -53,7 +53,7 @@
         <name>Assign_new_work_order_values</name>
         <label>Assign new work order values</label>
         <locationX>264</locationX>
-        <locationY>755</locationY>
+        <locationY>647</locationY>
         <assignmentItems>
             <assignToReference>Loop_through_related_work_orders.Status</assignToReference>
             <operator>Assign</operator>
@@ -63,6 +63,22 @@
         </assignmentItems>
         <connector>
             <targetReference>Assign_new_values_to_work_order_collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Work_Order_Ids</name>
+        <label>Assign Work Order Ids</label>
+        <locationX>264</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_through_related_work_orders.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_new_work_order_values</targetReference>
         </connector>
     </assignments>
     <environments>Default</environments>
@@ -86,14 +102,14 @@
         <name>Loop_through_related_work_orders</name>
         <label>Loop through related work orders</label>
         <locationX>176</locationX>
-        <locationY>539</locationY>
+        <locationY>431</locationY>
         <collectionReference>Get_All_Related_Work_Orders</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Get_Service_Appointment</targetReference>
+            <targetReference>Assign_Work_Order_Ids</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Loop_through_related_service_appointments</targetReference>
+            <targetReference>Get_Service_Appointment</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -119,7 +135,7 @@
         <name>Get_All_Related_Work_Orders</name>
         <label>Get All Related Work Orders</label>
         <locationX>176</locationX>
-        <locationY>431</locationY>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_through_related_work_orders</targetReference>
@@ -129,7 +145,7 @@
             <field>CaseId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Work_Order.Case.Id</elementReference>
+                <elementReference>$Record.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -153,18 +169,18 @@
     <recordLookups>
         <name>Get_Service_Appointment</name>
         <label>Get Service Appointment</label>
-        <locationX>264</locationX>
-        <locationY>647</locationY>
+        <locationX>176</locationX>
+        <locationY>947</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Assign_new_work_order_values</targetReference>
+            <targetReference>Loop_through_related_service_appointments</targetReference>
         </connector>
         <filterLogic>1 AND (2 OR 3 OR 4)</filterLogic>
         <filters>
             <field>ParentRecordId</field>
-            <operator>EqualTo</operator>
+            <operator>In</operator>
             <value>
-                <elementReference>Loop_through_related_work_orders.Id</elementReference>
+                <elementReference>WorkOrderIds</elementReference>
             </value>
         </filters>
         <filters>
@@ -190,27 +206,6 @@
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>ServiceAppointment</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Work_Order</name>
-        <label>Get Work Order</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_All_Related_Work_Orders</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>CaseId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -258,7 +253,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_Work_Order</targetReference>
+            <targetReference>Get_All_Related_Work_Orders</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
@@ -333,5 +328,12 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>WorkOrderIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
