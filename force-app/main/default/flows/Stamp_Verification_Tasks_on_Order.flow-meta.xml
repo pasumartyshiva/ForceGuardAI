@@ -227,7 +227,7 @@
         <connector>
             <targetReference>Get_Patient_Primary_Insurance</targetReference>
         </connector>
-        <filterFormula>{!$Record.RecordType.DeveloperName} = &quot;Order&quot; &amp;&amp; !ISNULL({!$Record.AccountId}) &amp;&amp;(ISNEW() || ISCHANGED({!$Record.AccountId}))</filterFormula>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &quot;Order&quot; &amp;&amp; !ISBLANK({!$Record.AccountId}) &amp;&amp;(ISNEW() || ISCHANGED({!$Record.AccountId}))</filterFormula>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
