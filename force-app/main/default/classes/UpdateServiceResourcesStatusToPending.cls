@@ -14,7 +14,7 @@ public class UpdateServiceResourcesStatusToPending implements Database.Batchable
     public static final String SERVICERESOURCEPENDINGSTATUS = 'Pending'; 
     public static final Date TODAYDATE = Date.valueof(System.today());
     public Database.QueryLocator start(Database.BatchableContext bc){
-        String query = 'Select Id, Name, Status__c From ServiceResource Where Status__c= :SERVICERESOURCEACTIVESTATUS';
+        String query = 'Select Id, Name, Status__c From ServiceResource Where Status__c= :SERVICERESOURCEACTIVESTATUS And Start_Date__c < LAST_N_DAYS:90';
         return Database.getQueryLocator(query);
     }
     

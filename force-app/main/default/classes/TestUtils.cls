@@ -86,6 +86,7 @@ public class TestUtils {
         resource.RelatedRecordId = userId;
         resource.Status__c = status;
         resource.IsActive = true;
+        resource.Start_Date__c = Date.valueOf(System.now()-91);
         return resource;
     }
     
