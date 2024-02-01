@@ -1,4 +1,4 @@
-<aura:component controller="WorkOrder_CandidatesSelectorController" implements="flexipage:availableForAllPageTypes,lightning:availableForFlowScreens" access="global" description="Get Eligible Candidates">
+<aura:component controller="WorkOrder_CandidatesSelectorController" implements="lightning:availableForFlowScreens" access="global" description="Get Eligible Candidates">
     <aura:attribute name="ServiceAppointmentId" type="String"/>
     <aura:attribute name="SchedulingPolicyName" type="String" default="Customer First"/>
     <aura:attribute name="CandidatesListed" type="WorkOrder_CandidatesSelectorData[]"/>
@@ -6,13 +6,12 @@
     <aura:attribute name="SchedulingPolicyNames" type="String[]"/>
     <aura:attribute name="ResourcePreference" type="String" default="None"/>
     <aura:attribute name="columns" type="List"/>
+    <aura:attribute name= "SelectedResourceIds" type="String[]"/>
+    <aura:attribute name= "CandidatesExist" type="boolean" default="false"/>
     <aura:attribute name="Spinner" type="boolean" default="true"/>
-   <!--  <ltng:require styles="{!$Resource.CandidateSelector_sweetalertCSS}"/>
-    <ltng:require scripts="{!$Resource.CandidateSelector_sweetalertJS}"/> -->
     
     <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
     <lightning:card variant="narrow" >
-        <!--  <aura:set attribute="title">Get Eligible Service Resources</aura:set> -->
         <div class="slds-card__body--inner">
             <aura:if isTrue="{!v.Spinner}">
                 <div aura:id="spinnerId" class="slds-spinner_container">
@@ -26,7 +25,7 @@
                     <!-- Search Toolbox -->
                     <div class="slds-grid">
                         <div class="slds-col slds-align-bottom slds-size--3-of-8">
-                            <lightning:select aura:id="SchedulingPolicy" value="{!v.SchedulingPolicyName}" onchange="{!c.loadAllCandidates}" name="SchedulingPolicy" label="Scheduling Policy">
+                            <lightning:select aura:id="SchedulingPolicy" value="{!v.SchedulingPolicyName}" onchange="{!c.refreshResourcesList}" name="SchedulingPolicy" label="Scheduling Policy">
                                 <aura:iteration items="{!v.SchedulingPolicyNames}" var="item">
                                     <aura:if isTrue="{!v.SchedulingPolicyName == item}">
                                         <option value="{!item}" text="{!item}" selected="True"></option>
@@ -39,15 +38,18 @@
                         </div>
                         &nbsp;
                         <div class="slds-col slds-align-bottom slds-size-3-of-8">
-                            <lightning:button aura:id="submit" type="submit" label="Refresh" variant="brand" onclick="{!c.loadAllCandidates}" />
+                            <lightning:button aura:id="Refresh" label="Refresh" variant="brand" onclick="{!c.refreshResourcesList}" />
                         </div> 
                     </div>
                     <br/>
-                    <aura:if isTrue="{!v.CandidatesListed}">
+                    <aura:if isTrue="{!v.CandidatesExist}">
+                        <p>Select one or more eligible Service Resources and click Next to broadcast work request:</p>
+                        &nbsp;
                         <lightning:datatable
                                              columns="{!v.columns}"
                                              data="{!v.CandidatesListed}"
                                              keyField="ResourceId"
+                                             onrowselection="{!c.getSelectedResourceIds}"
                                             >
                         </lightning:datatable>
                         <aura:set attribute="else">
