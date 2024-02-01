@@ -35,10 +35,16 @@
                         <valueListItems>
                             <value>Case.ReOpen_Request</value>
                             <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.IsClosed}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.ReOpen_CCRs}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -133,6 +139,23 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Service_Type__c</fieldItem>
                 <identifier>RecordService_Type_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.CaseNumber}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

@@ -34,6 +34,13 @@
                 <elementReference>GetQueueId.Id</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewReturnOrderRecord.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>CreateNewReturnOrder</targetReference>
         </connector>
@@ -253,12 +260,6 @@
                         </conditions>
                     </visibilityRule>
                 </fields>
-                <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>NewReturnOrderRecord.Notes__c</objectFieldReference>
-                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -300,13 +301,7 @@
                     <fieldType>ObjectProvided</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <objectFieldReference>NewReturnOrderRecord.Status</objectFieldReference>
-                </fields>
-                <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>NewReturnOrderRecord.Send_to_Epicor__c</objectFieldReference>
+                    <objectFieldReference>NewReturnOrderRecord.Notes__c</objectFieldReference>
                 </fields>
                 <inputParameters>
                     <name>width</name>
