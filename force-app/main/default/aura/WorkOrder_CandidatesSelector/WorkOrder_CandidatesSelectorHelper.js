@@ -1,5 +1,5 @@
 ({
-	
+    
     getSchedulingPoliciesName : function(component, helper) {
         var action = component.get("c.getSchedulingPoliciesName");
         
@@ -25,22 +25,22 @@
         action.setCallback(this, function(a) {
             if (a.getState() === "SUCCESS") {
                 var results = a.getReturnValue();
-				if (results != null)
-                	results.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
-                var newSelectedList =[];
-                var newListedList =[];
-                console.log('results'+JSON.stringify(results));
-                for(var i in results) {
-                    if (results[i].Checked)
-            			newSelectedList.push(results[i]);
-                    else
+                if (results.length){
+                    results.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
+                    //var newSelectedList =[];
+                    //var newListedList =[];
+                    /*for(var i in results) {
                         newListedList.push(results[i]);
-        		}
-                console.log('newSelectedList'+JSON.stringify(newSelectedList));
-                console.log('newListedList'+JSON.stringify(newListedList));
-                component.set("v.CandidatesSelected", newSelectedList);
-    			component.set("v.CandidatesListed", newListedList);
-                component.set("v.Spinner", false);
+                    }*/
+                    //component.set("v.CandidatesSelected", newSelectedList);
+                    component.set("v.CandidatesListed", results);
+                    component.set("v.CandidatesExist", true);
+                    component.set("v.Spinner", false);
+                }
+                else{
+                    component.set("v.CandidatesExist", false);
+                    component.set("v.Spinner", false);
+                }
             } else if (a.getState() === "ERROR") {
                 $A.log("Errors", a.getError());
                 component.set("v.Spinner", false);
@@ -64,7 +64,7 @@
                     title: 'Assignment successfully confirmed',
                     text: '',
                     type: 'success'
-                	},
+                },
                      function(){
                      });
             } else if (a.getState() === "ERROR") {
@@ -103,14 +103,14 @@
         }
         for(var i in SelectedList) {
             if (SelectedList[i].ServiceResource.Id == SelectionId)
-            	newListedList.push(SelectedList[i]);
+                newListedList.push(SelectedList[i]);
             else
                 newSelectedList.push(SelectedList[i]);
         }
         newSelectedList.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
         newListedList.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
         component.set("v.CandidatesSelected", newSelectedList);
-    	component.set("v.CandidatesListed", newListedList);
+        component.set("v.CandidatesListed", newListedList);
     },
     
     addSelectedCandidate : function(component, helper, ServiceResourceId) {
@@ -143,7 +143,7 @@
         }
         for(var i in ListedList) {
             if (ListedList[i].ServiceResource.Id == SelectionId) {
-            	newSelectedList.push(ListedList[i]);
+                newSelectedList.push(ListedList[i]);
                 
             } else
                 newListedList.push(ListedList[i]);
@@ -151,6 +151,6 @@
         newSelectedList.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
         newListedList.sort(function(a,b) {return (a.Grade > b.Grade) ? -1 : ((b.Grade > a.Grade) ? 1 : 0);} );
         component.set("v.CandidatesSelected", newSelectedList);
-    	component.set("v.CandidatesListed", newListedList);
+        component.set("v.CandidatesListed", newListedList);
     }
 })

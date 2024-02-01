@@ -1,12 +1,17 @@
 ({
-	doInit : function(component, event, helper) {
+    doInit : function(component, event, helper) {
         component.set("v.columns", [
-            {label: 'Name', fieldName: 'Name', type: 'String', wrapText: true},
+            {label: 'Name', fieldName: 'ResourceLink', type: 'url', wrapText: true,typeAttributes: {
+                label: { 
+                    fieldName: 'Name'
+                },
+                target : '_self'
+            }},
             {label: 'Grade', fieldName: 'Grade', type: 'Integer', initialWidth: 80}, 
             {label: 'Email', fieldName: 'Email', type: 'email'},
             {label: 'Phone Number', fieldName: 'PhoneNumber', type: 'phone', initialWidth: 130},
             {label: 'Service Territory', fieldName: 'PrimaryServiceTerritoryName', type: 'String', wrapText: true,  initialWidth: 150},
-           /*  {label: 'Earliest Start', fieldName: 'Start', type: 'date',  typeAttributes: {
+            /*  {label: 'Earliest Start', fieldName: 'Start', type: 'date',  typeAttributes: {
                 weekday: 'short',
                 year: 'numeric',
                 month: 'short',
@@ -50,7 +55,21 @@
     hideSpinner : function(component,event,helper){
         // make Spinner attribute to false for hide loading spinner    
         component.set("v.Spinner", false);
-    }
+    },
     
+    getSelectedResourceIds : function(component,event,helper){
+        var selRows = event.getParam('selectedRows');
+        var selectedRowsIds = [];
+        for(var i=0;i<selRows.length;i++){
+            selectedRowsIds.push(selRows[i].ResourceId);  
+            
+        }   
+        component.set("v.SelectedResourceIds", selectedRowsIds);
+    },
+    
+    refreshResourcesList : function(component,event,helper){
+        component.set("v.Spinner", true); 
+        helper.loadAllCandidates(component);
+    }
     
 })
