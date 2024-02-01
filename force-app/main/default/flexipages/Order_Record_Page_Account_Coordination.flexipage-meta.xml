@@ -511,6 +511,26 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.End_Of_Use_Category__c</fieldItem>
+                <identifier>RecordEnd_Of_Use_Category_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Specific_End_Of_Use_Reason__c</fieldItem>
+                <identifier>RecordSpecific_End_Of_Use_Reason_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Description_of_Product__c</fieldItem>
                 <identifier>RecordDescription_of_Product_cField</identifier>
             </fieldInstance>
@@ -734,16 +754,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Additional_Comments_for_this_save__c</fieldItem>
                 <identifier>RecordAdditional_Comments_for_this_save_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Comments</fieldItem>
-                <identifier>RecordCommentsField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-1fabdc2b-2af9-4e1e-926f-b3d7b3c08d87</name>
@@ -1017,6 +1027,16 @@
                         <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Comments</fieldItem>
+                <identifier>RecordCommentsField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -1486,6 +1506,13 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection9</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>

@@ -2,10 +2,63 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Assign_Postfit_EOU_Variables</name>
+        <label>Assign Postfit EOU Variables</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>EOURequestRecordVariable.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_Of_Use_Request_Postfit.topValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>EOURequestRecordVariable.Reason_For_End_Of_Use__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_Of_Use_Request_Postfit.middleValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_EOU_Request</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Prefit_EOU_Variables</name>
+        <label>Assign Prefit EOU Variables</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>EOURequestRecordVariable.End_Of_Use_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_Of_Use_Date_Prefit</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>EOURequestRecordVariable.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_Of_Use_Request_Prefit.topValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>EOURequestRecordVariable.Reason_For_End_Of_Use__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_Of_Use_Request_Prefit.middleValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_EOU_Request</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>AssignRecToQueue</name>
         <label>AssignRecToQueue</label>
-        <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>GetNewEOU.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -26,6 +79,22 @@
         </value>
     </choices>
     <choices>
+        <name>chPostfitEOU</name>
+        <choiceText>Post fit EOU</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Post fit EOU</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chPrefitEOU</name>
+        <choiceText>Prefit EOU</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Prefit EOU</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>Open</name>
         <choiceText>Open</choiceText>
         <dataType>String</dataType>
@@ -41,8 +110,43 @@
             <stringValue>Rejected</stringValue>
         </value>
     </choices>
-    <description>Removed Request status field</description>
+    <decisions>
+        <name>Assess_EOU_Status</name>
+        <label>Assess EOU Status</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Postfit_EOU_Variables</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Post Fit EOU</defaultConnectorLabel>
+        <rules>
+            <name>Pre_fit_EOU</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsPreFitEOU</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Prefit_EOU_Variables</targetReference>
+            </connector>
+            <label>Pre-fit EOU</label>
+        </rules>
+    </decisions>
+    <description>Default EOU Category based on Case Status, default EOU Date for Prefit EOU to MO Received Date</description>
     <environments>Default</environments>
+    <formulas>
+        <name>End_Of_Use_Date_Prefit</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!GetCase.MO_Received_Date_Time__c})</expression>
+    </formulas>
+    <formulas>
+        <name>IsPreFitEOU</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!GetCase.Status}, &quot;New&quot;) || ISPICKVAL({!GetCase.Status}, &quot;Dispensing&quot;) || ISPICKVAL({!GetCase.Status}, &quot;Authorization Discrepancy&quot;) || ISPICKVAL({!GetCase.Status}, &quot;Device Delivery&quot;)</expression>
+    </formulas>
     <interviewLabel>Request End Of Use Flow {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Request End Of Use flow</label>
     <processMetadataValues>
@@ -67,8 +171,8 @@
     <recordCreates>
         <name>Create_EOU_Request</name>
         <label>Create EOU Request</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationX>182</locationX>
+        <locationY>650</locationY>
         <connector>
             <targetReference>GetNewEOU</targetReference>
         </connector>
@@ -138,7 +242,7 @@
     <recordLookups>
         <name>GetCase</name>
         <label>GetCase</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -159,8 +263,8 @@
     <recordLookups>
         <name>GetNewEOU</name>
         <label>GetNewEOU</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>GetQueue</targetReference>
@@ -180,8 +284,8 @@
     <recordLookups>
         <name>GetQueue</name>
         <label>GetQueue</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationX>182</locationX>
+        <locationY>866</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>AssignRecToQueue</targetReference>
@@ -209,20 +313,21 @@
     <recordUpdates>
         <name>UpdateCaseOwner</name>
         <label>UpdateCaseOwner</label>
-        <locationX>176</locationX>
-        <locationY>782</locationY>
+        <locationX>182</locationX>
+        <locationY>1082</locationY>
         <inputReference>GetNewEOU</inputReference>
     </recordUpdates>
+    <runInMode>DefaultMode</runInMode>
     <screens>
         <name>EOU_Screen</name>
         <label>EOU Screen</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Create_EOU_Request</targetReference>
+            <targetReference>Assess_EOU_Status</targetReference>
         </connector>
         <fields>
             <fieldType>ObjectProvided</fieldType>
@@ -241,18 +346,148 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <objectFieldReference>EOURequestRecordVariable.End_Of_Use_Date__c</objectFieldReference>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>IsPreFitEOU</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>false</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
+                    <name>End_Of_Use_Request_Prefit</name>
+                    <extensionName>flowruntime:dependentPicklists</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>dependencyWrapperApiName</name>
+                        <value>
+                            <stringValue>End_Of_Use_Request__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topPicklistApiName</name>
+                        <value>
+                            <stringValue>End_Of_Use_Category__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middlePicklistApiName</name>
+                        <value>
+                            <stringValue>Reason_For_End_Of_Use__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topLabel</name>
+                        <value>
+                            <stringValue>End Of Use Category</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topValue</name>
+                        <value>
+                            <elementReference>chPrefitEOU</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleLabel</name>
+                        <value>
+                            <stringValue>Reason For End Of Use</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>EOURequestRecordVariable.End_Of_Use_Category__c</objectFieldReference>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>IsPreFitEOU</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
+                    <name>End_Of_Use_Request_Postfit</name>
+                    <extensionName>flowruntime:dependentPicklists</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>dependencyWrapperApiName</name>
+                        <value>
+                            <stringValue>End_Of_Use_Request__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topPicklistApiName</name>
+                        <value>
+                            <stringValue>End_Of_Use_Category__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middlePicklistApiName</name>
+                        <value>
+                            <stringValue>Reason_For_End_Of_Use__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topLabel</name>
+                        <value>
+                            <stringValue>End Of Use Category</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topValue</name>
+                        <value>
+                            <elementReference>chPostfitEOU</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleLabel</name>
+                        <value>
+                            <stringValue>Reason For End Of Use</stringValue>
+                        </value>
+                    </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>EOURequestRecordVariable.Reason_For_End_Of_Use__c</objectFieldReference>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>IsPreFitEOU</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>false</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
                     <name>Reason_Explanation_Notes</name>
@@ -303,7 +538,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetCase</targetReference>
