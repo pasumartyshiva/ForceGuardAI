@@ -76,6 +76,7 @@ public class WorkOrder_CandidatesSelectorController {
                 candidate.MonthlyFittingCount = integer.valueOf(srMap.get(srId).Monthly_Fitting_Count__c);
                 candidate.PrimaryLanguage = srMap.get(srId).Primary_Language__c;
                 candidate.SecondaryLanguages = srMap.get(srId).Secondary_Languages__c;
+                candidate.ResourceLink       = '/' + srId;
             }
             candidate.Grade = results.ResourceIDToScheduleData.get(srId).SchedulingOptions[0].Grade.IntValue();
             candidate.Start = results.ResourceIDToScheduleData.get(srId).SchedulingOptions[0].Interval.Start;

@@ -12,7 +12,7 @@ public class WorkOrder_CandidatesSelectorData {
     @AuraEnabled public String Name {get;set;}
     @AuraEnabled public String Email {get;set;}
     @AuraEnabled public String PhoneNumber {get;set;}
-    @AuraEnabled public String resourceLink {get;set;}
+    @AuraEnabled public String ResourceLink {get;set;}
     @AuraEnabled public Integer WeeklyActivityCount {get;set;}
     @AuraEnabled public Integer MonthlyFittingCount {get;set;}
     @AuraEnabled public String PrimaryLanguage {get;set;}
