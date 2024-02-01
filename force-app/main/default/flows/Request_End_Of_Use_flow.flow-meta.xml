@@ -215,7 +215,7 @@
         <inputAssignments>
             <field>Prescriber_Authorizing_End_Of_Use__c</field>
             <value>
-                <elementReference>EOURequestRecordVariable.Prescriber_Authorizing_End_Of_Use__r.Id</elementReference>
+                <elementReference>Prescriber_Authorizing_End_Of_Use.recordId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -330,10 +330,42 @@
             <targetReference>Assess_EOU_Status</targetReference>
         </connector>
         <fields>
-            <fieldType>ObjectProvided</fieldType>
+            <name>Prescriber_Authorizing_End_Of_Use</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>Prescriber_Authorizing_End_Of_Use__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Prescriber Authorizing End Of Use</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>End_Of_Use_Request__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>EOURequestRecordVariable.Prescriber_Authorizing_End_Of_Use__c</objectFieldReference>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
             <name>EOU_Screen_Section1</name>
