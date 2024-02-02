@@ -58,6 +58,7 @@
     },
     
     getSelectedResourceIds : function(component,event,helper){
+        component.set("v.ResourcesSelected", false);
         var selRows = event.getParam('selectedRows');
         var selectedRowsIds = [];
         for(var i=0;i<selRows.length;i++){
