@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <assignments>
+        <name>Assign_Message_Variables</name>
+        <label>Assign Message Variables</label>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>SRMessageVariable.Message_Body__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Message_to_Send</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SRMessageVariable.Service_Resource_Conversation__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CurrentSRMessageRecord.Service_Resource_Conversation__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_SR_Message</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Variables</name>
         <label>Assign Variables</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>SRConversationVariable.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -13,10 +36,17 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SRConversationVariable.Response__c</assignToReference>
+            <assignToReference>SRMessageVariable.Message_Body__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Comments</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SRMessageVariable.Service_Resource_Conversation__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SRConversationVariable.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -39,6 +69,31 @@
             <stringValue>Responded - Available</stringValue>
         </value>
     </choices>
+    <decisions>
+        <name>Check_Message_Source</name>
+        <label>Check Message Source</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Get_SR_Message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>From Message</defaultConnectorLabel>
+        <rules>
+            <name>From_Conversation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SRConversationVariable</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Respond_to_Work_Broadcast</targetReference>
+            </connector>
+            <label>From Conversation</label>
+        </rules>
+    </decisions>
     <description>This flow allows PSR to send a response to the ACs to work broadcast request</description>
     <environments>Default</environments>
     <interviewLabel>PSR Response to Work Broadcast Request {!$Flow.CurrentDateTime}</interviewLabel>
@@ -62,14 +117,21 @@
         </value>
     </processMetadataValues>
     <processType>FieldServiceMobile</processType>
+    <recordCreates>
+        <name>Create_SR_Message</name>
+        <label>Create SR Message</label>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
+        <inputReference>SRMessageVariable</inputReference>
+    </recordCreates>
     <recordLookups>
         <name>Get_Service_Resource_Conversation</name>
         <label>Get Service Resource Conversation</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Respond_to_Work_Broadcast</targetReference>
+            <targetReference>Check_Message_Source</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -87,18 +149,64 @@
         <queriedFields>Message_Body__c</queriedFields>
         <queriedFields>Response__c</queriedFields>
     </recordLookups>
+    <recordLookups>
+        <name>Get_SR_Message</name>
+        <label>Get SR Message</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Message_Response_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <object>Service_Resource_Message__c</object>
+        <outputReference>CurrentSRMessageRecord</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Service_Resource_Conversation__c</queriedFields>
+    </recordLookups>
     <recordUpdates>
         <name>Update_SR_Conversation_Record</name>
         <label>Update SR Conversation Record</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <connector>
+            <targetReference>Create_SR_Message</targetReference>
+        </connector>
         <inputReference>SRConversationVariable</inputReference>
     </recordUpdates>
     <screens>
+        <name>Message_Response_Screen</name>
+        <label>Message Response Screen</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Message_Variables</targetReference>
+        </connector>
+        <fields>
+            <name>Message_to_Send</name>
+            <fieldText>Message to Send:</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Respond_to_Work_Broadcast</name>
         <label>Respond to Work Broadcast</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -126,13 +234,21 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Service_Resource_Conversation</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>CurrentSRMessageRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Service_Resource_Message__c</objectType>
+    </variables>
     <variables>
         <name>Id</name>
         <dataType>String</dataType>
@@ -147,5 +263,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Service_Resource_Conversation__c</objectType>
+    </variables>
+    <variables>
+        <name>SRMessageVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Service_Resource_Message__c</objectType>
     </variables>
 </Flow>
