@@ -6,9 +6,11 @@
     <aura:attribute name="SchedulingPolicyNames" type="String[]"/>
     <aura:attribute name="ResourcePreference" type="String" default="None"/>
     <aura:attribute name="columns" type="List"/>
-    <aura:attribute name= "SelectedResourceIds" type="String[]"/>
-    <aura:attribute name= "CandidatesExist" type="boolean" default="false"/>
+    <aura:attribute name="SelectedResourceIds" type="String[]"/>
+    <aura:attribute name="CandidatesExist" type="boolean" default="false"/>
     <aura:attribute name="Spinner" type="boolean" default="true"/>
+    <aura:attribute name="ResourcesSelected" type="boolean" default="false"/>
+    <aura:attribute name="nextButtonLabel" type="String" default="Next"/>
     
     <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
     <lightning:card variant="narrow" >
@@ -44,7 +46,7 @@
                     <br/>
                     <aura:if isTrue="{!v.CandidatesExist}">
                         <p>Select one or more eligible Service Resources and click Next to broadcast work request:</p>
-                        &nbsp;
+                        <br/>
                         <lightning:datatable
                                              columns="{!v.columns}"
                                              data="{!v.CandidatesListed}"
@@ -52,6 +54,16 @@
                                              onrowselection="{!c.getSelectedResourceIds}"
                                             >
                         </lightning:datatable>
+                        <br/>
+                        <br/>
+                        <aura:if isTrue="{!v.ResourcesSelected}">
+                        <lightning:buttonGroup>    
+                            <div class="buttonBar" >
+                               <lightning:button variant="brand" label="Next" onclick="{!c.handleNextButtonClick}" />
+                            </div>  
+                        </lightning:buttonGroup>
+                        </aura:if>
+
                         <aura:set attribute="else">
                             <b>No Eligible Service Resources Found</b>
                         </aura:set>

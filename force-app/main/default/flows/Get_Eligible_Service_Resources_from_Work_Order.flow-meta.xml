@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Redirect_to_WO</name>
-        <label>Redirect to WO</label>
-        <locationX>182</locationX>
-        <locationY>2438</locationY>
-        <actionName>c:RedirectAction</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>recordId</name>
-            <value>
-                <elementReference>Get_Work_Order.Id</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>c:RedirectAction</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>Send_Push_Notification</name>
         <label>Send Push Notification</label>
         <locationX>270</locationX>
@@ -50,7 +32,7 @@
         <inputParameters>
             <name>title</name>
             <value>
-                <stringValue>New Work Request</stringValue>
+                <elementReference>Title</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -75,9 +57,6 @@
         <locationY>2330</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
-        <connector>
-            <targetReference>Redirect_to_WO</targetReference>
-        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>type</name>
@@ -88,7 +67,7 @@
         <inputParameters>
             <name>message</name>
             <value>
-                <stringValue>Work Broadcast Notification has been sent successfully to selected Service Resources </stringValue>
+                <stringValue>Work Broadcast Notification has been sent to selected Service Resources</stringValue>
             </value>
         </inputParameters>
         <nameSegment>c:LightningToast</nameSegment>
@@ -288,6 +267,11 @@
 {!$Flow.CurrentDateTime}, 
 {!Get_Work_Order.Requires_Fit_By__c} - 3
 )</expression>
+    </formulas>
+    <formulas>
+        <name>selectedResourcesFound</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!GetEligibleResources.SelectedResourceIds}))</expression>
     </formulas>
     <interviewLabel>Get Eligible Service Resources from Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Get Eligible Service Resources from Work Order</label>
@@ -568,7 +552,7 @@
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <showFooter>true</showFooter>
+        <showFooter>false</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
@@ -610,9 +594,14 @@
     </start>
     <status>Active</status>
     <textTemplates>
+        <name>Title</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>New Work Request from {!$User.Full_Name__c}</text>
+    </textTemplates>
+    <textTemplates>
         <name>WorkBroadcastTemplate</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>New {!Get_Work_Order.WorkType.Name} Work Order at {!Get_Work_Order.Fitting_Address__PostalCode__s} is due by {!Get_Work_Order.Requires_Fit_By__c}. Please confirm your availability by replying to this message.</text>
+        <text>New {!Get_Work_Order.WorkType.Name} Work Order at {!Get_Work_Order.Fitting_Address__City__s} is due by {!Get_Work_Order.Requires_Fit_By__c}. Please confirm your availability by replying to this message.</text>
     </textTemplates>
     <variables>
         <name>RecipientIDs</name>

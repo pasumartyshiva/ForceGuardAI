@@ -62,14 +62,23 @@
         var selectedRowsIds = [];
         for(var i=0;i<selRows.length;i++){
             selectedRowsIds.push(selRows[i].ResourceId);  
-            
-        }   
+            component.set("v.ResourcesSelected", true);
+        } 
         component.set("v.SelectedResourceIds", selectedRowsIds);
     },
     
     refreshResourcesList : function(component,event,helper){
         component.set("v.Spinner", true); 
         helper.loadAllCandidates(component);
-    }
+    },
+
+    handleNextButtonClick : function(component,event,helper){
+        
+        var action="NEXT";
+        
+        var navigate = component.get('v.navigateFlow');  
+        navigate(action); 
+        
+    } 
     
 })
