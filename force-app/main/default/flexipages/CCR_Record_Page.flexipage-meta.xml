@@ -127,8 +127,15 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.AccountId</fieldItem>
-                <identifier>RecordAccountIdField</identifier>
+                <fieldItem>Record.Reported_By_Phone_Number__c</fieldItem>
+                <identifier>RecordReported_By_Phone_Number_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Origin}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Phone</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -137,25 +144,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Service_Type__c</fieldItem>
-                <identifier>RecordService_Type_cField</identifier>
-                <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.CaseNumber}</leftValue>
-                        <operator>NE</operator>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>LifeVest</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>LifeVest</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <fieldItem>Record.AccountId</fieldItem>
+                <identifier>RecordAccountIdField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -180,35 +170,18 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Urgency__c</fieldItem>
+                <identifier>RecordUrgency_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Best_Number_to_Reach__c</fieldItem>
                 <identifier>RecordBest_Number_to_Reach_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Method_of_Notification__c</fieldItem>
-                <identifier>RecordMethod_of_Notification_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Reported_By_Phone_Number__c</fieldItem>
-                <identifier>RecordReported_By_Phone_Number_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Method_of_Notification__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Phone</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -231,6 +204,23 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Service_Type__c</fieldItem>
+                <identifier>RecordService_Type_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>CDx_CCR</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Reported_By__c</fieldItem>
                 <identifier>RecordReported_By_cField</identifier>
             </fieldInstance>
@@ -243,16 +233,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.ReOpen_Reason__c</fieldItem>
                 <identifier>RecordReOpen_Reason_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Urgency__c</fieldItem>
-                <identifier>RecordUrgency_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.CaseNumber}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

@@ -4,5 +4,5 @@
     <active>true</active>
     <description>New Hire cannot close CCR</description>
     <errorConditionFormula>ISCHANGED(Status) &amp;&amp; ISPICKVAL(Status, &apos;Closed&apos;) &amp;&amp;  $Permission.Tech_Support_New_Hire &amp;&amp; (RecordType.DeveloperName == &quot;CDx_CCR&quot; || RecordType.DeveloperName == &quot;LifeVest_CCR&quot;)</errorConditionFormula>
-    <errorMessage>You cannot close a CCR</errorMessage>
+    <errorMessage>Unfortunately, as a New Hire you are unable to close a CCR yourself.  Please progress the ticket to the point of resolution and review with your mentor who will close it for you.</errorMessage>
 </ValidationRule>
