@@ -3,10 +3,26 @@
     <fullName>PlanId</fullName>
     <lookupFilter>
         <active>true</active>
+        <booleanFilter>1 AND (2 OR (3 AND 4))</booleanFilter>
         <filterItems>
             <field>PurchaserPlan.Payer.Id</field>
             <operation>equals</operation>
             <valueField>$Source.PayerId</valueField>
+        </filterItems>
+        <filterItems>
+            <field>$Source.PrimarySecondaryTertiary</field>
+            <operation>notEqual</operation>
+            <value>Primary</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.PrimarySecondaryTertiary</field>
+            <operation>equals</operation>
+            <value>Primary</value>
+        </filterItems>
+        <filterItems>
+            <field>PurchaserPlan.PlanType</field>
+            <operation>notEqual</operation>
+            <value>Medicare Supplement</value>
         </filterItems>
         <isOptional>false</isOptional>
     </lookupFilter>

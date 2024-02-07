@@ -11,10 +11,30 @@
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
+    <customErrors>
+        <name>MedicaidAlreadyExistsMsg</name>
+        <label>MedicaidAlreadyExistsMsg</label>
+        <locationX>1056</locationX>
+        <locationY>647</locationY>
+        <customErrorMessages>
+            <errorMessage>There is already an active {!CheckType.PrimarySecondaryTertiary} Medicaid Plan. Medicaid should be the last Active Payer Tier.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>MedicaidValidation</name>
+        <label>MedicaidValidation</label>
+        <locationX>528</locationX>
+        <locationY>647</locationY>
+        <customErrorMessages>
+            <errorMessage>Medicaid should be the last Active Payer Tier.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <decisions>
         <name>VerifyType</name>
         <label>VerifyType</label>
-        <locationX>396</locationX>
+        <locationX>792</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>CheckType</targetReference>
@@ -41,6 +61,164 @@
                 <targetReference>MatchedTypeError</targetReference>
             </connector>
             <label>TypeMatched</label>
+        </rules>
+        <rules>
+            <name>IsPrimaryTertiaryActive</name>
+            <conditionLogic>1 AND 5 AND ((2 AND 3) OR 4) AND 6</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tertiary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MedicaidValidation</targetReference>
+            </connector>
+            <label>IsPrimaryTertiaryActive</label>
+        </rules>
+        <rules>
+            <name>IsSecondaryActive</name>
+            <conditionLogic>1 AND 5 AND 2 AND (3 OR 4) AND 6</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Secondary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Secondary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>MedicaidValidation</targetReference>
+            </connector>
+            <label>IsSecondaryActive</label>
+        </rules>
+        <rules>
+            <name>AlreadyMedicaidExists</name>
+            <conditionLogic>1 AND 2 AND 3 AND (4 OR (5 AND 6)) AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>CheckType.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckType.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Secondary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tertiary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Coverage_Sheet_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MedicaidAlreadyExistsMsg</targetReference>
+            </connector>
+            <label>AlreadyMedicaidExists</label>
         </rules>
     </decisions>
     <environments>Default</environments>
@@ -124,7 +302,7 @@
         <connector>
             <targetReference>GetMemberPlans</targetReference>
         </connector>
-        <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.MemberId}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.Status}) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;))</filterFormula>
+        <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.MemberId}) &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;))) || (ISCHANGED({!$Record.Status}) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.Coverage_Sheet_Type__c}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
