@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AlwaysPrimaryValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>(ISPICKVAL(Coverage_Sheet_Type__c, &apos;VAMC (Veteran Affairs Medical Center)&apos;) || ISPICKVAL(Coverage_Sheet_Type__c, &apos;HPA (Hospital Payment Agreement)&apos;) || ISPICKVAL(Coverage_Sheet_Type__c, &apos;Correctional Facility PO&apos;)) &amp;&amp; (ISPICKVAL(PrimarySecondaryTertiary, &apos;Secondary&apos;) || ISPICKVAL(PrimarySecondaryTertiary, &apos;Tertiary&apos;))</errorConditionFormula>
+    <errorDisplayField>PrimarySecondaryTertiary</errorDisplayField>
+    <errorMessage>This plan can be only Primary</errorMessage>
+</ValidationRule>

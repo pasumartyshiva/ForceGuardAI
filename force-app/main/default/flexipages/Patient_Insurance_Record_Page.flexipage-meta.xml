@@ -54,6 +54,16 @@
                     <name>uiBehavior</name>
                     <value>required</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Coverage_Sheet_Type__c</fieldItem>
+                <identifier>RecordCoverage_Sheet_Type_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Name</fieldItem>
                 <identifier>RecordNameField</identifier>
                 <visibilityRule>
@@ -68,10 +78,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.MemberId</fieldItem>
-                <identifier>RecordMemberIdField</identifier>
+                <fieldItem>Record.PrimarySecondaryTertiary</fieldItem>
+                <identifier>RecordPrimarySecondaryTertiaryField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -82,6 +92,49 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.PayerId</fieldItem>
                 <identifier>RecordPayerIdField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -92,6 +145,76 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.PlanId</fieldItem>
                 <identifier>RecordPlanIdField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Contact__c</fieldItem>
+                <identifier>RecordContact_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -102,6 +225,49 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.EffectiveFrom</fieldItem>
                 <identifier>RecordEffectiveFromField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -112,6 +278,49 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.EffectiveTo</fieldItem>
                 <identifier>RecordEffectiveToField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -152,6 +361,29 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.PhoneNumber__c</fieldItem>
+                <identifier>RecordPhoneNumber_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.VerifiedVia__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Phone</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.ReferenceNumber__c</fieldItem>
                 <identifier>RecordReferenceNumber_cField</identifier>
                 <visibilityRule>
@@ -169,66 +401,13 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Claims_Timely_Filing_Days__c</fieldItem>
-                <identifier>RecordClaims_Timely_Filing_Days_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-8bf65e27-9824-4011-91c2-4917bbc0f636</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Status</fieldItem>
-                <identifier>RecordStatusField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PrimarySecondaryTertiary</fieldItem>
-                <identifier>RecordPrimarySecondaryTertiaryField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.GroupNumber</fieldItem>
-                <identifier>RecordGroupNumberField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.HCNMemberId__c</fieldItem>
-                <identifier>RecordHCNMemberId_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ClaimsMailingAddress__c</fieldItem>
-                <identifier>RecordClaimsMailingAddress_cField</identifier>
+                <fieldItem>Record.Other__c</fieldItem>
+                <identifier>RecordOther_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Name}</leftValue>
-                        <operator>NE</operator>
+                        <leftValue>{!Record.VerifiedVia__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Other</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -255,13 +434,91 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.PhoneNumber__c</fieldItem>
-                <identifier>RecordPhoneNumber_cField</identifier>
+                <fieldItem>Record.Notes</fieldItem>
+                <identifier>RecordNotesField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
                     <criteria>
-                        <leftValue>{!Record.VerifiedVia__c}</leftValue>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>Phone</rightValue>
+                        <rightValue>PAP (Patient Assistance Program)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Charity Care</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8bf65e27-9824-4011-91c2-4917bbc0f636</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MemberId</fieldItem>
+                <identifier>RecordMemberIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Status</fieldItem>
+                <identifier>RecordStatusField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HCNMemberId__c</fieldItem>
+                <identifier>RecordHCNMemberId_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -272,8 +529,300 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Notes</fieldItem>
-                <identifier>RecordNotesField</identifier>
+                <fieldItem>Record.GroupNumber</fieldItem>
+                <identifier>RecordGroupNumberField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.RelationshipToSubscriber</fieldItem>
+                <identifier>RecordRelationshipToSubscriberField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscriber_Name__c</fieldItem>
+                <identifier>RecordSubscriber_Name_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RelationshipToSubscriber}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Self</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Commercial</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Replacement</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicare Supplement</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PO_Number__c</fieldItem>
+                <identifier>RecordPO_Number_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Credit_Card_Received__c</fieldItem>
+                <identifier>RecordCredit_Card_Received_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Exp_Date_Received__c</fieldItem>
+                <identifier>RecordExp_Date_Received_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>VAMC (Veteran Affairs Medical Center)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensable_MO__c</fieldItem>
+                <identifier>RecordDispensable_MO_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Charity Care</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valid_Hosp_Donation_Letter_no_Dr_Sig__c</fieldItem>
+                <identifier>RecordValid_Donation_Letter_from_the_hospital_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Charity Care</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valid_Charity_Care_App_Dr_Sign__c</fieldItem>
+                <identifier>RecordValid_Charity_Care_App_Dr_who_sign_MO_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Charity Care</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valid_for_in_Months__c</fieldItem>
+                <identifier>RecordValid_for_in_Months_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Once_the_HPA_expires_change_the_Payer_to__c</fieldItem>
+                <identifier>RecordOnce_the_HPA_expires_change_the_Payer_to_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HPA (Hospital Payment Agreement)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Inmate_Id__c</fieldItem>
+                <identifier>RecordInmate_Id_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Release_Date__c</fieldItem>
+                <identifier>RecordRelease_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correctional Facility PO</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Claims_Timely_Filing_Days__c</fieldItem>
+                <identifier>RecordClaims_Timely_Filing_Days_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ClaimsMailingAddress__c</fieldItem>
+                <identifier>RecordClaimsMailingAddress_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-31881b7e-c587-49f0-868f-09c32aabe205</name>
@@ -320,30 +869,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SourceSystemModified</fieldItem>
-                <identifier>RecordSourceSystemModifiedField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.LastModifiedById</fieldItem>
-                <identifier>RecordLastModifiedByIdField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-c27aaad4-3172-4cd4-982e-f64262f3444f</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.SourceSystemIdentifier</fieldItem>
                 <identifier>RecordSourceSystemIdentifierField</identifier>
             </fieldInstance>
@@ -356,8 +881,18 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.CreatedById</fieldItem>
                 <identifier>RecordCreatedByIdField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-c27aaad4-3172-4cd4-982e-f64262f3444f</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -366,6 +901,32 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.ExternalIdentifier</fieldItem>
                 <identifier>RecordExternalIdentifierField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SourceSystemModified</fieldItem>
+                <identifier>RecordSourceSystemModifiedField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LastModifiedById</fieldItem>
+                <identifier>RecordLastModifiedByIdField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-b0e8bd45-0f2c-4951-8c50-3fd4847e57e2</name>
@@ -422,7 +983,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>

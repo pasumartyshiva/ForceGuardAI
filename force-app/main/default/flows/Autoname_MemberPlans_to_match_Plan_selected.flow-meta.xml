@@ -3,6 +3,11 @@
     <apiVersion>59.0</apiVersion>
     <description>This flow populates selected plan name on memberplans.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>NameFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.PlanId}), TEXT({!$Record.Coverage_Sheet_Type__c}), {!$Record.Plan.Name})</expression>
+    </formulas>
     <interviewLabel>Populate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Autoname MemberPlans to match Plan selected</label>
     <processMetadataValues>
@@ -29,18 +34,10 @@
         <label>Update Member Plan Name</label>
         <locationX>176</locationX>
         <locationY>287</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>PlanId</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <elementReference>$Record__Prior.PlanId</elementReference>
-            </value>
-        </filters>
         <inputAssignments>
             <field>Name</field>
             <value>
-                <elementReference>$Record.Plan.Name</elementReference>
+                <elementReference>NameFormula</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -51,14 +48,7 @@
         <connector>
             <targetReference>Update_Member_Plan_Name</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>PlanId</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.PlanId}) || ISCHANGED({!$Record.Coverage_Sheet_Type__c})</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
