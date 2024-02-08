@@ -2,33 +2,33 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>Set_Jeopardy</name>
-        <label>Set Jeopardy on SA</label>
-        <locationX>50</locationX>
-        <locationY>684</locationY>
+        <name>Assignment_4</name>
+        <label>Set Jeopardy In SA</label>
+        <locationX>138</locationX>
+        <locationY>1092</locationY>
         <assignmentItems>
-            <assignToReference>Get_Service_Appoitment.FSL__InJeopardy__c</assignToReference>
+            <assignToReference>Loop_All_SAs.FSL__InJeopardy__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Get_Service_Appoitment.FSL__InJeopardyReason__c</assignToReference>
+            <assignToReference>Loop_All_SAs.FSL__InJeopardyReason__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>Fitting Not Completed</stringValue>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Set_jeopardy_on_WO_and_SA</targetReference>
+            <targetReference>Loop_All_SAs</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Set_Jeopardy_on_WO</name>
         <label>Set Jeopardy on WO</label>
         <locationX>314</locationX>
-        <locationY>684</locationY>
+        <locationY>984</locationY>
         <assignmentItems>
             <assignToReference>$Record.In_Jeopardy__c</assignToReference>
             <operator>Assign</operator>
@@ -51,7 +51,7 @@
         <name>Set_jeopardy_on_WO_and_SA</name>
         <label>Set jeopardy on WO and SA</label>
         <locationX>50</locationX>
-        <locationY>792</locationY>
+        <locationY>1284</locationY>
         <assignmentItems>
             <assignToReference>$Record.In_Jeopardy__c</assignToReference>
             <operator>Assign</operator>
@@ -70,11 +70,43 @@
             <targetReference>Update_SA_with_Jeopardy</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>SetOrderRecievedDate</name>
+        <label>Set Order Received Date</label>
+        <locationX>248</locationX>
+        <locationY>468</locationY>
+        <assignmentItems>
+            <assignToReference>WOCompareDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Order_Received__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_if_Fitting_WO_Older_Than_14_days</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetWOCreatedDate</name>
+        <label>SetWOCreatedDate</label>
+        <locationX>512</locationX>
+        <locationY>468</locationY>
+        <assignmentItems>
+            <assignToReference>WOCompareDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CreatedDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_if_Fitting_WO_Older_Than_14_days</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Check_if_Fitting_WO_Older_Than_14_days</name>
         <label>Check if Fitting WO Older Than 14 days</label>
         <locationX>380</locationX>
-        <locationY>360</locationY>
+        <locationY>660</locationY>
         <defaultConnectorLabel>Other WO</defaultConnectorLabel>
         <rules>
             <name>Fitting_WO</name>
@@ -87,10 +119,17 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.Order_Received__c</leftValueReference>
+                <leftValueReference>WOCompareDate</leftValueReference>
                 <operator>LessThan</operator>
                 <rightValue>
                     <elementReference>Old14daysWorkorder</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.In_Jeopardy_Reason__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting Not Completed</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -103,7 +142,7 @@
         <name>Check_If_SA_present</name>
         <label>Check If SA present</label>
         <locationX>182</locationX>
-        <locationY>576</locationY>
+        <locationY>876</locationY>
         <defaultConnector>
             <targetReference>Set_Jeopardy_on_WO</targetReference>
         </defaultConnector>
@@ -112,16 +151,41 @@
             <name>Service_Appointment</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Service_Appoitment.Id</leftValueReference>
+                <leftValueReference>Get_Service_Appoitment</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Set_Jeopardy</targetReference>
+                <targetReference>Loop_All_SAs</targetReference>
             </connector>
             <label>Service Appointment</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Decision_3</name>
+        <label>Check Order Received Date</label>
+        <locationX>380</locationX>
+        <locationY>360</locationY>
+        <defaultConnector>
+            <targetReference>SetWOCreatedDate</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Order Received Date is Null</defaultConnectorLabel>
+        <rules>
+            <name>Outcome_1_of_Decision_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order_Received__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetOrderRecievedDate</targetReference>
+            </connector>
+            <label>Order Received Date Present</label>
         </rules>
     </decisions>
     <environments>Default</environments>
@@ -132,6 +196,20 @@
     </formulas>
     <interviewLabel>Fitting Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Alert if Fitting WO not scheduled within 14 days</label>
+    <loops>
+        <name>Loop_All_SAs</name>
+        <label>Loop All SAs</label>
+        <locationX>50</locationX>
+        <locationY>984</locationY>
+        <collectionReference>Get_Service_Appoitment</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assignment_4</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Set_jeopardy_on_WO_and_SA</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -158,7 +236,7 @@
         <locationY>252</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_if_Fitting_WO_Older_Than_14_days</targetReference>
+            <targetReference>Decision_3</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -176,7 +254,7 @@
         <name>Get_Service_Appoitment</name>
         <label>Get Service Appoinment</label>
         <locationX>182</locationX>
-        <locationY>468</locationY>
+        <locationY>768</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_If_SA_present</targetReference>
@@ -189,7 +267,7 @@
                 <elementReference>$Record.Id</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>ServiceAppointment</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
@@ -197,7 +275,7 @@
         <name>Update_SA_with_Jeopardy</name>
         <label>Update SA with Jeopardy</label>
         <locationX>50</locationX>
-        <locationY>900</locationY>
+        <locationY>1392</locationY>
         <connector>
             <targetReference>Update_WO</targetReference>
         </connector>
@@ -207,14 +285,14 @@
         <name>Update_WO</name>
         <label>Update WO</label>
         <locationX>50</locationX>
-        <locationY>1008</locationY>
+        <locationY>1500</locationY>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_WO_with_Jeopardy</name>
         <label>Update WO with Jeopardy</label>
         <locationX>314</locationX>
-        <locationY>792</locationY>
+        <locationY>1092</locationY>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
@@ -242,7 +320,7 @@
         <schedule>
             <frequency>Daily</frequency>
             <startDate>2024-02-06</startDate>
-            <startTime>03:00:00.000Z</startTime>
+            <startTime>10:00:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
@@ -256,5 +334,12 @@
         <value>
             <elementReference>Old14daysWorkorder</elementReference>
         </value>
+    </variables>
+    <variables>
+        <name>WOCompareDate</name>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
