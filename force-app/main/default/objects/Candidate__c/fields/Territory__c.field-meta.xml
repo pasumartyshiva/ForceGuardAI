@@ -5,10 +5,20 @@
     <description>To align the candidate to the PSRC</description>
     <externalId>false</externalId>
     <label>Territory</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>ServiceTerritory.Territory_Type__c</field>
+            <operation>equals</operation>
+            <value>Child Territory</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>ServiceTerritory</referenceTo>
     <relationshipLabel>Candidates</relationshipLabel>
     <relationshipName>Candidates</relationshipName>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
