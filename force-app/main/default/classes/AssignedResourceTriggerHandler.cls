@@ -40,6 +40,10 @@ public without sharing class AssignedResourceTriggerHandler {
                     {
                         System.debug('Setting Assigned_Resource__c on AssignedResource insert or update');
                         servAppts.get(assignedResource.ServiceAppointmentId).Assigned_Resource__c = assignedResource.ServiceResourceId;
+                        if(servAppts.get(assignedResource.ServiceAppointmentId).Status=='Scheduled')
+                        {
+                            servAppts.get(assignedResource.ServiceAppointmentId).Status='Dispatched';
+                        }
                         ServiceApptIDsToUpdate.add(assignedResource.ServiceAppointmentId);
                     }
                 }
