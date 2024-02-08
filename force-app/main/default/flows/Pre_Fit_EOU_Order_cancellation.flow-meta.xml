@@ -13,6 +13,17 @@
                 <stringValue>Canceled</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_related_service_appointments.FSL__InJeopardy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_related_service_appointments.FSL__InJeopardyReason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
         <connector>
             <targetReference>Assign_new_values_to_service_appointment_collection</targetReference>
         </connector>
@@ -61,6 +72,17 @@
                 <stringValue>Canceled</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_related_work_orders.In_Jeopardy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_related_work_orders.In_Jeopardy_Reason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
         <connector>
             <targetReference>Assign_new_values_to_work_order_collection</targetReference>
         </connector>
@@ -81,6 +103,7 @@
             <targetReference>Assign_new_work_order_values</targetReference>
         </connector>
     </assignments>
+    <description>This flow cancels the Case on which Pre-Fit EOU has been logged, cancels all related WorkOrders and ServiceAppointments, and clears jeopardy on them</description>
     <environments>Default</environments>
     <interviewLabel>Pre-Fit EOU Order cancellation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Pre-Fit EOU Order cancellation</label>
