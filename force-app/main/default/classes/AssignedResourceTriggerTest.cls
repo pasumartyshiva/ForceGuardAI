@@ -27,6 +27,8 @@ public class AssignedResourceTriggerTest {
             insert members;
       FSL.GlobalAPIS.addStatusTransition('New', 'Scheduled');
       FSL.GlobalAPIS.addStatusTransition('Scheduled', 'New');
+      FSL.GlobalAPIS.addStatusTransition('Scheduled', 'Dispatched');
+      FSL.GlobalAPIS.addStatusTransition('Dispatched', 'New');
         Test.startTest();
           AssignedResource ar = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[1].Id);
         List<AssignedResource> assignedResources = new List<AssignedResource>{ar};

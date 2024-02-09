@@ -7,22 +7,36 @@
         <locationX>138</locationX>
         <locationY>947</locationY>
         <assignmentItems>
-            <assignToReference>Loop_Through_Service_Appointments.Status</assignToReference>
+            <assignToReference>ServiceAppointmentRecordVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Through_Service_Appointments</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ServiceAppointmentRecordVariable.Status</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>Completed</stringValue>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Loop_Through_Service_Appointments.FSL__InJeopardy__c</assignToReference>
+            <assignToReference>ServiceAppointmentRecordVariable.FSL__InJeopardy__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Loop_Through_Service_Appointments.FSL__InJeopardyReason__c</assignToReference>
+            <assignToReference>ServiceAppointmentRecordVariable.FSL__InJeopardyReason__c</assignToReference>
             <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ServiceAppointmentRecordCollectionVariable</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ServiceAppointmentRecordVariable</elementReference>
+            </value>
         </assignmentItems>
         <connector>
             <targetReference>Loop_Through_Service_Appointments</targetReference>
@@ -152,7 +166,7 @@
         <label>Update Service Appointments</label>
         <locationX>50</locationX>
         <locationY>1139</locationY>
-        <inputReference>Get_Service_Appointments</inputReference>
+        <inputReference>ServiceAppointmentRecordCollectionVariable</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Work_Order</name>
@@ -193,4 +207,20 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>ServiceAppointmentRecordCollectionVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
+    </variables>
+    <variables>
+        <name>ServiceAppointmentRecordVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
+    </variables>
 </Flow>
