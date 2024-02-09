@@ -163,6 +163,13 @@
                 <elementReference>WOAddress.postalCode</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewInServiceWorkOrder.Requires_Fit_By__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DueDateFormula</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_In_Service_WO</targetReference>
         </connector>
@@ -568,7 +575,7 @@
             <targetReference>In_Service_Work_Order_details</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <textTemplates>
         <name>Newrecordsubject</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
