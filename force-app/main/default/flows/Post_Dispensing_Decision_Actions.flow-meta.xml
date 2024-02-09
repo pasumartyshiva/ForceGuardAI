@@ -4,7 +4,7 @@
         <name>ChatterPost</name>
         <label>ChatterPost</label>
         <locationX>1524</locationX>
-        <locationY>3419</locationY>
+        <locationY>3611</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
@@ -38,7 +38,7 @@
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
-            <targetReference>Send_Email_For_Denied</targetReference>
+            <targetReference>Check_Email_Recipients</targetReference>
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -63,8 +63,8 @@
     <actionCalls>
         <name>Send_Email_For_Approval</name>
         <label>Send Email For Approval</label>
-        <locationX>1524</locationX>
-        <locationY>3311</locationY>
+        <locationX>1392</locationX>
+        <locationY>3419</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <connector>
@@ -113,8 +113,8 @@
     <actionCalls>
         <name>Send_Email_For_Denied</name>
         <label>Send Email For Denied</label>
-        <locationX>446</locationX>
-        <locationY>1463</locationY>
+        <locationX>314</locationX>
+        <locationY>1571</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <connector>
@@ -419,6 +419,31 @@
         </connector>
     </collectionProcessors>
     <decisions>
+        <name>Check_Email_Recipients</name>
+        <label>Check Email Recipients</label>
+        <locationX>446</locationX>
+        <locationY>1463</locationY>
+        <defaultConnector>
+            <targetReference>EnableRichText</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Email_Recipients_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>EmailRecipientsList</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_For_Denied</targetReference>
+            </connector>
+            <label>Email Recipients Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Order_Type</name>
         <label>Check Order Type</label>
         <locationX>182</locationX>
@@ -519,6 +544,31 @@
                 <targetReference>CheckForDenialReason</targetReference>
             </connector>
             <label>Denied</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Do_Email_Recipients_Exist</name>
+        <label>Do Email Recipients Exist</label>
+        <locationX>1524</locationX>
+        <locationY>3311</locationY>
+        <defaultConnector>
+            <targetReference>ChatterPost</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Recipients_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>EmailRecipientsList</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_For_Approval</targetReference>
+            </connector>
+            <label>Recipients Exist</label>
         </rules>
     </decisions>
     <decisions>
@@ -624,7 +674,7 @@
         <locationX>1524</locationX>
         <locationY>3011</locationY>
         <defaultConnector>
-            <targetReference>Send_Email_For_Approval</targetReference>
+            <targetReference>Do_Email_Recipients_Exist</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -1107,7 +1157,7 @@
         <locationX>1392</locationX>
         <locationY>3119</locationY>
         <connector>
-            <targetReference>Send_Email_For_Approval</targetReference>
+            <targetReference>Do_Email_Recipients_Exist</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1129,7 +1179,7 @@
         <name>EnableRichText</name>
         <label>EnableRichText</label>
         <locationX>985</locationX>
-        <locationY>3611</locationY>
+        <locationY>3803</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
