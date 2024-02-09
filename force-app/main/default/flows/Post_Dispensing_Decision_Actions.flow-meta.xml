@@ -3,8 +3,8 @@
     <actionCalls>
         <name>ChatterPost</name>
         <label>ChatterPost</label>
-        <locationX>314</locationX>
-        <locationY>539</locationY>
+        <locationX>1524</locationX>
+        <locationY>3419</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
@@ -33,12 +33,12 @@
     <actionCalls>
         <name>ChatterPostForDenied</name>
         <label>ChatterPostForDenied</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationX>446</locationX>
+        <locationY>1355</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
-            <targetReference>EnableRichText</targetReference>
+            <targetReference>Send_Email_For_Denied</targetReference>
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -60,14 +60,435 @@
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
+    <actionCalls>
+        <name>Send_Email_For_Approval</name>
+        <label>Send Email For Approval</label>
+        <locationX>1524</locationX>
+        <locationY>3311</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>ChatterPost</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddressesArray</name>
+            <value>
+                <elementReference>EmailRecipientsList</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>Get_Org_Wide_Email_Address.Address</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>AbleToDispenseEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>AbleToDispenseEmailContent</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Email_For_Denied</name>
+        <label>Send Email For Denied</label>
+        <locationX>446</locationX>
+        <locationY>1463</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>EnableRichText</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddressesArray</name>
+            <value>
+                <elementReference>EmailRecipientsList</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>Get_Org_Wide_Email_Address.Address</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>DispensingDeniedEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>DispensingDeniedEmailContent</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>Assign_Email_Recipients</name>
+        <label>Assign Email Recipients</label>
+        <locationX>985</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>EmailRecipientsList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ATMEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>EmailRecipientsList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TMEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>EmailRecipientsList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>RMEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Org_Wide_Email_Address</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Order_Products</name>
+        <label>Assign Order Products</label>
+        <locationX>1700</locationX>
+        <locationY>2603</locationY>
+        <assignmentItems>
+            <assignToReference>OrderProduct.OrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SalesOrderRecord.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderProduct.Product2Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Iterate_Over_Products.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderProduct.UnitPrice</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderProduct.PricebookEntryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PriceBookEntryId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderProduct.Quantity</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OrderProductCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>OrderProduct</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Iterate_Over_Products</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_PriceBookEntry_Id</name>
+        <label>Assign PriceBookEntry Id</label>
+        <locationX>1788</locationX>
+        <locationY>2411</locationY>
+        <assignmentItems>
+            <assignToReference>PriceBookEntryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Iterate_Over_PriceBook_Entries.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Iterate_Over_PriceBook_Entries</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Product_Ids</name>
+        <label>Assign Product Ids</label>
+        <locationX>1612</locationX>
+        <locationY>1787</locationY>
+        <assignmentItems>
+            <assignToReference>ProductIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Get_Product_Ids.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Product_Ids</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Sales_Order_Field_Values</name>
+        <label>Assign Sales Order Field Values</label>
+        <locationX>1810</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.EffectiveDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Patient_Inventory_Is_For__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Where_should_it_be_sent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Self</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Who_is_the_Inventory_for__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Patient</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SalesTypeFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Sales_Order</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Sales_Order_Fields</name>
+        <label>Assign Sales Order Fields</label>
+        <locationX>1106</locationX>
+        <locationY>1079</locationY>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.EffectiveDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Patient_Inventory_Is_For__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Where_should_it_be_sent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Self</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Who_is_the_Inventory_for__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Patient</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SalesTypeFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Sales_Order</targetReference>
+        </connector>
+    </assignments>
+    <collectionProcessors>
+        <name>Filter_PriceBookEntries_by_Product</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter PriceBookEntries by Product</label>
+        <locationX>1700</locationX>
+        <locationY>2195</locationY>
+        <assignNextValueToReference>currentItem_Filter_PriceBookEntries_by_Product</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_PriceBookEntries</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_PriceBookEntries_by_Product.Product2Id</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <elementReference>Iterate_Over_Products.Id</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Iterate_Over_PriceBook_Entries</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <name>Filter_products_by_Service_Type</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter products by Service Type</label>
+        <locationX>1524</locationX>
+        <locationY>1571</locationY>
+        <assignNextValueToReference>currentItem_Filter_products_by_Service_Type</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Get_Products</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_products_by_Service_Type.Service_Type__c</leftValueReference>
+            <operator>Contains</operator>
+            <rightValue>
+                <elementReference>$Record.Service_Type__c</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Get_Product_Ids</targetReference>
+        </connector>
+    </collectionProcessors>
+    <decisions>
+        <name>Check_Order_Type</name>
+        <label>Check Order Type</label>
+        <locationX>182</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>Get_CDX_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CDx</defaultConnectorLabel>
+        <rules>
+            <name>Lifevest</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_LV_Queue</targetReference>
+            </connector>
+            <label>Lifevest</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckForDenialReason</name>
+        <label>CheckForDenialReason</label>
+        <locationX>446</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Is_LV_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Auth_approval_before_fit</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - No SMA Allowed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - VP Approval Req</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - AD Approved Req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Order_Type</targetReference>
+            </connector>
+            <label>Auth approval before fit</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>CheckForDispensingDecision</name>
         <label>CheckForDispensingDecision</label>
-        <locationX>182</locationX>
-        <locationY>431</locationY>
+        <locationX>985</locationX>
+        <locationY>647</locationY>
         <defaultConnector>
-            <targetReference>ChatterPost</targetReference>
+            <targetReference>IsVAOrder</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -95,16 +516,158 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>ChatterPostForDenied</targetReference>
+                <targetReference>CheckForDenialReason</targetReference>
             </connector>
             <label>Denied</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Is_CDx_Order</name>
+        <label>Is CDx Order</label>
+        <locationX>1238</locationX>
+        <locationY>971</locationY>
+        <defaultConnector>
+            <targetReference>Create_Sales_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CDx</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Sales_Order_Fields</targetReference>
+            </connector>
+            <label>CDx</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_LV_Order</name>
+        <label>Is LV Order</label>
+        <locationX>710</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>Get_CDx_Denied_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CDx</defaultConnectorLabel>
+        <rules>
+            <name>LV</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_LV_Denied_Queue</targetReference>
+            </connector>
+            <label>LV</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IsVAOrder</name>
+        <label>IsVAOrder</label>
+        <locationX>1524</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Get_CDx_Order_Processing_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CDx Order</defaultConnectorLabel>
+        <rules>
+            <name>VA</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetPrimaryInsurance.Plan.PlanType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>VA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_VA_Queue</targetReference>
+            </connector>
+            <label>VA</label>
+        </rules>
+        <rules>
+            <name>Lifevest_Order</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetPrimaryInsurance.Plan.PlanType</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>VA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_LV_Order_Processing_Queue</targetReference>
+            </connector>
+            <label>Lifevest Order</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Order_Products_Created</name>
+        <label>Order Products Created?</label>
+        <locationX>1524</locationX>
+        <locationY>3011</locationY>
+        <defaultConnector>
+            <targetReference>Send_Email_For_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OrderProductCollection</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Activate_Sales_Order</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>AbleToDispenseEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Able to Dispense -  &apos;  + &apos;T&apos; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &apos; -&apos; + {!$Record.Account.ZNumber__c}</expression>
+    </formulas>
     <formulas>
         <name>ATM</name>
         <dataType>String</dataType>
         <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__c} != null, &quot;@[&quot; + {!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__c} + &quot;]&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>ATMEmail</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email}, &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DispensingDeniedEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Dispensing Denied -  &apos; + &apos;T&apos; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &apos; -&apos; + {!$Record.Account.ZNumber__c}</expression>
+    </formulas>
+    <formulas>
+        <name>MedicaidPatient</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetPrimaryInsurance.Plan.PlanType}, &quot;Medicare&quot;), &quot;Yes&quot;, &quot;No&quot;)</expression>
     </formulas>
     <formulas>
         <name>OrderURL</name>
@@ -112,12 +675,85 @@
         <expression>LEFT($Api.Partner_Server_URL_340, FIND( &apos;/services&apos;, $Api.Partner_Server_URL_340)) &amp; {!$Record.Id}</expression>
     </formulas>
     <formulas>
+        <name>PatientName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Account.FirstName} + &apos; &apos;  + {!$Record.Account.MiddleName} + &apos; &apos; + {!$Record.Account.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>RecipientEmails</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!TMEmail}), &apos;&apos;,{!TMEmail} +&apos;,&apos; ) &amp; IF(ISBLANK({!ATMEmail}), &apos;&apos;,{!RMEmail}+&apos;,&apos; ) &amp; IF(ISBLANK({!RMEmail}), &apos;&apos;,{!RMEmail})</expression>
+    </formulas>
+    <formulas>
+        <name>RereviewCountFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISNULL({!$Record.ReReview_Count__c}), 1, {!$Record.ReReview_Count__c} + 1)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>RMEmail</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} ,&apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>SalesTypeFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Service_Type__c}, &apos;LifeVest&apos;), &apos;LifeVest&apos;, IF(NOT(ISPICKVAL({!$Record.Service_Type__c}, &apos;&apos;)), &apos;CDx&apos;, null))</expression>
+    </formulas>
+    <formulas>
         <name>TM</name>
         <dataType>String</dataType>
         <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__c} != null, &quot;@[&quot; + {!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__c} + &quot;]&quot;, &quot;&quot;)</expression>
     </formulas>
+    <formulas>
+        <name>TMEmail</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} ,&apos;&apos;)</expression>
+    </formulas>
     <interviewLabel>Post Dispensing Decision Actions {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Post Dispensing Decision Actions</label>
+    <loops>
+        <name>Get_Product_Ids</name>
+        <label>Get Product Ids</label>
+        <locationX>1524</locationX>
+        <locationY>1679</locationY>
+        <collectionReference>Filter_products_by_Service_Type</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Product_Ids</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_PriceBookEntries</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Iterate_Over_PriceBook_Entries</name>
+        <label>Iterate Over PriceBook Entries</label>
+        <locationX>1700</locationX>
+        <locationY>2303</locationY>
+        <collectionReference>Filter_PriceBookEntries_by_Product</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_PriceBookEntry_Id</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Assign_Order_Products</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Iterate_Over_Products</name>
+        <label>Iterate Over Products</label>
+        <locationX>1524</locationX>
+        <locationY>2087</locationY>
+        <collectionReference>Filter_products_by_Service_Type</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Filter_PriceBookEntries_by_Product</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Order_Products</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -137,14 +773,307 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Order_Products</name>
+        <label>Create Order Products</label>
+        <locationX>1524</locationX>
+        <locationY>2795</locationY>
+        <connector>
+            <targetReference>Update_Case_Record</targetReference>
+        </connector>
+        <inputReference>OrderProductCollection</inputReference>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Sales_Order</name>
+        <label>Create Sales Order</label>
+        <locationX>1524</locationX>
+        <locationY>1355</locationY>
+        <connector>
+            <targetReference>Get_Products</targetReference>
+        </connector>
+        <inputReference>SalesOrderRecord</inputReference>
+    </recordCreates>
     <recordLookups>
-        <name>GetPrimaryInsurance</name>
-        <label>GetPrimaryInsurance</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
+        <name>Get_CDx_Denied_Queue</name>
+        <label>Get CDx Denied Queue</label>
+        <locationX>842</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Order_Ownership</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CDx_Dispensing_Denied_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>DispensingDeniedQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_CDx_Order_Processing_Queue</name>
+        <label>Get CDx Order Processing Queue</label>
+        <locationX>1810</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Sales_Order_Field_Values</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CDx_Order_Processing_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>OrderProcessingQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_CDX_Queue</name>
+        <label>Get CDX Queue</label>
+        <locationX>314</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CDx_Dispensing_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>DispensingQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_LV_Denied_Queue</name>
+        <label>Get LV Denied Queue</label>
+        <locationX>578</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Order_Ownership</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>LV_Dispensing_Denied_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>DispensingDeniedQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_LV_Order_Processing_Queue</name>
+        <label>Get LV Order Processing Queue</label>
+        <locationX>1546</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Sales_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>LV_Order_Processing_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>OrderProcessingQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_LV_Queue</name>
+        <label>Get LV Queue</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>LV_Dispensing_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>DispensingQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Org_Wide_Email_Address</name>
+        <label>Get Org Wide Email Address</label>
+        <locationX>985</locationX>
+        <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CheckForDispensingDecision</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DisplayName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ZOLL Salesforce</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_PriceBookEntries</name>
+        <label>Get PriceBookEntries</label>
+        <locationX>1524</locationX>
+        <locationY>1979</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Iterate_Over_Products</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Product2Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>ProductIds</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>PricebookEntry</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Products</name>
+        <label>Get Products</label>
+        <locationX>1524</locationX>
+        <locationY>1463</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Filter_products_by_Service_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Product2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_VA_Queue</name>
+        <label>Get VA Queue</label>
+        <locationX>1238</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_CDx_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>VA_Order_Processing_Queue</stringValue>
+            </value>
+        </filters>
+        <object>Group</object>
+        <outputAssignments>
+            <assignToReference>OrderProcessingQueueId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>GetPrimaryInsurance</name>
+        <label>GetPrimaryInsurance</label>
+        <locationX>985</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Email_Recipients</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -173,10 +1102,34 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Activate_Sales_Order</name>
+        <label>Activate Sales Order</label>
+        <locationX>1392</locationX>
+        <locationY>3119</locationY>
+        <connector>
+            <targetReference>Send_Email_For_Approval</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>SalesOrderRecord.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Activated</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Order</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>EnableRichText</name>
         <label>EnableRichText</label>
-        <locationX>182</locationX>
-        <locationY>731</locationY>
+        <locationX>985</locationX>
+        <locationY>3611</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -193,8 +1146,80 @@
         </inputAssignments>
         <object>FeedItem</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_Case_Record</name>
+        <label>Update Case Record</label>
+        <locationX>1524</locationX>
+        <locationY>2903</locationY>
+        <connector>
+            <targetReference>Order_Products_Created</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>OrderProcessingQueueId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Device Delivery</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Order</name>
+        <label>Update Order</label>
+        <locationX>182</locationX>
+        <locationY>1163</locationY>
+        <connector>
+            <targetReference>ChatterPostForDenied</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Follow_Up_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>DispensingQueueId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ReReview_Count__c</field>
+            <value>
+                <elementReference>RereviewCountFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SubStatus__c</field>
+            <value>
+                <stringValue>Field ReReview</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Order_Ownership</name>
+        <label>Update Order Ownership</label>
+        <locationX>710</locationX>
+        <locationY>1163</locationY>
+        <connector>
+            <targetReference>ChatterPostForDenied</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>DispensingDeniedQueueId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>859</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetPrimaryInsurance</targetReference>
@@ -206,6 +1231,11 @@
     </start>
     <status>Active</status>
     <textTemplates>
+        <name>AbleToDispenseEmailContent</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Able to Dispense:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispense Date:       &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Notes:&lt;/strong&gt;     {!$Record.Comments_Notes__c}&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
         <name>ChatterMessage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>&lt;p&gt;{!TM} {!ATM} Dispensing Decision has been recorded on the Order.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Order Number:&lt;/b&gt; &lt;a href=&quot;{!OrderURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_self&quot;&gt;{!$Record.Order_Id__c}&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Dispensing Decision: &lt;/b&gt;{!$Record.Dispensing_Decision__c}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Order Received Date:&lt;/b&gt; {!$Record.CreatedDate}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Provider: &lt;/b&gt;{!$Record.Prescribing_Physician__r.FirstName} {!$Record.Prescribing_Physician__r.LastName}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Facility:&lt;/b&gt; {!$Record.Facility__r.Name}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Insurance Plan:&lt;/b&gt; {!GetPrimaryInsurance.Name}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Date of Dispensing Decision: &lt;/b&gt;{!$Record.Decision_Date__c}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Notes: &lt;/b&gt;{!$Record.Comments_Notes__c}&lt;/li&gt;&lt;/ul&gt;</text>
@@ -215,11 +1245,98 @@
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>&lt;p&gt;{!TM} {!ATM} Dispensing Decision has been recorded on the Order.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Order Number:&lt;/b&gt; &lt;a href=&quot;{!OrderURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_self&quot;&gt;{!$Record.Order_Id__c}&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Dispensing Decision: &lt;/b&gt;{!$Record.Dispensing_Decision__c}&lt;ul&gt;&lt;li&gt;&lt;b&gt;Denial Reason: &lt;/b&gt;{!$Record.SpecificReasonforDenial__c}&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Order Received Date:&lt;/b&gt; {!$Record.CreatedDate}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Provider: &lt;/b&gt;{!$Record.Prescribing_Physician__r.FirstName} {!$Record.Prescribing_Physician__r.LastName}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Facility:&lt;/b&gt; {!$Record.Facility__r.Name}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Name of the Insurance Plan:&lt;/b&gt; {!GetPrimaryInsurance.Name}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Date of Dispensing Decision: &lt;/b&gt;{!$Record.Decision_Date__c}&lt;/li&gt;&lt;li&gt;&lt;b&gt;Notes: &lt;/b&gt;{!$Record.Comments_Notes__c}&lt;/li&gt;&lt;/ul&gt;</text>
     </textTemplates>
+    <textTemplates>
+        <name>DispensingDeniedEmailContent</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Denied:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denied Date:            &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Medicare Patient:   &lt;/strong&gt;{!MedicaidPatient}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denial Reason:&lt;/strong&gt;         {!$Record.SpecificReasonforDenial__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Detail of Denial Comments:&lt;/strong&gt;  {!$Record.Comments_Notes__c}&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>currentItem_Filter_PriceBookEntries_by_Product</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>PricebookEntry</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_Filter_products_by_Service_Type</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Product2</objectType>
+    </variables>
+    <variables>
+        <name>DispensingDeniedQueueId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DispensingQueueId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>EmailRecipientsList</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>feedItemId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>OrderProcessingQueueId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>OrderProduct</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>OrderItem</objectType>
+    </variables>
+    <variables>
+        <name>OrderProductCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>OrderItem</objectType>
+    </variables>
+    <variables>
+        <name>PriceBookEntryId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ProductIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SalesOrderRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Order</objectType>
     </variables>
 </Flow>
