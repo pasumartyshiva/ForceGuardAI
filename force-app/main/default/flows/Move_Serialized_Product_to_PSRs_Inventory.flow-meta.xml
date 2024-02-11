@@ -101,6 +101,18 @@
                 <elementReference>$Record.Product2Id</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>QuantityOnHand</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>QuantityUnitOfMeasure</field>
+            <value>
+                <stringValue>Each</stringValue>
+            </value>
+        </inputAssignments>
         <object>ProductItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -177,5 +189,5 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
 </Flow>
