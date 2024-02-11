@@ -1,16 +1,12 @@
 import { LightningElement, track, wire, api } from "lwc";
 import { getBarcodeScanner } from "lightning/mobileCapabilities";
 import { graphql, gql } from "lightning/uiGraphQLApi";
-import {createRecord} from "lightning/uiRecordApi";
+import { updateRecord} from "lightning/uiRecordApi";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
-import PRODUCTTRANSFER_OBJECT from '@salesforce/schema/ProductTransfer';
-import PRODUCT_NAME from '@salesforce/schema/ProductTransfer.Product2Id';
-import TRANSFER_QUANTITY from '@salesforce/schema/ProductTransfer.QuantitySent';
-import TRANSFER_MEASURE from '@salesforce/schema/ProductTransfer.QuantityUnitOfMeasure';
-import TRANSFER_PRODUCT_ITEM from '@salesforce/schema/ProductTransfer.SourceProductItemId';
-import TRANSFER_PRODUCT_DESCRIPTION from '@salesforce/schema/ProductTransfer.Description';
-import TRANSFER_DESTINATION_LOCATION from '@salesforce/schema/ProductTransfer.DestinationLocationId';
 import Id from '@salesforce/user/Id';
+import SERIALIZED_ID from '@salesforce/schema/SerializedProduct.Id';
+import SERIALIZED_LOCATION_ID from '@salesforce/schema/SerializedProduct.Destination_Location_Id__c';
+import { registerRefreshHandler } from "lightning/refresh";
 
 const columns = [
   { label: "Product Name", fieldName: "Product_Name__c", type: "string"},
@@ -26,13 +22,16 @@ export default class BarcodeScannerWithLookup extends LightningElement {
   @track singleResultMessage = null;
   scanButtonDisabled = false;
   // Array to display
-  serializedProducts=null;
+  @track serializedProducts=null;
   selectedRecord=null;
   // Columns for datatable
   columns = columns;
   userId=Id;
   serviceResource;
- 
+  noscanner;
+  serialnum;
+  
+
   @wire(graphql, {
     query: "$serializedProductQuery",
     variables: "$graphqlVariables",
@@ -166,7 +165,6 @@ export default class BarcodeScannerWithLookup extends LightningElement {
 
     if (this.scanner?.isAvailable()) {
       const scanningOptions = {
-        //barcodeTypes: [this.scanner.barcodeTypes.EAN_13],
         barcodeTypes:["code128","code39", "code93", "ean13", "ean8", "upca", "upce", "qr", "datamatrix", "itf", "pdf417"],
         instructionText: "Position barcode in the scanner view.\nPress x to stop.",
         successText: "Successful Scan!",
@@ -175,7 +173,7 @@ export default class BarcodeScannerWithLookup extends LightningElement {
         .beginCapture(scanningOptions)
         .then((result) => {
           console.log(result);
-
+          this.noscanner=false;
           this.scannedBarcode = result.value;
           this.dispatchEvent(
             new ShowToastEvent({
@@ -189,6 +187,7 @@ export default class BarcodeScannerWithLookup extends LightningElement {
           console.error(error);
 
           if (error.code === "USER_DISMISSED") {
+          
             this.dispatchEvent(
               new ShowToastEvent({
                 title: "Scanning Cancelled",
@@ -197,6 +196,7 @@ export default class BarcodeScannerWithLookup extends LightningElement {
               }),
             );
           } else {
+            this.noscanner=true;
             this.dispatchEvent(
               new ShowToastEvent({
                 title: "Barcode Scanner Error",
@@ -214,7 +214,7 @@ export default class BarcodeScannerWithLookup extends LightningElement {
         });
     } else {
       console.log(event);
-
+      this.noscanner=true;
       this.dispatchEvent(
         new ShowToastEvent({
           title: "Barcode Scanner is Not Available",
@@ -226,43 +226,58 @@ export default class BarcodeScannerWithLookup extends LightningElement {
   }
 
   handleBeginProductTransfer(){
-    //this.row=JSON.stringify(this.serviceResource);
+    this.serialnum=null;
+    if(!this.selectedRecord)
+    {
+     this.dispatchEvent(
+       new ShowToastEvent({
+         title: "Alert",
+         message: "Please select a Product",
+         variant: "error",
+       }),
+     );
+    }
+    else{
+     
     const fields = {};
-    fields[PRODUCT_NAME.fieldApiName]=this.selectedRecord.map((item=>item.Product2Id)).toString();
-    fields[TRANSFER_QUANTITY.fieldApiName]=1;
-    fields[TRANSFER_MEASURE.fieldApiName]="Each";
-    fields[TRANSFER_PRODUCT_ITEM.fieldApiName]=this.selectedRecord.map((item=>item.ProductItemId)).toString();
-    fields[TRANSFER_PRODUCT_DESCRIPTION.fieldApiName]=this.selectedRecord.map((item=>item.SerialNumber)).toString();
-    fields[TRANSFER_DESTINATION_LOCATION.fieldApiName]=this.serviceResource.map((rec=>rec.Location_Id)).toString();
-    const recordInput = { apiName: PRODUCTTRANSFER_OBJECT.objectApiName , fields};
-    
-    createRecord(recordInput)
-    .then(pt => {
-       //this.ptID= pt.id;
-        this.dispatchEvent(
+     fields[SERIALIZED_ID.fieldApiName] = this.selectedRecord.map((item=>item.Id)).toString();
+     fields[SERIALIZED_LOCATION_ID.fieldApiName] =this.serviceResource.map((rec=>rec.Location_Id)).toString();
+     
+     const recordInput = { fields };
+      updateRecord(recordInput)
+        .then(() => {
+          this.serializedProducts = null;
+          this.errorMessage = null;
+          this.multipleResultMessage = null;
+          this.singleResultMessage = null;
+          this.dispatchEvent(
             new ShowToastEvent({
-                title: 'Success',
-                message: 'Serialized Product has been moved to your inventory',
-                variant: 'success',
+              title: "Success",
+              message: "Serialized Product has been moved to your inventory",
+              variant: "success",
             }),
-        );
-    })
-    .catch(error => {
-        this.dispatchEvent(
+          );
+  
+        })
+        .catch((error) => {
+          this.dispatchEvent(
             new ShowToastEvent({
-                title: 'Error moving Serialized Product',
-                message: error.body.message,
-                variant: 'error',
+              title: "Error moving Serialized Product",
+              message: error.body.message,
+              variant: "error",
             }),
-        );
-    }); 
+          );
+        }).finally(() => {
+          
+        });
+      }
+  }
+  
+  fetchProduct(){
+    var serial=this.template.querySelector("lightning-input");
+    this.serialnum=serial.value;
+    this.scannedBarcode=this.serialnum;
     
-    //this.row=this.row+this.ptID;
-    
-    //this.row=this.row+fields[PRODUCTTRANSFERTRANSACTION_PTID.fieldApiName]+"  Value:"+fields[PRODUCTTRANSFERTRANSACTION_SPID.fieldApiName];
-
-    return;
-
   }
   handleRowSelection = event => {
     var selectedRows = event.detail.selectedRows;
@@ -279,6 +294,6 @@ export default class BarcodeScannerWithLookup extends LightningElement {
       var el = this.template.querySelector('lightning-datatable');
       this.selectedRecord=el.getSelectedRows();
     }
-    return;
+    
 }
 }
