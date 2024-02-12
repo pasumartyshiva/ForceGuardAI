@@ -394,6 +394,13 @@
                 <elementReference>$Record.Facility__r.CT_Territory__r.Name</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>FSL__TerritoryLevel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ServiceTerritory</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -427,6 +434,7 @@
         </connector>
         <filterFormula>AND(
 TEXT({!$Record.Service_Type__c}) == &apos;LifeVest&apos;, 
+{!$Record.RecordType.DeveloperName} = &apos;Order&apos;,
 OR (
 ISNEW(),
 TEXT({!$Record__Prior.Service_Type__c}) != &apos;LifeVest&apos;
