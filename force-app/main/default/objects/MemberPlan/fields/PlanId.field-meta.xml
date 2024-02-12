@@ -3,7 +3,7 @@
     <fullName>PlanId</fullName>
     <lookupFilter>
         <active>true</active>
-        <booleanFilter>1 AND (2 OR (3 AND 4))</booleanFilter>
+        <booleanFilter>(1 AND (2 OR (3 AND 4))) OR 5</booleanFilter>
         <filterItems>
             <field>PurchaserPlan.Payer.Id</field>
             <operation>equals</operation>
@@ -23,6 +23,11 @@
             <field>PurchaserPlan.PlanType</field>
             <operation>notEqual</operation>
             <value>Medicare Supplement</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Coverage_Sheet_Type__c</field>
+            <operation>equals</operation>
+            <value>Medicare</value>
         </filterItems>
         <isOptional>false</isOptional>
     </lookupFilter>
