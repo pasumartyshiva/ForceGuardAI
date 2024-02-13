@@ -4,7 +4,7 @@
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
         <locationX>842</locationX>
-        <locationY>1940</locationY>
+        <locationY>2006</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -22,7 +22,7 @@
         <name>Success_Toast</name>
         <label>Success Toast</label>
         <locationX>842</locationX>
-        <locationY>1832</locationY>
+        <locationY>1898</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -50,7 +50,7 @@
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
         <locationX>556</locationX>
-        <locationY>1340</locationY>
+        <locationY>1406</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
@@ -66,7 +66,7 @@
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
         <locationX>688</locationX>
-        <locationY>1016</locationY>
+        <locationY>1082</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -117,7 +117,7 @@
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
         <locationX>996</locationX>
-        <locationY>1016</locationY>
+        <locationY>1082</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -168,7 +168,7 @@
         <name>Work_Order_Assignment</name>
         <label>Work Order Assignment</label>
         <locationX>842</locationX>
-        <locationY>1616</locationY>
+        <locationY>1682</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Street</assignToReference>
             <operator>Assign</operator>
@@ -247,7 +247,7 @@
         <name>WorkOrder_Assignment_Document_Collection</name>
         <label>WorkOrder Assignment - Document Collection</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -273,18 +273,18 @@
             <assignToReference>WorkOrderRecord.Description</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Notes</elementReference>
+                <elementReference>Notes_Special_Instructions_DC</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Get_Case</targetReference>
+            <targetReference>Get_Patient_Address</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>WorkOrder_Assignment_Follow_Up</name>
         <label>WorkOrder Assignment - Follow-Up</label>
         <locationX>1106</locationX>
-        <locationY>350</locationY>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -299,15 +299,50 @@
                 <elementReference>Get_Follow_Up_Work_Type.Base_Fee__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Priority_FollowUp</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes_Special_Instructions_FollowUp</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Due_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Due_Date_FollowUp</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.System_Level__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>System_Level</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Follow_Up_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
-            <targetReference>Get_Case</targetReference>
+            <targetReference>Get_Patient_Address</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>WorkOrder_Assignment_Refit</name>
         <label>WorkOrder Assignment - Refit</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -329,8 +364,22 @@
                 <elementReference>Priority</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes_Special_Instructions_Refit</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Fitting_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
-            <targetReference>Get_Case</targetReference>
+            <targetReference>Get_Patient_Address</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -339,6 +388,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Document Collection</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chFollowUp</name>
+        <choiceText>Follow-Up</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Follow-Up</stringValue>
         </value>
     </choices>
     <choices>
@@ -361,7 +418,7 @@
         <name>Check_Facility</name>
         <label>Check Facility</label>
         <locationX>842</locationX>
-        <locationY>908</locationY>
+        <locationY>974</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
         </defaultConnector>
@@ -386,7 +443,7 @@
         <name>Check_Refit_or_Document_Collection</name>
         <label>Check Refit or Document Collection</label>
         <locationX>710</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
             <targetReference>Document_Collection_Screen</targetReference>
@@ -413,7 +470,7 @@
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
         <locationX>688</locationX>
-        <locationY>1232</locationY>
+        <locationY>1298</locationY>
         <defaultConnector>
             <targetReference>Work_Order_Assignment</targetReference>
         </defaultConnector>
@@ -438,7 +495,7 @@
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
         <locationX>842</locationX>
-        <locationY>134</locationY>
+        <locationY>242</locationY>
         <defaultConnector>
             <targetReference>No_Permission</targetReference>
         </defaultConnector>
@@ -454,7 +511,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -483,7 +540,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -519,7 +576,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -534,7 +591,7 @@
             <name>Follow_Up_Allowed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -555,7 +612,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Follow_Up_Work_Type</targetReference>
+                <targetReference>Follow_Up_Screen</targetReference>
             </connector>
             <label>Follow-Up Allowed</label>
         </rules>
@@ -563,7 +620,7 @@
             <name>Refit_Followup_Allowed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Permission.Allow_Follow_Up_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -588,6 +645,22 @@
     </decisions>
     <description>This screen flow allows creation of Refit, Follow-Up and Document Collection Work Orders from Case based on custom permissions</description>
     <dynamicChoiceSets>
+        <name>chSystemLevel</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>System_Level__c</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>chWOPriority</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Priority</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
         <name>WorkOrderPriority</name>
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
@@ -596,6 +669,22 @@
         <picklistObject>WorkOrder</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>DefaultDueDateFollowUp</name>
+        <dataType>DateTime</dataType>
+        <expression>CASE(TEXT({!Get_Case.Urgency__c}), 
+&apos;Critical | Unprotected Patient, treatment event&apos;, IF(NOT(ISBLANK({!Get_Case.ER_Date_Time_Start__c})), {!Get_Case.ER_Date_Time_Start__c} + 1, {!Get_Case.CreatedDate} + 1), 
+&apos;Urgent | Continuous Alarms, PSR visit required&apos;,  {!$Flow.CurrentDateTime} + 2,
+{!$Flow.CurrentDateTime} + 3)</expression>
+    </formulas>
+    <formulas>
+        <name>DefaultPriorityFollowUp</name>
+        <dataType>String</dataType>
+        <expression>CASE(TEXT({!Get_Case.Urgency__c}), 
+&apos;Critical | Unprotected Patient, treatment event&apos;, &apos;Critical&apos;, 
+&apos;Urgent | Continuous Alarms, PSR visit required&apos;, &apos;Urgent&apos;,
+&apos;Normal&apos;)</expression>
+    </formulas>
     <interviewLabel>Create Work Order from Case {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from Case</label>
     <processMetadataValues>
@@ -621,7 +710,7 @@
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
         <locationX>842</locationX>
-        <locationY>1724</locationY>
+        <locationY>1790</locationY>
         <connector>
             <targetReference>Success_Toast</targetReference>
         </connector>
@@ -631,10 +720,10 @@
         <name>Get_Case</name>
         <label>Get Case</label>
         <locationX>842</locationX>
-        <locationY>692</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Patient_Address</targetReference>
+            <targetReference>Check_User_Permission</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -652,7 +741,7 @@
         <name>Get_Document_Collection_Work_Type</name>
         <label>Get Document Collection Work Type</label>
         <locationX>314</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WorkOrder_Assignment_Document_Collection</targetReference>
@@ -670,13 +759,69 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Follow_Up_Work_Type</name>
-        <label>Get Follow-Up Work Type</label>
+        <name>Get_Fitting_Record_Type</name>
+        <label>Get Fitting Record Type</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WorkOrder_Assignment_Refit</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fitting</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Follow_Up_Record_Type</name>
+        <label>Get Follow-Up Record Type</label>
         <locationX>1106</locationX>
-        <locationY>242</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WorkOrder_Assignment_Follow_Up</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Follow_Up</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Follow_Up_Work_Type</name>
+        <label>Get Follow-Up Work Type</label>
+        <locationX>1106</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Follow_Up_Record_Type</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -694,7 +839,7 @@
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
         <locationX>842</locationX>
-        <locationY>800</locationY>
+        <locationY>866</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Facility</targetReference>
@@ -722,10 +867,10 @@
         <name>Get_Refit_Work_Type</name>
         <label>Get Refit Work Type</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>WorkOrder_Assignment_Refit</targetReference>
+            <targetReference>Get_Fitting_Record_Type</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -743,7 +888,7 @@
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
         <locationX>688</locationX>
-        <locationY>1124</locationY>
+        <locationY>1190</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
@@ -756,6 +901,13 @@
                 <elementReference>Get_Case.Facility__r.CT_Territory__r.Name</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>FSL__TerritoryLevel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ServiceTerritory</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -765,7 +917,7 @@
         <name>Document_Collection_Screen</name>
         <label>Document Collection Screen</label>
         <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -777,7 +929,7 @@
             <choiceReferences>chDocumentCollection</choiceReferences>
             <dataType>String</dataType>
             <defaultSelectedChoiceReference>chDocumentCollection</defaultSelectedChoiceReference>
-            <fieldText>Work Type:</fieldText>
+            <fieldText>Work Type</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
@@ -787,14 +939,78 @@
             <choiceReferences>chNormalPriority</choiceReferences>
             <dataType>String</dataType>
             <defaultSelectedChoiceReference>chNormalPriority</defaultSelectedChoiceReference>
-            <fieldText>Work Order Priority:</fieldText>
+            <fieldText>Work Order Priority</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Notes</name>
-            <fieldText>Notes / Special Instructions:</fieldText>
+            <name>Notes_Special_Instructions_DC</name>
+            <fieldText>Notes / Special Instructions</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Follow_Up_Screen</name>
+        <label>Follow Up Screen</label>
+        <locationX>1106</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Follow_Up_Work_Type</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_FollowUp</name>
+            <choiceReferences>chFollowUp</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chFollowUp</defaultSelectedChoiceReference>
+            <fieldText>Work Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Priority_FollowUp</name>
+            <choiceReferences>chWOPriority</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>DefaultPriorityFollowUp</elementReference>
+            </defaultValue>
+            <fieldText>Work Order Priority</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Due_Date_FollowUp</name>
+            <dataType>DateTime</dataType>
+            <defaultValue>
+                <elementReference>DefaultDueDateFollowUp</elementReference>
+            </defaultValue>
+            <fieldText>Due Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>System_Level</name>
+            <choiceReferences>chSystemLevel</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>System Level</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_Special_Instructions_FollowUp</name>
+            <fieldText>Notes / Special Instructions</fieldText>
             <fieldType>LargeTextArea</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
@@ -807,7 +1023,7 @@
         <name>No_Permission</name>
         <label>No Permission</label>
         <locationX>1634</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -816,6 +1032,7 @@
             <fieldText>&lt;p&gt;You do not have required permissions to create a Work Order from Case.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -823,7 +1040,7 @@
         <name>Refit_Or_Document_Collection_Screen</name>
         <label>Refit Or Document Collection Screen</label>
         <locationX>710</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -835,11 +1052,12 @@
             <choiceReferences>chDocumentCollection</choiceReferences>
             <choiceReferences>chRefit</choiceReferences>
             <dataType>String</dataType>
-            <fieldText>Work Type:</fieldText>
+            <fieldText>Work Type</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -847,7 +1065,7 @@
         <name>Refit_Screen</name>
         <label>Refit Screen</label>
         <locationX>50</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -859,7 +1077,7 @@
             <choiceReferences>chRefit</choiceReferences>
             <dataType>String</dataType>
             <defaultSelectedChoiceReference>chRefit</defaultSelectedChoiceReference>
-            <fieldText>Work Type:</fieldText>
+            <fieldText>Work Type</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
@@ -868,10 +1086,17 @@
             <name>Priority</name>
             <choiceReferences>WorkOrderPriority</choiceReferences>
             <dataType>String</dataType>
-            <fieldText>Work Order Priority:</fieldText>
+            <fieldText>Work Order Priority</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_Special_Instructions_Refit</name>
+            <fieldText>Notes / Special Instructions</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -881,7 +1106,7 @@
         <locationX>716</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Check_User_Permission</targetReference>
+            <targetReference>Get_Case</targetReference>
         </connector>
     </start>
     <status>Active</status>

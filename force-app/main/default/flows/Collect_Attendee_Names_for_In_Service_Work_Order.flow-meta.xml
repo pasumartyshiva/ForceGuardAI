@@ -154,11 +154,6 @@
     </decisions>
     <description>This flow allows a PSR to collect names of attendees for an In-Service Work Order</description>
     <environments>Default</environments>
-    <formulas>
-        <name>AttendeesAdded</name>
-        <dataType>String</dataType>
-        <expression>IF(NOT(ISBLANK({!ListOfAttendees})), {!ListOfAttendees}, &apos;None&apos;)</expression>
-    </formulas>
     <interviewLabel>Collect Attendee Names for In-Service Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Collect Attendee Names for In-Service Work Order</label>
     <processMetadataValues>
@@ -245,7 +240,7 @@
         </connector>
         <fields>
             <name>EnteredAttendeeNames</name>
-            <fieldText>&lt;p&gt;&lt;strong&gt;Attendees Added:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!AttendeesAdded}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Attendees Added:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ListOfAttendees}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>

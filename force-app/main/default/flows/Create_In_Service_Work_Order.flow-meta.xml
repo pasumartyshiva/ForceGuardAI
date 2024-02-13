@@ -4,7 +4,7 @@
         <name>Redirect_to_In_Service_Work_Order</name>
         <label>Redirect to In-Service Work Order</label>
         <locationX>176</locationX>
-        <locationY>998</locationY>
+        <locationY>1106</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -22,7 +22,7 @@
         <name>Show_Success_Toast_In_Service</name>
         <label>Show Success Toast - In-Service</label>
         <locationX>176</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -50,7 +50,7 @@
         <name>New_In_Service_Work_Order</name>
         <label>New In-Service Work Order</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>NewInServiceWorkOrder.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -125,7 +125,7 @@
             <assignToReference>NewInServiceWorkOrder.Subject</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Newrecordsubject</elementReference>
+                <elementReference>WorkOrderSubject</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -164,16 +164,17 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.Requires_Fit_By__c</assignToReference>
+            <assignToReference>NewInServiceWorkOrder.RecordTypeId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>DueDateFormula</elementReference>
+                <elementReference>Get_In_Service_Record_Type.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
             <targetReference>Create_In_Service_WO</targetReference>
         </connector>
     </assignments>
+    <description>This flow allows Account Coordinators to create In-Service Work Orders</description>
     <environments>Default</environments>
     <formulas>
         <name>DueDateFormula</name>
@@ -184,10 +185,15 @@
         <name>EarliestStartTime_InServiceAppt</name>
         <dataType>DateTime</dataType>
         <expression>IF(
-{!NewInServiceWorkOrder.Requires_Fit_By__c} &gt; {!$Flow.CurrentDateTime}, 
+{!NewInServiceWorkOrder.Due_Date__c} &gt; {!$Flow.CurrentDateTime}, 
 {!$Flow.CurrentDateTime}, 
-{!NewInServiceWorkOrder.Requires_Fit_By__c} - 3
+{!NewInServiceWorkOrder.Due_Date__c} - 3
 )</expression>
+    </formulas>
+    <formulas>
+        <name>WorkOrderSubject</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Facility_Account.Name}), &apos;New In-Service Work Order&apos;, &apos;New In-Service Work Order in &apos;+ {!Get_Facility_Account.Name})</expression>
     </formulas>
     <interviewLabel>Create In-Service Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create In-Service Work Order</label>
@@ -214,7 +220,7 @@
         <name>Create_In_Service_Service_Appointment</name>
         <label>Create In-Service Service Appointment</label>
         <locationX>176</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <connector>
             <targetReference>Show_Success_Toast_In_Service</targetReference>
         </connector>
@@ -244,12 +250,6 @@
             <field>DueDate</field>
             <value>
                 <elementReference>Due_Date</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Duration</field>
-            <value>
-                <elementReference>Get_In_Service_Worktype.DurationInMinutes</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -291,7 +291,7 @@
         <inputAssignments>
             <field>Subject</field>
             <value>
-                <elementReference>Newrecordsubject</elementReference>
+                <elementReference>WorkOrderSubject</elementReference>
             </value>
         </inputAssignments>
         <object>ServiceAppointment</object>
@@ -301,7 +301,7 @@
         <name>Create_In_Service_WO</name>
         <label>Create In-Service WO</label>
         <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <connector>
             <targetReference>Create_In_Service_Service_Appointment</targetReference>
         </connector>
@@ -332,13 +332,41 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_In_Service_Record_Type</name>
+        <label>Get In-Service Record Type</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>New_In_Service_Work_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>In_Service</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_In_Service_Worktype</name>
         <label>Get In-Service Worktype</label>
         <locationX>176</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>New_In_Service_Work_Order</targetReference>
+            <targetReference>Get_In_Service_Record_Type</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -352,11 +380,12 @@
         <object>WorkType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
         <locationX>704</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -533,38 +562,44 @@
             <inputParameters>
                 <name>city</name>
                 <value>
-                    <elementReference>Get_Facility_Account.BillingCity</elementReference>
+                    <elementReference>Get_Facility_Account.ShippingCity</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
                 <name>country</name>
                 <value>
-                    <elementReference>Get_Facility_Account.BillingCountry</elementReference>
+                    <elementReference>Get_Facility_Account.ShippingCountry</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
                 <name>postalCode</name>
                 <value>
-                    <elementReference>Get_Facility_Account.BillingPostalCode</elementReference>
+                    <elementReference>Get_Facility_Account.ShippingPostalCode</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
                 <name>province</name>
                 <value>
-                    <elementReference>Get_Facility_Account.BillingState</elementReference>
+                    <elementReference>Get_Facility_Account.ShippingState</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
                 <name>street</name>
                 <value>
-                    <elementReference>Get_Facility_Account.BillingStreet</elementReference>
+                    <elementReference>Get_Facility_Account.ShippingStreet</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>addressLabel</name>
+                <value>
+                    <stringValue>Service Address</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -576,11 +611,6 @@
         </connector>
     </start>
     <status>Active</status>
-    <textTemplates>
-        <name>Newrecordsubject</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>New In-Service Work Order in {!Get_Facility_Account.Name}</text>
-    </textTemplates>
     <variables>
         <name>NewInServiceWorkOrder</name>
         <dataType>SObject</dataType>
