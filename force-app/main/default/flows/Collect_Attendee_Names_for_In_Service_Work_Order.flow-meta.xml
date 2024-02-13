@@ -4,7 +4,14 @@
         <name>Add_Attendee_Name_to_List</name>
         <label>Add Attendee Name to List</label>
         <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>ListOfAttendees</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>SeparationVariable</elementReference>
+            </value>
+        </assignmentItems>
         <assignmentItems>
             <assignToReference>ListOfAttendees</assignToReference>
             <operator>Add</operator>
@@ -17,22 +24,38 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_Existing_List_of_Attendees</name>
+        <label>Assign Existing List of Attendees</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>ListOfAttendees</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrder.List_of_attendees__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SeparationVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>, </stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AttendeesScreen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_work_order_variables</name>
         <label>Assign work order variables</label>
         <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>WorkOrder.List_of_attendees__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>ListOfAttendees</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrder.Id</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -43,7 +66,7 @@
         <name>Comma_Separator</name>
         <label>Comma Separator</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>ListOfAttendees</assignToReference>
             <operator>Add</operator>
@@ -73,10 +96,35 @@
         </value>
     </choices>
     <decisions>
+        <name>Assess_Attendee_List</name>
+        <label>Assess Attendee List</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>AttendeesScreen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Attendees</defaultConnectorLabel>
+        <rules>
+            <name>Has_Attendees</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrder.List_of_attendees__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Existing_List_of_Attendees</targetReference>
+            </connector>
+            <label>Has Attendees</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Assess_If_More_Attendees</name>
         <label>Assess If More Attendees</label>
         <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationY>866</locationY>
         <defaultConnector>
             <targetReference>Assign_work_order_variables</targetReference>
         </defaultConnector>
@@ -127,7 +175,7 @@
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>AttendeesScreen</targetReference>
+            <targetReference>Assess_Attendee_List</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -169,20 +217,25 @@
         <name>Update_Work_Order</name>
         <label>Update Work Order</label>
         <locationX>314</locationX>
-        <locationY>782</locationY>
+        <locationY>1082</locationY>
         <inputReference>WorkOrder</inputReference>
     </recordUpdates>
     <screens>
         <name>AttendeesScreen</name>
         <label>Attendees Screen</label>
         <locationX>182</locationX>
-        <locationY>350</locationY>
+        <locationY>650</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Add_Attendee_Name_to_List</targetReference>
         </connector>
+        <fields>
+            <name>EnteredAttendeeNames</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Attendee Added:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!WorkOrder.List_of_attendees__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>Attendee_Names</name>
             <dataType>String</dataType>
@@ -221,6 +274,13 @@
     </variables>
     <variables>
         <name>ListOfAttendees</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SeparationVariable</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
