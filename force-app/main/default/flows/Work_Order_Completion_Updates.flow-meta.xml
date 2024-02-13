@@ -70,7 +70,7 @@
         <locationX>182</locationX>
         <locationY>323</locationY>
         <defaultConnector>
-            <targetReference>Get_Service_Appointments</targetReference>
+            <targetReference>Update_Work_Order</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Not In Jeopardy</defaultConnectorLabel>
         <rules>
@@ -84,7 +84,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Work_Order</targetReference>
+                <targetReference>Update_Work_Order_Jeopardy</targetReference>
             </connector>
             <label>In Jeopardy</label>
         </rules>
@@ -171,11 +171,33 @@
     <recordUpdates>
         <name>Update_Work_Order</name>
         <label>Update Work Order</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Get_Service_Appointments</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Completion_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order_Jeopardy</name>
+        <label>Update Work Order</label>
         <locationX>50</locationX>
         <locationY>431</locationY>
         <connector>
             <targetReference>Get_Service_Appointments</targetReference>
         </connector>
+        <inputAssignments>
+            <field>Completion_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>In_Jeopardy_Reason__c</field>
         </inputAssignments>

@@ -145,6 +145,10 @@
                 <behavior>Edit</behavior>
                 <field>In_Jeopardy__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Training__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -268,6 +272,10 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>CreatedById</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>RecordTypeId</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -441,6 +449,14 @@
         <fields>ProductItem</fields>
         <fields>QuantityConsumed</fields>
         <relatedList>ProductsConsumed</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>CreatedBy</fields>
+        <fields>CreatedDate</fields>
+        <fields>Label</fields>
+        <fields>Status</fields>
+        <relatedList>ServiceReportRelatedList</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>ServiceResource</fields>
