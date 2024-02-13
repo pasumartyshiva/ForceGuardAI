@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERStatusTSToFollow</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(ER_Status__c , &quot;TS to Follow&quot;)  &amp;&amp;  ISBLANK( TS_Followup_Date_Time__c )</errorConditionFormula>
+    <errorDisplayField>TS_Followup_Date_Time__c</errorDisplayField>
+    <errorMessage>Complete this field.</errorMessage>
+</ValidationRule>

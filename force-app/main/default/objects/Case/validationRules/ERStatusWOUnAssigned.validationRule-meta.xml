@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERStatusWOUnAssigned</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL( ER_Status__c , &quot;WO Unassigned&quot;)  &amp;&amp;  ISBLANK( WO_number__c )</errorConditionFormula>
+    <errorDisplayField>WO_number__c</errorDisplayField>
+    <errorMessage>Complete this field.</errorMessage>
+</ValidationRule>
