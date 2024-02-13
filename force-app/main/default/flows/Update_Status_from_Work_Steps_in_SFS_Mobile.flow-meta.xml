@@ -1,9 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <assignments>
+        <name>Assign_Variables_From_Status_Completed</name>
+        <label>Assign Variables - From Status Completed</label>
+        <locationX>842</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.Mobile_End_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderNeedsUpdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Service Appointment Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Service_Appointment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Variables_From_Status_Confirmed</name>
         <label>Assign Variables - From Status Confirmed</label>
-        <locationX>578</locationX>
+        <locationX>314</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -41,7 +78,7 @@
     <assignments>
         <name>Assign_Variables_From_Status_Dispatched</name>
         <label>Assign Variables - From Status Dispatched</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -69,6 +106,14 @@
         </connector>
     </assignments>
     <choices>
+        <name>chCompletedStatus</name>
+        <choiceText>Completed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Completed</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chConfirmedStatus</name>
         <choiceText>Confirmed</choiceText>
         <dataType>String</dataType>
@@ -77,7 +122,7 @@
         </value>
     </choices>
     <choices>
-        <name>chStatusOnsite</name>
+        <name>chOnsiteStatus</name>
         <choiceText>On-Site</choiceText>
         <dataType>String</dataType>
         <value>
@@ -87,8 +132,8 @@
     <decisions>
         <name>Assess_if_WorkOrder_needs_update</name>
         <label>Assess if WorkOrder needs update</label>
-        <locationX>182</locationX>
-        <locationY>998</locationY>
+        <locationX>578</locationX>
+        <locationY>1232</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Work_Order_Needs_Update</name>
@@ -109,7 +154,7 @@
     <decisions>
         <name>Check_for_Appointment_Update_WorkStep</name>
         <label>Check for Appointment Update WorkStep</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Onsite_Status_Screen</targetReference>
@@ -134,8 +179,11 @@
     <decisions>
         <name>Check_for_Work_Step</name>
         <label>Check for Work Step</label>
-        <locationX>974</locationX>
+        <locationX>710</locationX>
         <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Completion_Status_Screen</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Report_On_Site_Work_Step</name>
@@ -205,7 +253,23 @@
             </connector>
             <label>On-Site</label>
         </rules>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ServiceAppointment.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Already_Completed_Screen</targetReference>
+            </connector>
+            <label>Completed</label>
+        </rules>
     </decisions>
+    <description>This flow allows PSR to update status and related fields from Work Plans in SFS Mobile App</description>
     <environments>Default</environments>
     <interviewLabel>Update Status from Work Steps {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Status from Work Steps in SFS Mobile</label>
@@ -304,8 +368,8 @@
     <recordUpdates>
         <name>Update_Service_Appointment</name>
         <label>Update Service Appointment</label>
-        <locationX>182</locationX>
-        <locationY>890</locationY>
+        <locationX>578</locationX>
+        <locationY>1124</locationY>
         <connector>
             <targetReference>Assess_if_WorkOrder_needs_update</targetReference>
         </connector>
@@ -314,14 +378,59 @@
     <recordUpdates>
         <name>Update_WorkOrder</name>
         <label>Update WorkOrder</label>
-        <locationX>50</locationX>
-        <locationY>1106</locationY>
+        <locationX>446</locationX>
+        <locationY>1340</locationY>
         <inputReference>WorkOrderRecord</inputReference>
     </recordUpdates>
     <screens>
+        <name>Already_Completed_Screen</name>
+        <label>Already Completed Screen</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>AlreadyCompletedText</name>
+            <fieldText>&lt;p&gt;This Service Appointment has already been Completed&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Completion_Status_Screen</name>
+        <label>Completion Status Screen</label>
+        <locationX>842</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Variables_From_Status_Completed</targetReference>
+        </connector>
+        <fields>
+            <name>CompletionStatusText</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Please click Next to complete Service Appointment&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Status_Completed</name>
+            <choiceReferences>chCompletedStatus</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chCompletedStatus</defaultSelectedChoiceReference>
+            <fieldText>Status</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>ConfirmedStatusScreen</name>
         <label>Confirmed Status Screen</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -380,7 +489,7 @@
     <screens>
         <name>Onsite_Already_Reported_Screen</name>
         <label>Onsite Already Reported Screen</label>
-        <locationX>842</locationX>
+        <locationX>578</locationX>
         <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -396,7 +505,7 @@
     <screens>
         <name>Onsite_Status_Screen</name>
         <label>Onsite Status Screen</label>
-        <locationX>578</locationX>
+        <locationX>314</locationX>
         <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -411,9 +520,9 @@
         </fields>
         <fields>
             <name>Status_Onsite</name>
-            <choiceReferences>chStatusOnsite</choiceReferences>
+            <choiceReferences>chOnsiteStatus</choiceReferences>
             <dataType>String</dataType>
-            <defaultSelectedChoiceReference>chStatusOnsite</defaultSelectedChoiceReference>
+            <defaultSelectedChoiceReference>chOnsiteStatus</defaultSelectedChoiceReference>
             <fieldText>Status</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
