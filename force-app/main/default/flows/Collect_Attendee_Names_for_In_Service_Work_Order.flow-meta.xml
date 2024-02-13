@@ -16,7 +16,14 @@
             <assignToReference>ListOfAttendees</assignToReference>
             <operator>Add</operator>
             <value>
-                <elementReference>Attendee_Names</elementReference>
+                <elementReference>Attendee_Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SeparationVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -68,7 +75,7 @@
         <locationX>50</locationX>
         <locationY>974</locationY>
         <assignmentItems>
-            <assignToReference>ListOfAttendees</assignToReference>
+            <assignToReference>SeparationVariable</assignToReference>
             <operator>Add</operator>
             <value>
                 <stringValue>, </stringValue>
@@ -147,6 +154,11 @@
     </decisions>
     <description>This flow allows a PSR to collect names of attendees for an In-Service Work Order</description>
     <environments>Default</environments>
+    <formulas>
+        <name>AttendeesAdded</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!ListOfAttendees})), {!ListOfAttendees}, &apos;None&apos;)</expression>
+    </formulas>
     <interviewLabel>Collect Attendee Names for In-Service Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Collect Attendee Names for In-Service Work Order</label>
     <processMetadataValues>
@@ -233,16 +245,16 @@
         </connector>
         <fields>
             <name>EnteredAttendeeNames</name>
-            <fieldText>&lt;p&gt;&lt;strong&gt;Attendee Added:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ListOfAttendees}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Attendees Added:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!AttendeesAdded}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>Attendee_Names</name>
+            <name>Attendee_Name</name>
             <dataType>String</dataType>
             <fieldText>Attendee Name</fieldText>
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
+            <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Additional_Attendees</name>
