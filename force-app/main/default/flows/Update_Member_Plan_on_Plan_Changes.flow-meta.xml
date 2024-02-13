@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+    <customErrors>
+        <name>RecordUpdateError</name>
+        <label>RecordUpdateError</label>
+        <locationX>440</locationX>
+        <locationY>431</locationY>
+        <customErrorMessages>
+            <errorMessage>{!ErrorFormula}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <environments>Default</environments>
+    <formulas>
+        <name>ErrorFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!$Flow.FaultMessage}, &apos;FIELD_FILTER_VALIDATION_EXCEPTION&apos;), &apos;There are Active Member Plans associated to this Plan. You cannot update Payer or Plan Type to Medicare Supplement&apos;, {!$Flow.FaultMessage})</expression>
+    </formulas>
     <interviewLabel>Update Member Plan on Plan Changes {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Member Plan on Plan Changes</label>
     <processMetadataValues>
@@ -28,6 +43,9 @@
         <label>UpdatePlanType</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <faultConnector>
+            <targetReference>RecordUpdateError</targetReference>
+        </faultConnector>
         <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
         <filters>
             <field>PlanId</field>
