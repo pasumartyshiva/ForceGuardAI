@@ -4,11 +4,8 @@
     <decisions>
         <name>CheckForFRSPlan</name>
         <label>CheckForFRSPlan</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>431</locationY>
-        <defaultConnector>
-            <targetReference>UpdatePlanOnAccountToNull</targetReference>
-        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>HasFRSPlan</name>
@@ -59,6 +56,28 @@
                 <targetReference>UpdatePlanOnAccount</targetReference>
             </connector>
             <label>HasFRSPlan</label>
+        </rules>
+        <rules>
+            <name>FRSConditionChanged</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePlanOnAccountToNull</targetReference>
+            </connector>
+            <label>FRSConditionChanged</label>
         </rules>
     </decisions>
     <environments>Default</environments>
@@ -139,7 +158,7 @@
     <recordUpdates>
         <name>UpdatePlanType</name>
         <label>UpdatePlanType</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>323</locationY>
         <connector>
             <targetReference>CheckForFRSPlan</targetReference>
@@ -168,7 +187,7 @@
         <object>MemberPlan</object>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>UpdatePlanType</targetReference>

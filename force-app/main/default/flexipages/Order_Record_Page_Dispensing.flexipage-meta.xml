@@ -28,7 +28,7 @@
                         <valueListItems>
                             <value>Case.Send_to_FRS</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+                                <booleanFilter>(1 AND 2 AND 3 AND 4 ) AND (5 OR 6)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Account.FRS_Plan__r.Name}</leftValue>
                                     <operator>NE</operator>
@@ -46,6 +46,16 @@
                                     <leftValue>{!Record.Show_Button__c}</leftValue>
                                     <operator>NE</operator>
                                     <rightValue>No FRS</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.AuthorizationRequired__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>AABF</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.AuthorizationRequired__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>ASBF</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
