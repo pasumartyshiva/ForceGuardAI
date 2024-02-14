@@ -273,14 +273,7 @@
         <connector>
             <targetReference>Get_patient_Address</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Coverage_Sheet_Type__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Medicare</stringValue>
-            </value>
-        </filters>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.MemberId}) ) &amp;&amp; ISPICKVAL({!$Record.Coverage_Sheet_Type__c},&quot;Medicare&quot;)</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
