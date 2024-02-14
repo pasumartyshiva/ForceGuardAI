@@ -51,6 +51,23 @@
                         <valueListItems>
                             <value>Share</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Case.Create_Sales_Order_CCR</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.IsClosed}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>

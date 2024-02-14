@@ -15,6 +15,16 @@
                         <valueListItems>
                             <value>Account.healthcloud__ProgramEnrollment</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Account.CreateSalesOrder</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>

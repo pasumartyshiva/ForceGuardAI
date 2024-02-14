@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Sales_Order_CCR</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Create Sales Order</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/o/Order/new?defaultFieldValues=Status=Draft,EffectiveDate={!TEXT(TODAY())}, CCR__c ={!Case.Id},Who_is_the_Inventory_for__c=Patient,Where_should_it_be_sent__c=self,Patient_Inventory_Is_For__c={!Case.AccountId},AccountId={!Case.AccountId},Type={!IF(ISPICKVAL(Case.Service_Type__c,&apos;LifeVest&apos;),&apos;LifeVest&apos;,&apos;CDx&apos;)}</url>
+</WebLink>
