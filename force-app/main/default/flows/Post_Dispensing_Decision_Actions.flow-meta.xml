@@ -214,7 +214,7 @@
             <assignToReference>OrderProduct.UnitPrice</assignToReference>
             <operator>Assign</operator>
             <value>
-                <numberValue>1.0</numberValue>
+                <elementReference>UnitPrice</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -252,6 +252,13 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>Iterate_Over_PriceBook_Entries.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>UnitPrice</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Iterate_Over_PriceBook_Entries.UnitPrice</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -1398,5 +1405,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Order</objectType>
+    </variables>
+    <variables>
+        <name>UnitPrice</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
     </variables>
 </Flow>

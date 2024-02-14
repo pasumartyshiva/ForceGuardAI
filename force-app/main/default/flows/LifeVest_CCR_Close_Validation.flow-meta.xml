@@ -4,24 +4,24 @@
     <assignments>
         <name>Assign_Critical_Problem_Code</name>
         <label>Assign Critical Problem Code</label>
-        <locationX>699</locationX>
-        <locationY>611</locationY>
+        <locationX>677</locationX>
+        <locationY>503</locationY>
         <assignmentItems>
-            <assignToReference>CriticalProblemCode</assignToReference>
-            <operator>Assign</operator>
+            <assignToReference>CriticalProblemCodeCount</assignToReference>
+            <operator>AssignCount</operator>
             <value>
-                <booleanValue>true</booleanValue>
+                <elementReference>Filter_Problem_Codes</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Iterate_Over_Critical_Problem_Codes</targetReference>
+            <targetReference>CheckCCRUrgency</targetReference>
         </connector>
     </assignments>
     <collectionProcessors>
         <name>Filter_Problem_Codes</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filter Problem Codes</label>
-        <locationX>611</locationX>
+        <locationX>677</locationX>
         <locationY>395</locationY>
         <assignNextValueToReference>currentItem_Filter_Problem_Codes</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -35,14 +35,14 @@
             </rightValue>
         </conditions>
         <connector>
-            <targetReference>Iterate_Over_Critical_Problem_Codes</targetReference>
+            <targetReference>Assign_Critical_Problem_Code</targetReference>
         </connector>
     </collectionProcessors>
     <customErrors>
         <name>CriticalProblemCodeError</name>
         <label>CriticalProblemCodeError</label>
-        <locationX>490</locationX>
-        <locationY>1019</locationY>
+        <locationX>578</locationX>
+        <locationY>827</locationY>
         <customErrorMessages>
             <errorMessage>Please add at least 1 critical Problem Code</errorMessage>
             <isFieldError>false</isFieldError>
@@ -52,7 +52,7 @@
         <name>ERCategoryError</name>
         <label>ERCategoryError</label>
         <locationX>50</locationX>
-        <locationY>1427</locationY>
+        <locationY>1235</locationY>
         <customErrorMessages>
             <errorMessage>Complete this field.</errorMessage>
             <fieldSelection>ER_Category__c</fieldSelection>
@@ -63,7 +63,7 @@
         <name>ERDateErroe</name>
         <label>ERDateErroe</label>
         <locationX>50</locationX>
-        <locationY>1127</locationY>
+        <locationY>935</locationY>
         <connector>
             <targetReference>Check</targetReference>
         </connector>
@@ -76,8 +76,8 @@
     <customErrors>
         <name>ProblemCodeError</name>
         <label>ProblemCodeError</label>
-        <locationX>1018</locationX>
-        <locationY>1019</locationY>
+        <locationX>1106</locationX>
+        <locationY>827</locationY>
         <customErrorMessages>
             <errorMessage>Please add at least 1 Problem Code.</errorMessage>
             <isFieldError>false</isFieldError>
@@ -87,7 +87,7 @@
         <name>Check</name>
         <label>Check ER Category</label>
         <locationX>182</locationX>
-        <locationY>1319</locationY>
+        <locationY>1127</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>ER_Category_is_Blank</name>
@@ -108,8 +108,8 @@
     <decisions>
         <name>Check_Critical_Problem_Codes</name>
         <label>Check Critical Problem Codes</label>
-        <locationX>336</locationX>
-        <locationY>911</locationY>
+        <locationX>380</locationX>
+        <locationY>719</locationY>
         <defaultConnector>
             <targetReference>CriticalProblemCodeError</targetReference>
         </defaultConnector>
@@ -118,10 +118,10 @@
             <name>Critical_Problem_Code_Exist</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>CriticalProblemCode</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>CriticalProblemCodeCount</leftValueReference>
+                <operator>GreaterThan</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <numberValue>0.0</numberValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -134,7 +134,7 @@
         <name>Check_ER_Date_Time</name>
         <label>Check ER Date/Time</label>
         <locationX>182</locationX>
-        <locationY>1019</locationY>
+        <locationY>827</locationY>
         <defaultConnector>
             <targetReference>Check</targetReference>
         </defaultConnector>
@@ -158,8 +158,8 @@
     <decisions>
         <name>Check_Problem_Codes</name>
         <label>Check Problem Codes</label>
-        <locationX>886</locationX>
-        <locationY>911</locationY>
+        <locationX>974</locationX>
+        <locationY>719</locationY>
         <defaultConnector>
             <targetReference>ProblemCodeError</targetReference>
         </defaultConnector>
@@ -180,8 +180,8 @@
     <decisions>
         <name>CheckCCRUrgency</name>
         <label>CheckCCRUrgency</label>
-        <locationX>611</locationX>
-        <locationY>803</locationY>
+        <locationX>677</locationX>
+        <locationY>611</locationY>
         <defaultConnector>
             <targetReference>Check_Problem_Codes</targetReference>
         </defaultConnector>
@@ -205,20 +205,6 @@
     <environments>Default</environments>
     <interviewLabel>LifeVest CCR Close Validation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>LifeVest CCR Close Validation</label>
-    <loops>
-        <name>Iterate_Over_Critical_Problem_Codes</name>
-        <label>Iterate Over Critical Problem Codes</label>
-        <locationX>611</locationX>
-        <locationY>503</locationY>
-        <collectionReference>Filter_Problem_Codes</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Assign_Critical_Problem_Code</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>CheckCCRUrgency</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -241,7 +227,7 @@
     <recordLookups>
         <name>Get_Problem_Codes</name>
         <label>Get Problem Codes</label>
-        <locationX>611</locationX>
+        <locationX>677</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -260,7 +246,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>485</locationX>
+        <locationX>551</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Problem_Codes</targetReference>
@@ -293,11 +279,12 @@
     </start>
     <status>Active</status>
     <variables>
-        <name>CriticalProblemCode</name>
-        <dataType>Boolean</dataType>
+        <name>CriticalProblemCodeCount</name>
+        <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <scale>2</scale>
     </variables>
     <variables>
         <name>currentItem_Filter_Problem_Codes</name>
