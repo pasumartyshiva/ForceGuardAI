@@ -128,6 +128,9 @@
         <label>If Final State Not Null</label>
         <locationX>182</locationX>
         <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Update_Plan_to_Null</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>State_not_Null</name>
@@ -251,6 +254,19 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_Plan_to_Null</name>
+        <label>Update Plan to Null</label>
+        <locationX>314</locationX>
+        <locationY>995</locationY>
+        <inputAssignments>
+            <field>PlanId</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>
@@ -266,7 +282,7 @@
             </value>
         </filters>
         <object>MemberPlan</object>
-        <recordTriggerType>Create</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
