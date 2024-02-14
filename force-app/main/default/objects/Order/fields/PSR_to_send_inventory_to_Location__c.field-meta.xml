@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSR_to_send_inventory_to_Location__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <label>PSR to send inventory to</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Location.LocationType</field>
+            <operation>equals</operation>
+            <value>PSR</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Location</referenceTo>
+    <relationshipLabel>Sales Orders (PSR to send inventory to)</relationshipLabel>
+    <relationshipName>Sales_Orders_PSR_to</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
