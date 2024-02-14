@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirect_to_In_Service_Work_Order</name>
         <label>Redirect to In-Service Work Order</label>
-        <locationX>176</locationX>
-        <locationY>1106</locationY>
+        <locationX>50</locationX>
+        <locationY>1214</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Show_Success_Toast_In_Service</name>
         <label>Show Success Toast - In-Service</label>
-        <locationX>176</locationX>
-        <locationY>998</locationY>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -49,8 +49,8 @@
     <assignments>
         <name>New_In_Service_Work_Order</name>
         <label>New In-Service Work Order</label>
-        <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>NewInServiceWorkOrder.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -174,6 +174,31 @@
             <targetReference>Create_In_Service_WO</targetReference>
         </connector>
     </assignments>
+    <decisions>
+        <name>Check_User_Permission</name>
+        <label>Check User Permission</label>
+        <locationX>446</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>No_Permission_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Does not have Permission</defaultConnectorLabel>
+        <rules>
+            <name>Has_Permission</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>In_Service_Work_Order_details</targetReference>
+            </connector>
+            <label>Has Permission</label>
+        </rules>
+    </decisions>
     <description>This flow allows Account Coordinators to create In-Service Work Orders</description>
     <environments>Default</environments>
     <formulas>
@@ -219,8 +244,8 @@
     <recordCreates>
         <name>Create_In_Service_Service_Appointment</name>
         <label>Create In-Service Service Appointment</label>
-        <locationX>176</locationX>
-        <locationY>890</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Show_Success_Toast_In_Service</targetReference>
         </connector>
@@ -300,8 +325,8 @@
     <recordCreates>
         <name>Create_In_Service_WO</name>
         <label>Create In-Service WO</label>
-        <locationX>176</locationX>
-        <locationY>782</locationY>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
         <connector>
             <targetReference>Create_In_Service_Service_Appointment</targetReference>
         </connector>
@@ -313,8 +338,8 @@
     <recordLookups>
         <name>Get_Facility_Account</name>
         <label>Get Facility Account</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WO_Address</targetReference>
@@ -334,8 +359,8 @@
     <recordLookups>
         <name>Get_In_Service_Record_Type</name>
         <label>Get In-Service Record Type</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>New_In_Service_Work_Order</targetReference>
@@ -362,8 +387,8 @@
     <recordLookups>
         <name>Get_In_Service_Worktype</name>
         <label>Get In-Service Worktype</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_In_Service_Record_Type</targetReference>
@@ -384,8 +409,8 @@
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>704</locationX>
-        <locationY>890</locationY>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -400,8 +425,8 @@
     <screens>
         <name>In_Service_Work_Order_details</name>
         <label>In-Service Work Order details</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -534,10 +559,27 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>No_Permission_Screen</name>
+        <label>No Permission Screen</label>
+        <locationX>842</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NoPermissionText</name>
+            <fieldText>&lt;p&gt;You do not have the required permissions to create an In-Service Work Order&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>WO_Address</name>
         <label>In-Service Work Order Address</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -604,10 +646,10 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>In_Service_Work_Order_details</targetReference>
+            <targetReference>Check_User_Permission</targetReference>
         </connector>
     </start>
     <status>Active</status>
