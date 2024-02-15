@@ -190,10 +190,10 @@
             <name>Critical</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Urgency__c</leftValueReference>
+                <leftValueReference>$Record.Has_been_critical__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Critical | Unprotected Patient, treatment event</stringValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
