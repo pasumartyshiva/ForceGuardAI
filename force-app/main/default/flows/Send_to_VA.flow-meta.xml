@@ -25,33 +25,12 @@
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
-        <name>RedirectToRecord</name>
-        <label>RedirectToRecord</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
-        <actionName>c:RedirectAction</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>recordId</name>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>c:RedirectAction</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>SuccessMessage</name>
         <label>SuccessMessage</label>
         <locationX>176</locationX>
         <locationY>458</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
-        <connector>
-            <targetReference>RedirectToRecord</targetReference>
-        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>type</name>
