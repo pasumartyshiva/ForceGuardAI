@@ -1,6 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <decisions>
+        <name>CheckStatus</name>
+        <label>CheckStatus</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>MovedFromPrimary</name>
+            <conditionLogic>(1 AND 2) AND (3 OR (4 AND 5))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePlanFieldsToNull</targetReference>
+            </connector>
+            <label>MovedFromPrimary</label>
+        </rules>
+        <rules>
+            <name>PrimaryPlanDeactivated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePlanFieldsToNull</targetReference>
+            </connector>
+            <label>PrimaryPlanDeactivated</label>
+        </rules>
+        <rules>
+            <name>ActivePrimary</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateParentAccount</targetReference>
+            </connector>
+            <label>ActivePrimary</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Populate Primary Insurance on Account {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Populate Primary Insurance on Account</label>
@@ -26,8 +127,14 @@
     <recordUpdates>
         <name>UpdateParentAccount</name>
         <label>UpdateParentAccount</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationX>220</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Active_Primary_Member_Plan__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Primary_Insurance_ID__c</field>
             <value>
@@ -42,13 +149,75 @@
         </inputAssignments>
         <inputReference>$Record.Member</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>UpdatePlanFieldsToNull</name>
+        <label>UpdatePlanFieldsToNull</label>
+        <locationX>176</locationX>
+        <locationY>839</locationY>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Primary_Insurance__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Primary_Insurance_ID__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Primary_Member_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Active_Primary_Member_Plan__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Insurance_ID__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Insurance__c</field>
+        </inputAssignments>
+        <inputReference>$Record.Member</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdatePlanType</name>
+        <label>UpdatePlanType</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>CheckStatus</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Purchaser_Plan_Type__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Plan.PlanType</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Purchaser_Plan_Type__c</field>
+            <value>
+                <elementReference>$Record.Plan.PlanType</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>UpdateParentAccount</targetReference>
+            <targetReference>UpdatePlanType</targetReference>
         </connector>
-        <filterFormula>(ISNEW() &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary}) &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;))</filterFormula>
+        <filterFormula>(ISNEW() &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
