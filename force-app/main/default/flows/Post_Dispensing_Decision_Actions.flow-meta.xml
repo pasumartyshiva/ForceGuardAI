@@ -4,7 +4,7 @@
         <name>ChatterPost</name>
         <label>ChatterPost</label>
         <locationX>1524</locationX>
-        <locationY>3611</locationY>
+        <locationY>3803</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
@@ -64,7 +64,7 @@
         <name>Send_Email_For_Approval</name>
         <label>Send Email For Approval</label>
         <locationX>1392</locationX>
-        <locationY>3419</locationY>
+        <locationY>3611</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <connector>
@@ -580,10 +580,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>CheckOrderType</name>
+        <label>CheckOrderType</label>
+        <locationX>1524</locationX>
+        <locationY>2795</locationY>
+        <defaultConnector>
+            <targetReference>Create_Order_Products</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>LifeVestOrder</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Case_Record</targetReference>
+            </connector>
+            <label>LifeVestOrder</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Do_Email_Recipients_Exist</name>
         <label>Do Email Recipients Exist</label>
         <locationX>1524</locationX>
-        <locationY>3311</locationY>
+        <locationY>3503</locationY>
         <defaultConnector>
             <targetReference>ChatterPost</targetReference>
         </defaultConnector>
@@ -710,7 +735,7 @@
         <name>Order_Products_Created</name>
         <label>Order Products Created?</label>
         <locationX>1524</locationX>
-        <locationY>3011</locationY>
+        <locationY>3203</locationY>
         <defaultConnector>
             <targetReference>Do_Email_Recipients_Exist</targetReference>
         </defaultConnector>
@@ -839,7 +864,7 @@
             <targetReference>Filter_PriceBookEntries_by_Product</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Create_Order_Products</targetReference>
+            <targetReference>CheckOrderType</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -864,8 +889,8 @@
     <recordCreates>
         <name>Create_Order_Products</name>
         <label>Create Order Products</label>
-        <locationX>1524</locationX>
-        <locationY>2795</locationY>
+        <locationX>1612</locationX>
+        <locationY>2903</locationY>
         <connector>
             <targetReference>Update_Case_Record</targetReference>
         </connector>
@@ -1193,7 +1218,7 @@
         <name>Activate_Sales_Order</name>
         <label>Activate Sales Order</label>
         <locationX>1392</locationX>
-        <locationY>3119</locationY>
+        <locationY>3311</locationY>
         <connector>
             <targetReference>Do_Email_Recipients_Exist</targetReference>
         </connector>
@@ -1217,7 +1242,7 @@
         <name>EnableRichText</name>
         <label>EnableRichText</label>
         <locationX>985</locationX>
-        <locationY>3803</locationY>
+        <locationY>3995</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -1238,7 +1263,7 @@
         <name>Update_Case_Record</name>
         <label>Update Case Record</label>
         <locationX>1524</locationX>
-        <locationY>2903</locationY>
+        <locationY>3095</locationY>
         <connector>
             <targetReference>Order_Products_Created</targetReference>
         </connector>
