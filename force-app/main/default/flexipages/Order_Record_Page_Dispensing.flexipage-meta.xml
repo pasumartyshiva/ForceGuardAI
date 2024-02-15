@@ -28,18 +28,18 @@
                         <valueListItems>
                             <value>Case.Send_to_FRS</value>
                             <visibilityRule>
-                                <booleanFilter>(1 AND 2 AND 3 AND 4 ) AND (5 OR 6) AND 7</booleanFilter>
+                                <booleanFilter>(1 AND 2 AND 3 AND 4 ) AND (5 OR 6)</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Name}</leftValue>
+                                    <leftValue>{!Record.Account.FRS_Plan__r.Name}</leftValue>
                                     <operator>NE</operator>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Target_Account__c}</leftValue>
+                                    <leftValue>{!Record.Account.FRS_Plan__r.FRS_Target_Account__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__r.Username}</leftValue>
+                                    <leftValue>{!Record.Account.FRS_Plan__r.FRS_Assignee__r.Username}</leftValue>
                                     <operator>NE</operator>
                                 </criteria>
                                 <criteria>
@@ -56,11 +56,6 @@
                                     <leftValue>{!Record.AuthorizationRequired__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>ASBF</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Benefit_Count__c}</leftValue>
-                                    <operator>GT</operator>
-                                    <rightValue>0</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
