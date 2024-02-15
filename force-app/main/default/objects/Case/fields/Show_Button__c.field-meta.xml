@@ -3,7 +3,7 @@
     <fullName>Show_Button__c</fullName>
     <externalId>false</externalId>
     <formula>IF(Owner:Queue.DeveloperName == &apos;VA_Dispensing_Queue&apos;, &apos;No VA&apos;, 
-IF(OwnerId == Account.FRS_Plan__r.FRS_Assignee__r.Id, &apos;No FRS&apos;, &apos;&apos;))</formula>
+IF(OwnerId == Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__c, &apos;No FRS&apos;, &apos;&apos;))</formula>
     <label>Show Button</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
