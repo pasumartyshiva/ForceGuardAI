@@ -513,6 +513,13 @@
                     <stringValue>Auth App. Before Fit - AD Approved Req</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth approval prior to fit</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Check_Order_Type</targetReference>
             </connector>
