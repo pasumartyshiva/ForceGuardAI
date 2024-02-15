@@ -328,6 +328,13 @@
                 <elementReference>SalesTypeFormula</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderRecord.Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Sales_Order</targetReference>
         </connector>
