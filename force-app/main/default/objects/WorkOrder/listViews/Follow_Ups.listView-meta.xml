@@ -3,11 +3,13 @@
     <fullName>Follow_Ups</fullName>
     <columns>Name</columns>
     <columns>Jeopardy_Image__c</columns>
-    <columns>WorkType</columns>
-    <columns>Order_Status__c</columns>
     <columns>Account</columns>
-    <columns>Status</columns>
+    <columns>ServiceTerritory</columns>
+    <columns>Order_Status__c</columns>
     <columns>Subject</columns>
+    <columns>Priority</columns>
+    <columns>Status</columns>
+    <columns>Due_Date__c</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
     <filterScope>Everything</filterScope>
@@ -16,5 +18,10 @@
         <operation>equals</operation>
         <value>Follow-Up</value>
     </filters>
-    <label>Follow Ups</label>
+    <filters>
+        <field>Status</field>
+        <operation>notEqual</operation>
+        <value>Closed,Canceled</value>
+    </filters>
+    <label>Active Follow-Ups</label>
 </ListView>
