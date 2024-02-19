@@ -10,7 +10,7 @@ public class UpdateServiceResourcesStatusToPending implements Database.Batchable
     
     public static final String SERVICERESOURCEACTIVESTATUS = 'Active';
     public static final List<String> WORKORDERSTATUS = new List<String>{'Completed','Approved for Payment','Extracted for Payment','Closed'};
-    public static final List<String> WORKORDERTYPES = new List<String>{'Fitting','Follow-up'}; 
+    public static final List<String> WORKORDERTYPES = new List<String>{'Fitting','Follow-Up'}; 
     public static final String SERVICERESOURCEPENDINGSTATUS = 'Pending'; 
     public static final Date TODAYDATE = Date.valueof(System.today());
     public Database.QueryLocator start(Database.BatchableContext bc){
