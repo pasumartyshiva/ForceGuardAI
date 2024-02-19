@@ -4,10 +4,10 @@
     <columns>Name</columns>
     <columns>Jeopardy_Image__c</columns>
     <columns>Account</columns>
+    <columns>ServiceTerritory</columns>
     <columns>Order_Received__c</columns>
     <columns>Order_Status__c</columns>
     <columns>Subject</columns>
-    <columns>ServiceTerritory</columns>
     <columns>Status</columns>
     <columns>Requires_Fit_By__c</columns>
     <columns>CreatedDate</columns>
@@ -18,5 +18,10 @@
         <operation>equals</operation>
         <value>Fitting</value>
     </filters>
-    <label>Fittings</label>
+    <filters>
+        <field>Status</field>
+        <operation>notEqual</operation>
+        <value>Closed,Canceled</value>
+    </filters>
+    <label>Active Fittings</label>
 </ListView>
