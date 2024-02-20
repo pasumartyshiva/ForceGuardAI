@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case$Account.Id</field>
+    </columns>
+    <columns>
+        <field>Case$Account.FirstName</field>
+    </columns>
+    <columns>
+        <field>Case$Account.LastName</field>
+    </columns>
+    <columns>
+        <field>Case$Account.PersonContact.MobilePhone</field>
+    </columns>
+    <columns>
+        <field>Case$Account.PersonContact.HomePhone</field>
+    </columns>
+    <columns>
+        <field>CDF1</field>
+    </columns>
+    <columns>
+        <field>Case$Text_Template__c</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>IF(ISPICKVAL(Case.Service_Type__c, &apos;HFMS&apos;), Case.Account.HNumber__c, 
+IF(ISPICKVAL(Case.Service_Type__c, &apos;HST&apos;), Case.Account.SNumber__c, 
+IF(ISPICKVAL(Case.Service_Type__c, &apos;LifeVest&apos;), Case.Account.ZNumber__c, 
+IF(ISPICKVAL(Case.Service_Type__c, &apos;MCT&apos;) || ISPICKVAL(Case.Service_Type__c, &apos;CEM&apos;), Case.Account.MNumber__c, null))))</calculatedFormula>
+        <dataType>Text</dataType>
+        <description>Reimbursement Id</description>
+        <developerName>CDF1</developerName>
+        <label>Reimbursement Id</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <filter>
+        <criteriaItems>
+            <column>Case$RecordType</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>Case.CDx_CCR</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Account.Id</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Send_SMS__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Text_Template__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>CDx CCR SMS To Send</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cases_Custom_Report_Type__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
