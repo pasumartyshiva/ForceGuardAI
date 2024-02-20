@@ -3,6 +3,6 @@
     <fullName>ClosedCCRsCannotBeEdited</fullName>
     <active>true</active>
     <description>Once closed, a CCR cannot be edited - except by a System Administrator</description>
-    <errorConditionFormula>IsClosed &amp;&amp; (RecordType.DeveloperName == &quot;CDx_CCR&quot; || RecordType.DeveloperName == &quot;LifeVest_CCR&quot;) &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $Profile.Name &lt;&gt; &apos;System Integration&apos; &amp;&amp; NOT($Permission.ReOpen_CCRs &amp;&amp; ISPICKVAL(PRIORVALUE(Status) ,&apos;Closed&apos;) &amp;&amp; NOT(ISPICKVAL(Status, &apos;Closed&apos;)))</errorConditionFormula>
+    <errorConditionFormula>IsClosed &amp;&amp; (RecordType.DeveloperName == &quot;CDx_CCR&quot; || RecordType.DeveloperName == &quot;LifeVest_CCR&quot;) &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $Profile.Name &lt;&gt; &apos;System Integration&apos; &amp;&amp; NOT($Permission.ReOpen_CCRs &amp;&amp; NOT(ISPICKVAL(PRIORVALUE(Status), &apos;New&apos;) || ISPICKVAL(PRIORVALUE(Status), &apos;In Progress&apos;) || ISPICKVAL(PRIORVALUE(Status), &apos;Review Needed&apos;)) &amp;&amp; (ISPICKVAL(Status, &apos;New&apos;) || ISPICKVAL(Status, &apos;In Progress&apos;) || ISPICKVAL(Status, &apos;Review Needed&apos;)))</errorConditionFormula>
     <errorMessage>CCR cannot be edited once closed.</errorMessage>
 </ValidationRule>
