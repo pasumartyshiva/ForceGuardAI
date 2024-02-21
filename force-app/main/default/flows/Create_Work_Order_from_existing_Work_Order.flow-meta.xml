@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>Redirect_to_ATF_Work_Order</name>
+        <label>Redirect to ATF Work Order</label>
+        <locationX>1128</locationX>
+        <locationY>2354</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>NewAttemptToFitWorkOrder.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
         <name>Redirect_to_Observation_Fitting_Work_Order</name>
         <label>Redirect to Observation Fitting Work Order</label>
         <locationX>50</locationX>
@@ -15,6 +33,33 @@
             </value>
         </inputParameters>
         <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Success_Toast_ATF</name>
+        <label>Show Success Toast - ATF</label>
+        <locationX>1128</locationX>
+        <locationY>2246</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Redirect_to_ATF_Work_Order</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>success</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>Attempt to Fit Work Order has been created successfully</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -47,6 +92,22 @@
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Clone_Existing_WO</name>
+        <label>Clone Existing WO</label>
+        <locationX>1128</locationX>
+        <locationY>1706</locationY>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Current_Work_Order</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Attempt_to_Fit_Work_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Clone_Existing_WorkOrder</name>
         <label>Clone Existing WorkOrder</label>
         <locationX>50</locationX>
@@ -60,6 +121,120 @@
         </assignmentItems>
         <connector>
             <targetReference>Get_Observation_Fitting_Work_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Reset_Clone_WO_Fields_Attempt_to_Fit</name>
+        <label>Reset Clone WO Fields - Attempt to Fit</label>
+        <locationX>1128</locationX>
+        <locationY>2030</locationY>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Id</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.WorkTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Fit_Work_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.CreatedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.CreatedById</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.LastModifiedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.LastModifiedById</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.LastReferencedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.LastViewedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Fee_for_Service__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Fit_Work_Type.Base_Fee__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.ParentWorkOrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Current_Work_Order.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Date_of_Attempt__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Date_of_Attempt</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Primary_Reason_for_Incomplete_Fitting__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Attempt_to_Fit_Reasons.topValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Secondary_Reason_for_Incomplete_Fitting__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Attempt_to_Fit_Reasons.middleValue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Detailed_Reason_for_Incomplete_Fitting__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Detailed_Reason_for_Incomplete_Fitting</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderSubject_ATF</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttemptToFitWorkOrder.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Fit_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Work_Order_ATF</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -151,13 +326,16 @@
         </value>
     </choices>
     <decisions>
-        <name>Assess_Existing_Work_Order_Type</name>
-        <label>Assess Existing Work Order Type</label>
-        <locationX>974</locationX>
+        <name>Assess_Existing_Work_Order_Type_and_Permission</name>
+        <label>Assess Existing Work Order Type and Permission</label>
+        <locationX>1128</locationX>
         <locationY>242</locationY>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnector>
+            <targetReference>Not_Fitting_Follow_Up_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Fitting or Follow-Up</defaultConnectorLabel>
         <rules>
-            <name>Fitting_Work_Order</name>
+            <name>Active_Fitting_Work_Order_AC_Only</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
@@ -166,23 +344,184 @@
                     <stringValue>Fitting</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Work_Type_Selection_Screen</targetReference>
             </connector>
-            <label>Fitting Work Order</label>
+            <label>Active Fitting Work Order - AC Only</label>
+        </rules>
+        <rules>
+            <name>Cancelled_Fitting_Work_Order_AC_Only</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Work_Order_Screen_Attempt_to_Fit</targetReference>
+            </connector>
+            <label>Cancelled Fitting Work Order - AC Only</label>
+        </rules>
+        <rules>
+            <name>Active_Follow_Up_Work_Order_AC_TS</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Follow-Up</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Active Follow-Up Work Order - AC or TS</label>
+        </rules>
+        <rules>
+            <name>Cancelled_Follow_Up_Work_Order_AC_or_TS</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Follow-Up</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Cancelled Follow-Up Work Order - AC or TS</label>
+        </rules>
+        <rules>
+            <name>No_Permission_from_Fitting_WO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>No_Permission_Screen</targetReference>
+            </connector>
+            <label>No Permission from Fitting WO</label>
+        </rules>
+        <rules>
+            <name>No_Permission_from_Follow_Up_WO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Follow-Up</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>No_Permission_Screen</targetReference>
+            </connector>
+            <label>No Permission from Follow-Up WO</label>
         </rules>
     </decisions>
     <decisions>
         <name>Assess_Work_Type_Selection</name>
         <label>Assess Work Type Selection</label>
-        <locationX>578</locationX>
+        <locationX>270</locationX>
         <locationY>458</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Observation_Fitting</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Work_Typ_Selection</leftValueReference>
+                <leftValueReference>Work_Type_Selection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Observation Fitting</stringValue>
@@ -197,15 +536,19 @@
             <name>Attempt_to_Fit</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Work_Typ_Selection</leftValueReference>
+                <leftValueReference>Work_Type_Selection</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Attempt to Fit</stringValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>Work_Order_Screen_Attempt_to_Fit</targetReference>
+            </connector>
             <label>Attempt to Fit</label>
         </rules>
     </decisions>
+    <description>This screen flow allows Account Coordinators to log new Work Orders from an existing Work Order</description>
     <environments>Default</environments>
     <formulas>
         <name>EarliestStartTime_ObservationFitting</name>
@@ -215,6 +558,11 @@
 {!$Flow.CurrentDateTime}, 
 {!Get_Current_Work_Order.Requires_Fit_By__c} - 3
 )</expression>
+    </formulas>
+    <formulas>
+        <name>WorkOrderSubject_ATF</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &apos;New Attempt to Fit Work Order&apos;, &apos;New Attempt to Fit Work Order in &apos;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
     </formulas>
     <interviewLabel>Create Work Order from existing Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from existing Work Order</label>
@@ -245,10 +593,6 @@
         <connector>
             <targetReference>Show_Success_Toast_Observation_Fitting</targetReference>
         </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Fault_Screen</targetReference>
-        </faultConnector>
         <inputAssignments>
             <field>City</field>
             <value>
@@ -337,6 +681,16 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>Create_Work_Order_ATF</name>
+        <label>Create Work Order - ATF</label>
+        <locationX>1128</locationX>
+        <locationY>2138</locationY>
+        <connector>
+            <targetReference>Show_Success_Toast_ATF</targetReference>
+        </connector>
+        <inputReference>NewAttemptToFitWorkOrder</inputReference>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Work_Order_Observation_Fitting</name>
         <label>Create Work Order - Observation Fitting</label>
         <locationX>50</locationX>
@@ -344,19 +698,65 @@
         <connector>
             <targetReference>Create_Service_Appointment_Observation_Fitting</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>Fault_Screen</targetReference>
-        </faultConnector>
         <inputReference>NewObservationFittingWorkOrder</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>Get_Attempt_to_Fit_Record_Type</name>
+        <label>Get Attempt to Fit Record Type</label>
+        <locationX>1128</locationX>
+        <locationY>1922</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Reset_Clone_WO_Fields_Attempt_to_Fit</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempt_to_Fit</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Attempt_to_Fit_Work_Type</name>
+        <label>Get Attempt to Fit Work Type</label>
+        <locationX>1128</locationX>
+        <locationY>1814</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Attempt_to_Fit_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempt to Fit</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Current_Work_Order</name>
         <label>Get Current Work Order</label>
-        <locationX>974</locationX>
+        <locationX>1128</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Assess_Existing_Work_Order_Type</targetReference>
+            <targetReference>Assess_Existing_Work_Order_Type_and_Permission</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -393,25 +793,161 @@
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>Fault_Screen</name>
-        <label>Fault Screen</label>
-        <locationX>578</locationX>
-        <locationY>998</locationY>
+        <name>No_Permission_Screen</name>
+        <label>No Permission Screen</label>
+        <locationX>1458</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>Fault_Message</name>
-            <fieldText>&lt;p&gt;An error occurred, please try again.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <name>NoPermissionText</name>
+            <fieldText>&lt;p&gt;You do not have the required permissions to create a Work Order from {!Get_Current_Work_Order.WorkType.Name} Work Order&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Not_Fitting_Follow_Up_Screen</name>
+        <label>Not Fitting or Follow-Up Screen</label>
+        <locationX>1986</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NotFittingFollowUpText</name>
+            <fieldText>&lt;p&gt;A new Work Order cannot be created from the current Work Order of Work Type {!Get_Current_Work_Order.WorkType.Name}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Work_Order_Screen_Attempt_to_Fit</name>
+        <label>Work Order Screen - Attempt to Fit</label>
+        <locationX>1128</locationX>
+        <locationY>1598</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Clone_Existing_WO</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Order_Screen_Attempt_to_Fit_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Work_Order_Screen_Attempt_to_Fit_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Work_Type</name>
+                    <choiceReferences>chAttemptToFit</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultSelectedChoiceReference>chAttemptToFit</defaultSelectedChoiceReference>
+                    <fieldText>Work Type</fieldText>
+                    <fieldType>RadioButtons</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>Date_of_Attempt</name>
+                    <dataType>Date</dataType>
+                    <fieldText>Date of Attempt</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>Attempt_to_Fit_Reasons</name>
+                    <extensionName>flowruntime:dependentPicklists</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>dependencyWrapperApiName</name>
+                        <value>
+                            <stringValue>WorkOrder</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topPicklistApiName</name>
+                        <value>
+                            <stringValue>Primary_Reason_for_Incomplete_Fitting__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middlePicklistApiName</name>
+                        <value>
+                            <stringValue>Secondary_Reason_for_Incomplete_Fitting__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topLabel</name>
+                        <value>
+                            <stringValue>Primary Reason for Incomplete Fitting</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>topRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleLabel</name>
+                        <value>
+                            <stringValue>Secondary Reason for Incomplete Fitting</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>middleRequired</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>8</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Work_Order_Screen_Attempt_to_Fit_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Detailed_Reason_for_Incomplete_Fitting</name>
+            <fieldText>Detailed Reason for Incomplete Fitting</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Work_Type_Selection_Screen</name>
         <label>Work Type Selection Screen</label>
-        <locationX>578</locationX>
+        <locationX>270</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -420,12 +956,12 @@
             <targetReference>Assess_Work_Type_Selection</targetReference>
         </connector>
         <fields>
-            <name>Work_Typ_Selection</name>
+            <name>Work_Type_Selection</name>
             <choiceReferences>chObservationFitting</choiceReferences>
             <choiceReferences>chAttemptToFit</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Please select Work Type:</fieldText>
-            <fieldType>DropdownBox</fieldType>
+            <fieldType>RadioButtons</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
@@ -433,13 +969,21 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>848</locationX>
+        <locationX>1002</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Current_Work_Order</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>NewAttemptToFitWorkOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkOrder</objectType>
+    </variables>
     <variables>
         <name>NewObservationFittingWorkOrder</name>
         <dataType>SObject</dataType>
@@ -454,5 +998,13 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ServiceAppointmentCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
     </variables>
 </Flow>

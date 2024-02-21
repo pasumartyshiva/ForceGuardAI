@@ -38,27 +38,11 @@
                 <behavior>Readonly</behavior>
                 <field>Order_Received__c</field>
             </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Service_Type__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Description_of_Product__c</field>
-            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Order_Status__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Dispensing_Decision__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>End_of_Use_Reason__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -79,41 +63,6 @@
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
-        <label>In-Service Work Order Information</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Contact_Name__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Contact_Phone__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Due_Date__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Facility_Name__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Facility__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>List_of_attendees__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <style>TwoColumnsLeftToRight</style>
     </layoutSections>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -141,10 +90,6 @@
                 <behavior>Edit</behavior>
                 <field>ParentWorkOrderId</field>
             </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>In_Jeopardy__c</field>
-            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -167,10 +112,6 @@
                 <behavior>Edit</behavior>
                 <field>Completion_Date__c</field>
             </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>In_Jeopardy_Reason__c</field>
-            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>
@@ -182,10 +123,17 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Service_Location__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Address</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
+            <layoutItems>
+                <emptySpace>true</emptySpace>
+            </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Fitting_Address__c</field>
@@ -421,15 +369,14 @@
         <fields>Status</fields>
         <fields>CreatedDate</fields>
         <fields>CreatedBy</fields>
-        <fields>Account</fields>
-        <fields>Contact</fields>
         <relatedList>ChildWorkOrders</relatedList>
+        <sortField>CreatedBy</sortField>
+        <sortOrder>Desc</sortOrder>
     </relatedLists>
     <relatedLists>
         <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
         <fields>ExecutionOrder</fields>
-        <fields>WorkOrderLineItem</fields>
         <relatedList>WorkPlans</relatedList>
     </relatedLists>
     <relatedLists>
@@ -441,9 +388,9 @@
     </relatedLists>
     <relatedLists>
         <fields>Name</fields>
-        <fields>Product2</fields>
-        <fields>ProductItem</fields>
+        <fields>Product_Name__c</fields>
         <fields>QuantityConsumed</fields>
+        <fields>Waste__c</fields>
         <relatedList>ProductsConsumed</relatedList>
     </relatedLists>
     <relatedLists>
@@ -467,6 +414,14 @@
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Date_of_Service__c</fields>
+        <fields>Service_Resource__c</fields>
+        <fields>Type_of_Adjustment__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
