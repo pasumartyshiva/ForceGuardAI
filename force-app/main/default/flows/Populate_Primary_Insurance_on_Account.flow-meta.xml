@@ -136,6 +136,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Active_Primary_Purchaser_Plan__c</field>
+            <value>
+                <elementReference>$Record.PlanId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Primary_Insurance_ID__c</field>
             <value>
                 <elementReference>$Record.HCNMemberId__c</elementReference>
@@ -176,8 +182,18 @@
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>Active_Primary_Purchaser_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Active_Primary_Member_Plan__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Active_Primary_Purchaser_Plan__c</field>
         </inputAssignments>
         <inputAssignments>
             <field>Primary_Insurance_ID__c</field>
@@ -217,7 +233,7 @@
         <connector>
             <targetReference>UpdatePlanType</targetReference>
         </connector>
-        <filterFormula>(ISNEW() &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status}))</filterFormula>
+        <filterFormula>(ISNEW() &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status})) || (ISCHANGED({!$Record.PlanId}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
