@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Redirect_to_ATF_Work_Order</name>
         <label>Redirect to ATF Work Order</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>2354</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
@@ -12,6 +12,24 @@
             <name>recordId</name>
             <value>
                 <elementReference>NewAttemptToFitWorkOrder.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Redirect_to_ATFollowUp_Work_Order</name>
+        <label>Redirect to ATFollowUp Work Order</label>
+        <locationX>930</locationX>
+        <locationY>1106</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>NewAttempttoFollowUpWorkOrder.Id</elementReference>
             </value>
         </inputParameters>
         <nameSegment>c:RedirectAction</nameSegment>
@@ -39,7 +57,7 @@
     <actionCalls>
         <name>Show_Success_Toast_ATF</name>
         <label>Show Success Toast - ATF</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>2246</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
@@ -57,6 +75,33 @@
             <name>message</name>
             <value>
                 <stringValue>Attempt to Fit Work Order has been created successfully</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Success_Toast_ATFollowUp</name>
+        <label>Show Success Toast - ATFollowUp</label>
+        <locationX>930</locationX>
+        <locationY>998</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Redirect_to_ATFollowUp_Work_Order</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>success</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>Attempt to Follow-Up Work Order has been created successfully</stringValue>
             </value>
         </inputParameters>
         <nameSegment>c:LightningToast</nameSegment>
@@ -92,9 +137,25 @@
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
-        <name>Clone_Existing_WO</name>
-        <label>Clone Existing WO</label>
-        <locationX>1128</locationX>
+        <name>Clone_Existing_WO_ATFollowUp</name>
+        <label>Clone Existing Work Order</label>
+        <locationX>930</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Current_Work_Order</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Attempt_to_Follow_Up_Work_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Clone_Existing_WorkOrder_ATF</name>
+        <label>Clone Existing Work Order</label>
+        <locationX>996</locationX>
         <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>NewAttemptToFitWorkOrder</assignToReference>
@@ -108,7 +169,7 @@
         </connector>
     </assignments>
     <assignments>
-        <name>Clone_Existing_WorkOrder</name>
+        <name>Clone_Existing_WorkOrder_ObservationFitting</name>
         <label>Clone Existing WorkOrder</label>
         <locationX>50</locationX>
         <locationY>566</locationY>
@@ -126,7 +187,7 @@
     <assignments>
         <name>Reset_Clone_WO_Fields_Attempt_to_Fit</name>
         <label>Reset Clone WO Fields - Attempt to Fit</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>2030</locationY>
         <assignmentItems>
             <assignToReference>NewAttemptToFitWorkOrder.Id</assignToReference>
@@ -213,7 +274,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewAttemptToFitWorkOrder.Detailed_Reason_for_Incomplete_Fitting__c</assignToReference>
+            <assignToReference>NewAttemptToFitWorkOrder.Detailed_Reason_for_Incomplete_Service__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Detailed_Reason_for_Incomplete_Fitting</elementReference>
@@ -235,6 +296,106 @@
         </assignmentItems>
         <connector>
             <targetReference>Create_Work_Order_ATF</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Reset_Clone_WO_Fields_Attempt_to_Follow_Up</name>
+        <label>Reset Clone WO Fields - Attempt to Follow-Up</label>
+        <locationX>930</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Id</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.WorkTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Follow_Up_Work_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.CreatedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.CreatedById</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.LastModifiedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.LastModifiedById</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.LastReferencedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.LastViewedDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Fee_for_Service__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Follow_Up_Work_Type.Base_Fee__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.ParentWorkOrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Current_Work_Order.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Date_of_Attempt__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Date_of_Attempt_Follow_Up</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Detailed_Reason_for_Incomplete_Service__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Detailed_Reason_for_Incomplete_Follow_Up</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderSubject_ATFollowUp</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewAttempttoFollowUpWorkOrder.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Attempt_to_Follow_Up_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Work_Order_Attempt_to_Follow_Up</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -318,6 +479,14 @@
         </value>
     </choices>
     <choices>
+        <name>chAttempttoFollowUp</name>
+        <choiceText>Attempt to Follow-Up</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Attempt to Follow-Up</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chObservationFitting</name>
         <choiceText>Observation Fitting</choiceText>
         <dataType>String</dataType>
@@ -328,7 +497,7 @@
     <decisions>
         <name>Assess_Existing_Work_Order_Type_and_Permission</name>
         <label>Assess Existing Work Order Type and Permission</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Not_Fitting_Follow_Up_Screen</targetReference>
@@ -393,20 +562,13 @@
             <label>Cancelled Fitting Work Order - AC Only</label>
         </rules>
         <rules>
-            <name>Active_Follow_Up_Work_Order_AC_TS</name>
-            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <name>Follow_Up_Work_Order_AC_TS</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Follow-Up</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Canceled</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -423,40 +585,10 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <label>Active Follow-Up Work Order - AC or TS</label>
-        </rules>
-        <rules>
-            <name>Cancelled_Follow_Up_Work_Order_AC_or_TS</name>
-            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Current_Work_Order.WorkType.Name</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Follow-Up</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Get_Current_Work_Order.Status</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Canceled</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Permission.AC</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Permission.Tech_Support</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <label>Cancelled Follow-Up Work Order - AC or TS</label>
+            <connector>
+                <targetReference>Work_Order_Screen_Attempt_to_Follow_Up</targetReference>
+            </connector>
+            <label>Follow-Up Work Order - AC or TS</label>
         </rules>
         <rules>
             <name>No_Permission_from_Fitting_WO</name>
@@ -528,7 +660,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Clone_Existing_WorkOrder</targetReference>
+                <targetReference>Clone_Existing_WorkOrder_ObservationFitting</targetReference>
             </connector>
             <label>Observation Fitting</label>
         </rules>
@@ -563,6 +695,11 @@
         <name>WorkOrderSubject_ATF</name>
         <dataType>String</dataType>
         <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &apos;New Attempt to Fit Work Order&apos;, &apos;New Attempt to Fit Work Order in &apos;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>WorkOrderSubject_ATFollowUp</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &apos;New Attempt to Follow-Up Work Order&apos;, &apos;New Attempt to Follow-Up Work Order in &apos;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
     </formulas>
     <interviewLabel>Create Work Order from existing Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from existing Work Order</label>
@@ -683,12 +820,22 @@
     <recordCreates>
         <name>Create_Work_Order_ATF</name>
         <label>Create Work Order - ATF</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>2138</locationY>
         <connector>
             <targetReference>Show_Success_Toast_ATF</targetReference>
         </connector>
         <inputReference>NewAttemptToFitWorkOrder</inputReference>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Work_Order_Attempt_to_Follow_Up</name>
+        <label>Create Work Order - Attempt to Follow-Up</label>
+        <locationX>930</locationX>
+        <locationY>890</locationY>
+        <connector>
+            <targetReference>Show_Success_Toast_ATFollowUp</targetReference>
+        </connector>
+        <inputReference>NewAttempttoFollowUpWorkOrder</inputReference>
     </recordCreates>
     <recordCreates>
         <name>Create_Work_Order_Observation_Fitting</name>
@@ -703,7 +850,7 @@
     <recordLookups>
         <name>Get_Attempt_to_Fit_Record_Type</name>
         <label>Get Attempt to Fit Record Type</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>1922</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -731,7 +878,7 @@
     <recordLookups>
         <name>Get_Attempt_to_Fit_Work_Type</name>
         <label>Get Attempt to Fit Work Type</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>1814</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -750,9 +897,58 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Attempt_to_Follow_Up_Record_Type</name>
+        <label>Get Attempt to Follow-Up Record Type</label>
+        <locationX>930</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Reset_Clone_WO_Fields_Attempt_to_Follow_Up</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempt_to_Follow_Up</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Attempt_to_Follow_Up_Work_Type</name>
+        <label>Get Attempt to Follow-Up Work Type</label>
+        <locationX>930</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Attempt_to_Follow_Up_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempt to Follow-Up</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Current_Work_Order</name>
         <label>Get Current Work Order</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -795,7 +991,7 @@
     <screens>
         <name>No_Permission_Screen</name>
         <label>No Permission Screen</label>
-        <locationX>1458</locationX>
+        <locationX>1194</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -812,7 +1008,7 @@
     <screens>
         <name>Not_Fitting_Follow_Up_Screen</name>
         <label>Not Fitting or Follow-Up Screen</label>
-        <locationX>1986</locationX>
+        <locationX>1722</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -829,13 +1025,13 @@
     <screens>
         <name>Work_Order_Screen_Attempt_to_Fit</name>
         <label>Work Order Screen - Attempt to Fit</label>
-        <locationX>1128</locationX>
+        <locationX>996</locationX>
         <locationY>1598</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Clone_Existing_WO</targetReference>
+            <targetReference>Clone_Existing_WorkOrder_ATF</targetReference>
         </connector>
         <fields>
             <name>Work_Order_Screen_Attempt_to_Fit_Section1</name>
@@ -935,7 +1131,75 @@
         </fields>
         <fields>
             <name>Detailed_Reason_for_Incomplete_Fitting</name>
-            <fieldText>Detailed Reason for Incomplete Fitting</fieldText>
+            <fieldText>Detailed Reason for Incomplete Service</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Work_Order_Screen_Attempt_to_Follow_Up</name>
+        <label>Work Order Screen - Attempt to Follow-Up</label>
+        <locationX>930</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Clone_Existing_WO_ATFollowUp</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Order_Screen_Attempt_to_Follow_Up_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Work_Order_Screen_Attempt_to_Follow_Up_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Work_Type_ATFollowUp</name>
+                    <choiceReferences>chAttempttoFollowUp</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultSelectedChoiceReference>chAttempttoFollowUp</defaultSelectedChoiceReference>
+                    <fieldText>Work Type</fieldText>
+                    <fieldType>RadioButtons</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>Date_of_Attempt_Follow_Up</name>
+                    <dataType>Date</dataType>
+                    <fieldText>Date of Attempt</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>8</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Work_Order_Screen_Attempt_to_Follow_Up_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Detailed_Reason_for_Incomplete_Follow_Up</name>
+            <fieldText>Detailed Reason for Incomplete Service</fieldText>
             <fieldType>LargeTextArea</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
@@ -969,7 +1233,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>1002</locationX>
+        <locationX>870</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Current_Work_Order</targetReference>
@@ -978,6 +1242,14 @@
     <status>Active</status>
     <variables>
         <name>NewAttemptToFitWorkOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>NewAttempttoFollowUpWorkOrder</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -998,13 +1270,5 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>ServiceAppointmentCollection</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>ServiceAppointment</objectType>
     </variables>
 </Flow>

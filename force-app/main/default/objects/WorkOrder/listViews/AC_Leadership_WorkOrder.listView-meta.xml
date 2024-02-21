@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AC_Leadership_WorkOrder</fullName>
+    <columns>Name</columns>
+    <columns>WorkType</columns>
+    <columns>Assigned_Resource__c</columns>
+    <columns>Date_of_Attempt__c</columns>
+    <columns>Parent_Work_Order_Fee_for_Service__c</columns>
+    <columns>Primary_Reason_for_Incomplete_Fitting__c</columns>
+    <columns>Secondary_Reason_for_Incomplete_Fitting__c</columns>
+    <columns>Fee_for_Service__c</columns>
+    <columns>Status</columns>
+    <columns>CreatedDate</columns>
+    <columns>CreatedBy</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>Waiting for Approval</value>
+    </filters>
+    <label>AC Leadership - Waiting for Approval</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>
