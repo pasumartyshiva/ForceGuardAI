@@ -10,13 +10,13 @@
         <field>Owner</field>
         <field>Primary_Reason_for_Incomplete_Fitting__c</field>
         <field>Secondary_Reason_for_Incomplete_Fitting__c</field>
-        <field>Detailed_Reason_for_Incomplete_Fitting__c</field>
+        <field>Detailed_Reason_for_Incomplete_Service__c</field>
         <field>Assigned_Resource__c</field>
         <field>Total_Roundtrip_Mileage__c</field>
         <field>Fee_for_Service__c</field>
     </approvalPageFields>
     <approvalStep>
-        <allowDelegate>false</allowDelegate>
+        <allowDelegate>true</allowDelegate>
         <assignedApprover>
             <approver>
                 <name>AC_Leadership</name>
@@ -24,8 +24,8 @@
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
         </assignedApprover>
-        <label>Step 1</label>
-        <name>Step_1</name>
+        <label>AC Leadership Approval</label>
+        <name>AC_Leadership_Approval</name>
     </approvalStep>
     <emailTemplate>unfiled$public/Submit_Work_Order_for_Approval</emailTemplate>
     <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
@@ -43,12 +43,20 @@
     </entryCriteria>
     <finalApprovalActions>
         <action>
+            <name>Send_Approval_Email_to_Record_Creator</name>
+            <type>Alert</type>
+        </action>
+        <action>
             <name>Update_Status_to_Approved_for_Payment</name>
             <type>FieldUpdate</type>
         </action>
     </finalApprovalActions>
     <finalApprovalRecordLock>false</finalApprovalRecordLock>
     <finalRejectionActions>
+        <action>
+            <name>Send_Rejection_Email_to_Record_Creator</name>
+            <type>Alert</type>
+        </action>
         <action>
             <name>Update_Status_to_Approval_Rejected</name>
             <type>FieldUpdate</type>
