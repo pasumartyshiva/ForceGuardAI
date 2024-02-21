@@ -40,6 +40,10 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>Patient_Z_Number__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>Patient_DOB__c</field>
             </layoutItems>
             <layoutItems>
@@ -73,11 +77,11 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>In_Jeopardy__c</field>
+                <field>Fee_for_Service__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Fee_for_Service__c</field>
+                <field>In_Jeopardy__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -95,11 +99,11 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>In_Jeopardy_Reason__c</field>
+                <field>Completion_Date__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Completion_Date__c</field>
+                <field>In_Jeopardy_Reason__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -112,10 +116,17 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Service_Location__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Address</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
+            <layoutItems>
+                <emptySpace>true</emptySpace>
+            </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Fitting_Address__c</field>
@@ -174,6 +185,11 @@
     <platformActionList>
         <actionListContext>Record</actionListContext>
         <platformActionListItems>
+            <actionName>WorkOrder.SendEmail</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+        <platformActionListItems>
             <actionName>Follow_Up</actionName>
             <actionType>QuickAction</actionType>
             <sortOrder>1</sortOrder>
@@ -182,11 +198,6 @@
             <actionName>WorkOrder.New_WO_Task</actionName>
             <actionType>QuickAction</actionType>
             <sortOrder>2</sortOrder>
-        </platformActionListItems>
-        <platformActionListItems>
-            <actionName>WorkOrder.SendEmail</actionName>
-            <actionType>QuickAction</actionType>
-            <sortOrder>0</sortOrder>
         </platformActionListItems>
         <platformActionListItems>
             <actionName>FSL__NewTask</actionName>
@@ -285,8 +296,19 @@
     <relatedLists>
         <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
+        <fields>WorkType</fields>
+        <fields>Subject</fields>
+        <fields>Status</fields>
+        <fields>CreatedBy</fields>
+        <fields>CreatedDate</fields>
+        <relatedList>ChildWorkOrders</relatedList>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>New</excludeButtons>
+        <fields>Name</fields>
         <fields>ExecutionOrder</fields>
-        <fields>WorkOrderLineItem</fields>
         <relatedList>WorkPlans</relatedList>
     </relatedLists>
     <relatedLists>
@@ -298,9 +320,9 @@
     </relatedLists>
     <relatedLists>
         <fields>Name</fields>
-        <fields>Product2</fields>
-        <fields>ProductItem</fields>
+        <fields>Product_Name__c</fields>
         <fields>QuantityConsumed</fields>
+        <fields>Waste__c</fields>
         <relatedList>ProductsConsumed</relatedList>
     </relatedLists>
     <relatedLists>
@@ -324,6 +346,14 @@
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Date_of_Service__c</fields>
+        <fields>Service_Resource__c</fields>
+        <fields>Type_of_Adjustment__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
