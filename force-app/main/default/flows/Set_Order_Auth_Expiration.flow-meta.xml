@@ -1,7 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <customErrors>
+        <name>Different_Service_Types_Error</name>
+        <label>Different Service Types Error</label>
+        <locationX>440</locationX>
+        <locationY>539</locationY>
+        <customErrorMessages>
+            <errorMessage>Care Auth and Order should have same Service Type.</errorMessage>
+            <fieldSelection>Service_Type__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>ErrorMessage</name>
+        <label>ErrorMessage</label>
+        <locationX>704</locationX>
+        <locationY>539</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_Error_Message</name>
+        <label>Check Error Message</label>
+        <locationX>572</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>ErrorMessage</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Different_Service_Types</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Flow.FaultMessage</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>RESTRICTED_PICKLIST</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Different_Service_Types_Error</targetReference>
+            </connector>
+            <label>Different Service Types</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>DepartmentValue</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Reason_for_Denial_Withdrawal__c},
+&quot;Denied - Medical Necessity&quot;, &quot;Initial&quot;,
+&quot;Denied - Compliance Required&quot;, &quot;Initial&quot;,
+&quot;Denied - Investigational / experimental&quot;, &quot;Not Covered&quot;,
+&quot;Denied - No Clinical&quot;, &quot;Not Covered&quot;,
+&quot;Denied - Not a Covered Benefit&quot;, &quot;Not Covered&quot;,
+&quot;Denied - Out Of Network&quot;, &quot;Out Of Network&quot;,
+&quot;Denied - Temporary Code&quot;, &quot;Not Covered&quot;,
+IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;HFMS&quot;) &amp;&amp; {!$Record.MemberPlan.Plan.HFMS_Billable__c}= false, &quot;HFMS&quot;, &quot;&quot;))</expression>
+    </formulas>
+    <formulas>
+        <name>RRIValue</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Reason_for_Denial_Withdrawal__c},
+&quot;Denied - Medical Necessity&quot;, &quot;Does Not Meet Medical Criteria&quot;,
+&quot;Denied - Compliance Required&quot;, &quot;Compliance&quot;,
+&quot;&quot;)</expression>
+    </formulas>
     <interviewLabel>Set Order Auth Expiration {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Set Order Auth Expiration</label>
     <processMetadataValues>
@@ -28,10 +95,25 @@
         <label>Update related Order</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <faultConnector>
+            <targetReference>Check_Error_Message</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Authorization_Expiration_Date__c</field>
             <value>
                 <elementReference>$Record.End_Date_of_Authorization__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Department__c</field>
+            <value>
+                <elementReference>DepartmentValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RRI__c</field>
+            <value>
+                <elementReference>RRIValue</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record.Order__r</inputReference>
@@ -42,7 +124,7 @@
         <connector>
             <targetReference>Update_related_Order</targetReference>
         </connector>
-        <filterFormula>ISNEW() || ISCHANGED({!$Record.End_Date_of_Authorization__c})</filterFormula>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.End_Date_of_Authorization__c}) || ISCHANGED({!$Record.Reason_for_Denial_Withdrawal__c})</filterFormula>
         <object>CarePreauth</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

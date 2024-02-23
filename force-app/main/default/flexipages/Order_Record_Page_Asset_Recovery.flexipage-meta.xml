@@ -13,6 +13,73 @@
                             <value>Delete</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Case.Send_To_Billing_CDX</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 6 AND 7 AND (2 OR 3 OR 4 OR 5)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Order</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>MCT</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>CEM</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>HFMS</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>HST</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Care_Auth_Approved__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Send_to_Billing__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Send_to_Billing</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Order</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>LifeVest</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Care_Auth_Approved__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Send_to_Billing__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Case.Log_End_Of_Use</value>
                             <visibilityRule>
                                 <booleanFilter>1 OR (2 AND (3 OR 4 OR 5 OR 6))</booleanFilter>
@@ -69,6 +136,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>FeedItem.ContentNote</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -244,6 +314,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Status</fieldItem>
                 <identifier>RecordStatusField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Service_Type__c</fieldItem>
+                <identifier>RecordService_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -512,6 +592,130 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsEscalated</fieldItem>
+                <identifier>RecordIsEscalatedField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.WIP_State__c</fieldItem>
+                <identifier>RecordWIP_State_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-7d066f82-10cc-47f5-af55-a0119187a405</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Comments_Notes__c</fieldItem>
+                <identifier>RecordComments_Notes_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-b1ccb204-7b0a-4f4f-a914-6a70850d67b0</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-7d066f82-10cc-47f5-af55-a0119187a405</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column12</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-b1ccb204-7b0a-4f4f-a914-6a70850d67b0</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column13</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-d0562525-0dcc-4d65-93f9-5fe2d5c74a23</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsEscalated</fieldItem>
+                <identifier>RecordIsEscalatedField3</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.WIP_State__c</fieldItem>
+                <identifier>RecordWIP_State_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-3f192e01-4fd0-4946-be05-269e9eafd358</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Comments_Notes__c</fieldItem>
+                <identifier>RecordComments_Notes_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e13da865-8bdc-4ec3-bd61-a1cf9ed77f61</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-3f192e01-4fd0-4946-be05-269e9eafd358</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column14</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e13da865-8bdc-4ec3-bd61-a1cf9ed77f61</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column15</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-0ccf0f4f-a1dc-4938-ba5d-34f839d1bed1</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.CreatedDate</fieldItem>
@@ -758,6 +962,88 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-d0562525-0dcc-4d65-93f9-5fe2d5c74a23</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Send to Billing</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Send_to_Billing__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Order</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-0ccf0f4f-a1dc-4938-ba5d-34f839d1bed1</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Send To Billing</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection8</identifier>
+                <visibilityRule>
+                    <booleanFilter>(1 OR 2 OR 3 OR 4 ) AND 5</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>MCT</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>CEM</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HFMS</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HST</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Order</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-0060f0c8-51bb-40a3-b931-c92109a44640</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -881,6 +1167,32 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Sales_Orders__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer11</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>actionNames</name>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -948,6 +1260,61 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Care_Preauths__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Name</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>MemberPlan</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Payer</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Care Preauths</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList5</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1419,7 +1786,7 @@
                 <identifier>force_relatedListSingleContainer7</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-3162aef6-bd95-412f-8485-30439693d85c</name>
+        <name>Facet-fd58bcc1-efd1-4d64-b2c3-484820549439</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1459,7 +1826,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-3162aef6-bd95-412f-8485-30439693d85c</value>
+                    <value>Facet-fd58bcc1-efd1-4d64-b2c3-484820549439</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>

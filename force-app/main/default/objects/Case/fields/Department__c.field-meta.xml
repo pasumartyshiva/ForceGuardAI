@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department__c</fullName>
+    <externalId>false</externalId>
+    <label>Department</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Service_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HPA-Non-Conforming</fullName>
+                <default>false</default>
+                <label>HPA-Non-Conforming</label>
+            </value>
+            <value>
+                <fullName>Initial</fullName>
+                <default>false</default>
+                <label>Initial</label>
+            </value>
+            <value>
+                <fullName>ReAuth</fullName>
+                <default>false</default>
+                <label>ReAuth</label>
+            </value>
+            <value>
+                <fullName>Zero Revenue</fullName>
+                <default>false</default>
+                <label>Zero Revenue</label>
+            </value>
+            <value>
+                <fullName>Not Covered</fullName>
+                <default>false</default>
+                <label>Not Covered</label>
+            </value>
+            <value>
+                <fullName>Referral Not Received</fullName>
+                <default>false</default>
+                <label>Referral Not Received</label>
+            </value>
+            <value>
+                <fullName>Out Of Network</fullName>
+                <default>false</default>
+                <label>Out Of Network</label>
+            </value>
+            <value>
+                <fullName>HFMS</fullName>
+                <default>false</default>
+                <label>HFMS</label>
+            </value>
+            <value>
+                <fullName>HST - No Fee Schedule</fullName>
+                <default>false</default>
+                <label>HST - No Fee Schedule</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>HPA-Non-Conforming</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Initial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>ReAuth</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Zero Revenue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Not Covered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Referral Not Received</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Out Of Network</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>HFMS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>HST - No Fee Schedule</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

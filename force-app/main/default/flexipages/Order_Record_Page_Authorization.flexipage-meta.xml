@@ -15,6 +15,9 @@
                         <valueListItems>
                             <value>FeedItem.ContentNote</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Case.Create_Care_Auth</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -371,6 +374,16 @@
                 <identifier>RecordAuthorization_Expiration_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Approval_Number__c</fieldItem>
+                <identifier>RecordAuthorization_Approval_Number_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-430605ff-59c1-46ae-816b-f69f4b9486ed</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -393,6 +406,39 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Days_Until_Auth_Expiration__c</fieldItem>
                 <identifier>RecordDays_Until_Auth_Expiration_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Department__c</fieldItem>
+                <identifier>RecordDepartment_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.RRI__c</fieldItem>
+                <identifier>RecordRRI_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Department__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>HPA-Non-Conforming</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-49f69e88-2f1f-4b80-aa6f-ccdf9e6f78e0</name>
@@ -797,11 +843,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>actionNames</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>New</value>
-                        </valueListItems>
-                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>
