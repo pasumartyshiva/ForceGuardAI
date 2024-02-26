@@ -28,13 +28,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>CaseRecord.ReReview_Reason__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>New Information Received</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>CaseRecord.ReReview_Count__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -55,6 +48,13 @@
                 <elementReference>ReReview_Reason_Note</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CaseRecord.ReReview_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ReReviewReason</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>UpdateOrder</targetReference>
         </connector>
@@ -73,6 +73,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Field ReReview</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>New_Information_Received</name>
+        <choiceText>New Information Received</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>New Information Received</stringValue>
         </value>
     </choices>
     <choices>
@@ -108,7 +116,13 @@
             <label>LVOrder</label>
         </rules>
     </decisions>
+    <description>Added Rereview Reason field</description>
     <environments>Default</environments>
+    <formulas>
+        <name>CheckCustPerm</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!$Permission.ReReview_Reason_Capture} == true, true, false)</expression>
+    </formulas>
     <formulas>
         <name>ReReviewCountFormula</name>
         <dataType>Number</dataType>
@@ -242,6 +256,25 @@
             <name>PrefillData</name>
             <fieldText>&lt;p&gt;&lt;strong&gt;Sub Status:&lt;/strong&gt; Field ReReview&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Order Review Date: &lt;/strong&gt;{!$Flow.CurrentDateTime}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>ReReviewReason</name>
+            <choiceReferences>New_Information_Received</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>ReReview Reason</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>CheckCustPerm</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <fields>
             <name>ReReview_Reason_Note</name>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCREREndDateAfterERStartDate</fullName>
+    <active>true</active>
+    <description>do not allow ER Start Date to be after ER End Date</description>
+    <errorConditionFormula>DATETIMEVALUE( ER_Date_Time_Start__c )  &gt;  DATETIMEVALUE( ER_Date_Time_End__c )</errorConditionFormula>
+    <errorDisplayField>ER_Date_Time_End__c</errorDisplayField>
+    <errorMessage>ER End Date Should be after ER start Date</errorMessage>
+</ValidationRule>
