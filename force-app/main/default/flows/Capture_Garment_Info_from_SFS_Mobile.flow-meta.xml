@@ -6,10 +6,10 @@
         <locationX>176</locationX>
         <locationY>458</locationY>
         <assignmentItems>
-            <assignToReference>WorkOrder.Chest_Measurement__c</assignToReference>
+            <assignToReference>WorkOrder.Actual_Garment_Size__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Chest_Measurement</elementReference>
+                <elementReference>Actual_Garment_Size</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -25,7 +25,15 @@
     </assignments>
     <description>This flow allows PSR to add Garment Details from the Field Service Mobile flow</description>
     <dynamicChoiceSets>
-        <name>Body_Type</name>
+        <name>chActualGarmentSize</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Actual_Garment_Size__c</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>chBodyType</name>
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
@@ -74,8 +82,8 @@
         <object>WorkOrder</object>
         <outputReference>WorkOrder</outputReference>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Chest_Measurement__c</queriedFields>
         <queriedFields>Body_Types__c</queriedFields>
+        <queriedFields>Actual_Garment_Size__c</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Step</name>
@@ -105,7 +113,31 @@
         <label>Update Work Order</label>
         <locationX>176</locationX>
         <locationY>566</locationY>
+        <connector>
+            <targetReference>Update_Work_Step</targetReference>
+        </connector>
         <inputReference>WorkOrder</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Step</name>
+        <label>Update Work Step</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkStep</object>
     </recordUpdates>
     <screens>
         <name>Garment_Information</name>
@@ -124,19 +156,26 @@
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>Chest_Measurement</name>
+            <name>Actual_Garment_Size</name>
+            <choiceReferences>chActualGarmentSize</choiceReferences>
             <dataType>String</dataType>
-            <fieldText>Chest Measurement</fieldText>
-            <fieldType>InputField</fieldType>
+            <defaultValue>
+                <elementReference>WorkOrder.Actual_Garment_Size__c</elementReference>
+            </defaultValue>
+            <fieldText>Actual Garment Size</fieldText>
+            <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>BodyTypePL</name>
-            <choiceReferences>Body_Type</choiceReferences>
+            <choiceReferences>chBodyType</choiceReferences>
             <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrder.Body_Types__c</elementReference>
+            </defaultValue>
             <fieldText>Body Type</fieldText>
-            <fieldType>RadioButtons</fieldType>
+            <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
@@ -151,13 +190,6 @@
         </connector>
     </start>
     <status>Active</status>
-    <variables>
-        <name>BodyType</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
     <variables>
         <name>Id</name>
         <dataType>String</dataType>
