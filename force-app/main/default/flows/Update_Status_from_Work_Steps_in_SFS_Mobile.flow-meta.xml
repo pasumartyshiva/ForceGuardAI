@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <assignments>
+        <name>Assign_Selected_Language</name>
+        <label>Assign Selected Language</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>LanguagePreferenceSelcted</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderRecord.ServiceReportLanguage</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Confirmed_Status_Screen_Fitting</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Variables_From_Status_Confirmed</name>
         <label>Assign Variables - From Status Confirmed</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -34,14 +50,14 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Appointment</targetReference>
+            <targetReference>Update_Work_Step</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_Variables_From_Status_Dispatched</name>
         <label>Assign Variables - From Status Dispatched</label>
-        <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
             <operator>Assign</operator>
@@ -60,17 +76,61 @@
             <assignToReference>ServiceAppointment.SchedEndTime</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Scheduled_End</elementReference>
+                <elementReference>ScheduledEndOnStartChange</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Appointment</targetReference>
+            <targetReference>Update_Work_Step</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Variables_From_Status_Dispatched_Fitting</name>
+        <label>Assign Variables - From Status Dispatched for Fitting</label>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Confirmed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.SchedStartTime</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Scheduled_Start_Fitting</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.SchedEndTime</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ScheduledEndOnStartChangeFitting</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.ServiceReportLanguage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Patient_s_Language_Preference</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderNeedsUpdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Work_Step</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_Variables_Status_Cannot_Complete</name>
         <label>Assign Variables - Status Cannot Complete</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -87,13 +147,13 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Appointment</targetReference>
+            <targetReference>Update_Work_Step</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_Variables_Status_Completed</name>
         <label>Assign Variables - Status Completed</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -124,7 +184,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Service_Appointment</targetReference>
+            <targetReference>Update_Work_Step</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -152,6 +212,22 @@
         </value>
     </choices>
     <choices>
+        <name>chLanguageEnglish</name>
+        <choiceText>English</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>en_US</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chLanguageSpanish</name>
+        <choiceText>Spanish</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>es</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chOnsiteStatus</name>
         <choiceText>On-Site</choiceText>
         <dataType>String</dataType>
@@ -162,7 +238,7 @@
     <decisions>
         <name>Assess_Appointment_End_Status</name>
         <label>Assess Appointment End Status</label>
-        <locationX>710</locationX>
+        <locationX>974</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Assign_Variables_Status_Cannot_Complete</targetReference>
@@ -187,8 +263,8 @@
     <decisions>
         <name>Assess_if_WorkOrder_needs_update</name>
         <label>Assess if WorkOrder needs update</label>
-        <locationX>578</locationX>
-        <locationY>1166</locationY>
+        <locationX>710</locationX>
+        <locationY>1382</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Work_Order_Needs_Update</name>
@@ -207,9 +283,41 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Assess_Work_Type</name>
+        <label>Assess Work Type</label>
+        <locationX>182</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>ConfirmedStatusScreen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Fitting</defaultConnectorLabel>
+        <rules>
+            <name>LV_Fitting</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Work_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Work_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Refit</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Selected_Language</targetReference>
+            </connector>
+            <label>LifeVest Fitting</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_SA_Status_Work_Step</name>
         <label>Check SA Status and Work Step</label>
-        <locationX>578</locationX>
+        <locationX>710</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Not_Allowed_Screen</targetReference>
@@ -234,7 +342,7 @@
             </conditions>
             <connector>
                 <isGoTo>true</isGoTo>
-                <targetReference>ConfirmedStatusScreen</targetReference>
+                <targetReference>Assess_Work_Type</targetReference>
             </connector>
             <label>Dispatched -&gt; Confirm Appt Date</label>
         </rules>
@@ -256,7 +364,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>ConfirmedStatusScreen</targetReference>
+                <targetReference>Assess_Work_Type</targetReference>
             </connector>
             <label>Confirmed -&gt; Confirm Appt Date</label>
         </rules>
@@ -329,6 +437,16 @@
     </decisions>
     <description>This flow allows PSR to update status and related fields from Work Plans in SFS Mobile App</description>
     <environments>Default</environments>
+    <formulas>
+        <name>ScheduledEndOnStartChange</name>
+        <dataType>DateTime</dataType>
+        <expression>{!Scheduled_Start} + {!ServiceAppointment.Duration}/1440</expression>
+    </formulas>
+    <formulas>
+        <name>ScheduledEndOnStartChangeFitting</name>
+        <dataType>DateTime</dataType>
+        <expression>{!Scheduled_Start_Fitting} + {!ServiceAppointment.Duration}/1440</expression>
+    </formulas>
     <interviewLabel>Update Status from Work Steps {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Status from Work Steps in SFS Mobile</label>
     <processMetadataValues>
@@ -353,7 +471,7 @@
     <recordLookups>
         <name>Get_Service_Appointment</name>
         <label>Get Service Appointment</label>
-        <locationX>578</locationX>
+        <locationX>710</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -395,7 +513,7 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>578</locationX>
+        <locationX>710</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -413,11 +531,13 @@
         <outputReference>WorkOrderRecord</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>Status</queriedFields>
+        <queriedFields>Work_Type__c</queriedFields>
+        <queriedFields>ServiceReportLanguage</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
-        <locationX>578</locationX>
+        <locationX>710</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -440,24 +560,48 @@
     <recordUpdates>
         <name>Update_Service_Appointment</name>
         <label>Update Service Appointment</label>
-        <locationX>578</locationX>
-        <locationY>1058</locationY>
+        <locationX>710</locationX>
+        <locationY>1274</locationY>
         <connector>
             <targetReference>Assess_if_WorkOrder_needs_update</targetReference>
         </connector>
         <inputReference>ServiceAppointment</inputReference>
     </recordUpdates>
     <recordUpdates>
+        <name>Update_Work_Step</name>
+        <label>Update Work Step</label>
+        <locationX>710</locationX>
+        <locationY>1166</locationY>
+        <connector>
+            <targetReference>Update_Service_Appointment</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkStep</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_WorkOrder</name>
         <label>Update WorkOrder</label>
-        <locationX>446</locationX>
-        <locationY>1274</locationY>
+        <locationX>578</locationX>
+        <locationY>1490</locationY>
         <inputReference>WorkOrderRecord</inputReference>
     </recordUpdates>
     <screens>
         <name>Already_Ended_Screen</name>
         <label>Already Ended Screen</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -473,7 +617,7 @@
     <screens>
         <name>Completion_Status_Screen</name>
         <label>Completion Status Screen</label>
-        <locationX>710</locationX>
+        <locationX>974</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -500,10 +644,63 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Confirmed_Status_Screen_Fitting</name>
+        <label>Confirmed Status Screen_Fitting</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Variables_From_Status_Dispatched_Fitting</targetReference>
+        </connector>
+        <fields>
+            <name>Confirm_Message_Fitting</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;{!WorkStep.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Please update the scheduled appointment time and language preference for paperwork as confirmed with the Patient/Facility&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Status_Fitting</name>
+            <choiceReferences>chConfirmedStatus</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chConfirmedStatus</defaultSelectedChoiceReference>
+            <fieldText>Status</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Scheduled_Start_Fitting</name>
+            <dataType>DateTime</dataType>
+            <defaultValue>
+                <elementReference>ServiceAppointment.SchedStartTime</elementReference>
+            </defaultValue>
+            <fieldText>Scheduled Start</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Patient_s_Language_Preference</name>
+            <choiceReferences>chLanguageEnglish</choiceReferences>
+            <choiceReferences>chLanguageSpanish</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>LanguagePreferenceSelcted</elementReference>
+            </defaultValue>
+            <fieldText>Patient&apos;s Language Preference for Patient Agreement Document</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>ConfirmedStatusScreen</name>
         <label>Confirmed Status Screen</label>
-        <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -535,25 +732,6 @@
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
-            <validationRule>
-                <errorMessage>&lt;p&gt;Scheduled Start cannot be after Scheduled End &lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Scheduled_Start} &lt; {!Scheduled_End}</formulaExpression>
-            </validationRule>
-        </fields>
-        <fields>
-            <name>Scheduled_End</name>
-            <dataType>DateTime</dataType>
-            <defaultValue>
-                <elementReference>ServiceAppointment.SchedEndTime</elementReference>
-            </defaultValue>
-            <fieldText>Scheduled End</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <validationRule>
-                <errorMessage>&lt;p&gt;Scheduled End cannot be before Scheduled Start&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Scheduled_Start} &lt; {!Scheduled_End}</formulaExpression>
-            </validationRule>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -561,7 +739,7 @@
     <screens>
         <name>Not_Allowed_Screen</name>
         <label>Not Allowed Screen</label>
-        <locationX>1370</locationX>
+        <locationX>1634</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -577,7 +755,7 @@
     <screens>
         <name>Onsite_Status_Screen</name>
         <label>Onsite Status Screen</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -604,7 +782,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>452</locationX>
+        <locationX>584</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Step</targetReference>
@@ -616,6 +794,13 @@
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>LanguagePreferenceSelcted</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>
