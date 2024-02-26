@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KX_Review_Clinical_Summary</fullName>
+    <columns>NAME</columns>
+    <columns>Z_Number__c</columns>
+    <columns>Order_Id__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Primary_Payer__c</columns>
+    <columns>Secondary_Payer__c</columns>
+    <columns>Tertiary_Payer__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Is_the_Order_in_KX_Review__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>KX Review Clinical Summary</label>
+    <queue>Clinical_Summary_Queue</queue>
+</ListView>
