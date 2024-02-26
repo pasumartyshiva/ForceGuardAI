@@ -345,6 +345,23 @@
                 </visibilityRule>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Date_of_Occurrence__c</fieldItem>
+                <identifier>RecordDate_of_Occurrence_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest CCR</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-d1499376-dbb7-43c2-823d-7e771c4ec90a</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -904,10 +921,6 @@
                 <identifier>RecordIs_the_device_being_used_under_an_IDE_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-862431c9-aa94-45a9-96ac-00abc9fc3f0b</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -918,34 +931,7 @@
                 <identifier>RecordPT_monitoring_treatment_affected_delayed_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Was_the_patient_monitoring_or_treatment__c</fieldItem>
-                <identifier>RecordWas_the_patient_monitoring_or_treatment_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Why_not_a_Complaint__c</fieldItem>
-                <identifier>RecordWhy_not_a_Complaint_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Was_the_patient_monitoring_or_treatment__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>No</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-71252654-e225-454a-82d0-ebf6a9e08afd</name>
+        <name>Facet-862431c9-aa94-45a9-96ac-00abc9fc3f0b</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -957,16 +943,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column5</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-71252654-e225-454a-82d0-ebf6a9e08afd</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column6</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-31198556-04eb-4484-94e3-ae5b063af408</name>
