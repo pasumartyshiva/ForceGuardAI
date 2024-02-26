@@ -145,7 +145,8 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
-                <emptySpace>true</emptySpace>
+                <behavior>Edit</behavior>
+                <field>Total_Roundtrip_Mileage__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -201,7 +202,7 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Chest_Measurement__c</field>
+                <field>Actual_Garment_Size__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -212,6 +213,37 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Body_Type_Image__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsLeftToRight</style>
+    </layoutSections>
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Payment Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payment_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Payment_Amount__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Check_Number__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Adjustments_Applied__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payment_Date__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -360,6 +392,7 @@
         <fields>Name</fields>
         <fields>Status</fields>
         <fields>SchedStartTime</fields>
+        <fields>Assigned_Resource__c</fields>
         <fields>SchedEndTime</fields>
         <fields>EarliestStartTime</fields>
         <fields>LatestEndTime</fields>
@@ -406,7 +439,7 @@
         <fields>Name</fields>
         <fields>Product_Name__c</fields>
         <fields>QuantityConsumed</fields>
-        <fields>Waste__c</fields>
+        <fields>Lot_Number__c</fields>
         <relatedList>ProductsConsumed</relatedList>
     </relatedLists>
     <relatedLists>
@@ -438,6 +471,10 @@
         <fields>Type_of_Adjustment__c</fields>
         <fields>Status__c</fields>
         <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>Device_Download_Data__c.Work_Order__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
