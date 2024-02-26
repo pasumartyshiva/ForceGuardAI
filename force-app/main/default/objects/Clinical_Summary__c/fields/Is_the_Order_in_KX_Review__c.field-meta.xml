@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_the_Order_in_KX_Review__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Order__r.Account.Active_Primary_Member_Plan__r.Plan.Is_KX_Review_Required__c || ISPICKVAL(Order__r.Account.Active_Primary_Member_Plan__r.Plan.Policy_Type__c, &quot;MCR FFS (Medicare)&quot;) || ISPICKVAL(Order__r.Account.Active_Secondary_Member_Plan__r.Plan.Policy_Type__c, &quot;MCR FFS (Medicare)&quot;) || ISPICKVAL(Order__r.Account.Active_Tertiary_Member_Plan__r.Plan.Policy_Type__c, &quot;MCR FFS (Medicare)&quot;), true, false)</formula>
+    <label>Is the Order in KX Review?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
