@@ -225,7 +225,31 @@
         <label>Update Work Order</label>
         <locationX>314</locationX>
         <locationY>1082</locationY>
+        <connector>
+            <targetReference>Update_Work_Step</targetReference>
+        </connector>
         <inputReference>WorkOrder</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Step</name>
+        <label>Update Work Step</label>
+        <locationX>314</locationX>
+        <locationY>1190</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>LastModifiedById</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkStep</object>
     </recordUpdates>
     <screens>
         <name>AttendeesScreen</name>

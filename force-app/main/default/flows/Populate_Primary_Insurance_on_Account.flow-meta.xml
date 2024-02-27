@@ -1,110 +1,311 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>SetFinalValues</name>
+        <label>SetFinalValues</label>
+        <locationX>1194</locationX>
+        <locationY>1247</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Secondary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SecondaryPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Tertiary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TertiaryPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Primary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PrimaryPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Primary_Purchaser_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PrimaryPurchaserPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Primary_Insurance__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PrimaryPlanNameFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Primary_Insurance_ID__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PrimaryPlanIdFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UpdateAccountRecord</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetMemberPlanListCount</name>
+        <label>SetMemberPlanListCount</label>
+        <locationX>622</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>MemberPlanCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>GetActivePlanForMember</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.MemberId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CheckMemberPlanList</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetPrimaryValues</name>
+        <label>SetPrimaryValues</label>
+        <locationX>1282</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Primary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Primary_Purchaser_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.PlanId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Primary_Insurance__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Primary_Insurance_ID__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.HCNMemberId__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>PrimaryPlanAvailable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ActivePlansLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetSecondaryValues</name>
+        <label>SetSecondaryValues</label>
+        <locationX>1546</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Secondary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SecondaryPlanAvailable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ActivePlansLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetTertiaryValues</name>
+        <label>SetTertiaryValues</label>
+        <locationX>1810</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>AccountToUpdate.Active_Tertiary_Member_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActivePlansLoop.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TertiaryPlanAvailable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ActivePlansLoop</targetReference>
+        </connector>
+    </assignments>
     <decisions>
-        <name>CheckStatus</name>
-        <label>CheckStatus</label>
-        <locationX>176</locationX>
-        <locationY>431</locationY>
+        <name>CheckForAllActivePlans</name>
+        <label>CheckForAllActivePlans</label>
+        <locationX>1678</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>ActivePlansLoop</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
-        <rules>
-            <name>MovedFromPrimary</name>
-            <conditionLogic>(1 AND 2) AND (3 OR (4 AND 5))</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record__Prior.PrimarySecondaryTertiary</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Primary</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Primary</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Status</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Active</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record__Prior.Status</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Active</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Status</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Active</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>UpdatePlanFieldsToNull</targetReference>
-            </connector>
-            <label>MovedFromPrimary</label>
-        </rules>
-        <rules>
-            <name>PrimaryPlanDeactivated</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Primary</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record__Prior.Status</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Active</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Status</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Active</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>UpdatePlanFieldsToNull</targetReference>
-            </connector>
-            <label>PrimaryPlanDeactivated</label>
-        </rules>
         <rules>
             <name>ActivePrimary</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Status</leftValueReference>
+                <leftValueReference>ActivePlansLoop.Status</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Active</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.PrimarySecondaryTertiary</leftValueReference>
+                <leftValueReference>ActivePlansLoop.PrimarySecondaryTertiary</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Primary</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>UpdateParentAccount</targetReference>
+                <targetReference>SetPrimaryValues</targetReference>
             </connector>
             <label>ActivePrimary</label>
         </rules>
+        <rules>
+            <name>ActiveSecondary</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ActivePlansLoop.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Secondary</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetSecondaryValues</targetReference>
+            </connector>
+            <label>ActiveSecondary</label>
+        </rules>
+        <rules>
+            <name>ActiveTertiary</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ActivePlansLoop.PrimarySecondaryTertiary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Tertiary</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetTertiaryValues</targetReference>
+            </connector>
+            <label>ActiveTertiary</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckMemberPlanList</name>
+        <label>CheckMemberPlanList</label>
+        <locationX>622</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>ActivePlansLoop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NoActivePlan</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>MemberPlanCount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>MemberPlanCount</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateAllValuesToNull</targetReference>
+            </connector>
+            <label>NoActivePlan</label>
+        </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>PrimaryPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!PrimaryPlanAvailable}, {!AccountToUpdate.Active_Primary_Member_Plan__c}, null)</expression>
+    </formulas>
+    <formulas>
+        <name>PrimaryPlanIdFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!PrimaryPlanAvailable}, {!AccountToUpdate.Primary_Insurance_ID__c}, null)</expression>
+    </formulas>
+    <formulas>
+        <name>PrimaryPlanNameFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!PrimaryPlanAvailable}, {!AccountToUpdate.Primary_Insurance__c}, null)</expression>
+    </formulas>
+    <formulas>
+        <name>PrimaryPurchaserPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!PrimaryPlanAvailable}, {!AccountToUpdate.Active_Primary_Purchaser_Plan__c}, null)</expression>
+    </formulas>
+    <formulas>
+        <name>SecondaryPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!SecondaryPlanAvailable}, {!AccountToUpdate.Active_Secondary_Member_Plan__c}, null)</expression>
+    </formulas>
+    <formulas>
+        <name>TertiaryPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF({!TertiaryPlanAvailable}, {!AccountToUpdate.Active_Tertiary_Member_Plan__c}, null)</expression>
+    </formulas>
     <interviewLabel>Populate Primary Insurance on Account {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Populate Primary Insurance on Account</label>
+    <loops>
+        <name>ActivePlansLoop</name>
+        <label>ActivePlansLoop</label>
+        <locationX>1194</locationX>
+        <locationY>755</locationY>
+        <collectionReference>GetActivePlanForMember</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>CheckForAllActivePlans</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>SetFinalValues</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -124,43 +325,163 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GetActivePlanForMember</name>
+        <label>GetActivePlanForMember</label>
+        <locationX>622</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetMemberPlanListCount</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MemberId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.MemberId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PrimarySecondaryTertiary</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>MemberPlan</object>
+        <sortField>PrimarySecondaryTertiary</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
-        <name>UpdateParentAccount</name>
-        <label>UpdateParentAccount</label>
-        <locationX>220</locationX>
-        <locationY>539</locationY>
+        <name>UpdateAccountRecord</name>
+        <label>UpdateAccountRecord</label>
+        <locationX>1194</locationX>
+        <locationY>1355</locationY>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5)</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.MemberId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Primary_Member_Plan__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>AccountToUpdate.Active_Primary_Member_Plan__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Secondary_Member_Plan__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>AccountToUpdate.Active_Secondary_Member_Plan__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Primary_Purchaser_Plan__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>AccountToUpdate.Active_Primary_Purchaser_Plan__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Tertiary_Member_Plan__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>AccountToUpdate.Active_Tertiary_Member_Plan__c</elementReference>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Active_Primary_Member_Plan__c</field>
             <value>
-                <elementReference>$Record.Id</elementReference>
+                <elementReference>AccountToUpdate.Active_Primary_Member_Plan__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Active_Primary_Purchaser_Plan__c</field>
             <value>
-                <elementReference>$Record.PlanId</elementReference>
+                <elementReference>AccountToUpdate.Active_Primary_Purchaser_Plan__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Active_Secondary_Member_Plan__c</field>
+            <value>
+                <elementReference>AccountToUpdate.Active_Secondary_Member_Plan__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Active_Tertiary_Member_Plan__c</field>
+            <value>
+                <elementReference>AccountToUpdate.Active_Tertiary_Member_Plan__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Primary_Insurance_ID__c</field>
             <value>
-                <elementReference>$Record.HCNMemberId__c</elementReference>
+                <elementReference>AccountToUpdate.Primary_Insurance_ID__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Primary_Insurance__c</field>
             <value>
-                <elementReference>$Record.Name</elementReference>
+                <elementReference>AccountToUpdate.Primary_Insurance__c</elementReference>
             </value>
         </inputAssignments>
-        <inputReference>$Record.Member</inputReference>
+        <object>Account</object>
     </recordUpdates>
     <recordUpdates>
-        <name>UpdatePlanFieldsToNull</name>
-        <label>UpdatePlanFieldsToNull</label>
-        <locationX>176</locationX>
-        <locationY>839</locationY>
-        <filterLogic>or</filterLogic>
+        <name>UpdateAllValuesToNull</name>
+        <label>UpdateAllValuesToNull</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5 OR 6 OR 7)</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.MemberId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Primary_Member_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Secondary_Member_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Tertiary_Member_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Active_Primary_Purchaser_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <filters>
             <field>Primary_Insurance__c</field>
             <operator>IsNull</operator>
@@ -175,25 +496,17 @@
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
-        <filters>
-            <field>Active_Primary_Member_Plan__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Active_Primary_Purchaser_Plan__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
         <inputAssignments>
             <field>Active_Primary_Member_Plan__c</field>
         </inputAssignments>
         <inputAssignments>
             <field>Active_Primary_Purchaser_Plan__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Active_Secondary_Member_Plan__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Active_Tertiary_Member_Plan__c</field>
         </inputAssignments>
         <inputAssignments>
             <field>Primary_Insurance_ID__c</field>
@@ -201,15 +514,15 @@
         <inputAssignments>
             <field>Primary_Insurance__c</field>
         </inputAssignments>
-        <inputReference>$Record.Member</inputReference>
+        <object>Account</object>
     </recordUpdates>
     <recordUpdates>
         <name>UpdatePlanType</name>
         <label>UpdatePlanType</label>
-        <locationX>176</locationX>
+        <locationX>622</locationX>
         <locationY>323</locationY>
         <connector>
-            <targetReference>CheckStatus</targetReference>
+            <targetReference>GetActivePlanForMember</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -228,22 +541,64 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>496</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>UpdatePlanType</targetReference>
         </connector>
-        <filterFormula>(ISNEW() &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status})) || (ISCHANGED({!$Record.PlanId}))</filterFormula>
+        <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status})) || (ISCHANGED({!$Record.PlanId}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
     <variables>
-        <name>AccountId</name>
-        <dataType>String</dataType>
+        <name>AccountToUpdate</name>
+        <dataType>SObject</dataType>
         <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>true</isOutput>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>MemberPlanCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>PrimaryPlanAvailable</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>SecondaryPlanAvailable</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>TertiaryPlanAvailable</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
 </Flow>

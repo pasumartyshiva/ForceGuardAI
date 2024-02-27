@@ -8,12 +8,13 @@ public without sharing class AssignedResourceTriggerHandler {
         }
 
         Map<Id, ServiceAppointment> servAppts = new Map<Id, ServiceAppointment>([
-                SELECT Id, Status, Assigned_Resource__c
-                FROM ServiceAppointment
-                WHERE Id IN :serviceApptIds
+                SELECT ID,Assigned_Resource__c,Status, TYPEOF ParentRecord WHEN WorkOrder THEN 
+            Id,Assigned_Resource__c,Total_Roundtrip_Mileage__c END FROM ServiceAppointment WHERE ID IN :serviceApptIds
         ]);
 
         Set<Id> ServiceApptIDsToUpdate = new Set<Id>();
+        Set<Id> SAUpdatedIDs = new Set<Id>();
+        List<WorkOrder> WOtoUpdate= new List<WorkOrder>();
 
         for (AssignedResource assignedResource : assignedResourceList) {
 
@@ -35,11 +36,17 @@ public without sharing class AssignedResourceTriggerHandler {
                 }
                 else if (Trigger.isAfter && (Trigger.isInsert || Trigger.isUpdate))
                 {
-
                     if (servAppts.get(assignedResource.ServiceAppointmentId).Assigned_Resource__c != assignedResource.ServiceResourceId)
                     {
                         System.debug('Setting Assigned_Resource__c on AssignedResource insert or update');
                         servAppts.get(assignedResource.ServiceAppointmentId).Assigned_Resource__c = assignedResource.ServiceResourceId;
+                        WorkOrder WO=servAppts.get(assignedResource.ServiceAppointmentId).ParentRecord;
+                        WO.Assigned_Resource__c=assignedResource.ServiceResourceId;
+                        if(assignedResource.FSL__EstimatedTravelDistanceFrom__c!=null && assignedResource.FSL__EstimatedTravelDistanceTo__c!=null)
+                        {
+                        WO.Total_Roundtrip_Mileage__c= assignedResource.FSL__EstimatedTravelDistanceFrom__c + assignedResource.FSL__EstimatedTravelDistanceTo__c;
+                        }
+                        WOtoUpdate.add(WO);
                         if(servAppts.get(assignedResource.ServiceAppointmentId).Status=='Scheduled')
                         {
                             servAppts.get(assignedResource.ServiceAppointmentId).Status='Dispatched';
@@ -52,7 +59,7 @@ public without sharing class AssignedResourceTriggerHandler {
         System.debug('Have this many SAs to update: ' + ServiceApptIDsToUpdate.size());
 
         if (!ServiceApptIDsToUpdate.isEmpty()){
-
+         
             List<ServiceAppointment> serviceApptsToUpdate = new List<ServiceAppointment>();
 
             for (Id thisSAId : ServiceApptIDsToUpdate){
@@ -60,6 +67,12 @@ public without sharing class AssignedResourceTriggerHandler {
             }
 
             update serviceApptsToUpdate;
+
+            
+        }
+        If(!WOtoUpdate.isEmpty())
+        {
+          Update WOtoUpdate;  
         }
     }
 
