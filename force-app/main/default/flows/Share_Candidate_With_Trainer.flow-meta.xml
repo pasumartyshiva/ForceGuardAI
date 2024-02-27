@@ -4,7 +4,7 @@
     <decisions>
         <name>Check_If_Candidate_Share_Present</name>
         <label>Check If Candidate Share Present</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>Create_Candidate_Share_Record</targetReference>
@@ -20,16 +20,13 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>Delete_The_Existing_Share</targetReference>
-            </connector>
             <label>Candidate Share Present</label>
         </rules>
     </decisions>
     <decisions>
         <name>Check_if_Training_is_Assigned_to_Trainer</name>
         <label>Check if Training is Assigned to Trainer</label>
-        <locationX>380</locationX>
+        <locationX>248</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>No Trainer</defaultConnectorLabel>
         <rules>
@@ -73,7 +70,7 @@
     <recordCreates>
         <name>Create_Candidate_Share_Record</name>
         <label>Create Candidate Share Record</label>
-        <locationX>314</locationX>
+        <locationX>182</locationX>
         <locationY>647</locationY>
         <inputAssignments>
             <field>AccessLevel</field>
@@ -102,52 +99,10 @@
         <object>Candidate__Share</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
-    <recordCreates>
-        <name>Create_the_Share_After_Delete_Existing</name>
-        <label>Create the Share After Delete Existing</label>
-        <locationX>50</locationX>
-        <locationY>755</locationY>
-        <inputAssignments>
-            <field>AccessLevel</field>
-            <value>
-                <stringValue>Read</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ParentId</field>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>RowCause</field>
-            <value>
-                <stringValue>Manual</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>UserOrGroupId</field>
-            <value>
-                <elementReference>$Record.Training__r.Trainer__r.RelatedRecord.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Candidate__Share</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordDeletes>
-        <name>Delete_The_Existing_Share</name>
-        <label>Delete The Existing Share</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Create_the_Share_After_Delete_Existing</targetReference>
-        </connector>
-        <inputReference>Get_Candidate_Share_Record</inputReference>
-    </recordDeletes>
     <recordLookups>
         <name>Get_Candidate_Share_Record</name>
         <label>Get Candidate Share Record</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -161,12 +116,19 @@
                 <elementReference>$Record.Id</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Training__r.Trainer__r.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Candidate__Share</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>254</locationX>
+        <locationX>122</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_if_Training_is_Assigned_to_Trainer</targetReference>

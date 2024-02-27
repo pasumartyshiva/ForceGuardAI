@@ -4,7 +4,7 @@
     <decisions>
         <name>Check_If_Training_Is_Assigned_To_a_Trainer</name>
         <label>Check If Training Is Assigned To a Trainer</label>
-        <locationX>336</locationX>
+        <locationX>248</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Training Not Present</defaultConnectorLabel>
         <rules>
@@ -26,14 +26,14 @@
     <decisions>
         <name>Check_If_Training_Share_Record_Present</name>
         <label>Check If Training Equip Share Record Present</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>Create_New_Training_Equip_Share</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Training Equip Share Not Present</defaultConnectorLabel>
         <rules>
-            <name>Outcome_1_of_Decision_2</name>
+            <name>Training_Equip_Share_Present</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Training_Equip_Share_Records</leftValueReference>
@@ -42,9 +42,6 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>Delete_Existing_Training_Share_Record</targetReference>
-            </connector>
             <label>Training Equip Share Present</label>
         </rules>
     </decisions>
@@ -74,7 +71,7 @@
         <name>Create_New_Training_Equip_Share</name>
         <label>Create New Training Equip Share</label>
         <locationX>182</locationX>
-        <locationY>839</locationY>
+        <locationY>647</locationY>
         <inputAssignments>
             <field>AccessLevel</field>
             <value>
@@ -102,20 +99,10 @@
         <object>Training_Equipment__Share</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
-    <recordDeletes>
-        <name>Delete_Existing_Training_Share_Record</name>
-        <label>Delete Existing Training Share Record</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Create_New_Training_Equip_Share</targetReference>
-        </connector>
-        <inputReference>Get_Training_Equip_Share_Records</inputReference>
-    </recordDeletes>
     <recordLookups>
         <name>Get_Training_Equip_Share_Records</name>
         <label>Get Training Equip Share Record</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -129,12 +116,19 @@
                 <elementReference>$Record.Id</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Training_Class__r.Trainer__r.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Training_Equipment__Share</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>210</locationX>
+        <locationX>122</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_If_Training_Is_Assigned_To_a_Trainer</targetReference>
