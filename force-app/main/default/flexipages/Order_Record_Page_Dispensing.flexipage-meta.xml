@@ -198,32 +198,6 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
-                        <valueListItems>
-                            <value>Case.Dispensing_Check</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>false</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>false</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>HFMS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>HST</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
