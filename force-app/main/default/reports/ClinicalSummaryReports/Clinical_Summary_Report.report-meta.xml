@@ -11,7 +11,7 @@
         <scale>2</scale>
     </aggregates>
     <aggregates>
-        <calculatedFormula>Clinical_Summary__c.Time_to_Complete_Hours__c:SUM / CDF1:SUM</calculatedFormula>
+        <calculatedFormula>IF(CDF1:SUM &gt; 0, Clinical_Summary__c.Time_to_Complete_Hours__c:SUM / CDF1:SUM, 0)</calculatedFormula>
         <datatype>number</datatype>
         <developerName>FORMULA2</developerName>
         <downGroupingContext>Clinical_Summary__c.Creation_Date_Year__c</downGroupingContext>
