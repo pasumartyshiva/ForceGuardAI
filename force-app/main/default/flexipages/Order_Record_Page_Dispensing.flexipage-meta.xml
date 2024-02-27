@@ -180,43 +180,6 @@
                             <value>Case.Follow_Up_Next_Day</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Verify_Provider_Enrollment</value>
-                            <visibilityRule>
-                                <booleanFilter>(1 OR 2 OR 3 OR 4) AND 5</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Medicaid FFS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>MCD FFS (Medicaid)</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Medicaid MCO</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>MCD MCO (Medicaid managed care)</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Provider_Enrollment_Needed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Send_to_Billing</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Send_To_Billing_CDX</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
                         <valueListItems>
