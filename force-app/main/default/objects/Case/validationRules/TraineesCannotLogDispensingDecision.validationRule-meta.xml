@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TraineesCannotLogDispensingDecision</fullName>
+    <active>true</active>
+    <errorConditionFormula>Dispensing_Review_Needed__c = true &amp;&amp;  ISCHANGED( Dispensing_Decision__c )</errorConditionFormula>
+    <errorMessage>Please assign this order to predispense queue for review.</errorMessage>
+</ValidationRule>
