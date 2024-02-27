@@ -667,12 +667,26 @@
         <connector>
             <targetReference>Check_If_Any_Candidate_Share_Present</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND ( 2 OR 3)</filterLogic>
         <filters>
             <field>ParentId</field>
             <operator>In</operator>
             <value>
                 <elementReference>AllCandidateIDs</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Trainer__r.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>PriorTrainerID</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -688,12 +702,26 @@
         <connector>
             <targetReference>Check_If_Any_Share_Record_Present</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND ( 2 OR 3)</filterLogic>
         <filters>
             <field>ParentId</field>
             <operator>In</operator>
             <value>
                 <elementReference>AllTrainingEquipmentIDs</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Trainer__r.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>PriorTrainerID</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -822,12 +850,26 @@
         <connector>
             <targetReference>Check_If_Training_Share_Already_Present</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>ParentId</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Trainer__r.RelatedRecord.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>PriorTrainerID</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -961,6 +1003,16 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>PriorTrainerID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record__Prior.Trainer__r.RelatedRecord.Id</elementReference>
+        </value>
     </variables>
     <variables>
         <name>TrainingEquipCreateRecord</name>
