@@ -4,7 +4,7 @@
     <assignments>
         <name>Assign_Accreditation_Values</name>
         <label>Assign Accreditation Values</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>AccreditationRecord.Name</assignToReference>
@@ -31,6 +31,28 @@
             <targetReference>Create_provider_Enrollment_Record</targetReference>
         </connector>
     </assignments>
+    <decisions>
+        <name>ComparePlans</name>
+        <label>ComparePlans</label>
+        <locationX>182</locationX>
+        <locationY>674</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>SamePlanAsOrder</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccreditationRecord.Plan_the_verification_is_for__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Get_Order_Record.Account.Active_Primary_Purchaser_Plan__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Order</targetReference>
+            </connector>
+            <label>SamePlanAsOrder</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <formulas>
         <name>AccreditationName</name>
@@ -71,14 +93,17 @@
     <recordCreates>
         <name>Create_provider_Enrollment_Record</name>
         <label>Create provider Enrollment Record</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>566</locationY>
+        <connector>
+            <targetReference>ComparePlans</targetReference>
+        </connector>
         <inputReference>AccreditationRecord</inputReference>
     </recordCreates>
     <recordLookups>
         <name>Get_Order_Record</name>
         <label>Get Order Record</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -96,10 +121,31 @@
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_Order</name>
+        <label>Update Order</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Order_Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Provider_Enrollment_Needed__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <screens>
         <name>Enrollment_URL_Screen</name>
         <label>Enrollment URL Screen</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -133,7 +179,7 @@
     <screens>
         <name>Provider_Enrollment_Verification</name>
         <label>Provider Enrollment Verification</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -176,7 +222,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Order_Record</targetReference>
