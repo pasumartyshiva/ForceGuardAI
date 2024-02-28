@@ -167,7 +167,15 @@
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Device Download Data</pluralLabel>
-    <searchLayouts></searchLayouts>
-    <sharingModel>ReadWrite</sharingModel>
+    <searchLayouts>
+        <searchResultsAdditionalFields>Account__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Work_Order__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Territory_Name__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Center_Code__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Monitor_Serial__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>First_Download_Date_Time__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Last_Download_Date_Time__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>Private</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>
