@@ -211,6 +211,12 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Case.Send_to_Billing</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Send_To_Billing_CDX</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
                         <valueListItems>
@@ -2022,7 +2028,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField2</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND (2 OR 3 OR 4) AND (5 OR 6) AND 7</booleanFilter>
+                    <booleanFilter>(1 AND (2 OR 3 OR 4)) AND (( 5 OR 6 ) OR ( 7 AND ( 8 OR 9) ))</booleanFilter>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.Trainees}</leftValue>
                         <operator>EQUAL</operator>
@@ -2045,6 +2051,21 @@
                     </criteria>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>HFMS</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HFMS</rightValue>
                     </criteria>
@@ -2052,11 +2073,6 @@
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -2070,7 +2086,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField4</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3 AND (4 OR 5) AND 6</booleanFilter>
+                    <booleanFilter>(1 AND 2 AND 3) AND (( 4 OR 5 ) OR ( 6 AND ( 7 OR 8 )))</booleanFilter>
                     <criteria>
                         <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
                         <operator>EQUAL</operator>
@@ -2088,6 +2104,21 @@
                     </criteria>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>HFMS</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>HST</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HFMS</rightValue>
                     </criteria>
@@ -2095,11 +2126,6 @@
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>

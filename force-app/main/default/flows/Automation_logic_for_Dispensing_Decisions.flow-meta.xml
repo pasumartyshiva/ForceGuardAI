@@ -17,7 +17,7 @@
             <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>AcuteDecompCommentNote</elementReference>
+                <elementReference>AcuteDecompComment</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -38,7 +38,7 @@
             <assignToReference>FinalComment</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>AcuteDecompCommentNote</elementReference>
+                <elementReference>AcuteDecompComment</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -629,19 +629,9 @@
     <description>Automation logic for Dispensing Decisions ZCSI - 621</description>
     <environments>Default</environments>
     <formulas>
-        <name>AcuteDecompCommentNote</name>
-        <dataType>String</dataType>
-        <expression>{!FinalComment} + &quot;In order to qualify for HFMS, a Patient must have had a decompensated heart failure event.  Per MO, this Patient has not had one.&quot;</expression>
-    </formulas>
-    <formulas>
         <name>AcuteDecompReason</name>
         <dataType>String</dataType>
         <expression>{!FinalReason}+&quot;No Decompensated HF Event;&quot;</expression>
-    </formulas>
-    <formulas>
-        <name>DecompDateComment</name>
-        <dataType>String</dataType>
-        <expression>{!FinalComment} + &quot;In order to qualify for HFMS, a Patient must have had a Decompensated Heart Failure event within 14 days of MO Start.  This Patient’s Decompensated Heart Failure Event is &quot;+ TEXT({!Date_of_Decompensated_Event}) +&quot; more than 14 days before MO start date of &quot;+TEXT({!GetOrderCase.MO_Start_Date__c})+&quot;.&quot;</expression>
     </formulas>
     <formulas>
         <name>DecompReason</name>
@@ -654,11 +644,6 @@
         <expression>{!FinalReason}+ &quot;PT in or starting Dialysis;&quot;</expression>
     </formulas>
     <formulas>
-        <name>DialysisStartComment</name>
-        <dataType>String</dataType>
-        <expression>{!FinalComment} + &quot;In order to qualify for HFMS, a Patient must not be in Dialysis or scheduled to start in the next 90 days.&quot;</expression>
-    </formulas>
-    <formulas>
         <description>if  Date of Decompensated Event greater than 14 days from MO Start Date</description>
         <name>IfDODgtMOStartDate</name>
         <dataType>Boolean</dataType>
@@ -668,11 +653,6 @@
         <name>IfSB2SS9DC2</name>
         <dataType>Boolean</dataType>
         <expression>IF(VALUE(TEXT({!GetOrderCase.STOP_Bang__c})) &lt;= 2 &amp;&amp; VALUE(TEXT({!GetOrderCase.Epworth__c})) &lt;= 9, true, false)</expression>
-    </formulas>
-    <formulas>
-        <name>LVADComment</name>
-        <dataType>String</dataType>
-        <expression>{!FinalComment} + &quot;In order to qualify for HFMS, a patient must not have a subcutaneous LVAD implanted.&quot;</expression>
     </formulas>
     <formulas>
         <name>LVADReason</name>
@@ -807,11 +787,6 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
-        <fields>
-            <name>mo_start_date</name>
-            <fieldText>&lt;p&gt;{!mostartdate}&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -842,12 +817,39 @@
     </start>
     <status>Active</status>
     <textTemplates>
+        <name>AcuteDecompComment</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!FinalComment} 
+In order to qualify for HFMS, a Patient must have had a decompensated heart failure event. Per MO, this Patient has not had one.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>DecompDateComment</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!FinalComment}
+
+In order to qualify for HFMS, a Patient must have had a Decompensated Heart Failure event within 14 days of MO Start. This Patient’s Decompensated Heart Failure Event is {!Date_of_Decompensated_Event} more than 14 days before MO start date of {!GetOrderCase.MO_Start_Date__c}.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>DialysisStartComment</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!FinalComment}
+
+In order to qualify for HFMS, a Patient must not be in Dialysis or scheduled to start in the next 90 days.</text>
+    </textTemplates>
+    <textTemplates>
         <name>LowSSComment</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>In order to qualify for HST, a Patient must meet one of the following:
 STOP-Bang Score of 3 or more
 Epworth Sleepiness Score of 10 or more
 2 or more Indications</text>
+    </textTemplates>
+    <textTemplates>
+        <name>LVADComment</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!FinalComment} 
+
+In order to qualify for HFMS, a patient must not have a subcutaneous LVAD implanted.</text>
     </textTemplates>
     <variables>
         <name>DignosisCount</name>
