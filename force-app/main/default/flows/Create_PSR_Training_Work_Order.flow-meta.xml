@@ -382,7 +382,7 @@
     <formulas>
         <name>ScheduleStartTime</name>
         <dataType>DateTime</dataType>
-        <expression>DATETIMEVALUE({!$Record.Training_Date__c})+0.5</expression>
+        <expression>DATETIMEVALUE({!$Record.Training_Date__c})+(13/24)</expression>
     </formulas>
     <interviewLabel>Create PSR Training Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create PSR Training Work Order</label>
@@ -557,6 +557,12 @@
             <targetReference>Create_Assigned_Resource</targetReference>
         </connector>
         <inputAssignments>
+            <field>Duration</field>
+            <value>
+                <numberValue>7.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>ParentRecordId</field>
             <value>
                 <elementReference>NewWorkOrder.Id</elementReference>
@@ -591,6 +597,12 @@
         <connector>
             <targetReference>Create_Assigned_Resource_If_WO_Present</targetReference>
         </connector>
+        <inputAssignments>
+            <field>Duration</field>
+            <value>
+                <numberValue>7.0</numberValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>ParentRecordId</field>
             <value>

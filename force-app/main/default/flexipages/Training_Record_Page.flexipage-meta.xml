@@ -598,8 +598,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentName>cfCandidatesTrainingCard</componentName>
-                <identifier>c_cfCandidatesTrainingCard</identifier>
+                <componentInstanceProperties>
+                    <name>flexcardName</name>
+                    <value>CandidatesTrainingCard</value>
+                </componentInstanceProperties>
+                <componentName>runtime_omnistudio:flexcard</componentName>
+                <identifier>runtime_omnistudio_flexcard</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Status__c}</leftValue>
