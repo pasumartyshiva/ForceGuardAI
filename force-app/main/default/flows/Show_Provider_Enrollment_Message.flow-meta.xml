@@ -125,6 +125,13 @@
                 <elementReference>Get_Order_Record.Account.Active_Primary_Purchaser_Plan__c</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>PractitionerId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Accreditation</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
