@@ -23,6 +23,54 @@
                 <behavior>Edit</behavior>
                 <field>Interpreting_Physician__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Follow_Up_Date__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>PriorityScore__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Age_Of_Case_in_Numbers__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Follow_Up_With_AABF__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Are_you_reporting_a_death_or_injury__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Is_the_device_being_used_under_an_IDE__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Is_this_a_complaint__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Why_not_a_Complaint__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Death_injury_related_to_device__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PT_monitoring_treatment_affected_delayed__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Date_of_Occurrence__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Dispensing_Check_Performed__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -116,6 +164,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>SpecificReasonforDenial__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Explain_death_injury_related_to_device__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -308,6 +360,14 @@
         <relatedList>RelatedCommentsList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>LastModifiedBy</fields>
+        <fields>MemberPlan</fields>
+        <fields>Payer</fields>
+        <relatedList>CarePreauth.Order__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <relatedLists>
@@ -344,12 +404,11 @@
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>Type__c</fields>
-        <fields>TASK.STATUS</fields>
-        <fields>TASK.DUE_DATE</fields>
-        <fields>TASK.PRIORITY</fields>
         <fields>ACTIVITY.TASK</fields>
+        <fields>TASK.DUE_DATE</fields>
         <fields>CORE.USERS.FULL_NAME</fields>
+        <fields>TASK.LAST_UPDATE</fields>
+        <fields>Type__c</fields>
         <relatedList>RelatedHistoryList</relatedList>
     </relatedLists>
     <relatedLists>
@@ -361,6 +420,15 @@
         <fields>Priority</fields>
         <fields>Requires_Fit_By__c</fields>
         <relatedList>WorkOrders</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>ORDERS.ORDER_NUMBER</fields>
+        <fields>ORDERS.TYPE</fields>
+        <fields>ORDERS.EFFECTIVE_DATE</fields>
+        <fields>Sales_Order_Status__c</fields>
+        <fields>Who_is_the_Inventory_for__c</fields>
+        <fields>Where_should_it_be_sent__c</fields>
+        <relatedList>Order.Order__c</relatedList>
     </relatedLists>
     <relatedLists>
         <excludeButtons>New</excludeButtons>

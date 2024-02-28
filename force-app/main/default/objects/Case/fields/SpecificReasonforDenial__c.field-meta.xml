@@ -163,6 +163,41 @@
                 <default>false</default>
                 <label>Sent to FRS Team for Auth Submission</label>
             </value>
+            <value>
+                <fullName>No Decompensated HF Event</fullName>
+                <default>false</default>
+                <label>No Decompensated HF Event</label>
+            </value>
+            <value>
+                <fullName>Decompensated HF outside range</fullName>
+                <default>false</default>
+                <label>Decompensated HF outside range</label>
+            </value>
+            <value>
+                <fullName>PT in or starting Dialysis</fullName>
+                <default>false</default>
+                <label>PT in or starting Dialysis</label>
+            </value>
+            <value>
+                <fullName>PT has subcutaneous LVAD Implanted</fullName>
+                <default>false</default>
+                <label>PT has subcutaneous LVAD Implanted</label>
+            </value>
+            <value>
+                <fullName>Missing Sleep Score</fullName>
+                <default>false</default>
+                <label>Missing Sleep Score</label>
+            </value>
+            <value>
+                <fullName>Low Sleep Score and Missing Indications</fullName>
+                <default>false</default>
+                <label>Low Sleep Score and Missing Indications</label>
+            </value>
+            <value>
+                <fullName>Epworth without Neck Circum. and BMI</fullName>
+                <default>false</default>
+                <label>Epworth without Neck Circum. and BMI</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -315,6 +350,34 @@
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
             <valueName>Auth denied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>No Decompensated HF Event</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>Decompensated HF outside range</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>PT in or starting Dialysis</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>PT has subcutaneous LVAD Implanted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Missing Sleep Score</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Low Sleep Score and Missing Indications</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Epworth without Neck Circum. and BMI</valueName>
         </valueSettings>
     </valueSet>
     <visibleLines>5</visibleLines>

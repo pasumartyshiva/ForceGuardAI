@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDxAbleToDispenseValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>(ISPICKVAL( Service_Type__c ,&quot;MCT&quot;) || ISPICKVAL( Service_Type__c ,&quot;CEM&quot;) || ISPICKVAL( Service_Type__c ,&quot;HFMS&quot;) || ISPICKVAL( Service_Type__c ,&quot;HST&quot;)) &amp;&amp; NOT(ISBLANK( SpecificReasonforDenial__c )) &amp;&amp; ISCHANGED( Dispensing_Decision__c ) &amp;&amp; ISPICKVAL(Dispensing_Decision__c,&quot;Able to Dispense&quot;)</errorConditionFormula>
+    <errorDisplayField>Dispensing_Decision__c</errorDisplayField>
+    <errorMessage>&quot;Able To Dispense&quot; cannot be set as Specific Reason for Denial has been captured.</errorMessage>
+</ValidationRule>
