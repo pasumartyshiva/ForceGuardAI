@@ -2,8 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Dispensing_Review_Needed__c</fullName>
     <externalId>false</externalId>
-    <formula>IF($Permission.Dispensing_Trainer, false, 
-IF( ISPICKVAL( Service_Type__c ,&quot;CEM&quot;) , !$Permission.CEM_Dispensing , 
+    <formula>IF( ISPICKVAL( Service_Type__c ,&quot;CEM&quot;) , !$Permission.CEM_Dispensing , 
  IF(ISPICKVAL( Service_Type__c ,&quot;HST&quot;), !$Permission.HST_Dispensing , 
    IF(ISPICKVAL( Service_Type__c ,&quot;HFMS&quot;),!$Permission.HFMS_Dispensing , 
  IF(ISPICKVAL( Service_Type__c ,&quot;MCT&quot;), !$Permission.MCT_Dispensing , 
@@ -18,7 +17,7 @@ IF( ISPICKVAL( Service_Type__c ,&quot;CEM&quot;) , !$Permission.CEM_Dispensing ,
  IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Correctional Facility PO&quot;), !$Permission.LV_Correctional_Facility_PO_Dispensing , 
  IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;PAP (Patient Assistance Program)&quot;), !$Permission.LV_PAP_Dispensing , 
 IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Charity Care&quot;),!$Permission.LV_Charity_Care_Dispensing ,
- true ) ) ) ) ) ) ) ) ) ) ))))))</formula>
+ true ) ) ) ) ) ) ) ) ) ) )))))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Dispensing Review Needed?</label>
     <trackHistory>false</trackHistory>

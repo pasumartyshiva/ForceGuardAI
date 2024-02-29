@@ -180,37 +180,6 @@
                             <value>Case.Follow_Up_Next_Day</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Verify_Provider_Enrollment</value>
-                            <visibilityRule>
-                                <booleanFilter>(1 OR 2 OR 3 OR 4) AND 5</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Medicaid FFS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>MCD FFS (Medicaid)</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Medicaid MCO</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Purchaser_Plan__r.Policy_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>MCD MCO (Medicaid managed care)</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Provider_Enrollment_Needed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
                         <valueListItems>
@@ -2022,27 +1991,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField2</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND (2 OR 3 OR 4)) AND (( 5 OR 6 ) OR ( 7 AND ( 8 OR 9) ))</booleanFilter>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Trainees}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
+                    <booleanFilter>(( 1 OR 2 ) OR ( 3 AND ( 4 OR 5) )) AND 6</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
@@ -2051,7 +2000,7 @@
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
-                        <rightValue>LifeVest</rightValue>
+                        <rightValue>HST</rightValue>
                     </criteria>
                     <criteria>
                         <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
@@ -2067,6 +2016,11 @@
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HST</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -2080,22 +2034,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField4</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2 AND 3) AND (( 4 OR 5 ) OR ( 6 AND ( 7 OR 8 )))</booleanFilter>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
+                    <booleanFilter>(( 1 OR 2 ) OR ( 3 AND ( 4 OR 5 ))) AND 6</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
@@ -2120,6 +2059,11 @@
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>HST</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
