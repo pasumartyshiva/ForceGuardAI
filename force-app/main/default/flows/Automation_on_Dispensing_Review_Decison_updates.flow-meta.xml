@@ -52,6 +52,11 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>OrderOwner</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Dispensing_Correction_By__c}) || {!$Record.Dispensing_Correction_By__c} = {!$Record.Dispensing_Decision_Submitted_By__c},{!$Record.Dispensing_Decision_Submitted_By__c},{!$Record.OwnerId})</expression>
+    </formulas>
     <interviewLabel>Automation on Dispensing Review Decisons {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Automation on Dispensing Review Decison updates</label>
     <processMetadataValues>
