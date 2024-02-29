@@ -135,6 +135,37 @@
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Payment Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payment_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Payment_Amount__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Adjustments_Applied__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Check_Number__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payment_Date__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsLeftToRight</style>
+    </layoutSections>
+    <layoutSections>
         <customLabel>false</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
@@ -273,9 +304,12 @@
         </quickActionListItems>
     </quickActionList>
     <relatedLists>
+        <excludeButtons>EduScheduleAppointmentAction</excludeButtons>
+        <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
         <fields>Status</fields>
         <fields>SchedStartTime</fields>
+        <fields>Assigned_Resource__c</fields>
         <fields>SchedEndTime</fields>
         <fields>EarliestStartTime</fields>
         <fields>LatestEndTime</fields>
@@ -292,6 +326,14 @@
         <relatedList>Service_Resource_Conversation__c.Work_Order__c</relatedList>
         <sortField>CREATED_DATE</sortField>
         <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Date_of_Service__c</fields>
+        <fields>Service_Resource__c</fields>
+        <fields>Type_of_Adjustment__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
     </relatedLists>
     <relatedLists>
         <excludeButtons>New</excludeButtons>
@@ -322,7 +364,7 @@
         <fields>Name</fields>
         <fields>Product_Name__c</fields>
         <fields>QuantityConsumed</fields>
-        <fields>Waste__c</fields>
+        <fields>Lot_Number__c</fields>
         <relatedList>ProductsConsumed</relatedList>
     </relatedLists>
     <relatedLists>
@@ -346,14 +388,6 @@
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
-    </relatedLists>
-    <relatedLists>
-        <fields>NAME</fields>
-        <fields>Date_of_Service__c</fields>
-        <fields>Service_Resource__c</fields>
-        <fields>Type_of_Adjustment__c</fields>
-        <fields>Status__c</fields>
-        <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>

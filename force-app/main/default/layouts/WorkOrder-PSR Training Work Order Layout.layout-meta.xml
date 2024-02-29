@@ -163,6 +163,11 @@
     <platformActionList>
         <actionListContext>Record</actionListContext>
         <platformActionListItems>
+            <actionName>WorkOrder.SendEmail</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+        <platformActionListItems>
             <actionName>Follow_Up</actionName>
             <actionType>QuickAction</actionType>
             <sortOrder>1</sortOrder>
@@ -212,11 +217,6 @@
             <actionType>StandardButton</actionType>
             <sortOrder>10</sortOrder>
         </platformActionListItems>
-        <platformActionListItems>
-            <actionName>WorkOrder.SendEmail</actionName>
-            <actionType>QuickAction</actionType>
-            <sortOrder>0</sortOrder>
-        </platformActionListItems>
     </platformActionList>
     <quickActionList>
         <quickActionListItems>
@@ -224,6 +224,8 @@
         </quickActionListItems>
     </quickActionList>
     <relatedLists>
+        <excludeButtons>EduScheduleAppointmentAction</excludeButtons>
+        <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
         <fields>Status</fields>
         <fields>SchedStartTime</fields>
