@@ -235,7 +235,7 @@
             <assignToReference>NewAttemptToFitWorkOrder.Fee_for_Service__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Get_Attempt_to_Fit_Work_Type.Base_Fee__c</elementReference>
+                <elementReference>Fee_for_Service_ATF</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -349,7 +349,7 @@
             <assignToReference>NewAttempttoFollowUpWorkOrder.Fee_for_Service__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Get_Attempt_to_Follow_Up_Work_Type.Base_Fee__c</elementReference>
+                <elementReference>Fee_for_Service_ATFollowUp</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -1058,6 +1058,15 @@
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
+                    <name>Fee_for_Service_ATF</name>
+                    <dataType>Currency</dataType>
+                    <fieldText>Fee for Service</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                </fields>
+                <fields>
                     <name>Attempt_to_Fit_Reasons</name>
                     <extensionName>flowruntime:dependentPicklists</extensionName>
                     <fieldType>ComponentInstance</fieldType>
@@ -1174,6 +1183,15 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>Fee_for_Service_ATFollowUp</name>
+                    <dataType>Currency</dataType>
+                    <fieldText>Fee for Service</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
                 </fields>
                 <inputParameters>
                     <name>width</name>
