@@ -2,13 +2,17 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>AC_Leadership_Service_Adjustment</fullName>
     <columns>NAME</columns>
-    <columns>PatientID__c</columns>
+    <columns>Account__c</columns>
     <columns>Service_Resource__c</columns>
     <columns>Amount__c</columns>
     <columns>Work_Order__c</columns>
     <columns>Type_of_Adjustment__c</columns>
     <columns>Status__c</columns>
-    <filterScope>Queue</filterScope>
-    <label>AC Leadership</label>
-    <queue>AC_Leadership</queue>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Waiting for Approval</value>
+    </filters>
+    <label>AC Leadership - Waiting for Approval</label>
 </ListView>
