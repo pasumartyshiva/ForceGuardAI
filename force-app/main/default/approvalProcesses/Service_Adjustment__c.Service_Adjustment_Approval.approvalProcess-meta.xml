@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
     <active>true</active>
-    <allowRecall>false</allowRecall>
+    <allowRecall>true</allowRecall>
     <allowedSubmitters>
         <type>owner</type>
     </allowedSubmitters>
     <approvalPageFields>
         <field>Name</field>
         <field>Owner</field>
-        <field>Amount__c</field>
-        <field>Original_Amount__c</field>
         <field>Date_of_Service__c</field>
-        <field>Status__c</field>
+        <field>Type_of_Adjustment__c</field>
+        <field>Deduction_Type__c</field>
+        <field>Amount__c</field>
+        <field>Override_Amount__c</field>
     </approvalPageFields>
     <approvalStep>
         <allowDelegate>false</allowDelegate>
@@ -22,8 +23,8 @@
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
         </assignedApprover>
-        <label>Step 1</label>
-        <name>Step_1</name>
+        <label>AC Leadership Approval</label>
+        <name>AC_Leadership_Approval</name>
     </approvalStep>
     <emailTemplate>unfiled$public/Submit_for_Approval</emailTemplate>
     <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
@@ -54,16 +55,18 @@
     <finalRejectionRecordLock>false</finalRejectionRecordLock>
     <initialSubmissionActions>
         <action>
-            <name>Update_Owner</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
             <name>Update_Status_to_Waiting</name>
             <type>FieldUpdate</type>
         </action>
     </initialSubmissionActions>
     <label>Service Adjustment Approval</label>
     <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>Update_Status_to_New</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
     <recordEditability>AdminOrCurrentApprover</recordEditability>
     <showApprovalHistory>true</showApprovalHistory>
 </ApprovalProcess>
