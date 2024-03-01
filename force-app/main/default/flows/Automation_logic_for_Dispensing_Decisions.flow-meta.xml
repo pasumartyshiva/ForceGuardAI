@@ -14,20 +14,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>AcuteDecompComment</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>GetOrderCase.SpecificReasonforDenial__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>AcuteDecompReason</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>GetOrderCase.Dispensing_Check_Performed__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -176,20 +162,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>DecompDateComment</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>GetOrderCase.SpecificReasonforDenial__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>DecompReason</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>GetOrderCase.Dispensing_Check_Performed__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -224,20 +196,6 @@
             <operator>Assign</operator>
             <value>
                 <stringValue>Deny Deny</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>DialysisStartComment</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>GetOrderCase.SpecificReasonforDenial__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>DialysisReason</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -278,20 +236,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>LVADComment</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>GetOrderCase.SpecificReasonforDenial__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>LVADReason</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>GetOrderCase.Dispensing_Check_Performed__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -313,7 +257,46 @@
             </value>
         </assignmentItems>
         <connector>
+            <targetReference>Set_Final_Values</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Final_Values</name>
+        <label>Set Final Values</label>
+        <locationX>182</locationX>
+        <locationY>1658</locationY>
+        <assignmentItems>
+            <assignToReference>GetOrderCase.Comments_Notes__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FinalCommentNotesvalue</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GetOrderCase.SpecificReasonforDenial__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FinalReason</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
             <targetReference>UpdateCase</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetDenialReasons</name>
+        <label>SetDenialReasons</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>FinalReason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>removeBrackets</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TheUserValueCheckFromScreen</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -399,6 +382,13 @@
             <stringValue>When a Patient qualifies for HST with a valid Epworth Sleepiness Score, Neck Circumference and BMI are required.</stringValue>
         </value>
     </constants>
+    <constants>
+        <name>SuccessToastText</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Dispensing details are updated successfully.</stringValue>
+        </value>
+    </constants>
     <decisions>
         <name>CheckDecompDate</name>
         <label>CheckDecompDate</label>
@@ -437,10 +427,10 @@
             <name>IFDialysisStartIn90Days</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Currently_on_or_scheduled_to_start_dialysis_in_90_days</leftValueReference>
+                <leftValueReference>GetOrderCase.On_or_Scheduled_Dialysis_within_90_days__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>Yes</elementReference>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -466,7 +456,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>AutomationLogicScreenHFMS</targetReference>
+                <targetReference>SetDenialReasons</targetReference>
             </connector>
             <label>IFHFMS</label>
         </rules>
@@ -582,17 +572,17 @@
         <locationX>182</locationX>
         <locationY>1358</locationY>
         <defaultConnector>
-            <targetReference>UpdateCase</targetReference>
+            <targetReference>Set_Final_Values</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>IFLVADImplantedPT</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Currently_implanted_with_Subcutaneous_LVAD</leftValueReference>
+                <leftValueReference>GetOrderCase.Current_Sub_Cutaneous_ICD_LVAD__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>Yes</elementReference>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -614,10 +604,10 @@
             <name>IfAcute_DecompensatedNo</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Patient_has_had_an_Acute_Decompensated_HF_event</leftValueReference>
+                <leftValueReference>GetOrderCase.Recent_Acute_Decompensated_HF_event__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>No</elementReference>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -631,23 +621,26 @@
     <formulas>
         <name>AcuteDecompReason</name>
         <dataType>String</dataType>
-        <expression>{!FinalReason}+&quot;No Decompensated HF Event;&quot;</expression>
+        <expression> IF(ISBLANK({!FinalReason}),&quot;No Decompensated HF Event;&quot;,
+        IF(CONTAINS({!FinalReason},&quot;No Decompensated HF Event&quot;),{!FinalReason},{!FinalReason}+&quot;;No Decompensated HF Event;&quot; ))</expression>
     </formulas>
     <formulas>
         <name>DecompReason</name>
         <dataType>String</dataType>
-        <expression>{!FinalReason}+ &quot;Decompensated HF outside range;&quot;</expression>
+        <expression> IF(ISBLANK({!FinalReason}),&quot;Decompensated HF outside range;&quot;,
+        IF(CONTAINS({!FinalReason},&quot;Decompensated HF outside range&quot;),{!FinalReason},{!FinalReason}+&quot;;Decompensated HF outside range;&quot; ))</expression>
     </formulas>
     <formulas>
         <name>DialysisReason</name>
         <dataType>String</dataType>
-        <expression>{!FinalReason}+ &quot;PT in or starting Dialysis;&quot;</expression>
+        <expression> IF(ISBLANK({!FinalReason}),&quot;PT in or starting Dialysis;&quot;,
+        IF(CONTAINS({!FinalReason},&quot;PT in or starting Dialysis&quot;),{!FinalReason},{!FinalReason}+&quot;;PT in or starting Dialysis;&quot; ))</expression>
     </formulas>
     <formulas>
         <description>if  Date of Decompensated Event greater than 14 days from MO Start Date</description>
         <name>IfDODgtMOStartDate</name>
         <dataType>Boolean</dataType>
-        <expression>IF({!Date_of_Decompensated_Event} &gt; {!mostartdate}, true, false)</expression>
+        <expression>IF({!GetOrderCase.Heart_Failure_Date__c} &lt; {!mostartdate}, true, false)</expression>
     </formulas>
     <formulas>
         <name>IfSB2SS9DC2</name>
@@ -657,12 +650,18 @@
     <formulas>
         <name>LVADReason</name>
         <dataType>String</dataType>
-        <expression>{!FinalReason}+ &quot;PT has subcutaneous LVAD Implanted;&quot;</expression>
+        <expression> IF(ISBLANK({!FinalReason}),&quot;PT has subcutaneous LVAD Implanted;&quot;,
+        IF(CONTAINS({!FinalReason},&quot;PT has subcutaneous LVAD Implanted&quot;),{!FinalReason},{!FinalReason}+&quot;;PT has subcutaneous LVAD Implanted;&quot; ))</expression>
     </formulas>
     <formulas>
         <name>mostartdate</name>
         <dataType>Date</dataType>
-        <expression>DATE(YEAR({!GetOrderCase.MO_Start_Date__c}),MONTH({!GetOrderCase.MO_Start_Date__c}),DAY({!GetOrderCase.MO_Start_Date__c})+14)</expression>
+        <expression>DATE(YEAR({!GetOrderCase.MO_Start_Date__c}),MONTH({!GetOrderCase.MO_Start_Date__c}),DAY({!GetOrderCase.MO_Start_Date__c})-14)</expression>
+    </formulas>
+    <formulas>
+        <name>removeBrackets</name>
+        <dataType>String</dataType>
+        <expression>RIGHT({!SpecificReasonFromCase},LEN({!SpecificReasonFromCase}))</expression>
     </formulas>
     <interviewLabel>Automation logic for Dispensing Decisions {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Automation logic for Dispensing Decisions</label>
@@ -731,77 +730,24 @@
         <name>UpdateCase</name>
         <label>UpdateCase</label>
         <locationX>864</locationX>
-        <locationY>1742</locationY>
+        <locationY>1850</locationY>
         <connector>
-            <targetReference>CloseScreen</targetReference>
+            <targetReference>ScreenSuccess</targetReference>
         </connector>
         <inputReference>GetOrderCase</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>AutomationLogicScreenHFMS</name>
-        <label>AutomationLogicScreenHFMS</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>TheUserValueCheckFromScreen</targetReference>
-        </connector>
-        <fields>
-            <name>Patient_has_had_an_Acute_Decompensated_HF_event</name>
-            <choiceReferences>Yes</choiceReferences>
-            <choiceReferences>No</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Patient has had an Acute Decompensated HF event?</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>Date_of_Decompensated_Event</name>
-            <dataType>Date</dataType>
-            <fieldText>Date of Decompensated Event</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>Currently_on_or_scheduled_to_start_dialysis_in_90_days</name>
-            <choiceReferences>Yes</choiceReferences>
-            <choiceReferences>No</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Currently on or scheduled to start dialysis in 90 days?</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>Currently_implanted_with_Subcutaneous_LVAD</name>
-            <choiceReferences>Yes</choiceReferences>
-            <choiceReferences>No</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Currently implanted with Subcutaneous LVAD?</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>CloseScreen</name>
-        <label>CloseScreen</label>
+        <name>ScreenSuccess</name>
+        <label>ScreenSuccess</label>
         <locationX>864</locationX>
-        <locationY>1850</locationY>
+        <locationY>1958</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>successMsg</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(19, 124, 66);&quot;&gt;﻿Dispensing details are updated successfully.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>SuccessMsgScreen</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(16, 108, 25);&quot;&gt;Dispensing details are updated successfully.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
@@ -819,7 +765,7 @@
     <textTemplates>
         <name>AcuteDecompComment</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>{!FinalComment} 
+        <text>{!FinalComment}
 In order to qualify for HFMS, a Patient must have had a decompensated heart failure event. Per MO, this Patient has not had one.</text>
     </textTemplates>
     <textTemplates>
@@ -827,7 +773,7 @@ In order to qualify for HFMS, a Patient must have had a decompensated heart fail
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>{!FinalComment}
 
-In order to qualify for HFMS, a Patient must have had a Decompensated Heart Failure event within 14 days of MO Start. This Patient’s Decompensated Heart Failure Event is {!Date_of_Decompensated_Event} more than 14 days before MO start date of {!GetOrderCase.MO_Start_Date__c}.</text>
+In order to qualify for HFMS, a Patient must have had a Decompensated Heart Failure event within 14 days of MO Start. This Patient’s Decompensated Heart Failure Event is {!GetOrderCase.Heart_Failure_Date__c} more than 14 days before MO start date of {!GetOrderCase.MO_Start_Date__c}.</text>
     </textTemplates>
     <textTemplates>
         <name>DialysisStartComment</name>
@@ -835,6 +781,12 @@ In order to qualify for HFMS, a Patient must have had a Decompensated Heart Fail
         <text>{!FinalComment}
 
 In order to qualify for HFMS, a Patient must not be in Dialysis or scheduled to start in the next 90 days.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>FinalCommentNotesvalue</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!GetOrderCase.Comments_Notes__c}
+{!FinalComment}</text>
     </textTemplates>
     <textTemplates>
         <name>LowSSComment</name>
@@ -851,6 +803,14 @@ Epworth Sleepiness Score of 10 or more
 
 In order to qualify for HFMS, a patient must not have a subcutaneous LVAD implanted.</text>
     </textTemplates>
+    <variables>
+        <name>currentItemFromSourceCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>HealthCondition</objectType>
+    </variables>
     <variables>
         <name>DignosisCount</name>
         <dataType>Number</dataType>
@@ -882,5 +842,15 @@ In order to qualify for HFMS, a patient must not have a subcutaneous LVAD implan
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SpecificReasonFromCase</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>GetOrderCase.SpecificReasonforDenial__c</elementReference>
+        </value>
     </variables>
 </Flow>
