@@ -5,7 +5,7 @@
         <description>Service Adjustment Rejection Notification</description>
         <protected>false</protected>
         <recipients>
-            <type>owner</type>
+            <type>creator</type>
         </recipients>
         <senderType>CurrentUser</senderType>
         <template>unfiled$public/WO_Service_Adjustment_Rejected_1708380530152</template>
@@ -26,6 +26,16 @@
         <field>Status__c</field>
         <literalValue>Approved for Payment</literalValue>
         <name>Update Status to Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Status_to_New</fullName>
+        <field>Status__c</field>
+        <literalValue>New</literalValue>
+        <name>Update Status to New</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>

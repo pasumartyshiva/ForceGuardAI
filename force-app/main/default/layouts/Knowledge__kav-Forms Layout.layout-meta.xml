@@ -12,12 +12,6 @@
             <layoutItems>
                 <field>UrlName</field>
             </layoutItems>
-            <layoutItems>
-                <field>Service_Type__c</field>
-            </layoutItems>
-            <layoutItems>
-                <field>Body__c</field>
-            </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
     </layoutSections>
@@ -26,20 +20,6 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Properties</label>
-        <layoutColumns>
-            <layoutItems>
-                <field>ArticleCreatedDate</field>
-            </layoutItems>
-            <layoutItems>
-                <field>CreatedById</field>
-            </layoutItems>
-            <layoutItems>
-                <field>LastModifiedById</field>
-            </layoutItems>
-            <layoutItems>
-                <field>LastPublishedDate</field>
-            </layoutItems>
-        </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <field>IsVisibleInApp</field>
@@ -54,7 +34,7 @@
                 <field>IsVisibleInPkb</field>
             </layoutItems>
         </layoutColumns>
-        <style>TwoColumnsLeftToRight</style>
+        <style>OneColumn</style>
     </layoutSections>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -68,11 +48,6 @@
     </layoutSections>
     <platformActionList>
         <actionListContext>Record</actionListContext>
-        <platformActionListItems>
-            <actionName>FeedItem.TextPost</actionName>
-            <actionType>QuickAction</actionType>
-            <sortOrder>7</sortOrder>
-        </platformActionListItems>
         <platformActionListItems>
             <actionName>EditDraftKnowledgeArticleVersion</actionName>
             <actionType>StandardButton</actionType>
@@ -108,5 +83,13 @@
             <actionType>StandardButton</actionType>
             <sortOrder>6</sortOrder>
         </platformActionListItems>
+        <platformActionListItems>
+            <actionName>FeedItem.TextPost</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>7</sortOrder>
+        </platformActionListItems>
     </platformActionList>
+    <relatedLists>
+        <relatedList>KnowledgeArticleVersionFilesRelatedList</relatedList>
+    </relatedLists>
 </Layout>
