@@ -308,10 +308,15 @@
                 <fieldItem>Record.Is_this_a_Study_Subject__c</fieldItem>
                 <identifier>RecordIs_this_a_Study_Subject_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>CDx_CCR</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.CaseNumber}</leftValue>
+                        <operator>NE</operator>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -325,15 +330,10 @@
                 <fieldItem>Record.What_is_the_Study_ID__c</fieldItem>
                 <identifier>RecordWhat_is_the_Study_ID_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Is_this_a_Study_Subject__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.CaseNumber}</leftValue>
-                        <operator>NE</operator>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
