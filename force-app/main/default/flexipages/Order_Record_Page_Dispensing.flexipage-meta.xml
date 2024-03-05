@@ -10,12 +10,6 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Follow_Up_Next_Day</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CustomButton.Case.Create_Care_Auth</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>Case.Send_to_VA</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
@@ -71,6 +65,9 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>ChangeOwnerOne</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Case.Add_Mgr_Approval</value>
                             <visibilityRule>
                                 <booleanFilter>((1 OR 2) AND 3) AND 4</booleanFilter>
@@ -95,6 +92,12 @@
                                     <rightValue>LifeVest</rightValue>
                                 </criteria>
                             </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>FeedItem.ContentNote</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>ChangeRecordType</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Case.Request_ReReview</value>
@@ -174,6 +177,12 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Case.Follow_Up_Next_Day</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Case.Create_Care_Auth</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Case.Submit_for_Dispensing</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
@@ -192,7 +201,7 @@
                         <valueListItems>
                             <value>Case.Dispensing_Check</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND (3 OR 4) AND 5</booleanFilter>
+                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
                                     <operator>EQUAL</operator>
@@ -213,15 +222,7 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>HST</rightValue>
                                 </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Status}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Dispensing</rightValue>
-                                </criteria>
                             </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>ChangeOwnerOne</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -243,7 +244,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>8</value>
+                    <value>5</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel</identifier>
@@ -1475,6 +1476,122 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Decision_Submitted_By__c</fieldItem>
+                <identifier>RecordDispensing_Decision_Submitted_By_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Reviewee_Decision__c</fieldItem>
+                <identifier>RecordDispensing_Reviewee_Decision_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Decision_Reviewing__c</fieldItem>
+                <identifier>RecordDispensing_Decision_Reviewing_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e315580e-76c8-47cd-902b-3ca214a4082b</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Review_Decision__c</fieldItem>
+                <identifier>RecordDispensing_Review_Decision_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Correction_Description__c</fieldItem>
+                <identifier>RecordDispensing_Correction_Description_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Review_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correction Needed</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Correction_By__c</fieldItem>
+                <identifier>RecordDispensing_Correction_By_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Review_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Correction Needed</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Review_Credit__c</fieldItem>
+                <identifier>RecordDispensing_Review_Credit_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e626e10a-dbff-47bb-9c8a-4b38ec56f889</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e315580e-76c8-47cd-902b-3ca214a4082b</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column6</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e626e10a-dbff-47bb-9c8a-4b38ec56f889</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-86f837ce-6aa2-4832-986d-8eda9d6fcfba</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.CreatedById</fieldItem>
@@ -1695,6 +1812,24 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-86f837ce-6aa2-4832-986d-8eda9d6fcfba</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Dispensing Decision Review</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-3342ff21-711d-47b5-b940-3ae393c9e19e</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1856,7 +1991,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField2</identifier>
                 <visibilityRule>
-                    <booleanFilter>(( 1 AND 2 ) OR ( 3 AND ( 4 OR 5) )) AND 6</booleanFilter>
+                    <booleanFilter>(( 1 OR 2 ) OR ( 3 AND ( 4 OR 5) )) AND 6</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
@@ -1899,7 +2034,7 @@
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField4</identifier>
                 <visibilityRule>
-                    <booleanFilter>(( 1 AND 2 ) OR ( 3 AND ( 4 OR 5 ))) AND 6</booleanFilter>
+                    <booleanFilter>(( 1 OR 2 ) OR ( 3 AND ( 4 OR 5 ))) AND 6</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
@@ -2162,122 +2297,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-a4df40f3-2f65-4ae2-9272-e541c6faba2c</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Decision_Submitted_By__c</fieldItem>
-                <identifier>RecordDispensing_Decision_Submitted_By_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Reviewee_Decision__c</fieldItem>
-                <identifier>RecordDispensing_Reviewee_Decision_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Decision_Reviewing__c</fieldItem>
-                <identifier>RecordDispensing_Decision_Reviewing_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-e315580e-76c8-47cd-902b-3ca214a4082b</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Review_Decision__c</fieldItem>
-                <identifier>RecordDispensing_Review_Decision_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Correction_Description__c</fieldItem>
-                <identifier>RecordDispensing_Correction_Description_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Review_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Correction Needed</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Correction_By__c</fieldItem>
-                <identifier>RecordDispensing_Correction_By_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Review_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Correction Needed</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Review_Credit__c</fieldItem>
-                <identifier>RecordDispensing_Review_Credit_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-e626e10a-dbff-47bb-9c8a-4b38ec56f889</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-e315580e-76c8-47cd-902b-3ca214a4082b</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column6</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-e626e10a-dbff-47bb-9c8a-4b38ec56f889</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column7</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-86f837ce-6aa2-4832-986d-8eda9d6fcfba</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -2693,6 +2712,32 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>AttachedContentDocuments</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>actionNames</name>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -2760,58 +2805,6 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList5</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>parentFieldApiName</name>
-                    <value>Case.Id</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListApiName</name>
-                    <value>AttachedContentDocuments</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer3</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>parentFieldApiName</name>
-                    <value>Case.Id</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListApiName</name>
-                    <value>EmailMessages</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer6</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-844ac130-7f37-4dc2-8fce-222973a11f0c</name>
@@ -3121,47 +3114,6 @@
                         <leftValue>{!Record.Status}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Dispensing</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-86f837ce-6aa2-4832-986d-8eda9d6fcfba</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Dispensing Decision Review</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection4</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Reviewee_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Able to Dispense</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Reviewee_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing Denied</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Reviewee_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Deny Deny</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Reviewee_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Pending Deny</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
