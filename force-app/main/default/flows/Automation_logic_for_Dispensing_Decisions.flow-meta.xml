@@ -34,6 +34,20 @@
                 <elementReference>AcuteDecompReason</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>debug1</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>mostartdate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>debug2</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetOrderCase.MO_Start_Date__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>CheckDecompDate</targetReference>
         </connector>
@@ -277,6 +291,13 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>FinalReason</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GetOrderCase.Dispensing_Check_Performed__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
         <connector>
@@ -656,7 +677,7 @@
     <formulas>
         <name>mostartdate</name>
         <dataType>Date</dataType>
-        <expression>DATE(YEAR({!GetOrderCase.MO_Start_Date__c}),MONTH({!GetOrderCase.MO_Start_Date__c}),DAY({!GetOrderCase.MO_Start_Date__c})-14)</expression>
+        <expression>{!GetOrderCase.MO_Start_Date__c}-14</expression>
     </formulas>
     <formulas>
         <name>removeBrackets</name>
@@ -810,6 +831,20 @@ In order to qualify for HFMS, a patient must not have a subcutaneous LVAD implan
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>HealthCondition</objectType>
+    </variables>
+    <variables>
+        <name>debug1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>debug2</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>DignosisCount</name>

@@ -9,6 +9,6 @@ NOT(ISPICKVAL(Status, &apos;New&apos;) || ISPICKVAL(Status, &apos;In Progress&ap
     (ISPICKVAL(Are_you_reporting_a_death_or_injury__c,&quot;No&quot;) || ISPICKVAL(Are_you_reporting_a_death_or_injury__c,&quot;Yes&quot;)) &amp;&amp;
     (ISPICKVAL(Is_the_device_being_used_under_an_IDE__c,&quot;Yes&quot;) || ISPICKVAL(Is_the_device_being_used_under_an_IDE__c,&quot;No&quot;)) &amp;&amp;
     (ISPICKVAL(PT_monitoring_treatment_affected_delayed__c,&quot;Yes&quot;) || ISPICKVAL(PT_monitoring_treatment_affected_delayed__c,&quot;No&quot;) ) &amp;&amp;
-    (ISPICKVAL(Death_injury_related_to_device__c,&quot;Yes&quot;) || ISPICKVAL(Death_injury_related_to_device__c,&quot;No&quot;)))</errorConditionFormula>
+    (ISPICKVAL(Are_you_reporting_a_death_or_injury__c,&quot;Yes&quot;) &amp;&amp; (ISPICKVAL(Death_injury_related_to_device__c,&quot;Yes&quot;) || ISPICKVAL(Death_injury_related_to_device__c,&quot;No&quot;))))</errorConditionFormula>
     <errorMessage>Please complete the Additional Information section with Yes/No to proceed further.</errorMessage>
 </ValidationRule>

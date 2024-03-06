@@ -239,6 +239,8 @@
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>ContactPointAddress</object>
+        <sortField>AddressType</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -273,7 +275,7 @@
         <connector>
             <targetReference>Get_patient_Address</targetReference>
         </connector>
-        <filterFormula>(ISNEW() || ISCHANGED({!$Record.MemberId}) ) &amp;&amp; ISPICKVAL({!$Record.Coverage_Sheet_Type__c},&quot;Medicare&quot;)</filterFormula>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.MemberId}) ) &amp;&amp; ISPICKVAL({!$Record.Coverage_Sheet_Type__c},&quot;Medicare&quot;) &amp;&amp; ISBLANK({!$Record.PlanId})</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
