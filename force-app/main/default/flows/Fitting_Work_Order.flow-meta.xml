@@ -2,6 +2,22 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>Add_SA_to_the_List</name>
+        <label>Add SA to the List</label>
+        <locationX>138</locationX>
+        <locationY>1200</locationY>
+        <assignmentItems>
+            <assignToReference>AllSAs</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_All_SAs</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_All_SAs</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assignment_4</name>
         <label>Set Jeopardy In SA</label>
         <locationX>138</locationX>
@@ -21,7 +37,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Loop_All_SAs</targetReference>
+            <targetReference>Add_SA_to_the_List</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -51,7 +67,7 @@
         <name>Set_jeopardy_on_WO_and_SA</name>
         <label>Set jeopardy on WO and SA</label>
         <locationX>50</locationX>
-        <locationY>1284</locationY>
+        <locationY>1392</locationY>
         <assignmentItems>
             <assignToReference>$Record.In_Jeopardy__c</assignToReference>
             <operator>Assign</operator>
@@ -275,17 +291,17 @@
         <name>Update_SA_with_Jeopardy</name>
         <label>Update SA with Jeopardy</label>
         <locationX>50</locationX>
-        <locationY>1392</locationY>
+        <locationY>1500</locationY>
         <connector>
             <targetReference>Update_WO</targetReference>
         </connector>
-        <inputReference>Get_Service_Appoitment</inputReference>
+        <inputReference>AllSAs</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_WO</name>
         <label>Update WO</label>
         <locationX>50</locationX>
-        <locationY>1500</locationY>
+        <locationY>1608</locationY>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
@@ -320,11 +336,19 @@
         <schedule>
             <frequency>Daily</frequency>
             <startDate>2024-02-06</startDate>
-            <startTime>10:00:00.000Z</startTime>
+            <startTime>03:00:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>AllSAs</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
+    </variables>
     <variables>
         <name>CreatedBefore14Days</name>
         <dataType>Date</dataType>
