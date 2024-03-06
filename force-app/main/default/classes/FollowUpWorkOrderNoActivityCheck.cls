@@ -8,24 +8,24 @@ Created Date       : February 09, 2024
 */
 public class FollowUpWorkOrderNoActivityCheck implements Database.Batchable<sObject> {
    
-    DateTime hourAgo = System.now().addMinutes(-60);
-    DateTime hourAgoCritical = System.now().addMinutes(-75);
-    DateTime twohourAgo = System.now().addMinutes(-120);
-    DateTime twohourAgoUrgent = System.now().addMinutes(-135);
-    DateTime threehourAgo = System.now().addMinutes(-180);
-    DateTime threehourAgoNormal = System.now().addMinutes(-195);
+   
     public static final String WORKORDERSTATUS = 'New';
     public static final String WORKORDERTYPE = 'Follow-Up';
     
      public Database.QueryLocator start(Database.BatchableContext bc){
-        
-        String query = 'select id,Priority,In_Jeopardy__c,In_Jeopardy_Reason__c,Status,CreatedDate,WorkTypeId from WorkOrder where WorkTypeId in (select Id from WorkType where Name=:WORKORDERTYPE) and Status=:WORKORDERSTATUS and CreatedDate<=:hourAgo' ;
+        DateTime hourAgoTime = System.now().addMinutes(-60);
+        String query = 'select id,Priority,In_Jeopardy__c,In_Jeopardy_Reason__c,Status,CreatedDate,WorkTypeId from WorkOrder where WorkTypeId in (select Id from WorkType where Name=:WORKORDERTYPE) and Status=:WORKORDERSTATUS and CreatedDate<=:hourAgoTime' ;
         return Database.getQueryLocator(query);
     }
 
     public void execute(Database.BatchableContext bc, List<WorkOrder> WorkOrderList) 
     {
-        
+        DateTime hourAgo = System.now().addMinutes(-60);
+    	DateTime hourAgoCritical = System.now().addMinutes(-75);
+    	DateTime twohourAgo = System.now().addMinutes(-120);
+    	DateTime twohourAgoUrgent = System.now().addMinutes(-135);
+    	DateTime threehourAgo = System.now().addMinutes(-180);
+    	DateTime threehourAgoNormal = System.now().addMinutes(-195);
         List<WorkOrder> WOs= WorkOrderList;
         list<Id> workOrders= new List<Id>();
         list<Id> workOrdersCritical= new List<Id>();

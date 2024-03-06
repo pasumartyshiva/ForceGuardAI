@@ -11,14 +11,14 @@ public class FollowUpWorkOrderNoActivityCheckTest {
         insert resource2;
         List<WorkType> workTypes = TestUtils.prepareWorkTypes();
         insert workTypes;
-        DateTime threehourAgoNormal = System.now().addMinutes(-195);
+        DateTime threehourAgoNormal = System.now().addMinutes(-65);
         List<WorkOrder> CriticalworkOrders = TestUtils.prepareCriticalWorkOrders(workTypes,4);
         insert CriticalworkOrders;
         Test.setCreatedDate(CriticalworkOrders[0].id,threehourAgoNormal);
         List<WorkOrder> UrgentworkOrders = TestUtils.prepareUrgentWorkOrders(workTypes,4);
         insert UrgentworkOrders;
         Test.setCreatedDate(UrgentworkOrders[0].id,threehourAgoNormal);
-        List<WorkOrder> NormalworkOrders = TestUtils.prepareNormalWorkOrders(workTypes,4);
+       List<WorkOrder> NormalworkOrders = TestUtils.prepareNormalWorkOrders(workTypes,4);
         insert NormalworkOrders;
         
         //Test.setCreatedDate(NormalworkOrders[0].id,threehourAgoNormal);
@@ -27,14 +27,14 @@ public class FollowUpWorkOrderNoActivityCheckTest {
         
         for (Integer count=0; count<12; count++)
         {
-            Test.setCreatedDate(observationFittingWorkOrders[count].id,threehourAgoNormal);
+           Test.setCreatedDate(observationFittingWorkOrders[count].id,threehourAgoNormal);
         }
         
-        //List<WorkOrder> nonObservationFittingWorkOrders = [Select Id, WorkType.Name, Status from WorkOrder Where WorkType.Name != 'Follow-Up'];
+        List<WorkOrder> nonObservationFittingWorkOrders = [Select Id, WorkType.Name, Status from WorkOrder Where WorkType.Name != 'Follow-Up'];
         //List<ServiceAppointment> observationFittingAppointments = TestUtils.prepareServiceAppointments(observationFittingWorkOrders);
-        //List<ServiceAppointment> nonObservationFittingAppointments = TestUtils.prepareServiceAppointments(nonObservationFittingWorkOrders);
+        List<ServiceAppointment> nonObservationFittingAppointments = TestUtils.prepareServiceAppointments(nonObservationFittingWorkOrders);
         //insert observationFittingAppointments;
-        //insert nonObservationFittingAppointments;
+        insert nonObservationFittingAppointments;
        
         
         
@@ -60,12 +60,12 @@ public class FollowUpWorkOrderNoActivityCheckTest {
             insert assignedResources;
          AssignedResource ar2 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[6].Id);
         List<AssignedResource> assignedResources2 = new List<AssignedResource>{ar2};
-            insert assignedResources2;
+           insert assignedResources2;
          AssignedResource ar3 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[11].Id);
         List<AssignedResource> assignedResources3 = new List<AssignedResource>{ar3};
             insert assignedResources3;
 
-        UrgentworkOrders[0].In_Jeopardy__c=True;
+      UrgentworkOrders[0].In_Jeopardy__c=True;
         UrgentworkOrders[0].In_Jeopardy_Reason__c='Follow Up WO - No Activity';
         update UrgentworkOrders[0]; 
             
@@ -83,7 +83,7 @@ public class FollowUpWorkOrderNoActivityCheckTest {
         
           FeedItem feeditemCritical= New FeedItem();
         feeditemCritical.ParentId=CriticalworkOrders[0].id;
-        feeditemCritical.Body='test critical';
+       feeditemCritical.Body='test critical';
         Insert feeditemCritical;
        
          Note noteCritical= new Note();
@@ -109,7 +109,8 @@ public class FollowUpWorkOrderNoActivityCheckTest {
     public static void testFolloUpWorkJeopardy(){
         Test.startTest();
         FollowUpWorkOrderNoActivityCheck sc = new FollowUpWorkOrderNoActivityCheck();
-        sc.execute(null);
+        Database.executeBatch(new FollowUpWorkOrderNoActivityCheck());
+        
         Test.stopTest();
 
         
