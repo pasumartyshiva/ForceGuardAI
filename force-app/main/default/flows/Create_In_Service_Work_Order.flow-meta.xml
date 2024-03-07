@@ -38,7 +38,7 @@
         <inputParameters>
             <name>message</name>
             <value>
-                <stringValue>In-Service Work Order and Service Appointment have been created successfully</stringValue>
+                <stringValue>In-Service Work Order has been created successfully</stringValue>
             </value>
         </inputParameters>
         <nameSegment>c:LightningToast</nameSegment>
@@ -204,7 +204,7 @@
     <formulas>
         <name>DueDateFormula</name>
         <dataType>DateTime</dataType>
-        <expression>DATETIMEVALUE (TODAY()+ 3)</expression>
+        <expression>{!$Flow.CurrentDateTime} + 2</expression>
     </formulas>
     <formulas>
         <name>EarliestStartTime_InServiceAppt</name>
@@ -416,7 +416,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>FaultMessage</name>
-            <fieldText>&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;An error occurred during creation of the Work Order, please try again later&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -434,10 +434,11 @@
             <targetReference>Get_Facility_Account</targetReference>
         </connector>
         <fields>
-            <name>In_Service_Work_Order_details_Section1</name>
+            <name>Facility_Patient_Information</name>
+            <fieldText>Facility &amp; Patient Information</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>In_Service_Work_Order_details_Section1_Column1</name>
+                <name>Facility_Patient_Information_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Contact_Name</name>
@@ -473,14 +474,6 @@
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
-                <fields>
-                    <name>Notes_Special_Instructions</name>
-                    <dataType>String</dataType>
-                    <fieldText>Notes/Special Instructions</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -490,7 +483,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>In_Service_Work_Order_details_Section1_Column2</name>
+                <name>Facility_Patient_Information_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Phone</name>
@@ -532,6 +525,24 @@
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Work_Order_Information</name>
+            <fieldText>Work Order Information</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Work_Order_Information_Column1</name>
+                <fieldType>Region</fieldType>
                 <fields>
                     <name>Due_Date</name>
                     <dataType>DateTime</dataType>
@@ -543,18 +554,25 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                 </fields>
+                <fields>
+                    <name>Notes_Special_Instructions</name>
+                    <dataType>String</dataType>
+                    <fieldText>Notes/Special Instructions</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>6</stringValue>
+                        <stringValue>12</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
-        <nextOrFinishButtonLabel>Next</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -587,59 +605,77 @@
             <targetReference>Get_In_Service_Worktype</targetReference>
         </connector>
         <fields>
-            <name>FacilityName</name>
-            <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>Get_Facility_Account.Name</elementReference>
-            </defaultValue>
-            <fieldText>Facility Name</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <name>Address</name>
+            <fieldText>Address</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Address_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>FacilityName</name>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <elementReference>Get_Facility_Account.Name</elementReference>
+                    </defaultValue>
+                    <fieldText>Facility Name</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <fields>
+                    <name>WOAddress</name>
+                    <extensionName>flowruntime:address</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>city</name>
+                        <value>
+                            <elementReference>Get_Facility_Account.ShippingCity</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>country</name>
+                        <value>
+                            <elementReference>Get_Facility_Account.ShippingCountry</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>postalCode</name>
+                        <value>
+                            <elementReference>Get_Facility_Account.ShippingPostalCode</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>province</name>
+                        <value>
+                            <elementReference>Get_Facility_Account.ShippingState</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>street</name>
+                        <value>
+                            <elementReference>Get_Facility_Account.ShippingStreet</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>addressLabel</name>
+                        <value>
+                            <stringValue>Service Address</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
             <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>WOAddress</name>
-            <extensionName>flowruntime:address</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>city</name>
-                <value>
-                    <elementReference>Get_Facility_Account.ShippingCity</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>country</name>
-                <value>
-                    <elementReference>Get_Facility_Account.ShippingCountry</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>postalCode</name>
-                <value>
-                    <elementReference>Get_Facility_Account.ShippingPostalCode</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>province</name>
-                <value>
-                    <elementReference>Get_Facility_Account.ShippingState</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>street</name>
-                <value>
-                    <elementReference>Get_Facility_Account.ShippingStreet</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>addressLabel</name>
-                <value>
-                    <stringValue>Service Address</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
