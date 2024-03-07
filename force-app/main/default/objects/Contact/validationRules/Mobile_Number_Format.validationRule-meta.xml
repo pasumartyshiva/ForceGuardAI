@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile_Number_Format</fullName>
+    <active>true</active>
+    <description>Validates that the mobile number is in (XXX) XXX-XXXX format</description>
+    <errorConditionFormula>AND(NOT(ISBLANK( MobilePhone) ),
+NOT(REGEX(MobilePhone, &quot;\\D*?(\\d\\D*?){10}&quot;)))</errorConditionFormula>
+    <errorDisplayField>MobilePhone</errorDisplayField>
+    <errorMessage>Please update mobile number to be in the following format (XXX) XXX-XXXX</errorMessage>
+</ValidationRule>

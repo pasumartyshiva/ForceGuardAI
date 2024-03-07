@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MutingPermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>FSL__FieldService</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Follow_Up_Work_Order_Creation</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Refit_Work_Order_Creation</name>
+    </customPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Service_Adjustment__c.Original_Amount__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Service_Adjustment__c.Override_Amount__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>WorkOrder.Original_Fee_for_Service__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>WorkOrder.Override_Fee_for_Service__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <label>Account Coordinators Muted</label>
+</MutingPermissionSet>

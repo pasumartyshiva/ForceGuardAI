@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follow_Up</fullName>
+    <active>true</active>
+    <label>Follow-Up</label>
+    <picklistValues>
+        <picklist>Actual_Garment_Size__c</picklist>
+        <values>
+            <fullName>B01%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B01%2E2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B01%2E3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B01%2E4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B02%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B02%2E2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B02%2E3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B02%2E4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B03%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B03%2E2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B03%2E3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B03%2E4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B04%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B04%2E2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B04%2E3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B04%2E4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B05%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B05%2E2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B05%2E3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>B05%2E4</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Body_Types__c</picklist>
+        <values>
+            <fullName>Ectomorph</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Endomorph</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mesomorph</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>In_Jeopardy_Reason__c</picklist>
+        <values>
+            <fullName>Follow Up WO - No Activity</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Missed_SLA_Reason__c</picklist>
+        <values>
+            <fullName>Awaiting D%2FC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting D%2FC from SNF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delayed Dispense</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied for Coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied for Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensable MO not received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End of Use%2FReactivated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment fault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR Spanish Speaking only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient incapable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician%2FPt request to be fit in office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pt cancelled and rescheduled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pt not home when PSR arrived</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pt refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pt requests second opinion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pt requests specific day and time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received ICD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reservation %E2%80%93 No order received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SR Mgt approval pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to reach patient %E2%80%93 correct contact info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to reach patient %E2%80%93 incorrect contact info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for docs</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Reason_for_Incomplete_Fitting__c</picklist>
+        <values>
+            <fullName>Equipment related</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Decision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to fit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to operate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unavailable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>Critical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Urgent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secondary_Reason_for_Incomplete_Fitting__c</picklist>
+        <values>
+            <fullName>AMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Additional Treatment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Body type</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discharge delayed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment maintenance required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Family%2FPOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance%2FFinancial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Location change%2Fdischarged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing components</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Morphology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No-show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not home</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Credentialing Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Patient passed away%2C etc%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Permanent cognitive reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Permanent physical reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Postponed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused to sign PA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Response Buttons</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Temporary Cognitive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Temporary physical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Testing%2Fscheduling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to baseline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Location__c</picklist>
+        <values>
+            <fullName>Clinic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Home</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inpatient Hospital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inpatient SNF%2FLTAC</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Approved for Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canceled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extracted for Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Service Appointment Completed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>System_Level__c</picklist>
+        <values>
+            <fullName>4000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5100</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

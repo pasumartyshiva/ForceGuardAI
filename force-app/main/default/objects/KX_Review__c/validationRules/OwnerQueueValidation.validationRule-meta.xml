@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OwnerQueueValidation</fullName>
+    <active>true</active>
+    <description>Users cannot update the Status if Owner is the Queue</description>
+    <errorConditionFormula>NOT(ISBLANK(Owner:Queue.Id)) &amp;&amp; ISCHANGED(Status__c)</errorConditionFormula>
+    <errorMessage>Please accept the KX Review by assigning it to yourself before updating the Status.</errorMessage>
+</ValidationRule>

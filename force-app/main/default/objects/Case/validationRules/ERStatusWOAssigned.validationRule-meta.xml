@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERStatusWOAssigned</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL( ER_Status__c , &quot;WO Assigned&quot;) &amp;&amp; ( ISBLANK( PSR_Name__c ) ||  ISBLANK( PSR_ETA__c ) )</errorConditionFormula>
+    <errorMessage>Please complete PSR Name and PSR ETA fields</errorMessage>
+</ValidationRule>

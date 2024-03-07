@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Remaining_Until_Expiration_Text__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISBLANK( End_of_Use_Date__c ) ,IF(ISBLANK( MO_Expiration_Date__c ),&quot; &quot;, IF(MO_Expiration_Date__c&gt;= TODAY(),  IF(MO_Expiration_Date__c- TODAY() = 1, &quot;1 Day Remaining until Expiration&quot;, TEXT(MO_Expiration_Date__c- TODAY()) &amp; &quot; Days Remaining until Expiration&quot;) ,  IF(Today()- MO_Expiration_Date__c = 1, &quot;1 Day in Patient Engagement&quot;, Text(Today()- MO_Expiration_Date__c) &amp;  &quot; Days in Patient Engagement&quot;))),&quot;End of Use Logged&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Remaining Until Expiration Text</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

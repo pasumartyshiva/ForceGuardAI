@@ -28,8 +28,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_4__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_4__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_4__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_4__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_4__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_4__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_4__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_4__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate4Truth</formulaResultPath>
         <formulaSequence>4.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom2875</globalKey>
@@ -68,7 +68,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate6Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -98,7 +98,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate2Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -107,8 +107,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_3__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_3__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_3__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_3__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_3__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_3__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_3__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_3__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate3Truth</formulaResultPath>
         <formulaSequence>3.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom6646</globalKey>
@@ -145,7 +145,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate5Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -175,7 +175,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate1Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -199,8 +199,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_2__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_2__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_2__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_2__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_2__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_2__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_2__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_2__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate2Truth</formulaResultPath>
         <formulaSequence>2.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom6908</globalKey>
@@ -267,7 +267,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate4Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -306,8 +306,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_6__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_6__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_6__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_6__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_6__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_6__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate6Truth</formulaResultPath>
         <formulaSequence>6.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom1733</globalKey>
@@ -329,7 +329,7 @@
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Boolean</outputFieldFormat>
+        <outputFieldFormat>String</outputFieldFormat>
         <outputFieldName>Candidates:TrainingDate3Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
@@ -338,8 +338,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_1__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_1__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_1__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_1__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_1__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_1__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate1Truth</formulaResultPath>
         <formulaSequence>1.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom1374</globalKey>
@@ -385,8 +385,8 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_5__c == true false IF ( IF ( IF ( IF ( IF ( IF</formulaConverted>
-        <formulaExpression>IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_5__c, true, false)</formulaExpression>
+        <formulaConverted>| var:Training:Training_Date_5__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_5__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_5__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_5__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
         <formulaResultPath>Candidates:TrainingDate5Truth</formulaResultPath>
         <formulaSequence>5.0</formulaSequence>
         <globalKey>getTrainingDateInfoCustom3500</globalKey>

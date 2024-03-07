@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>LV_New_Orders</fullName>
-    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Order_Id_Clickable__c</columns>
     <columns>ACCOUNT.NAME</columns>
-    <columns>Order_Id__c</columns>
-    <columns>Priority_Score__c</columns>
+    <columns>PriorityScore__c</columns>
     <columns>Prescribing_Physician__c</columns>
     <columns>Status_Indicator__c</columns>
     <columns>OWNER_NAME</columns>
     <columns>Region__c</columns>
-    <columns>Territory__c</columns>
     <columns>Medical_Order_Received_Date__c</columns>
     <filterScope>Queue</filterScope>
     <filters>
@@ -18,10 +16,13 @@
         <value>New</value>
     </filters>
     <filters>
-        <field>Description_of_Product__c</field>
+        <field>Service_Type__c</field>
         <operation>equals</operation>
         <value>LifeVest</value>
     </filters>
     <label>LV New Orders</label>
-    <queue>Dispensing_Queue</queue>
+    <queue>LV_Dispensing_Queue</queue>
+    <sharedTo>
+        <group>LV_Dispensing</group>
+    </sharedTo>
 </ListView>

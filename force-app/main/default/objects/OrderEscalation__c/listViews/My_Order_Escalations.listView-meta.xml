@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Order_Escalations</fullName>
+    <columns>NAME</columns>
+    <columns>OrderId__c</columns>
+    <columns>Reason_for_escalation__c</columns>
+    <columns>Who_is_requesting__c</columns>
+    <columns>Escalation_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Escalation_Status__c</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <filters>
+        <field>Show_Approval_Button__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>My Order Escalations</label>
+</ListView>

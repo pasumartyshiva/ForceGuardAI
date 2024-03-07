@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_Service</fullName>
+    <columns>Name</columns>
+    <columns>Account</columns>
+    <columns>ServiceTerritory</columns>
+    <columns>Contact_Name__c</columns>
+    <columns>Contact_Phone__c</columns>
+    <columns>Subject</columns>
+    <columns>Status</columns>
+    <columns>Due_Date__c</columns>
+    <columns>CreatedDate</columns>
+    <columns>CreatedBy</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>WorkType</field>
+        <operation>equals</operation>
+        <value>In-Service</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>notEqual</operation>
+        <value>Closed,Canceled</value>
+    </filters>
+    <label>Active In-Service</label>
+</ListView>

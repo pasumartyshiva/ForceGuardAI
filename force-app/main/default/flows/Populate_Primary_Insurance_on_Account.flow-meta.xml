@@ -148,7 +148,7 @@
         <locationX>1810</locationX>
         <locationY>971</locationY>
         <assignmentItems>
-            <assignToReference>AccountToUpdate.Active_Secondary_Member_Plan__c</assignToReference>
+            <assignToReference>AccountToUpdate.Active_Tertiary_Member_Plan__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>ActivePlansLoop.Id</elementReference>
@@ -544,7 +544,7 @@
         <locationX>496</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>UpdateParentAccount</targetReference>
+            <targetReference>UpdatePlanType</targetReference>
         </connector>
         <filterFormula>(ISNEW() &amp;&amp; NOT(ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;&quot;)) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;)) || (ISCHANGED({!$Record.PrimarySecondaryTertiary})) || (ISCHANGED({!$Record.Status})) || (ISCHANGED({!$Record.PlanId}))</filterFormula>
         <object>MemberPlan</object>

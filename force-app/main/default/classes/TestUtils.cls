@@ -86,11 +86,12 @@ public class TestUtils {
         resource.RelatedRecordId = userId;
         resource.Status__c = status;
         resource.IsActive = true;
+        resource.Start_Date__c = Date.valueOf(System.now()-91);
         return resource;
     }
     
     public static List<WorkType> prepareWorkTypes(){
-        List<String> workTypes = new List<String>{'Observation Fitting','Fitting','Follow-up'};
+        List<String> workTypes = new List<String>{'Observation Fitting','Fitting','Follow-Up'};
             List<WorkType> workTypesList = new List<WorkType>();    
         for(String name : workTypes) {
             WorkType wt = new WorkType();
@@ -118,6 +119,57 @@ public class TestUtils {
         wo.WorkTypeId = workTypeId;
         wo.Status = 'Completed';
         workOrders.add(wo);
+        return workOrders;
+    }
+    
+     public static List<WorkOrder> prepareCriticalWorkOrders(List<WorkType> workTypes, integer count){
+        List<WorkOrder> workOrders = new List<WorkOrder>();
+        String workTypeId;
+        for(WorkType wt : workTypes){
+            if(wt.Name == 'Follow-Up'){
+                workTypeId = wt.Id;
+            }}
+         for( integer c=0;c<count; c++)
+         {
+        WorkOrder wo = new WorkOrder();
+        wo.WorkTypeId = workTypeId;
+        wo.Status = 'New';
+        wo.Priority='Critical';
+        workOrders.add(wo);
+         }
+        return workOrders;
+    }
+     public static List<WorkOrder> prepareUrgentWorkOrders(List<WorkType> workTypes, integer count){
+        List<WorkOrder> workOrders = new List<WorkOrder>();
+         String workTypeId;
+        for(WorkType wt : workTypes){
+            if(wt.Name == 'Follow-Up'){
+                workTypeId = wt.Id;
+            }}
+         for( integer c=0;c<count; c++)
+         {
+        WorkOrder wo = new WorkOrder();
+         
+        wo.WorkTypeId = workTypeId;
+        wo.Status = 'New';
+        wo.Priority='Urgent';
+             workOrders.add(wo);}
+        return workOrders;
+    }
+    public static List<WorkOrder> prepareNormalWorkOrders(List<WorkType> workTypes, integer count){
+        List<WorkOrder> workOrders = new List<WorkOrder>();
+        String workTypeId;
+        for(WorkType wt : workTypes){
+            if(wt.Name == 'Follow-Up'){
+                workTypeId = wt.Id;
+            }}
+        for( integer c=0;c<count; c++)
+         {
+        WorkOrder wo = new WorkOrder();
+        wo.WorkTypeId = workTypeId;
+        wo.Status = 'New';
+        wo.Priority='Normal';
+             workOrders.add(wo);}
         return workOrders;
     }
     

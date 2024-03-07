@@ -1,0 +1,12 @@
+<aura:component implements="force:hasRecordId,flexipage:availableForAllPageTypes">
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="fieldName" type="String" default="Name" />
+    <aura:attribute name="ObjectType" type="String" default="" />
+    <aura:attribute name="CaseRecord" type="Object" />
+    <aura:attribute name="recordError" type="String" />
+    <aura:attribute name="currentTabId" type="String"/>
+    <force:recordData aura:id="getCaseRecord" targetFields="{!v.CaseRecord}" fields="Order_Id__c,RecordType.Name" targetError="{!v.recordError}" recordUpdated="{!c.handleRecordUpdated}"/>
+    <lightning:workspaceAPI aura:id="workspace" />
+    
+</aura:component>

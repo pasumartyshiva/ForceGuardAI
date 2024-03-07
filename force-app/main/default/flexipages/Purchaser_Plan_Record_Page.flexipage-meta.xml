@@ -87,8 +87,79 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Action_Plan_Template__c</fieldItem>
-                <identifier>RecordAction_Plan_Template_cField</identifier>
+                <fieldItem>Record.Contracted_for_MCT_CEM__c</fieldItem>
+                <identifier>RecordContracted_for_MCT_CEM_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Contracted_for_HSAT__c</fieldItem>
+                <identifier>RecordContracted_for_HSAT_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Contracted_for_HFMS__c</fieldItem>
+                <identifier>RecordContracted_for_HFMS_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MCT_CEM_Contract_Effective_Date__c</fieldItem>
+                <identifier>RecordMCT_CEM_Contract_Effective_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Contracted_for_MCT_CEM__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HSAT_Contract_Effective_Date__c</fieldItem>
+                <identifier>RecordHSAT_Contract_Effective_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Contracted_for_HSAT__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HFMS_Contract_Effective_Date__c</fieldItem>
+                <identifier>RecordHFMS_Contract_Effective_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Contracted_for_HFMS__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-ebc1646b-9a1e-40eb-95a6-832e90a53fd0</name>
@@ -351,88 +422,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.In_Network_Pay_Percentage__c</fieldItem>
-                <identifier>RecordIn_Network_Pay_Percentage_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.In_Network_Out_Of_Pocket__c</fieldItem>
-                <identifier>RecordIn_Network_Out_Of_Pocket_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-03ce6485-ba06-4bc4-a88d-04f51b3527de</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.In_Network_Deductible__c</fieldItem>
-                <identifier>RecordIn_Network_Deductible_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.In_Network_Met__c</fieldItem>
-                <identifier>RecordIn_Network_Met_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.In_Network_Remaining__c</fieldItem>
-                <identifier>RecordIn_Network_Remaining_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-02ff173c-31e9-4dcc-9639-defbf5c6e2bf</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-03ce6485-ba06-4bc4-a88d-04f51b3527de</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column5</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-02ff173c-31e9-4dcc-9639-defbf5c6e2bf</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column6</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-59c26fce-372e-4c6b-b48c-8c182a90151c</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.DME_Max_Lifetime__c</fieldItem>
                 <identifier>RecordDME_Max_Lifetime_cField</identifier>
             </fieldInstance>
@@ -496,88 +485,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-4dbd2fb2-a4cb-45a2-9900-a0e7885cb5a6</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Out_of_Network_Pay_Percentage__c</fieldItem>
-                <identifier>RecordOut_of_Network_Pay_Percentage_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Out_of_Network_Out_Of_Pocket__c</fieldItem>
-                <identifier>RecordOut_of_Network_Out_Of_Pocket_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-5dc0a8b3-6028-4891-afd5-b388c3ef2d54</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Out_of_Network_Deductible__c</fieldItem>
-                <identifier>RecordOut_of_Network_Deductible_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Out_of_Network_Met__c</fieldItem>
-                <identifier>RecordOut_of_Network_Met_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Out_of_Network_Remaining__c</fieldItem>
-                <identifier>RecordOut_of_Network_Remaining_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-e15be156-eb66-4efa-9863-30d525c2c05a</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-5dc0a8b3-6028-4891-afd5-b388c3ef2d54</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column9</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-e15be156-eb66-4efa-9863-30d525c2c05a</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column10</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-e414ebc4-16c6-4a2e-b7d3-2bb8f84f0dcd</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -680,98 +587,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-dd9f8482-25fd-42d7-8a76-3e883181c0fe</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Number__c</fieldItem>
-                <identifier>RecordAuth_Number_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Effective_From__c</fieldItem>
-                <identifier>RecordAuth_Effective_From_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PCP_Referral_Name__c</fieldItem>
-                <identifier>RecordPCP_Referral_Name_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-c02274ce-8617-438b-be55-17a107659536</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Quantity__c</fieldItem>
-                <identifier>RecordAuth_Quantity_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Effective_To__c</fieldItem>
-                <identifier>RecordAuth_Effective_To_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PCP_Referral_Phone__c</fieldItem>
-                <identifier>RecordPCP_Referral_Phone_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-331030af-8e02-4e17-962e-ec7f8f2552cd</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-c02274ce-8617-438b-be55-17a107659536</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column13</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-331030af-8e02-4e17-962e-ec7f8f2552cd</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column14</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-80b08ce2-9474-4bac-8a7a-cf2396aebd51</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -985,16 +800,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Number__c</fieldItem>
-                <identifier>RecordAuth_Number_cField2</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Units_Approved__c</fieldItem>
                 <identifier>RecordUnits_Approved_cField</identifier>
             </fieldInstance>
@@ -1121,7 +926,24 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.LOA_Required__c</fieldItem>
-                <identifier>RecordLOA_Required_cField2</identifier>
+                <identifier>RecordLOA_Required_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Medicaid_Insurance</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LOA_Received__c</fieldItem>
+                <identifier>RecordLOA_Received_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
@@ -1158,24 +980,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.LOA_Received__c</fieldItem>
-                <identifier>RecordLOA_Received_cField2</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Medicaid_Insurance</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Fax_to_send_to__c</fieldItem>
                 <identifier>RecordFax_to_send_to_cField</identifier>
@@ -1229,34 +1034,6 @@
                 <fieldItem>Record.LOA_Requested__c</fieldItem>
                 <identifier>RecordLOA_Requested_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>(1 AND 2) OR 3</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Out</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Commercial_Insurance</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Medicaid_Insurance</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
-                <identifier>RecordLOA_Fully_Executed_cField</identifier>
-                <visibilityRule>
                     <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Approved_In_Out_of_Network__c}</leftValue>
@@ -1278,7 +1055,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.LOA_Fully_Executed__c</fieldItem>
-                <identifier>RecordLOA_Fully_Executed_cField2</identifier>
+                <identifier>RecordLOA_Fully_Executed_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
@@ -1315,7 +1092,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Email_or_Address_to_send_to__c</fieldItem>
                 <identifier>RecordEmail_or_Address_to_send_to_cField</identifier>
@@ -1418,8 +1195,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Current_CEM_93270__c</fieldItem>
-                <identifier>RecordCurrent_CEM_93270_cField</identifier>
+                <fieldItem>Record.Current_CEM_93271__c</fieldItem>
+                <identifier>RecordCurrent_CEM_93271_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1429,7 +1206,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Current_CEM_93271__c</fieldItem>
-                <identifier>RecordCurrent_CEM_93271_cField</identifier>
+                <identifier>RecordCurrent_CEM_93271_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1460,16 +1237,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Current_MCT_93229__c</fieldItem>
                 <identifier>RecordCurrent_MCT_93229_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.MCT_Historical_Fee_Schedule__c</fieldItem>
-                <identifier>RecordMCT_Historical_Fee_Schedule_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-03167a88-817d-405f-8a85-a907c631e2c5</name>
@@ -1644,8 +1411,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.HFMS_Authorization_Phone__c</fieldItem>
-                <identifier>RecordHFMS_Authorization_Phone_cField</identifier>
+                <fieldItem>Record.HFMS_Authorization_Notes__c</fieldItem>
+                <identifier>RecordHFMS_Authorization_Notes_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1654,8 +1421,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.HFMS_Authorization_Notes__c</fieldItem>
-                <identifier>RecordHFMS_Authorization_Notes_cField</identifier>
+                <fieldItem>Record.HFMS_Authorization_Phone__c</fieldItem>
+                <identifier>RecordHFMS_Authorization_Phone_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2059,31 +1826,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-59c26fce-372e-4c6b-b48c-8c182a90151c</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>In-Network Benefits</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection3</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Commercial_Insurance</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
                     <value>Facet-4dbd2fb2-a4cb-45a2-9900-a0e7885cb5a6</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -2109,31 +1851,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-e414ebc4-16c6-4a2e-b7d3-2bb8f84f0dcd</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Out-of-Network Benefits</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection5</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Commercial_Insurance</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
                     <value>Facet-dd9f8482-25fd-42d7-8a76-3e883181c0fe</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -2146,31 +1863,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>CONTAINS</operator>
-                        <rightValue>Commercial_Insurance</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-80b08ce2-9474-4bac-8a7a-cf2396aebd51</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Authorization (Entered)</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection7</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
@@ -2277,6 +1969,96 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-47eaa829-da5b-4d3e-8053-157cea74cc31</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Fee Schedules</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-2479bd08-7258-48f8-8840-cb912613c0aa</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Prior Authorization</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-837687e1-11d4-4eea-83fe-0382ea084778</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Medical Policy</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-a6f67252-d50c-4967-b77c-ea8d7253c210</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Billing</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection17</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-87695789-9f4d-4dff-b5eb-31df85ad2959</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Links</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection18</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-fe753b7a-8727-4c51-bfca-d7190f1c950e</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -2360,6 +2142,39 @@
                 <identifier>RecordPayer_Portal_Registration_Instructions_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Phone_For_Provider_Enrollment__c</fieldItem>
+                <identifier>RecordPhone_For_Provider_Enrollment_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid FFS</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>MCD MCO (Medicaid managed care)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid MCO</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>MCD FFS (Medicaid)</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-31246d6b-695e-43b8-98fd-6492dc66c316</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -2392,6 +2207,49 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Provider_Services_Phone_Number__c</fieldItem>
                 <identifier>RecordProvider_Services_Phone_Number_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Provider_Enrollment_URL__c</fieldItem>
+                <identifier>RecordProvider_Enrollment_URL_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid FFS</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>MCD MCO (Medicaid managed care)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>MCD FFS (Medicaid)</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Policy_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid MCO</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HFMS_Billable__c</fieldItem>
+                <identifier>RecordHFMS_Billable_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-33970a57-a778-4350-94b9-2fe086352153</name>
@@ -2479,7 +2337,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Affiliate_Payer_TPA_Special_Instructions__c</fieldItem>
-                <identifier>RecordAffiliate_Payer_TPA_Special_Instructions_cField</identifier>
+                <identifier>RecordAffiliate_Payer_TPA_Special_Instructio_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-ae5083b0-ced0-40d1-92f0-de0fe07c3323</name>

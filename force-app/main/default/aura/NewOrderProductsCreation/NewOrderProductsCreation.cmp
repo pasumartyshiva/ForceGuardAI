@@ -1,0 +1,21 @@
+<aura:component implements="lightning:availableForFlowScreens" access="global">    
+    <aura:attribute name="orderProductList" type="OrderItem[]"/>
+
+    <div class="slds slds-p-around_large"> 
+        <aura:iteration items="{!v.orderProductList}" var="Items">
+            <lightning:recordEditForm aura:id="recordEditForm" objectApiName="OrderItem" density="Comfy">
+                <div class="slds-grid">
+                   <!-- <div class="slds-col slds-size_1-of-4"><lightning:inputField fieldName="Product2Id" value="{!Items.Product2Id}" readonly="readonly"/></div> -->
+                   <div class="slds-col slds-size_1-of-4">
+                    <lightning:recordViewForm recordId="{!Items.Product2Id}" objectApiName="Product2">
+                        <lightning:outputField fieldName="Name" />
+                    </lightning:recordViewForm>
+                   </div>
+                    <div class="slds-col slds-size_1-of-4"><lightning:inputField fieldName="Quantity" value="{!Items.Quantity}"/></div>
+                    <div class="slds-col slds-size_1-of-4"><lightning:inputField fieldName="SW_Order_Type__c" value="{!Items.SW_Order_Type__c}"/></div>
+                    <div class="slds-col slds-size_1-of-4"><lightning:inputField fieldName="Description" value="{!Items.Description}"/></div>
+                </div>
+            </lightning:recordEditForm>
+        </aura:iteration>
+    </div>
+</aura:component>

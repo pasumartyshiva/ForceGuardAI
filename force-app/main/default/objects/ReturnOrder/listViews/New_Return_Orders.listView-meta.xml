@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Return_Orders</fullName>
+    <columns>Name</columns>
+    <columns>Order_Id__c</columns>
+    <columns>Account</columns>
+    <columns>RMA_Type__c</columns>
+    <columns>Return_Order_Open_Days__c</columns>
+    <columns>Send_to_Epicor__c</columns>
+    <columns>Notes__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
+    <label>New Return Orders</label>
+</ListView>

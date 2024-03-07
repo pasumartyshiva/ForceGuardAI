@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RMA_Type_AR__c</fullName>
+    <description>RMA Type for Asset Recovery just to restrict the values</description>
+    <externalId>false</externalId>
+    <label>RMA Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>02 - Routine Maintenance</fullName>
+                <default>false</default>
+                <label>02 - Routine Maintenance</label>
+            </value>
+            <value>
+                <fullName>73 - Lost equipment</fullName>
+                <default>false</default>
+                <label>73 - Lost equipment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

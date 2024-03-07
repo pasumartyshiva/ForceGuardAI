@@ -20,6 +20,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>FSL__GanttLabel__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Email__c</field>
             </layoutItems>
             <layoutItems>
@@ -49,7 +53,7 @@
                 <field>Trainer__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Required</behavior>
                 <field>Status__c</field>
             </layoutItems>
             <layoutItems>
@@ -79,14 +83,41 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
-        <label>Inventory &amp; Billing Information</label>
+        <label>Scheduling Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Max_Travel_from_Home_Base__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Weekly_Activity_Count__c</field>
+            </layoutItems>
+        </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>IsOptimizationCapable</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Monthly_Fitting_Count__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsLeftToRight</style>
+    </layoutSections>
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Inventory &amp; Billing Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>Vendor_ID__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Customer_ID__c</field>
             </layoutItems>
         </layoutColumns>
@@ -130,49 +161,6 @@
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>
     <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
-        <label>Scheduling Information</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>FSL__GanttLabel__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>SchedulingConstraintId</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>IsOptimizationCapable</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>FSL__Travel_Speed__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <style>TwoColumnsLeftToRight</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
-        <label>Resource Views</label>
-        <layoutColumns>
-            <layoutItems>
-                <height>600</height>
-                <page>FSL__ResourceUnited</page>
-                <showLabel>false</showLabel>
-                <showScrollbars>false</showScrollbars>
-                <width>100%</width>
-            </layoutItems>
-        </layoutColumns>
-        <style>OneColumn</style>
-    </layoutSections>
-    <layoutSections>
         <customLabel>false</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
@@ -192,16 +180,12 @@
                 <behavior>Readonly</behavior>
                 <field>LastModifiedById</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>SchedulingConstraintId</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>false</detailHeading>
-        <editHeading>false</editHeading>
-        <label>VFS</label>
-        <layoutColumns/>
-        <style>OneColumn</style>
     </layoutSections>
     <layoutSections>
         <customLabel>false</customLabel>
@@ -218,11 +202,6 @@
     </miniLayout>
     <platformActionList>
         <actionListContext>Record</actionListContext>
-        <platformActionListItems>
-            <actionName>ServiceResource.SendEmail</actionName>
-            <actionType>QuickAction</actionType>
-            <sortOrder>0</sortOrder>
-        </platformActionListItems>
         <platformActionListItems>
             <actionName>NewTask</actionName>
             <actionType>QuickAction</actionType>
@@ -247,6 +226,11 @@
             <actionName>FeedItem.PollPost</actionName>
             <actionType>QuickAction</actionType>
             <sortOrder>5</sortOrder>
+        </platformActionListItems>
+        <platformActionListItems>
+            <actionName>ServiceResource.SendEmail</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>0</sortOrder>
         </platformActionListItems>
         <platformActionListItems>
             <actionName>FeedItem.QuestionPost</actionName>
@@ -356,10 +340,14 @@
         </quickActionListItems>
     </quickActionList>
     <relatedLists>
-        <relatedList>RelatedContentNoteList</relatedList>
-    </relatedLists>
-    <relatedLists>
-        <relatedList>RelatedFileList</relatedList>
+        <excludeButtons>CreateRecurringAbsence</excludeButtons>
+        <fields>Name</fields>
+        <fields>Start</fields>
+        <fields>End</fields>
+        <fields>Type</fields>
+        <relatedList>ResourceAbsences</relatedList>
+        <sortField>Start</sortField>
+        <sortOrder>Asc</sortOrder>
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
@@ -370,20 +358,20 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>Training_Date__c</fields>
-        <fields>Reservation_Number__c</fields>
-        <fields>Location_Name__c</fields>
-        <fields>Training_Type__c</fields>
-        <fields>CREATEDBY_USER</fields>
-        <relatedList>Training__c.Trainer__c</relatedList>
-    </relatedLists>
-    <relatedLists>
-        <fields>NAME</fields>
         <fields>Source__c</fields>
         <fields>Date_of_Incident__c</fields>
         <fields>CREATED_DATE</fields>
         <fields>Internal__c</fields>
         <relatedList>Grievance__c.Service_Resource__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Amount__c</fields>
+        <fields>Deduction_Type__c</fields>
+        <fields>Status__c</fields>
+        <fields>CREATEDBY_USER</fields>
+        <fields>CREATED_DATE</fields>
+        <relatedList>Service_Adjustment__c.Service_Resource__c</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>Name</fields>
@@ -394,21 +382,29 @@
         <relatedList>ServiceTerritoryRelatedList</relatedList>
     </relatedLists>
     <relatedLists>
-        <fields>SkillMasterLabel</fields>
-        <fields>EffectiveStartDate</fields>
-        <fields>Skill</fields>
-        <fields>EffectiveEndDate</fields>
-        <fields>SkillLevel</fields>
-        <fields>Name</fields>
-        <relatedList>ServiceResourceSkills</relatedList>
-    </relatedLists>
-    <relatedLists>
         <fields>ServiceAppointment</fields>
         <fields>Name</fields>
         <fields>EstimatedTravelTime</fields>
         <fields>FSL__EstimatedTravelTimeFrom__c</fields>
         <fields>ActualTravelTime</fields>
         <relatedList>ServiceAppointments</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>MassChangeOwner</excludeButtons>
+        <excludeButtons>New</excludeButtons>
+        <fields>NAME</fields>
+        <fields>Training_Date__c</fields>
+        <fields>Reservation_Number__c</fields>
+        <fields>Location_Name__c</fields>
+        <fields>Training_Type__c</fields>
+        <fields>CREATEDBY_USER</fields>
+        <relatedList>Training__c.Trainer__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <relatedList>RelatedContentNoteList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <relatedList>RelatedFileList</relatedList>
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>

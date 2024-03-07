@@ -4,7 +4,7 @@
     <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>165</locationX>
+        <locationX>346</locationX>
         <locationY>1295</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
@@ -14,14 +14,88 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Assign_WorkOrder_Fields</targetReference>
+            <targetReference>Get_CDx_Setup_Queue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Work_Step</name>
+        <label>Assign Work Step</label>
+        <locationX>159</locationX>
+        <locationY>2759</locationY>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.WorkPlanId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Create_Work_Plan</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.ParentRecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.WorkOrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.ParentRecordType</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Through_Work_Plan_Template_Entry.WorkStepTemplate.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.ExecutionOrder</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Through_Work_Plan_Template_Entry.ExecutionOrder</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStepVariable.ActionDefinition</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Through_Work_Plan_Template_Entry.WorkStepTemplate.ActionDefinition</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Work_Step_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Work_Step_Collection</name>
+        <label>Assign Work Step Collection</label>
+        <locationX>159</locationX>
+        <locationY>2867</locationY>
+        <assignmentItems>
+            <assignToReference>WorkStepCollectionVariable</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>WorkStepVariable</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_Work_Plan_Template_Entry</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_WorkOrder_Fields</name>
         <label>Assign WorkOrder Fields</label>
-        <locationX>451</locationX>
-        <locationY>1571</locationY>
+        <locationX>632</locationX>
+        <locationY>1679</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -113,6 +187,13 @@
                 <stringValue>CDx</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_CDx_Setup_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Work_Order</targetReference>
         </connector>
@@ -120,7 +201,7 @@
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>297</locationX>
+        <locationX>478</locationX>
         <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
@@ -164,7 +245,7 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>605</locationX>
+        <locationX>786</locationX>
         <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
@@ -202,13 +283,79 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Assign_WorkOrder_Fields</targetReference>
+            <targetReference>Get_CDx_Setup_Queue</targetReference>
         </connector>
     </assignments>
     <decisions>
+        <name>Assess_Work_Plan_Selection_Rule</name>
+        <label>Assess Work Plan Selection Rule</label>
+        <locationX>632</locationX>
+        <locationY>2003</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Work_Plan_Selection_Rule_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Plan_Selection_Rule</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Work_Plan_Template</targetReference>
+            </connector>
+            <label>Work Plan Selection Rule Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Work_Plan_Template</name>
+        <label>Assess Work Plan Template</label>
+        <locationX>401</locationX>
+        <locationY>2219</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Work_Plan_Template_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Plan_Template</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Work_Plan</targetReference>
+            </connector>
+            <label>Work Plan Template Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Work_Plan_Template_Entry</name>
+        <label>Assess Work Plan Template Entry</label>
+        <locationX>203</locationX>
+        <locationY>2543</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Work_Plan_Template_Entry_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Plan_Template_Entry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Through_Work_Plan_Template_Entry</targetReference>
+            </connector>
+            <label>Work Plan Template Entry Found</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>451</locationX>
+        <locationX>632</locationX>
         <locationY>863</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
@@ -255,10 +402,10 @@
     <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>297</locationX>
+        <locationX>478</locationX>
         <locationY>1187</locationY>
         <defaultConnector>
-            <targetReference>Assign_WorkOrder_Fields</targetReference>
+            <targetReference>Get_CDx_Setup_Queue</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Service Territory No Found</defaultConnectorLabel>
         <rules>
@@ -281,6 +428,20 @@
     <environments>Default</environments>
     <interviewLabel>Create CDX Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create CDx Work Order</label>
+    <loops>
+        <name>Loop_Through_Work_Plan_Template_Entry</name>
+        <label>Loop Through Work Plan Template Entry</label>
+        <locationX>71</locationX>
+        <locationY>2651</locationY>
+        <collectionReference>Get_Work_Plan_Template_Entry</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Work_Step</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Work_Steps</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -303,12 +464,48 @@
     <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>451</locationX>
-        <locationY>1679</locationY>
+        <locationX>632</locationX>
+        <locationY>1787</locationY>
         <connector>
-            <targetReference>Get_CDx_Setup_Queue</targetReference>
+            <targetReference>Get_Work_Plan_Selection_Rule</targetReference>
         </connector>
         <inputReference>WorkOrderRecord</inputReference>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Work_Plan</name>
+        <label>Create Work Plan</label>
+        <locationX>203</locationX>
+        <locationY>2327</locationY>
+        <connector>
+            <targetReference>Get_Work_Plan_Template_Entry</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Get_Work_Plan_Template.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ParentRecordId</field>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WorkOrderId</field>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkPlan</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Work_Steps</name>
+        <label>Create Work Steps</label>
+        <locationX>71</locationX>
+        <locationY>3059</locationY>
+        <inputReference>WorkStepCollectionVariable</inputReference>
     </recordCreates>
     <recordLookups>
         <name>Get_Active_WorkOrders</name>
@@ -341,11 +538,11 @@
     <recordLookups>
         <name>Get_CDx_Setup_Queue</name>
         <label>Get CDx Setup Queue</label>
-        <locationX>451</locationX>
-        <locationY>1787</locationY>
+        <locationX>632</locationX>
+        <locationY>1571</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Update_Work_Order_Queue</targetReference>
+            <targetReference>Assign_WorkOrder_Fields</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -369,7 +566,7 @@
     <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>451</locationX>
+        <locationX>632</locationX>
         <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -397,7 +594,7 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>297</locationX>
+        <locationX>478</locationX>
         <locationY>1079</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -418,7 +615,7 @@
     <recordLookups>
         <name>Get_Work_Order_Record_Type</name>
         <label>Get Work Order Record Type</label>
-        <locationX>451</locationX>
+        <locationX>632</locationX>
         <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -444,9 +641,86 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Work_Plan_Selection_Rule</name>
+        <label>Get Work Plan Selection Rule</label>
+        <locationX>632</locationX>
+        <locationY>1895</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Work_Plan_Selection_Rule</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WorkTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_WorkType.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkPlanSelectionRule</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Plan_Template</name>
+        <label>Get Work Plan Template</label>
+        <locationX>401</locationX>
+        <locationY>2111</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Work_Plan_Template</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Plan_Selection_Rule.WorkPlanTemplate.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkPlanTemplate</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Plan_Template_Entry</name>
+        <label>Get Work Plan Template Entry</label>
+        <locationX>203</locationX>
+        <locationY>2435</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Work_Plan_Template_Entry</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WorkPlanTemplateId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Plan_Template.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>WorkPlanTemplateEntry</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_WorkType</name>
         <label>Get WorkType</label>
-        <locationX>451</locationX>
+        <locationX>632</locationX>
         <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -464,19 +738,6 @@
         <object>WorkType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordUpdates>
-        <name>Update_Work_Order_Queue</name>
-        <label>Update Work Order Queue</label>
-        <locationX>451</locationX>
-        <locationY>1895</locationY>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>Get_CDx_Setup_Queue.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record.WorkOrders</inputReference>
-    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
@@ -506,5 +767,21 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>WorkStepCollectionVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkStep</objectType>
+    </variables>
+    <variables>
+        <name>WorkStepVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkStep</objectType>
     </variables>
 </Flow>

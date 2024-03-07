@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_VA_Plan__c</fullName>
+    <externalId>false</externalId>
+    <label>Active VA Plan #</label>
+    <summaryFilterItems>
+        <field>MemberPlan.Status</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>MemberPlan.Purchaser_Plan_Type__c</field>
+        <operation>equals</operation>
+        <value>VA</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>MemberPlan.PrimarySecondaryTertiary</field>
+        <operation>notEqual</operation>
+        <value></value>
+    </summaryFilterItems>
+    <summaryForeignKey>MemberPlan.MemberId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

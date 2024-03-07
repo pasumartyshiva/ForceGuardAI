@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dispensing_Review_Needed__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISPICKVAL( Service_Type__c ,&quot;CEM&quot;) , !$Permission.CEM_Dispensing , 
+ IF(ISPICKVAL( Service_Type__c ,&quot;HST&quot;), !$Permission.HST_Dispensing , 
+   IF(ISPICKVAL( Service_Type__c ,&quot;HFMS&quot;),!$Permission.HFMS_Dispensing , 
+ IF(ISPICKVAL( Service_Type__c ,&quot;MCT&quot;), !$Permission.MCT_Dispensing , 
+   IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Commercial&quot;),!$Permission.LV_Commercial_Dispensing ,
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Medicare Replacement&quot;), !$Permission.LV_Medicare_Replacement_Dispensing , 
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Medicare Supplement&quot;), !$Permission.LV_Medicare_Supplement_Dispensing ,
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Medicaid&quot;),!$Permission.LV_Medicaid_Dispensing ,
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Medicare&quot;),!$Permission.LV_Medicare_Dispensing ,
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Patient Pay&quot;),!$Permission.LV_Patient_Pay_Dispensing ,
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;VAMC (Veteran Affairs Medical Center)&quot;), !$Permission.LV_VAMC_Dispensing , 
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;HPA (Hospital Payment Agreement)&quot;), !$Permission.LV_HPA_Dispensing , 
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Correctional Facility PO&quot;), !$Permission.LV_Correctional_Facility_PO_Dispensing , 
+ IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;PAP (Patient Assistance Program)&quot;), !$Permission.LV_PAP_Dispensing , 
+IF(ISPICKVAL(Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c,&quot;Charity Care&quot;),!$Permission.LV_Charity_Care_Dispensing ,
+ true ) ) ) ) ) ) ) ) ) ) )))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Dispensing Review Needed?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

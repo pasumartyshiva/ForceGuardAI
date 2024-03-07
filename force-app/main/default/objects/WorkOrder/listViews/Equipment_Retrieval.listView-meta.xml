@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Equipment_Retrieval</fullName>
+    <columns>Name</columns>
+    <columns>Account</columns>
+    <columns>ServiceTerritory</columns>
+    <columns>Subject</columns>
+    <columns>Status</columns>
+    <columns>Due_Date__c</columns>
+    <columns>CreatedDate</columns>
+    <columns>CreatedBy</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>WorkType</field>
+        <operation>equals</operation>
+        <value>Equipment Retrieval</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>notEqual</operation>
+        <value>Closed,Canceled</value>
+    </filters>
+    <label>Active Equipment Retrieval</label>
+</ListView>

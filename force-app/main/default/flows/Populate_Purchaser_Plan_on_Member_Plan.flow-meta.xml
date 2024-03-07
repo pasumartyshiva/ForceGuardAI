@@ -2,6 +2,22 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>SetPlanId</name>
+        <label>SetPlanId</label>
+        <locationX>138</locationX>
+        <locationY>1319</locationY>
+        <assignmentItems>
+            <assignToReference>PlanIdFinal</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_tru_Final_Plans.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_tru_Final_Plans</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetState</name>
         <label>SetState</label>
         <locationX>270</locationX>
@@ -35,7 +51,7 @@
             </rightValue>
         </conditions>
         <connector>
-            <targetReference>Update_member_Plan</targetReference>
+            <targetReference>Loop_tru_Final_Plans</targetReference>
         </connector>
     </collectionProcessors>
     <decisions>
@@ -112,6 +128,9 @@
         <label>If Final State Not Null</label>
         <locationX>182</locationX>
         <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Update_Plan_to_Null</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>State_not_Null</name>
@@ -145,6 +164,20 @@
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>If_Final_State_Not_Null</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_tru_Final_Plans</name>
+        <label>Loop tru Final Plans</label>
+        <locationX>50</locationX>
+        <locationY>1211</locationY>
+        <collectionReference>Get_Plan_for_Final_State</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>SetPlanId</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_member_Plan</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -206,17 +239,32 @@
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>ContactPointAddress</object>
+        <sortField>AddressType</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
         <name>Update_member_Plan</name>
         <label>Update member Plan</label>
         <locationX>50</locationX>
-        <locationY>1211</locationY>
+        <locationY>1511</locationY>
         <inputAssignments>
-            <field>Purchaser_Plan_Type__c</field>
+            <field>PlanId</field>
             <value>
-                <elementReference>currentItem_Get_Plan_for_Final_State.Id</elementReference>
+                <elementReference>PlanIdFinal</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Plan_to_Null</name>
+        <label>Update Plan to Null</label>
+        <locationX>314</locationX>
+        <locationY>995</locationY>
+        <inputAssignments>
+            <field>PlanId</field>
+            <value>
+                <stringValue></stringValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -227,19 +275,12 @@
         <connector>
             <targetReference>Get_patient_Address</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Coverage_Sheet_Type__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Medicare</stringValue>
-            </value>
-        </filters>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.MemberId}) ) &amp;&amp; ISPICKVAL({!$Record.Coverage_Sheet_Type__c},&quot;Medicare&quot;) &amp;&amp; ISBLANK({!$Record.PlanId})</filterFormula>
         <object>MemberPlan</object>
-        <recordTriggerType>Create</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>currentItem_Get_Plan_for_Final_State</name>
         <dataType>SObject</dataType>
@@ -250,6 +291,13 @@
     </variables>
     <variables>
         <name>FinalState</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>PlanIdFinal</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
