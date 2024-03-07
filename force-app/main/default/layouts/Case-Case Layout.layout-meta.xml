@@ -296,25 +296,41 @@
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>TASK.WHO_NAME</fields>
-        <fields>ACTIVITY.TASK</fields>
-        <fields>TASK.DUE_DATE</fields>
+        <fields>Type__c</fields>
         <fields>TASK.STATUS</fields>
+        <fields>TASK.DUE_DATE</fields>
         <fields>TASK.PRIORITY</fields>
+        <fields>ACTIVITY.TASK</fields>
         <fields>CORE.USERS.FULL_NAME</fields>
         <relatedList>RelatedActivityList</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>TASK.WHO_NAME</fields>
-        <fields>ACTIVITY.TASK</fields>
+        <fields>Type__c</fields>
+        <fields>TASK.STATUS</fields>
         <fields>TASK.DUE_DATE</fields>
+        <fields>TASK.PRIORITY</fields>
+        <fields>ACTIVITY.TASK</fields>
         <fields>CORE.USERS.FULL_NAME</fields>
-        <fields>TASK.LAST_UPDATE</fields>
         <relatedList>RelatedHistoryList</relatedList>
     </relatedLists>
     <relatedLists>
-        <relatedList>RelatedAttachmentList</relatedList>
+        <excludeButtons>New</excludeButtons>
+        <fields>Name</fields>
+        <fields>WorkType</fields>
+        <fields>Subject</fields>
+        <fields>Status</fields>
+        <fields>Priority</fields>
+        <fields>Requires_Fit_By__c</fields>
+        <relatedList>WorkOrders</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>New</excludeButtons>
+        <fields>NAME</fields>
+        <fields>Problem_Code__c</fields>
+        <fields>Problem_Description__c</fields>
+        <fields>Critical__c</fields>
+        <relatedList>Problem_Code__c.Case__c</relatedList>
     </relatedLists>
     <relatedObjects>ContactId</relatedObjects>
     <relatedObjects>AccountId</relatedObjects>
