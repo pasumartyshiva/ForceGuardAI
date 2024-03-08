@@ -219,6 +219,7 @@
         <queriedFields>Id</queriedFields>
         <queriedFields>Name</queriedFields>
         <queriedFields>WorkOrderId</queriedFields>
+        <queriedFields>Status</queriedFields>
     </recordLookups>
     <recordUpdates>
         <name>Update_Work_Order</name>
@@ -237,7 +238,7 @@
         <locationY>1190</locationY>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>LastModifiedById</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Id</elementReference>
