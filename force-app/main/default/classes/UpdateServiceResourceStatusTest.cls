@@ -15,9 +15,27 @@ public class UpdateServiceResourceStatusTest {
     public static void testDataSetUp(){
         List<User> u = TestUtils.prepareUsers('System Administrator',3);
         insert u;
+        Schema.Location Loc1= New Schema.Location();
+     loc1.Name='Mobile Location1';
+     loc1.IsMobile=true;
+     loc1.IsInventoryLocation=true;
+     insert loc1;
+        Schema.Location Loc2= New Schema.Location();
+     loc2.Name='Mobile Location2';
+     loc2.IsMobile=true;
+     loc2.IsInventoryLocation=true;
+     insert loc2;
+        Schema.Location Loc3= New Schema.Location();
+     loc3.Name='Mobile Location3';
+     loc3.IsMobile=true;
+     loc3.IsInventoryLocation=true;
+     insert loc3;
         ServiceResource resource1 = TestUtils.prepareServiceResource('In Training', u[0].Id);
+        resource1.LocationId=loc1.Id;
         ServiceResource resource2 = TestUtils.prepareServiceResource('Active', u[1].Id);
+        resource2.LocationId=loc2.Id;
         ServiceResource resource3 = TestUtils.prepareServiceResource('Active', u[2].Id);
+        resource3.LocationId=loc3.Id;
         insert resource1;
         insert resource2;
         insert resource3;
@@ -41,6 +59,7 @@ public class UpdateServiceResourceStatusTest {
         List<ServiceTerritoryMember> members = new List<ServiceTerritoryMember>{member1,member2,member3};
             insert members;
         FSL.GlobalAPIS.addStatusTransition('New', 'Scheduled');
+        FSL.GlobalAPIS.addStatusTransition('Scheduled', 'Dispatched');
         AssignedResource ar1 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[0].Id);
         AssignedResource ar2 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[1].Id);
         AssignedResource ar3 = TestUtils.prepareAssignedResources(resource2.Id, nonObservationFittingAppointments[0].Id);

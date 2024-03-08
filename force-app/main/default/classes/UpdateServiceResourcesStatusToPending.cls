@@ -55,7 +55,8 @@ public class UpdateServiceResourcesStatusToPending implements Database.Batchable
             try{
                 update psrListToUpdate;
             }catch(Exception ex){
-                ErrorLogger.logError('Batch Apex','UpdateServiceResourcesStatusToPending','execute',ex.getMessage(),ex,null);
+                system.debug(ex.getMessage());
+                //ErrorLogger.logError('Batch Apex','UpdateServiceResourcesStatusToPending','execute',ex.getMessage(),ex,null);
             } 
         }
         

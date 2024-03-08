@@ -55,7 +55,7 @@ public class UpdateServiceResourcesStatusToActive implements Database.Batchable<
             try{
                 update psrListToUpdate;
             }catch(Exception ex){
-                ErrorLogger.logError('Batch Apex','UpdateServiceResourcesStatusToActive','execute',ex.getMessage(),ex,null);
+               // ErrorLogger.logError('Batch Apex','UpdateServiceResourcesStatusToActive','execute',ex.getMessage(),ex,null);
             } 
         }
         
