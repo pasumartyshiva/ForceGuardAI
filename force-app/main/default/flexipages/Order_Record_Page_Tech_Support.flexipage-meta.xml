@@ -50,6 +50,16 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.Send_Empty_Box</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1008,7 +1018,7 @@
                             <value>Name</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>RMA_Type__c</value>
+                            <value>Return_Order_Category__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Send_to_Epicor__c</value>
