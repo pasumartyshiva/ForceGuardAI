@@ -1,15 +1,15 @@
 /*
 *********************************************************
-Apex Class Name    : FollowUpWorkOrderNoActivityCheck
+Apex Class Name    : WeeklyActivityCountCalculation
 Created Date       : March 08, 2024
-@description       : This Batch Apex will calculate the weekly activity count for the Service Resource. 
+@description       : This Batch Apex will calculate the weekly activity count for the Service Resource 
 @author            : Somesh Mahapatra
 */
 public class WeeklyActivityCountCalculation implements Database.Batchable<sObject> {
  public Database.QueryLocator start(Database.BatchableContext bc){
       
      string SRStatus='Active';
-     String query = 'Select Id,Weekly_Activity_Count__c from ServiceResource where 	Status__c=:SRStatus';
+     String query = 'Select Id,Weekly_Activity_Count__c from ServiceResource where  Status__c=:SRStatus';
          //'SELECT ID,AppointmentNumber,Assigned_Resource__c,Status,SchedStartTime, TYPEOF ParentRecord WHEN WorkOrder THEN Id,Tax,Fee_for_Service__c,Assigned_Resource__c,WorkType.Name,WorkType.Base_Activity_Count__c,WorkType.Base_Fee__c,WorkType.Base_Fee_Range__c,WorkType.Include_in_Weekly_Activity_Count__c END FROM ServiceAppointment WHERE SchedStartTime>:firstDayOfWeek and SchedStartTime<:lastDayOfWeek ' ;
         return Database.getQueryLocator(query);
     }
@@ -17,16 +17,16 @@ public class WeeklyActivityCountCalculation implements Database.Batchable<sObjec
     {
         date todaydate = date.today();
         integer dayNum=Math.mod(Date.newInstance(1900, 1, 7).daysBetween(todaydate),7);
-     	date lastDayOfWeek= todaydate+(7-(dayNum));
-     	date firstDayOfWeek= todaydate-(dayNum);
-		//if(dayNum==0){
-   				//firstDayOfWeek=todaydate;
-    			//lastDayOfWeek=todaydate+7;
+        date lastDayOfWeek= todaydate+(7-(dayNum));
+        date firstDayOfWeek= todaydate-(dayNum);
+        //if(dayNum==0){
+                //firstDayOfWeek=todaydate;
+                //lastDayOfWeek=todaydate+7;
         //}else{
-			//	firstDayOfWeek=todaydate-(dayNum);
-			//	lastDayOfWeek=todaydate+(7-(dayNum));
+            //  firstDayOfWeek=todaydate-(dayNum);
+            //  lastDayOfWeek=todaydate+(7-(dayNum));
         //}
-        //list<ServiceResource> activeSRs=[Select Id,Weekly_Activity_Count__c from ServiceResource where 	Status__c='Active'];
+        //list<ServiceResource> activeSRs=[Select Id,Weekly_Activity_Count__c from ServiceResource where    Status__c='Active'];
         //
         List<ServiceAppointment> serviceAppointmentList=[SELECT ID,AppointmentNumber,Assigned_Resource__c,Status,SchedStartTime, TYPEOF ParentRecord WHEN WorkOrder THEN Id,Fee_for_Service__c,Assigned_Resource__c,WorkType.Name,WorkType.Base_Activity_Count__c,WorkType.Base_Fee__c,WorkType.Base_Fee_Range__c,WorkType.Include_in_Weekly_Activity_Count__c,WorkType.Base_Fee_Sunday__c END FROM ServiceAppointment WHERE SchedStartTime>:firstDayOfWeek and SchedStartTime<:lastDayOfWeek and Assigned_Resource__c in:activeSRs ];
         //list<WorkOrder> WorkordertoUpdate= New list<WorkOrder>();
@@ -87,9 +87,9 @@ public class WeeklyActivityCountCalculation implements Database.Batchable<sObjec
        
         if (typeOfService == 'Document Collection') {
             if(serviceFee<=baseFeeRange)
-       			 {
-         		 countActivity=baseCount;   
-        		}
+                 {
+                 countActivity=baseCount;   
+                }
              else if (serviceFee < 185) {
                 countActivity = baseCount*2;
             } else {
@@ -129,9 +129,9 @@ public class WeeklyActivityCountCalculation implements Database.Batchable<sObjec
             
             if (isSunday==0) {
                  if(serviceFee<=baseFeeSunday)
-       			 {
-          			countActivity=baseCount;   
-        		 }
+                 {
+                    countActivity=baseCount;   
+                 }
                 else
                 {
                 countActivity = baseCount + Math.ceil((serviceFee - baseFeeSunday) / 150);
@@ -139,9 +139,9 @@ public class WeeklyActivityCountCalculation implements Database.Batchable<sObjec
                
             } else {
                   if(serviceFee<=baseFeeRange)
-       			 {
-          			countActivity=baseCount;   
-        		 }
+                 {
+                    countActivity=baseCount;   
+                 }
                 else
                 {
                 countActivity = baseCount + Math.ceil((serviceFee - baseFeeRange) / 150);
