@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>CCR</fullName>
-    <active>true</active>
+    <active>false</active>
     <businessProcess>HealthCloudGA__Healthcare</businessProcess>
     <description>Customer Call Report - Use this to record when a Customer reaches out to ZOLL for assistance</description>
     <label>CCR</label>
+    <picklistValues>
+        <picklist>Are_you_reporting_a_death_or_injury__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>AuthorizationRequired__c</picklist>
         <values>
@@ -71,13 +86,153 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Contact_Consent__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Country__c</picklist>
+        <values>
+            <fullName>Australia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Austria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belgium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denmark</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>France</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Germany</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Israel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Italy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Luxembourg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Netherlands</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norway</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Poland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sweden</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Switzerland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Kingdom %28Dot Medical%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Death_injury_related_to_device__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Department__c</picklist>
+        <values>
+            <fullName>HFMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HPA-Non-Conforming</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HST - No Fee Schedule</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Covered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out Of Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ReAuth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zero Revenue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Description_of_Product__c</picklist>
         <values>
             <fullName>CEM</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>HFAMs</fullName>
+            <fullName>HFMS</fullName>
             <default>false</default>
         </values>
         <values>
@@ -94,13 +249,173 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Destination__c</picklist>
+        <values>
+            <fullName>Appeals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAP Confirmation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Dispensing_Decision__c</picklist>
         <values>
             <fullName>Able to Dispense</fullName>
             <default>false</default>
         </values>
         <values>
+            <fullName>Deny Deny</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Deny</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispensing_Review_Credit__c</picklist>
+        <values>
+            <fullName>Reviewer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitter</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispensing_Review_Decision__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Correction Needed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispensing_Reviewee_Decision__c</picklist>
+        <values>
+            <fullName>Able to Dispense</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deny Deny</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Deny</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Downgrade_Reason__c</picklist>
+        <values>
+            <fullName>EOU - End of Use</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare Provider Decision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Delayed Visit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Refused Assistance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Unable to Reach</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Protected - TS to Follow</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ER_Category__c</picklist>
+        <values>
+            <fullName>Equipment - Patient Admitted Damage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment - Unexpected Performance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Non-Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Process Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Treatment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ER_Status__c</picklist>
+        <values>
+            <fullName>SO Placed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Same Day Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TS to Follow</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WO Assigned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WO Unassigned</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>End_Of_Use_Category__c</picklist>
+        <values>
+            <fullName>Post fit EOU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prefit EOU</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -219,6 +534,36 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Have_a_smart_phone_with_internet_access__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Have_wi_fi_set_up_at_your_home__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Holding_Status__c</picklist>
         <values>
             <fullName>Further Review</fullName>
@@ -234,6 +579,148 @@
         </values>
         <values>
             <fullName>Segment End</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_the_device_being_used_under_an_IDE__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_this_a_complaint__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Management_Approval__c</picklist>
+        <values>
+            <fullName>Area Directors</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Miss_Reason_24_hour__c</picklist>
+        <values>
+            <fullName>External %E2%80%93 Weather</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Scheduling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 Inventory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient %E2%80%93 Availability</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Miss_Reason_Same_Day__c</picklist>
+        <values>
+            <fullName>External %E2%80%93 Weather</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Scheduling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 Inventory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal %E2%80%93 System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient %E2%80%93 Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time of report</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>NPS_Score__c</picklist>
+        <values>
+            <fullName>0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -292,6 +779,21 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>PT_monitoring_treatment_affected_delayed__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Priority</picklist>
         <values>
             <fullName>High</fullName>
@@ -304,6 +806,217 @@
         <values>
             <fullName>Medium</fullName>
             <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RRI__c</picklist>
+        <values>
+            <fullName>Bypass Appeals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>COMM SNF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DOS Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Does Not Meet Medical Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insufficient Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Auth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No LOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Lease%2FPO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No PCP Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Retro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Covered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timely Filing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ReOpen_Reason__c</picklist>
+        <values>
+            <fullName>CCR Note Clarification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical%2FField personnel returned a call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PT%2FCaregiver returned a call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update CCR Close Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update Problem Descriptions</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ReReview_Reason__c</picklist>
+        <values>
+            <fullName>New Information Received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Score__c</picklist>
+        <values>
+            <fullName>Device - Equipment Malfunction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Favorable Experience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Inadvertent Shock</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Treatment Shock</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Vest Assembly Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Garment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Shoulder Strap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Size%2FWeight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Wire%2FElectrode</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doctor Request %2F Patient Need</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Device Conspicuousness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Negative Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Positive Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expansion Options for LV%3A Device - Alarms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Reasons - PT Attributes Outside ZOLL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Reasons - PT Attributes to ZOLL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Condition Improved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Difficulty Sleeping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Skin Condition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Representative - Favorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Representative - Unfavorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Support Services - Favorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Support Services - Unfavorable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Relation__c</picklist>
+        <values>
+            <fullName>Clinician</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient%2FPatient Representative</fullName>
+            <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
@@ -369,13 +1082,279 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>SubStatus__c</picklist>
+        <picklist>SpecificReasonforDenial__c</picklist>
         <values>
-            <fullName>Authorization</fullName>
+            <fullName>Additional Testing Requested</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Authorization Discrepancy</fullName>
+            <fullName>Auth App%2E Before Fit - AD Approved Req</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth App%2E Before Fit - No SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth App%2E Before Fit - VP Approval Req</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth Submission Before Fit Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth approval prior to fit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auth sub prior to fit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Charity Care Documents Invalid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coverage International Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensable Order Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Does not Meet Payer Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forms Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HPA Required - No SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incarcerated Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial Testing Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Does Not Cover LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Info Missing%2FIncomplete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance does not cover equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid MO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicaid Prescriber Not Enrolled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No insurance info rcvd</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAF Required Before Fit NO SMA Allowed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Asset Recov%2E%2FCollections Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending PAP Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Patient Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Same%2Fsimilar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uninsured Patient</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Specific_End_Of_Use_Reason__c</picklist>
+        <values>
+            <fullName>Awaiting Authorization Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Payment PAP Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Condition Deteriorated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DC Delayed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deceased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied by insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Died</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doctor Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EF Improved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Returned Unspecified Reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incapable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MO Not Dispensable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Medical Order Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-ZOLL WCD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outstanding Equipment Balance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Decision Dr Aware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Decision Dr Unaware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Refused - Insurance Concern</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Undecided</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Decision MO Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Decision Patient not Compliant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planned Finish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received ICD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Second Opinion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skin Condition Prohibits Use</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transition of Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to Reach Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncomfortable Dr Aware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncomfortable Dr Unaware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncovered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VA Patient Engagement Initiative</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SubStatus__c</picklist>
+        <values>
+            <fullName>Authorization</fullName>
             <default>false</default>
         </values>
         <values>
@@ -427,6 +1406,41 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Text_Template__c</picklist>
+        <values>
+            <fullName>CDx Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx Setup 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx Setup 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx Spanish Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx Spanish Self Start</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx Spanish Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CDx- Self Start</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HFMS Patch Change Reminder</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Feature Request</fullName>
@@ -457,6 +1471,91 @@
         </values>
         <values>
             <fullName>Zip to NPI</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Urgency__c</picklist>
+        <values>
+            <fullName>Critical %7C Unprotected Patient%2C treatment event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal %7C Non-critical service codes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Urgent %7C Continuous Alarms%2C PSR visit required</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>WIP_State__c</picklist>
+        <values>
+            <fullName>01 Initial Intake</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 Pending Medicaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12 HPA Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 KX Review - KX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 Confirmation Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47 Pap Confirmation Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appeals %28HFMS Denials%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EOU Report Pending %28MCT%2FCEM%2FHST%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Baseline %28HFMS%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Why_not_a_Complaint__c</picklist>
+        <values>
+            <fullName>Customer support call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Garments exceeded expected end-of-life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opened in error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient not wearing the device at death</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Treatment was appropriate</fullName>
             <default>false</default>
         </values>
     </picklistValues>
