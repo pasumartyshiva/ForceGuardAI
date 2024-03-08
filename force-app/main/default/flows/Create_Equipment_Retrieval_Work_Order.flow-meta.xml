@@ -156,6 +156,13 @@
                 <elementReference>ServiceTerritory.recordId</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.CaseId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Case.recordId</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Work_Order</targetReference>
         </connector>
