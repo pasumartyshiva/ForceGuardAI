@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
-        <locationX>842</locationX>
-        <locationY>2006</locationY>
+        <locationX>1194</locationX>
+        <locationY>2306</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Success_Toast</name>
         <label>Success Toast</label>
-        <locationX>842</locationX>
-        <locationY>1898</locationY>
+        <locationX>1194</locationX>
+        <locationY>2198</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -49,8 +49,8 @@
     <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>556</locationX>
-        <locationY>1406</locationY>
+        <locationX>908</locationX>
+        <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
@@ -65,8 +65,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>688</locationX>
-        <locationY>1082</locationY>
+        <locationX>1040</locationX>
+        <locationY>1382</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -109,6 +109,13 @@
                 <elementReference>WorkOrderSubject_WithFacility</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Facility__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Case.Facility__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Get_Service_Territory</targetReference>
         </connector>
@@ -116,8 +123,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>996</locationX>
-        <locationY>1082</locationY>
+        <locationX>1348</locationX>
+        <locationY>1382</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -167,8 +174,8 @@
     <assignments>
         <name>Work_Order_Assignment</name>
         <label>Work Order Assignment</label>
-        <locationX>842</locationX>
-        <locationY>1682</locationY>
+        <locationX>1194</locationX>
+        <locationY>1982</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Street</assignToReference>
             <operator>Assign</operator>
@@ -202,13 +209,6 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>Get_Patient_Address.Country</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrderRecord.Patient_DOB__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Get_Case.Patient_DOB__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -247,7 +247,7 @@
         <name>WorkOrder_Assignment_Document_Collection</name>
         <label>WorkOrder Assignment - Document Collection</label>
         <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -276,6 +276,13 @@
                 <elementReference>Notes_Special_Instructions_DC</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Document_Collection_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Get_Patient_Address</targetReference>
         </connector>
@@ -283,7 +290,7 @@
     <assignments>
         <name>WorkOrder_Assignment_Follow_Up</name>
         <label>WorkOrder Assignment - Follow-Up</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
@@ -382,6 +389,50 @@
             <targetReference>Get_Patient_Address</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>WorkOrder_Assignment_SNF_POD</name>
+        <label>WorkOrder Assignment - SNF/POD</label>
+        <locationX>578</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_SNF_POD_Work_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Fee_for_Service__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_SNF_POD_Work_Type.Base_Fee__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Priority_SNF_POD</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes_Special_Instructions_SNF_POD</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_SNF_POD_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Patient_Address</targetReference>
+        </connector>
+    </assignments>
     <choices>
         <name>chDocumentCollection</name>
         <choiceText>Document Collection</choiceText>
@@ -414,11 +465,44 @@
             <stringValue>Refit</stringValue>
         </value>
     </choices>
+    <choices>
+        <name>chSNF_POD</name>
+        <choiceText>SNF/POD</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>SNF/POD</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Check_DC_or_SNF_POD</name>
+        <label>Check DC or SNF/POD</label>
+        <locationX>446</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>SNF_POD_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>SNF/POD</defaultConnectorLabel>
+        <rules>
+            <name>Document_Collection_AC</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_DC_SNF_POD</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Document Collection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Document_Collection_Screen</targetReference>
+            </connector>
+            <label>Document Collection</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>842</locationX>
-        <locationY>974</locationY>
+        <locationX>1194</locationX>
+        <locationY>1274</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
         </defaultConnector>
@@ -440,9 +524,9 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Check_Refit_or_Document_Collection</name>
-        <label>Check Refit or Document Collection</label>
-        <locationX>710</locationX>
+        <name>Check_Refit_or_DC_or_SNF_POD</name>
+        <label>Check Refit or DC or SNF/POD</label>
+        <locationX>1106</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -453,7 +537,7 @@
             <name>Refit</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Work_Type_Refit_Or_DC</leftValueReference>
+                <leftValueReference>Work_Type_Refit_DC_SNF_POD</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Refit</stringValue>
@@ -465,12 +549,28 @@
             </connector>
             <label>Refit</label>
         </rules>
+        <rules>
+            <name>SNF_POD</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_Refit_DC_SNF_POD</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SNF/POD</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>SNF_POD_Screen</targetReference>
+            </connector>
+            <label>SNF/POD</label>
+        </rules>
     </decisions>
     <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>688</locationX>
-        <locationY>1298</locationY>
+        <locationX>1040</locationX>
+        <locationY>1598</locationY>
         <defaultConnector>
             <targetReference>Work_Order_Assignment</targetReference>
         </defaultConnector>
@@ -494,17 +594,17 @@
     <decisions>
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
-        <locationX>842</locationX>
+        <locationX>1194</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>No_Permission</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>None Allowed</defaultConnectorLabel>
         <rules>
-            <name>Refit_Work_Order_Allowed</name>
+            <name>AC_Leadership_Only</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -518,7 +618,14 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -527,13 +634,13 @@
             <connector>
                 <targetReference>Refit_Screen</targetReference>
             </connector>
-            <label>Refit Work Order Allowed</label>
+            <label>AC Leadership Only</label>
         </rules>
         <rules>
-            <name>Document_Collection_Allowed</name>
+            <name>AC_Only</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -547,29 +654,36 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Document_Collection_Screen</targetReference>
+                <targetReference>DC_or_SN_POD_Screen</targetReference>
             </connector>
-            <label>Document Collection Allowed</label>
+            <label>AC Only</label>
         </rules>
         <rules>
-            <name>Refit_and_Document_Collection_Allowed</name>
+            <name>AC_Leadership_and_AC_Only</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -582,10 +696,17 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
-                <targetReference>Refit_Or_Document_Collection_Screen</targetReference>
+                <targetReference>Refit_DC_SNF_POD_Screen</targetReference>
             </connector>
-            <label>Refit and Document Collection Allowed</label>
+            <label>AC Leadership and AC Only</label>
         </rules>
         <rules>
             <name>Follow_Up_Allowed</name>
@@ -598,14 +719,21 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -614,10 +742,10 @@
             <connector>
                 <targetReference>Follow_Up_Screen</targetReference>
             </connector>
-            <label>Follow-Up Allowed</label>
+            <label>Tech Support Only</label>
         </rules>
         <rules>
-            <name>Refit_Followup_Allowed</name>
+            <name>AC_Leadership_and_Tech_Support_Only</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Permission.Tech_Support</leftValueReference>
@@ -627,23 +755,66 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Refit_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Permission.Allow_Document_Collection_Work_Order_Creation</leftValueReference>
+                <leftValueReference>$Permission.AC</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <label>Refit and Follow-Up Allowed</label>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>AC Leadership and Tech Support Only</label>
+        </rules>
+        <rules>
+            <name>Asset_Recovery_Only</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Asset_Recovery</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Patient_Address</targetReference>
+            </connector>
+            <label>Asset Recovery Only</label>
         </rules>
     </decisions>
-    <description>This screen flow allows creation of Refit, Follow-Up and Document Collection Work Orders from Case based on custom permissions</description>
+    <description>This screen flow allows creation of Refit, Follow-Up, SNF/POD, Equipment Retrieval and Document Collection Work Orders from Case based on custom permissions</description>
     <dynamicChoiceSets>
         <name>chSystemLevel</name>
         <dataType>Picklist</dataType>
@@ -709,8 +880,8 @@
     <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>842</locationX>
-        <locationY>1790</locationY>
+        <locationX>1194</locationX>
+        <locationY>2090</locationY>
         <connector>
             <targetReference>Success_Toast</targetReference>
         </connector>
@@ -719,7 +890,7 @@
     <recordLookups>
         <name>Get_Case</name>
         <label>Get Case</label>
-        <locationX>842</locationX>
+        <locationX>1194</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -738,10 +909,38 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Document_Collection_Record_Type</name>
+        <label>Get Document Collection Record Type</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Document_Collection_Work_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Document_Collection</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Document_Collection_Work_Type</name>
         <label>Get Document Collection Work Type</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WorkOrder_Assignment_Document_Collection</targetReference>
@@ -789,7 +988,7 @@
     <recordLookups>
         <name>Get_Follow_Up_Record_Type</name>
         <label>Get Follow-Up Record Type</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -817,7 +1016,7 @@
     <recordLookups>
         <name>Get_Follow_Up_Work_Type</name>
         <label>Get Follow-Up Work Type</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -838,8 +1037,8 @@
     <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>842</locationX>
-        <locationY>866</locationY>
+        <locationX>1194</locationX>
+        <locationY>1166</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Facility</targetReference>
@@ -887,8 +1086,8 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>688</locationX>
-        <locationY>1190</locationY>
+        <locationX>1040</locationX>
+        <locationY>1490</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
@@ -912,17 +1111,90 @@
         <object>ServiceTerritory</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_SNF_POD_Record_Type</name>
+        <label>Get SNF/POD Record Type</label>
+        <locationX>578</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_SNF_POD_Work_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SNF_POD</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrder</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_SNF_POD_Work_Type</name>
+        <label>Get SNF/POD Work Type</label>
+        <locationX>578</locationX>
+        <locationY>782</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WorkOrder_Assignment_SNF_POD</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SNF/POD</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>DC_or_SN_POD_Screen</name>
+        <label>DC or SN/POD Screen</label>
+        <locationX>446</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Check_DC_or_SNF_POD</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_DC_SNF_POD</name>
+            <choiceReferences>chDocumentCollection</choiceReferences>
+            <choiceReferences>chSNF_POD</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Work Type</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>Document_Collection_Screen</name>
         <label>Document Collection Screen</label>
         <locationX>314</locationX>
-        <locationY>350</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Get_Document_Collection_Work_Type</targetReference>
+            <targetReference>Get_Document_Collection_Record_Type</targetReference>
         </connector>
         <fields>
             <name>Work_Type_Document_Collection</name>
@@ -958,7 +1230,7 @@
     <screens>
         <name>Follow_Up_Screen</name>
         <label>Follow Up Screen</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1022,7 +1294,7 @@
     <screens>
         <name>No_Permission</name>
         <label>No Permission</label>
-        <locationX>1634</locationX>
+        <locationX>2338</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1037,23 +1309,24 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>Refit_Or_Document_Collection_Screen</name>
-        <label>Refit Or Document Collection Screen</label>
-        <locationX>710</locationX>
+        <name>Refit_DC_SNF_POD_Screen</name>
+        <label>Refit Or DC or SNF/POD Screen</label>
+        <locationX>1106</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Check_Refit_or_Document_Collection</targetReference>
+            <targetReference>Check_Refit_or_DC_or_SNF_POD</targetReference>
         </connector>
         <fields>
-            <name>Work_Type_Refit_Or_DC</name>
+            <name>Work_Type_Refit_DC_SNF_POD</name>
             <choiceReferences>chDocumentCollection</choiceReferences>
             <choiceReferences>chRefit</choiceReferences>
+            <choiceReferences>chSNF_POD</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Work Type</fieldText>
-            <fieldType>DropdownBox</fieldType>
+            <fieldType>RadioButtons</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
@@ -1102,8 +1375,60 @@
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>SNF_POD_Screen</name>
+        <label>SNF/POD Screen</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_SNF_POD_Record_Type</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_SNF_POD</name>
+            <choiceReferences>chSNF_POD</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chSNF_POD</defaultSelectedChoiceReference>
+            <fieldText>Work Type</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Work_Type_Document_Collection</name>
+            <choiceReferences>chSNF_POD</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chSNF_POD</defaultSelectedChoiceReference>
+            <fieldText>Work Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Priority_SNF_POD</name>
+            <choiceReferences>chNormalPriority</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chNormalPriority</defaultSelectedChoiceReference>
+            <fieldText>Work Order Priority</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_Special_Instructions_SNF_POD</name>
+            <fieldText>Notes / Special Instructions</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>716</locationX>
+        <locationX>1068</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Case</targetReference>
