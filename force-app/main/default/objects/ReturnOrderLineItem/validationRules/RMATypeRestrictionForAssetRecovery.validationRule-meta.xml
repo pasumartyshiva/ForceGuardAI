@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RMATypeRestrictionForAssetRecovery</fullName>
+    <active>true</active>
+    <errorConditionFormula>$Permission.Asset_Recovery &amp;&amp; NOT(ISPICKVAL(RMA_Type__c, &apos;&apos;) || ISPICKVAL(RMA_Type__c, &apos;02 - Routine Maintenance&apos;) || ISPICKVAL(RMA_Type__c, &apos;73 - Lost equipment&apos;))</errorConditionFormula>
+    <errorDisplayField>RMA_Type__c</errorDisplayField>
+    <errorMessage>You can select RMA Type of 02 or 73</errorMessage>
+</ValidationRule>
