@@ -82,11 +82,12 @@ public class TestUtils {
     
     public static ServiceResource prepareServiceResource(String status, Id userId){
         ServiceResource resource = new ServiceResource();
-        resource.Name = 'Test Resource';
+        resource.Name = 'Test Resource Name';
         resource.RelatedRecordId = userId;
         resource.Status__c = status;
         resource.IsActive = true;
         resource.Start_Date__c = Date.valueOf(System.now()-91);
+        resource.Max_Travel_from_Home_Base__c='10';
         return resource;
     }
     
@@ -189,6 +190,8 @@ public class TestUtils {
         AssignedResource ar = new AssignedResource();
         ar.ServiceAppointmentId  = serviceAppointmentId;
         ar.ServiceResourceId = serviceResourceId;
+        ar.FSL__EstimatedTravelDistanceFrom__c=50;
+        ar.FSL__EstimatedTravelDistanceTo__c=50;
         return ar;
     }
     

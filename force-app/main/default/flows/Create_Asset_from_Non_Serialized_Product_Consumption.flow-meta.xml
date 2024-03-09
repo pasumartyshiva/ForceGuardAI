@@ -13,6 +13,13 @@
                 <elementReference>$Record.Lot_Number__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Asset.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NameOfTheAsset</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Update_Asset_With_Lot_Number</targetReference>
         </connector>
