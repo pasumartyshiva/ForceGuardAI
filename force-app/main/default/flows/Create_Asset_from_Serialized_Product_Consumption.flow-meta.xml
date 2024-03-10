@@ -1,28 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
-    <assignments>
-        <name>Update_Asset_In_Serialized_Product</name>
-        <label>Update Asset In Serialized Product</label>
-        <locationX>308</locationX>
-        <locationY>600</locationY>
-        <assignmentItems>
-            <assignToReference>Get_Serialized_Product.AssetId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Create_Asset</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Update_Serialized_Product</targetReference>
-        </connector>
-    </assignments>
+    <decisions>
+        <name>Required_Records_Found</name>
+        <label>Required Records Found?</label>
+        <locationX>374</locationX>
+        <locationY>492</locationY>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Records_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Product_Consumed</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Product_Consumed_State</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Asset</targetReference>
+            </connector>
+            <label>Records Found</label>
+        </rules>
+    </decisions>
     <description>This flow creates an Asset when a PSR creates a Product Consumed record for a Serialized Product from SFS Mobile App</description>
     <environments>Default</environments>
     <formulas>
         <name>NameOfTheAsset</name>
         <dataType>String</dataType>
-        <expression>{!Get_Product_Consumed.Product_Name__c}&amp;  &apos; &apos; &amp; {!Get_Serialized_Product.SerialNumber}</expression>
+        <expression>{!Get_Product_Consumed.Product_Name__c} &amp;  &apos; &apos; &amp; {!Get_Product_Consumed_State.SerializedProduct.SerialNumber}</expression>
     </formulas>
     <interviewLabel>Create Asset from {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Asset from Serialized Product Consumption</label>
@@ -48,15 +61,15 @@
     <recordCreates>
         <name>Create_Asset</name>
         <label>Create Asset</label>
-        <locationX>308</locationX>
-        <locationY>492</locationY>
+        <locationX>242</locationX>
+        <locationY>600</locationY>
         <connector>
-            <targetReference>Update_Asset_In_Serialized_Product</targetReference>
+            <targetReference>Update_Serialized_Product</targetReference>
         </connector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>Get_Product_Consumed.WorkOrder.Account.Id</elementReference>
+                <elementReference>Get_Product_Consumed.WorkOrder.AccountId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -80,7 +93,7 @@
         <inputAssignments>
             <field>Product2Id</field>
             <value>
-                <elementReference>Get_Serialized_Product.Product2Id</elementReference>
+                <elementReference>Get_Product_Consumed_State.SerializedProduct.Product2Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -98,7 +111,7 @@
         <inputAssignments>
             <field>SerialNumber</field>
             <value>
-                <elementReference>Get_Serialized_Product.SerialNumber</elementReference>
+                <elementReference>Get_Product_Consumed_State.SerializedProduct.SerialNumber</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -110,7 +123,7 @@
         <inputAssignments>
             <field>Work_Order__c</field>
             <value>
-                <elementReference>Get_Product_Consumed.WorkOrder.Id</elementReference>
+                <elementReference>Get_Product_Consumed.WorkOrderId</elementReference>
             </value>
         </inputAssignments>
         <object>Asset</object>
@@ -119,18 +132,18 @@
     <recordLookups>
         <name>Get_Product_Consumed</name>
         <label>Get Product Consumed</label>
-        <locationX>308</locationX>
-        <locationY>384</locationY>
+        <locationX>374</locationX>
+        <locationY>276</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Create_Asset</targetReference>
+            <targetReference>Get_Product_Consumed_State</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.ProductConsumedId</elementReference>
+                <elementReference>$Record.RelatedRecordId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -138,37 +151,22 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Serialized_Product</name>
-        <label>Get Serialized Product</label>
-        <locationX>308</locationX>
-        <locationY>276</locationY>
+        <name>Get_Product_Consumed_State</name>
+        <label>Get Product Consumed State</label>
+        <locationX>374</locationX>
+        <locationY>384</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Product_Consumed</targetReference>
+            <targetReference>Required_Records_Found</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Id</field>
+            <field>ProductConsumedId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.SerializedProduct.Id</elementReference>
+                <elementReference>Get_Product_Consumed.Id</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SerializedProduct</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Update_Serialized_Product</name>
-        <label>Update Serialized Product</label>
-        <locationX>308</locationX>
-        <locationY>708</locationY>
-        <inputReference>Get_Serialized_Product</inputReference>
-    </recordUpdates>
-    <start>
-        <locationX>50</locationX>
-        <locationY>0</locationY>
-        <filterLogic>and</filterLogic>
         <filters>
             <field>ConsumedState</field>
             <operator>EqualTo</operator>
@@ -176,12 +174,55 @@
                 <stringValue>Consumed</stringValue>
             </value>
         </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ProductConsumedState</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Serialized_Product</name>
+        <label>Update Serialized Product</label>
+        <locationX>242</locationX>
+        <locationY>708</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Product_Consumed_State.SerializedProductId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AssetId</field>
+            <value>
+                <elementReference>Create_Asset</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SerializedProduct</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RelatedRecordId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>0Gv</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TransactionType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Consumed</stringValue>
+            </value>
+        </filters>
+        <object>ProductItemTransaction</object>
         <recordTriggerType>Create</recordTriggerType>
         <scheduledPaths>
             <name>Run_After_1_min</name>
             <connector>
-                <targetReference>Get_Serialized_Product</targetReference>
+                <targetReference>Get_Product_Consumed</targetReference>
             </connector>
             <label>Run After 1 min</label>
             <offsetNumber>1</offsetNumber>
