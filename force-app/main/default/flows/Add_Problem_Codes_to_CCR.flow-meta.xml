@@ -52,7 +52,7 @@
     <assignments>
         <name>NewPCRecordAssignment</name>
         <label>NewPCRecordAssignment</label>
-        <locationX>402</locationX>
+        <locationX>534</locationX>
         <locationY>1490</locationY>
         <assignmentItems>
             <assignToReference>NewPCRecord.Case__c</assignToReference>
@@ -101,6 +101,36 @@
         </connector>
     </assignments>
     <assignments>
+        <name>SetAssessmentCheck</name>
+        <label>SetAssessmentCheck</label>
+        <locationX>402</locationX>
+        <locationY>1814</locationY>
+        <assignmentItems>
+            <assignToReference>CCRRecordToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CCRRecordToUpdate.Assessment_Available__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>UpdateCCRCheck</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>NewProblemCodeLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetExistingPCIds</name>
         <label>SetExistingPCIds</label>
         <locationX>402</locationX>
@@ -119,7 +149,7 @@
     <assignments>
         <name>SetNewPCList</name>
         <label>SetNewPCList</label>
-        <locationX>402</locationX>
+        <locationX>534</locationX>
         <locationY>1598</locationY>
         <assignmentItems>
             <assignToReference>NewProblemCodeList</assignToReference>
@@ -128,8 +158,45 @@
                 <elementReference>NewPCRecord</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Codes</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>NewProblemCodeLoop.Code</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
-            <targetReference>NewProblemCodeLoop</targetReference>
+            <targetReference>CheckForAssessment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetPSRCheck</name>
+        <label>SetPSRCheck</label>
+        <locationX>182</locationX>
+        <locationY>2306</locationY>
+        <assignmentItems>
+            <assignToReference>UpdateCCRCheck</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CCRRecordToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CCRRecordToUpdate.PSR_Problem_Code_Exist__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CCRUpdateNeededCheck</targetReference>
         </connector>
     </assignments>
     <collectionProcessors>
@@ -233,6 +300,99 @@
             <sortOrder>Asc</sortOrder>
         </sortOptions>
     </collectionProcessors>
+    <decisions>
+        <name>CCRUpdateNeededCheck</name>
+        <label>CCRUpdateNeededCheck</label>
+        <locationX>314</locationX>
+        <locationY>2498</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>UpdateCCR</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>UpdateCCRCheck</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_CCR</targetReference>
+            </connector>
+            <label>UpdateCCR</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_PSR_Code</name>
+        <label>Check PSR Code</label>
+        <locationX>314</locationX>
+        <locationY>2198</locationY>
+        <defaultConnector>
+            <targetReference>CCRUpdateNeededCheck</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>PSR_Code_Exist</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Codes</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>P231</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Codes</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>P232</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Codes</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>P234</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Codes</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>P233</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetPSRCheck</targetReference>
+            </connector>
+            <label>PSR Code Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckForAssessment</name>
+        <label>CheckForAssessment</label>
+        <locationX>534</locationX>
+        <locationY>1706</locationY>
+        <defaultConnector>
+            <targetReference>NewProblemCodeLoop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>SkinIrritationCode</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewProblemCodeLoop.Code</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>P027</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetAssessmentCheck</targetReference>
+            </connector>
+            <label>SkinIrritationCode</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>CheckForBlankServiceType</name>
         <label>CheckForBlankServiceType</label>
@@ -341,7 +501,10 @@
         <name>CreateNewPCRecords</name>
         <label>CreateNewPCRecords</label>
         <locationX>314</locationX>
-        <locationY>1790</locationY>
+        <locationY>2090</locationY>
+        <connector>
+            <targetReference>Check_PSR_Code</targetReference>
+        </connector>
         <inputReference>NewProblemCodeList</inputReference>
     </recordCreates>
     <recordLookups>
@@ -437,6 +600,13 @@
         <queriedFields>IsPrimary</queriedFields>
         <queriedFields>Display_Order__c</queriedFields>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_CCR</name>
+        <label>Update CCR</label>
+        <locationX>182</locationX>
+        <locationY>2606</locationY>
+        <inputReference>CCRRecordToUpdate</inputReference>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Code_Selection_Screen</name>
@@ -533,6 +703,21 @@
         <objectType>CodeSet</objectType>
     </variables>
     <variables>
+        <name>CCRRecordToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>Codes</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
         <name>currentItem_FilterCDxProblemCodes</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
@@ -585,5 +770,15 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>UpdateCCRCheck</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
 </Flow>
