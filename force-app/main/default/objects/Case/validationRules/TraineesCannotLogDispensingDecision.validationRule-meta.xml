@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>TraineesCannotLogDispensingDecision</fullName>
     <active>true</active>
-    <errorConditionFormula>(Dispensing_Review_Needed__c = true || !$Permission.Dispensing_Trainer) &amp;&amp;  ISCHANGED( Dispensing_Review_Decision__c )</errorConditionFormula>
+    <errorConditionFormula>(Dispensing_Review_Needed__c = true || !$Permission.Dispensing_Trainer) &amp;&amp;  (ISCHANGED( Dispensing_Review_Decision__c ) ||  ISCHANGED( Dispensing_Review_Credit__c ) ||  ISCHANGED(Dispensing_Correction_Description__c)   )</errorConditionFormula>
     <errorDisplayField>Dispensing_Review_Decision__c</errorDisplayField>
     <errorMessage>You don&apos;t have enough permission to review dispensing decision.</errorMessage>
 </ValidationRule>
