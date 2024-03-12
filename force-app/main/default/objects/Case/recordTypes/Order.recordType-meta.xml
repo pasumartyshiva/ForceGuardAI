@@ -87,6 +87,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Contact_Consent__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Country__c</picklist>
         <values>
             <fullName>Australia</fullName>
@@ -239,6 +250,36 @@
         </values>
         <values>
             <fullName>MCT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Destination__c</picklist>
+        <values>
+            <fullName>Appeals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAP Confirmation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispensing_Correction_By_Picklist__c</picklist>
+        <values>
+            <fullName>Reviewer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitter</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -509,6 +550,36 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Have_a_smart_phone_with_internet_access__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Have_wi_fi_set_up_at_your_home__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Holding_Status__c</picklist>
         <values>
             <fullName>Further Review</fullName>
@@ -619,6 +690,57 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>NPS_Score__c</picklist>
+        <values>
+            <fullName>0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Order_Type__c</picklist>
         <values>
             <fullName>Chart order</fullName>
@@ -626,6 +748,10 @@
         </values>
         <values>
             <fullName>E-order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fitting</fullName>
             <default>false</default>
         </values>
         <values>
@@ -787,7 +913,130 @@
     <picklistValues>
         <picklist>ReReview_Reason__c</picklist>
         <values>
+            <fullName>Field Requested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HPA Attached</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Documents Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>New Information Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outpatient Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Same Day Discharge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VA%2FPO Attached</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Score__c</picklist>
+        <values>
+            <fullName>Device - Equipment Malfunction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Favorable Experience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Inadvertent Shock</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Treatment Shock</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device - Vest Assembly Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Garment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Shoulder Strap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Size%2FWeight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discomfort - Wire%2FElectrode</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doctor Request %2F Patient Need</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Device Conspicuousness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Negative Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emotion - Positive Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expansion Options for LV%3A Device - Alarms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Reasons - PT Attributes Outside ZOLL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Reasons - PT Attributes to ZOLL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Condition Improved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Difficulty Sleeping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient - Skin Condition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Representative - Favorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Representative - Unfavorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Support Services - Favorable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Support Services - Unfavorable</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -1030,11 +1279,11 @@
     <picklistValues>
         <picklist>Specific_End_Of_Use_Reason__c</picklist>
         <values>
-            <fullName>Awaiting Authorization Insurance</fullName>
+            <fullName>Awaiting Authorization - Insurance</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Awaiting Payment PAP Lease</fullName>
+            <fullName>Awaiting Payment - PAP%2FLease</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1046,15 +1295,27 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Condition Deteriorated Post-Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Condition Deteriorated Pre-Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Criteria</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>DC Delayed</fullName>
+            <fullName>D%2FC Delayed</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Deceased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied by Intake</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1074,7 +1335,15 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Equipment Returned Unspecified Reason</fullName>
+            <fullName>Equipment Returned - Unspecified Reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Returned Unspecified Post-Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Returned Unspecified Pre-Setup</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1090,6 +1359,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Non-Compliant</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Non-ZOLL WCD</fullName>
             <default>false</default>
         </values>
@@ -1098,15 +1371,19 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Outstanding Equipment Balance</fullName>
+            <fullName>Outstanding Equipment %2F Balance</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Patient Decision Dr Aware</fullName>
+            <fullName>Patient Decision</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Patient Decision Dr Unaware</fullName>
+            <fullName>Patient Decision - Dr Aware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Decision - Dr Unaware</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1114,19 +1391,31 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Patient Uncomfortable</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Patient Undecided</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Physician Decision MO Expired</fullName>
+            <fullName>Physician Decision - MO Expired</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Physician Decision Patient not Compliant</fullName>
+            <fullName>Physician Decision - Patient Not Compliant</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Planned Finish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescriber Decision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescription Cancelled</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1135,6 +1424,22 @@
         </values>
         <values>
             <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused - Data Transmission Challenge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused - Skin Irritation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused - Unknown Prescriber</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused - Unspecified</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1150,6 +1455,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Skin Irritation</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Transition of Care</fullName>
             <default>false</default>
         </values>
@@ -1158,11 +1467,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Uncomfortable Dr Aware</fullName>
+            <fullName>Uncomfortable - Dr%2E Aware</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Uncomfortable Dr Unaware</fullName>
+            <fullName>Uncomfortable - Dr%2E Unaware</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1171,6 +1480,18 @@
         </values>
         <values>
             <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown%2FOther Post-Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown%2FOther Pre-Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unresponsive</fullName>
             <default>false</default>
         </values>
         <values>
