@@ -108,6 +108,32 @@
                         <valueListItems>
                             <value>Share</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.Create_PSR_Grievance</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.PSR_Problem_Code_Exist__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Publish_to_Field</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>LifeVest CCR</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -373,6 +399,23 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Date_of_Occurrence__c</fieldItem>
                 <identifier>RecordDate_of_Occurrence_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordTypeName__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest CCR</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Facility__c</fieldItem>
+                <identifier>RecordFacility_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordTypeName__c}</leftValue>
