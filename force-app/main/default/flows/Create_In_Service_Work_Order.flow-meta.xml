@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirect_to_In_Service_Work_Order</name>
         <label>Redirect to In-Service Work Order</label>
-        <locationX>50</locationX>
-        <locationY>1214</locationY>
+        <locationX>182</locationX>
+        <locationY>1514</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Show_Success_Toast_In_Service</name>
         <label>Show Success Toast - In-Service</label>
-        <locationX>50</locationX>
-        <locationY>1106</locationY>
+        <locationX>182</locationX>
+        <locationY>1406</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -49,8 +49,8 @@
     <assignments>
         <name>New_In_Service_Work_Order</name>
         <label>New In-Service Work Order</label>
-        <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationX>182</locationX>
+        <locationY>1082</locationY>
         <assignmentItems>
             <assignToReference>NewInServiceWorkOrder.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -170,14 +170,46 @@
                 <elementReference>Get_In_Service_Record_Type.Id</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewInServiceWorkOrder.ServiceTerritoryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ServiceTerritory.recordId</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_In_Service_WO</targetReference>
         </connector>
     </assignments>
     <decisions>
+        <name>Check_if_Facility_Added</name>
+        <label>Check if Facility Added</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>WO_Address</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Facility Not Added</defaultConnectorLabel>
+        <rules>
+            <name>Facility_Added</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Facility.recordId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Facility_Account</targetReference>
+            </connector>
+            <label>Facility Added</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
-        <locationX>446</locationX>
+        <locationX>600</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>No_Permission_Screen</targetReference>
@@ -244,8 +276,8 @@
     <recordCreates>
         <name>Create_In_Service_Service_Appointment</name>
         <label>Create In-Service Service Appointment</label>
-        <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationX>182</locationX>
+        <locationY>1298</locationY>
         <connector>
             <targetReference>Show_Success_Toast_In_Service</targetReference>
         </connector>
@@ -325,8 +357,8 @@
     <recordCreates>
         <name>Create_In_Service_WO</name>
         <label>Create In-Service WO</label>
-        <locationX>50</locationX>
-        <locationY>890</locationY>
+        <locationX>182</locationX>
+        <locationY>1190</locationY>
         <connector>
             <targetReference>Create_In_Service_Service_Appointment</targetReference>
         </connector>
@@ -339,10 +371,10 @@
         <name>Get_Facility_Account</name>
         <label>Get Facility Account</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>WO_Address</targetReference>
+            <targetReference>Get_Service_Territory</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -359,8 +391,8 @@
     <recordLookups>
         <name>Get_In_Service_Record_Type</name>
         <label>Get In-Service Record Type</label>
-        <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>New_In_Service_Work_Order</targetReference>
@@ -387,8 +419,8 @@
     <recordLookups>
         <name>Get_In_Service_Worktype</name>
         <label>Get In-Service Worktype</label>
-        <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationX>182</locationX>
+        <locationY>866</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_In_Service_Record_Type</targetReference>
@@ -405,12 +437,47 @@
         <object>WorkType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Service_Territory</name>
+        <label>Get Service Territory</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WO_Address</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>FSL__TerritoryLevel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Facility_Account.CT_Territory__r.Name</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Service_Territory_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Facility_Account.CT_Territory__r.CT_Territory_Code__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceTerritory</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>578</locationX>
-        <locationY>998</locationY>
+        <locationX>754</locationX>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -425,13 +492,13 @@
     <screens>
         <name>In_Service_Work_Order_details</name>
         <label>In-Service Work Order details</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Get_Facility_Account</targetReference>
+            <targetReference>Check_if_Facility_Added</targetReference>
         </connector>
         <fields>
             <name>Facility_Patient_Information</name>
@@ -579,7 +646,7 @@
     <screens>
         <name>No_Permission_Screen</name>
         <label>No Permission Screen</label>
-        <locationX>842</locationX>
+        <locationX>1018</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -596,8 +663,8 @@
     <screens>
         <name>WO_Address</name>
         <label>In-Service Work Order Address</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -621,6 +688,44 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                </fields>
+                <fields>
+                    <name>ServiceTerritory</name>
+                    <extensionName>flowruntime:lookup</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>fieldApiName</name>
+                        <value>
+                            <stringValue>ServiceTerritoryId</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Service Territory</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>objectApiName</name>
+                        <value>
+                            <stringValue>WorkOrder</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value>
+                            <elementReference>Get_Service_Territory.Id</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>required</name>
+                        <value>
+                            <booleanValue>false</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <fields>
                     <name>WOAddress</name>
@@ -682,7 +787,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>320</locationX>
+        <locationX>474</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_User_Permission</targetReference>

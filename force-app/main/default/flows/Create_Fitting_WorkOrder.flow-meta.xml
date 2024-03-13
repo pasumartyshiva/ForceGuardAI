@@ -4,13 +4,36 @@
     <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>165</locationX>
+        <locationX>143</locationX>
         <locationY>1295</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Get_Service_Territory.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderSubject_WithFacilityandST</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_WorkOrder_Fields</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Subject</name>
+        <label>Assign Subject</label>
+        <locationX>407</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderSubject_OnlyFacility</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -20,7 +43,7 @@
     <assignments>
         <name>Assign_WorkOrder_Fields</name>
         <label>Assign WorkOrder Fields</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>1571</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
@@ -127,15 +150,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>297</locationX>
+        <locationX>275</locationX>
         <locationY>971</locationY>
-        <assignmentItems>
-            <assignToReference>WorkOrderRecord.Subject</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>WorkOrderSubject_WithFacility</elementReference>
-            </value>
-        </assignmentItems>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -171,6 +187,13 @@
                 <elementReference>$Record.Facility__r.ShippingCountryCode</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Facility__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Facility__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Get_Service_Territory</targetReference>
         </connector>
@@ -178,7 +201,7 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>605</locationX>
+        <locationX>671</locationX>
         <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Subject</assignToReference>
@@ -229,7 +252,7 @@
     <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>863</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
@@ -276,10 +299,10 @@
     <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>297</locationX>
+        <locationX>275</locationX>
         <locationY>1187</locationY>
         <defaultConnector>
-            <targetReference>Assign_WorkOrder_Fields</targetReference>
+            <targetReference>Assign_Subject</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Service Territory No Found</defaultConnectorLabel>
         <rules>
@@ -324,7 +347,7 @@
     <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>1679</locationY>
         <inputReference>WorkOrderRecord</inputReference>
     </recordCreates>
@@ -359,7 +382,7 @@
     <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -387,7 +410,7 @@
     <recordLookups>
         <name>Get_Record_Type</name>
         <label>Get Record Type</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -415,13 +438,20 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>297</locationX>
+        <locationX>275</locationX>
         <locationY>1079</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>FSL__TerritoryLevel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </filters>
         <filters>
             <field>Name</field>
             <operator>EqualTo</operator>
@@ -430,10 +460,10 @@
             </value>
         </filters>
         <filters>
-            <field>FSL__TerritoryLevel__c</field>
+            <field>Service_Territory_Code__c</field>
             <operator>EqualTo</operator>
             <value>
-                <numberValue>2.0</numberValue>
+                <elementReference>$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -443,7 +473,7 @@
     <recordLookups>
         <name>Get_WorkType</name>
         <label>Get WorkType</label>
-        <locationX>451</locationX>
+        <locationX>473</locationX>
         <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -486,7 +516,12 @@ TEXT({!$Record__Prior.Service_Type__c}) != &apos;LifeVest&apos;
         <text>New LifeVest Fitting</text>
     </textTemplates>
     <textTemplates>
-        <name>WorkOrderSubject_WithFacility</name>
+        <name>WorkOrderSubject_OnlyFacility</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>New LifeVest Fitting from {!$Record.Facility__r.Name}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>WorkOrderSubject_WithFacilityandST</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>New LifeVest Fitting in {!$Record.Facility__r.CT_Territory__r.Name} from {!$Record.Facility__r.Name}</text>
     </textTemplates>
