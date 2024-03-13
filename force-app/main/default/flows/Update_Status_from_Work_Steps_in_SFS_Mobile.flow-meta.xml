@@ -440,12 +440,12 @@
     <formulas>
         <name>ScheduledEndOnStartChange</name>
         <dataType>DateTime</dataType>
-        <expression>{!Scheduled_Start} + {!ServiceAppointment.Duration}/1440</expression>
+        <expression>{!Scheduled_Start} + {!ServiceAppointment.DurationInMinutes}/1440</expression>
     </formulas>
     <formulas>
         <name>ScheduledEndOnStartChangeFitting</name>
         <dataType>DateTime</dataType>
-        <expression>{!Scheduled_Start_Fitting} + {!ServiceAppointment.Duration}/1440</expression>
+        <expression>{!Scheduled_Start_Fitting} + {!ServiceAppointment.DurationInMinutes}/1440</expression>
     </formulas>
     <interviewLabel>Update Status from Work Steps {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Status from Work Steps in SFS Mobile</label>
@@ -507,6 +507,7 @@
         <queriedFields>SchedEndTime</queriedFields>
         <queriedFields>Mobile_Start_Time__c</queriedFields>
         <queriedFields>Mobile_End_Time__c</queriedFields>
+        <queriedFields>DurationInMinutes</queriedFields>
         <sortField>CreatedDate</sortField>
         <sortOrder>Desc</sortOrder>
     </recordLookups>

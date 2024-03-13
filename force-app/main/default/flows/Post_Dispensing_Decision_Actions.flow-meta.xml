@@ -86,7 +86,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <elementReference>Get_Org_Wide_Email_Address.Address</elementReference>
+                <elementReference>OrgwideEmailAddress</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -103,6 +103,18 @@
         </inputParameters>
         <inputParameters>
             <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
             <value>
                 <booleanValue>true</booleanValue>
             </value>
@@ -136,7 +148,7 @@
         <inputParameters>
             <name>senderAddress</name>
             <value>
-                <elementReference>Get_Org_Wide_Email_Address.Address</elementReference>
+                <elementReference>OrgwideEmailAddress</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -153,6 +165,18 @@
         </inputParameters>
         <inputParameters>
             <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
             <value>
                 <booleanValue>true</booleanValue>
             </value>
@@ -1091,7 +1115,7 @@
         <label>Get Org Wide Email Address</label>
         <locationX>985</locationX>
         <locationY>539</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CheckForDispensingDecision</targetReference>
         </connector>
@@ -1103,9 +1127,11 @@
                 <stringValue>ZOLL Salesforce</stringValue>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>OrgWideEmailAddress</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <outputAssignments>
+            <assignToReference>OrgwideEmailAddress</assignToReference>
+            <field>Address</field>
+        </outputAssignments>
     </recordLookups>
     <recordLookups>
         <name>Get_PriceBookEntries</name>
@@ -1346,7 +1372,7 @@
     <textTemplates>
         <name>AbleToDispenseEmailContent</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
-        <text>&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Able to Dispense:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispense Date:       &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Notes:&lt;/strong&gt;     {!$Record.Comments_Notes__c}&lt;/p&gt;</text>
+        <text>&lt;p&gt;&lt;img src=&quot;https://zollmedicallifevest--zolldev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&amp;amp;versionId=0686w000001T9wb&amp;amp;operationContext=DELIVERY&amp;amp;contentId=05T6w000007JgKT&amp;amp;page=0&amp;amp;d=/a/6w000000ClXV/d9YYZ58i42j0CM3Ui1EK_AhQWBfg3xq6U.xp4lpDGuw&amp;amp;oid=00D6w0000008ovp&amp;amp;dpt=null&amp;amp;viewId=&quot; alt=&quot;servlet2&quot;&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!OrderURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Click here&lt;/a&gt; to open the record.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Able to Dispense:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispense Date:       &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Notes:&lt;/strong&gt;     {!$Record.Comments_Notes__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://zollmedicallifevest--zolldev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpeg&amp;amp;versionId=0686w000001T9x4&amp;amp;operationContext=DELIVERY&amp;amp;contentId=05T6w000007JgKO&amp;amp;page=0&amp;amp;d=/a/6w000000ClWw/YaSJArSVyBagAdrJfk6g7Fx3xqIog5qnrSDcfQ.9RVY&amp;amp;oid=00D6w0000008ovp&amp;amp;dpt=null&amp;amp;viewId=&quot; alt=&quot;servlet&quot; title=&quot;Click here&quot;&gt;&lt;/p&gt;</text>
     </textTemplates>
     <textTemplates>
         <name>ChatterMessage</name>
@@ -1361,7 +1387,7 @@
     <textTemplates>
         <name>DispensingDeniedEmailContent</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
-        <text>&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Denied:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denied Date:            &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Medicare Patient:   &lt;/strong&gt;{!MedicaidPatient}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denial Reason:&lt;/strong&gt;         {!$Record.SpecificReasonforDenial__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Detail of Denial Comments:&lt;/strong&gt;  {!$Record.Comments_Notes__c}&lt;/p&gt;</text>
+        <text>&lt;p&gt;&lt;img src=&quot;https://zollmedicallifevest--zolldev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&amp;amp;versionId=0686w000001T9wb&amp;amp;operationContext=DELIVERY&amp;amp;contentId=05T6w000007JgKT&amp;amp;page=0&amp;amp;d=/a/6w000000ClXV/d9YYZ58i42j0CM3Ui1EK_AhQWBfg3xq6U.xp4lpDGuw&amp;amp;oid=00D6w0000008ovp&amp;amp;dpt=null&amp;amp;viewId=&quot; alt=&quot;servlet2&quot;&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Do Not Reply!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!OrderURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Click here &lt;/a&gt;to open the record.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dispensing Denied:   &lt;/strong&gt;{!PatientName}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Patient Z#:               &lt;/strong&gt;{!$Record.Account.ZNumber__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denied Date:            &lt;/strong&gt;{!$Flow.CurrentDate}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Territory of Order:&lt;/strong&gt; {!$Record.Facility__r.CT_Territory__r.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Medicare Patient:   &lt;/strong&gt;{!MedicaidPatient}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Insurance Type:       &lt;/strong&gt;{!GetPrimaryInsurance.Plan.PlanType}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Payer Name:              &lt;/strong&gt;{!GetPrimaryInsurance.Payer.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Denial Reason:&lt;/strong&gt;         {!$Record.SpecificReasonforDenial__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Detail of Denial Comments:&lt;/strong&gt;  {!$Record.Comments_Notes__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://zollmedicallifevest--zolldev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpeg&amp;amp;versionId=0686w000001T9x4&amp;amp;operationContext=DELIVERY&amp;amp;contentId=05T6w000007JgKO&amp;amp;page=0&amp;amp;d=/a/6w000000ClWw/YaSJArSVyBagAdrJfk6g7Fx3xqIog5qnrSDcfQ.9RVY&amp;amp;oid=00D6w0000008ovp&amp;amp;dpt=null&amp;amp;viewId=&quot; alt=&quot;servlet&quot; title=&quot;Click here &quot;&gt;&lt;/p&gt;</text>
     </textTemplates>
     <variables>
         <name>currentItem_Filter_PriceBookEntries_by_Product</name>
@@ -1378,6 +1404,20 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Product2</objectType>
+    </variables>
+    <variables>
+        <name>DeniedEmailTemplatebody</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DeniedEmailTemplateId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>DispensingDeniedQueueId</name>
@@ -1429,6 +1469,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>OrderItem</objectType>
+    </variables>
+    <variables>
+        <name>OrgwideEmailAddress</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>PriceBookEntryId</name>
