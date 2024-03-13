@@ -612,7 +612,7 @@
         <connector>
             <targetReference>Get_Patient</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>FSL__TerritoryLevel__c</field>
             <operator>EqualTo</operator>
@@ -625,6 +625,13 @@
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Get_Facility.CT_Territory__r.Name</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Service_Territory_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Facility.CT_Territory__r.CT_Territory_Code__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
