@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Product_Transfers_Not_Received</fullName>
+    <columns>Name</columns>
+    <columns>SourceProductItem</columns>
+    <columns>Product2</columns>
+    <columns>SourceLocation</columns>
+    <columns>DestinationLocation</columns>
+    <columns>Shipment_Tracking__c</columns>
+    <columns>IsReceived</columns>
+    <columns>LastModifiedDate</columns>
+    <columns>LastModifiedBy</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>IsReceived</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>My Product Transfers - Not Received</label>
+</ListView>

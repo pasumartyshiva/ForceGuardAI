@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Missing_Device_Settings__c</fullName>
+    <externalId>false</externalId>
+    <formula>AND(
+ RecordType.DeveloperName = &#39;Fitting&#39;,
+OR( 
+ ISBLANK(Case.Energy1_Joules__c),
+ ISBLANK(Case.Energy2_Joules__c),
+ ISBLANK(Case.Energy3_Joules__c),
+ ISBLANK(Case.Energy4_Joules__c),
+ ISBLANK(Case.Energy5_Joules__c),
+ ISBLANK(Case.VF_Heart_Rate_BPM__c),
+ ISBLANK(Case.VT_Heart_Rate_BPM__c)
+)
+)</formula>
+    <label>Missing Device Settings</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

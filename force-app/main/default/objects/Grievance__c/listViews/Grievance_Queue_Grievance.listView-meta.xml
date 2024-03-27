@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Grievance_Queue_Grievance</fullName>
+    <columns>NAME</columns>
+    <columns>Source__c</columns>
+    <columns>CCR__c</columns>
+    <columns>Work_Order__c</columns>
+    <columns>Date_of_Incident__c</columns>
+    <columns>Service_Resource__c</columns>
+    <columns>Primary_Nature_of_Grievance__c</columns>
+    <columns>Secondary_Nature_of_Grievance__c</columns>
+    <columns>Outcome__c</columns>
+    <columns>Internal__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Outcome__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Grievance Queue</label>
+    <queue>Grievance_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

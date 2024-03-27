@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>View_Link__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(File_Extension__c == &apos;PDF&apos; || File_Extension__c == &apos;pdf&apos;,HYPERLINK(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(&apos;/lightning/cmp/c__ContentSuiteLink?c__recordId=&apos;+Id+&apos;&amp;c__extension=&apos;+File_Extension__c+&apos;&amp;c__ContentSuiteId=&apos;+Content_suite_ID__c+&apos;&amp;c__Name=&apos;+ Name
-, &apos;%&apos;,&apos;%25&apos;), &apos;+&apos;,&apos;%2B&apos;), &apos;#&apos;,&apos;%23&apos;), &apos; &apos;,&apos;%20&apos;), &quot;Click to download&quot;,&quot;_blank&quot;), HYPERLINK(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(&apos;/lightning/cmp/c__ContentSuiteLink?c__recordId=&apos;+Id+&apos;&amp;c__extension=&apos;+File_Extension__c+&apos;&amp;c__ContentSuiteId=&apos;+Content_suite_ID__c+&apos;&amp;c__Name=&apos;+ Name
-, &apos;%&apos;,&apos;%25&apos;), &apos;+&apos;,&apos;%2B&apos;), &apos;#&apos;,&apos;%23&apos;), &apos; &apos;,&apos;%20&apos;), &quot;Click to download&quot;,&quot;_self&quot;))</formula>
+    <formula>IF(File_Extension__c == &#39;PDF&#39; || File_Extension__c == &#39;pdf&#39;,HYPERLINK(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(&#39;/lightning/cmp/c__ContentSuiteLink?c__recordId=&#39;+Id+&#39;&amp;c__extension=&#39;+File_Extension__c+&#39;&amp;c__ContentSuiteId=&#39;+Content_suite_ID__c+&#39;&amp;c__Name=&#39;+ Name
+, &#39;%&#39;,&#39;%25&#39;), &#39;+&#39;,&#39;%2B&#39;), &#39;#&#39;,&#39;%23&#39;), &#39; &#39;,&#39;%20&#39;), &quot;Click to download&quot;,&quot;_blank&quot;), HYPERLINK(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(&#39;/lightning/cmp/c__ContentSuiteLink?c__recordId=&#39;+Id+&#39;&amp;c__extension=&#39;+File_Extension__c+&#39;&amp;c__ContentSuiteId=&#39;+Content_suite_ID__c+&#39;&amp;c__Name=&#39;+ Name
+, &#39;%&#39;,&#39;%25&#39;), &#39;+&#39;,&#39;%2B&#39;), &#39;#&#39;,&#39;%23&#39;), &#39; &#39;,&#39;%20&#39;), &quot;Click to download&quot;,&quot;_self&quot;))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>View Link</label>
     <required>false</required>
