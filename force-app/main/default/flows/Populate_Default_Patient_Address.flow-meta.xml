@@ -74,7 +74,7 @@
         <connector>
             <targetReference>UpdatePatientMailingAddress</targetReference>
         </connector>
-        <filterFormula>({!$Record.IsDefault}) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.City}) || ISCHANGED({!$Record.Street}) || ISCHANGED({!$Record.State}) || ISCHANGED({!$Record.Country}) || ISCHANGED({!$Record.PostalCode}) || ISCHANGED({!$Record.IsDefault}))</filterFormula>
+        <filterFormula>({!$Record.IsDefault}) &amp;&amp; ISPICKVAL({!$Record.AddressType},&quot;Shipping&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.City}) || ISCHANGED({!$Record.Street}) || ISCHANGED({!$Record.State}) || ISCHANGED({!$Record.Country}) || ISCHANGED({!$Record.PostalCode}) || ISCHANGED({!$Record.IsDefault}))</filterFormula>
         <object>ContactPointAddress</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

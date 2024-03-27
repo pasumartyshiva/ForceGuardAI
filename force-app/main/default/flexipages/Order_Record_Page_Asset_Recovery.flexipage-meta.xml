@@ -73,6 +73,16 @@
                         <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.Send_Empty_Box</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -391,6 +401,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Specific_End_Of_Use_Reason__c</fieldItem>
                 <identifier>RecordSpecific_End_Of_Use_Reason_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.End_of_Use_Log_Date__c</fieldItem>
+                <identifier>RecordEnd_of_Use_Log_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -1142,7 +1162,7 @@
                             <value>Name</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>RMA_Type__c</value>
+                            <value>Return_Order_Category__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Send_to_Epicor__c</value>

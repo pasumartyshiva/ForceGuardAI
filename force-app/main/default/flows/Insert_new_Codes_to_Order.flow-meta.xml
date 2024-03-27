@@ -4,8 +4,8 @@
     <assignments>
         <name>NewHealthConditionRecord</name>
         <label>NewHealthConditionRecord</label>
-        <locationX>842</locationX>
-        <locationY>1706</locationY>
+        <locationX>930</locationX>
+        <locationY>2498</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecord.Order__c</assignToReference>
             <operator>Assign</operator>
@@ -41,8 +41,8 @@
     <assignments>
         <name>NewPMPRecord</name>
         <label>NewPMPRecord</label>
-        <locationX>490</locationX>
-        <locationY>1706</locationY>
+        <locationX>578</locationX>
+        <locationY>2498</locationY>
         <assignmentItems>
             <assignToReference>NewPMP.Code_Set__c</assignToReference>
             <operator>Assign</operator>
@@ -85,7 +85,7 @@
     <assignments>
         <name>SetCodeType</name>
         <label>SetCodeType</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>FinalTypeSelected</assignToReference>
@@ -101,7 +101,7 @@
     <assignments>
         <name>SetExistingCodeSetIds</name>
         <label>SetExistingCodeSetIds</label>
-        <locationX>842</locationX>
+        <locationX>930</locationX>
         <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>ExistingCodeSets</assignToReference>
@@ -117,7 +117,7 @@
     <assignments>
         <name>SetExistingProcedureCodeIds</name>
         <label>SetExistingProcedureCodeIds</label>
-        <locationX>490</locationX>
+        <locationX>578</locationX>
         <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>ExistingCodeSets</assignToReference>
@@ -133,8 +133,8 @@
     <assignments>
         <name>SetNewHealthConditionRecordList</name>
         <label>SetNewHealthConditionRecordList</label>
-        <locationX>842</locationX>
-        <locationY>1814</locationY>
+        <locationX>930</locationX>
+        <locationY>2606</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecordList</assignToReference>
             <operator>Add</operator>
@@ -149,8 +149,8 @@
     <assignments>
         <name>SetNewPMPRecordList</name>
         <label>SetNewPMPRecordList</label>
-        <locationX>490</locationX>
-        <locationY>1814</locationY>
+        <locationX>578</locationX>
+        <locationY>2606</locationY>
         <assignmentItems>
             <assignToReference>NewPMPRecords</assignToReference>
             <operator>Add</operator>
@@ -160,6 +160,22 @@
         </assignmentItems>
         <connector>
             <targetReference>NewProcedureCodeLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetPrimaryValues</name>
+        <label>SetPrimaryValues</label>
+        <locationX>754</locationX>
+        <locationY>1706</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedPrimaryCodeSetList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>NewCodeLoop</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>NewCodeLoop</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -174,7 +190,7 @@
         <name>FilterByProduct</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterByProduct</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>1274</locationY>
         <assignNextValueToReference>currentItem_FilterByProduct</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -194,7 +210,7 @@
     <decisions>
         <name>CheckCodeType</name>
         <label>CheckCodeType</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <targetReference>GetExistingHealthConditionCodes</targetReference>
@@ -219,8 +235,8 @@
     <decisions>
         <name>CheckCodeTypeForSave</name>
         <label>CheckCodeTypeForSave</label>
-        <locationX>578</locationX>
-        <locationY>1490</locationY>
+        <locationX>666</locationX>
+        <locationY>2282</locationY>
         <defaultConnector>
             <targetReference>NewHealthConditionLoop</targetReference>
         </defaultConnector>
@@ -242,9 +258,59 @@
         </rules>
     </decisions>
     <decisions>
+        <name>CheckForPrimaryCode</name>
+        <label>CheckForPrimaryCode</label>
+        <locationX>886</locationX>
+        <locationY>1598</locationY>
+        <defaultConnector>
+            <targetReference>NewCodeLoop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>PrimaryCode</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewCodeLoop.IsPrimary</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetPrimaryValues</targetReference>
+            </connector>
+            <label>PrimaryCode</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckforPrimaryCodeList</name>
+        <label>CheckforPrimaryCodeList</label>
+        <locationX>666</locationX>
+        <locationY>1982</locationY>
+        <defaultConnector>
+            <targetReference>CheckCodeTypeForSave</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>SelectedPrimaryCode</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedPrimaryCodeSetList</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Primary_Code_Selection</targetReference>
+            </connector>
+            <label>SelectedPrimaryCode</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>NullAccountIdCheck</name>
         <label>NullAccountIdCheck</label>
-        <locationX>314</locationX>
+        <locationX>358</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Add_New_Codes</targetReference>
@@ -302,7 +368,7 @@
     <loops>
         <name>ExistingCodeSetLoop</name>
         <label>ExistingCodeSetLoop</label>
-        <locationX>754</locationX>
+        <locationX>842</locationX>
         <locationY>782</locationY>
         <collectionReference>GetExistingHealthConditionCodes</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -316,7 +382,7 @@
     <loops>
         <name>ExistingProcedureCodeLoop</name>
         <label>ExistingProcedureCodeLoop</label>
-        <locationX>402</locationX>
+        <locationX>490</locationX>
         <locationY>782</locationY>
         <collectionReference>GetExistingProcedureCodes</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -328,10 +394,24 @@
         </noMoreValuesConnector>
     </loops>
     <loops>
+        <name>NewCodeLoop</name>
+        <label>NewCodeLoop</label>
+        <locationX>666</locationX>
+        <locationY>1490</locationY>
+        <collectionReference>NewCodeSets.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>CheckForPrimaryCode</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>CheckforPrimaryCodeList</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
         <name>NewHealthConditionLoop</name>
         <label>NewHealthConditionLoop</label>
-        <locationX>754</locationX>
-        <locationY>1598</locationY>
+        <locationX>842</locationX>
+        <locationY>2390</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -344,8 +424,8 @@
     <loops>
         <name>NewProcedureCodeLoop</name>
         <label>NewProcedureCodeLoop</label>
-        <locationX>402</locationX>
-        <locationY>1598</locationY>
+        <locationX>490</locationX>
+        <locationY>2390</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -377,21 +457,21 @@
     <recordCreates>
         <name>CreateHelathConditionRecords</name>
         <label>CreateHelathConditionRecords</label>
-        <locationX>754</locationX>
-        <locationY>2006</locationY>
+        <locationX>842</locationX>
+        <locationY>2798</locationY>
         <inputReference>NewHCRecordList</inputReference>
     </recordCreates>
     <recordCreates>
         <name>CreateNewPMPRecords</name>
         <label>CreateNewPMPRecords</label>
-        <locationX>402</locationX>
-        <locationY>2006</locationY>
+        <locationX>490</locationX>
+        <locationY>2798</locationY>
         <inputReference>NewPMPRecords</inputReference>
     </recordCreates>
     <recordLookups>
         <name>GetAvailableCodeSets</name>
         <label>GetAvailableCodeSets</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>1166</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -427,6 +507,7 @@
         <queriedFields>Code</queriedFields>
         <queriedFields>CodeDescription</queriedFields>
         <queriedFields>Product_Type__c</queriedFields>
+        <queriedFields>IsPrimary</queriedFields>
         <sortField>Code</sortField>
         <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -434,7 +515,7 @@
     <recordLookups>
         <name>GetExistingHealthConditionCodes</name>
         <label>GetExistingHealthConditionCodes</label>
-        <locationX>754</locationX>
+        <locationX>842</locationX>
         <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -464,7 +545,7 @@
     <recordLookups>
         <name>GetExistingProcedureCodes</name>
         <label>GetExistingProcedureCodes</label>
-        <locationX>402</locationX>
+        <locationX>490</locationX>
         <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -494,7 +575,7 @@
     <recordLookups>
         <name>GetOrderPatient</name>
         <label>GetOrderPatient</label>
-        <locationX>314</locationX>
+        <locationX>358</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -540,7 +621,7 @@
     <screens>
         <name>Add_New_Codes</name>
         <label>Add New Codes</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -672,15 +753,84 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>Primary_Code_Selection</name>
+        <label>Primary Code Selection</label>
+        <locationX>534</locationX>
+        <locationY>2090</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Back</backButtonLabel>
+        <connector>
+            <targetReference>CheckCodeTypeForSave</targetReference>
+        </connector>
+        <fields>
+            <name>PrimaryCodeText</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select Primary Code&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>PrimaryCodeSelection</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>CodeSet</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Data Table</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectionMode</name>
+                <value>
+                    <stringValue>SINGLE_SELECT</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>minRowSelection</name>
+                <value>
+                    <numberValue>0.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>SelectedPrimaryCodeSetList</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Code&quot;,&quot;guid&quot;:&quot;column-4b2b&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Code&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;CodeDescription&quot;,&quot;guid&quot;:&quot;column-2453&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Code Description&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxRowSelection</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Select_New_Code</name>
         <label>Select New Code</label>
-        <locationX>578</locationX>
+        <locationX>666</locationX>
         <locationY>1382</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>CheckCodeTypeForSave</targetReference>
+            <targetReference>NewCodeLoop</targetReference>
         </connector>
         <fields>
             <name>NewCodeSets</name>
@@ -723,7 +873,7 @@
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Code&quot;,&quot;guid&quot;:&quot;column-5754&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Code&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;CodeDescription&quot;,&quot;guid&quot;:&quot;column-2359&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Code Description&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Code&quot;,&quot;guid&quot;:&quot;column-5754&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Code&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;CodeDescription&quot;,&quot;guid&quot;:&quot;column-2359&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Code Description&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;IsPrimary&quot;,&quot;guid&quot;:&quot;column-ab58&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Primary&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -732,95 +882,15 @@
                     <booleanValue>true</booleanValue>
                 </value>
             </inputParameters>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <fields>
-            <name>PrimaryCodeText</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Please select Primary Code&lt;/strong&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <visibilityRule>
-                <conditionLogic>and</conditionLogic>
-                <conditions>
-                    <leftValueReference>NewCodeSets.firstSelectedRow.Id</leftValueReference>
-                    <operator>IsNull</operator>
-                    <rightValue>
-                        <booleanValue>false</booleanValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
-        <fields>
-            <name>PrimaryCodeSelection</name>
-            <dataTypeMappings>
-                <typeName>T</typeName>
-                <typeValue>CodeSet</typeValue>
-            </dataTypeMappings>
-            <extensionName>flowruntime:datatable</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Data Table</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>selectionMode</name>
-                <value>
-                    <stringValue>SINGLE_SELECT</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>minRowSelection</name>
-                <value>
-                    <numberValue>0.0</numberValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>tableData</name>
-                <value>
-                    <elementReference>NewCodeSets.selectedRows</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>maxRowSelection</name>
-                <value>
-                    <numberValue>1.0</numberValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>columns</name>
-                <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Code&quot;,&quot;guid&quot;:&quot;column-289b&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Code&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;CodeDescription&quot;,&quot;guid&quot;:&quot;column-a1d1&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Code Description&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isShowSearchBar</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-            <visibilityRule>
-                <conditionLogic>and</conditionLogic>
-                <conditions>
-                    <leftValueReference>NewCodeSets.firstSelectedRow.Id</leftValueReference>
-                    <operator>IsNull</operator>
-                    <rightValue>
-                        <booleanValue>false</booleanValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
-        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>188</locationX>
+        <locationX>232</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetOrderPatient</targetReference>
@@ -895,5 +965,13 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>SelectedPrimaryCodeSetList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CodeSet</objectType>
     </variables>
 </Flow>

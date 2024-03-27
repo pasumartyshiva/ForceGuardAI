@@ -784,7 +784,7 @@
     <formulas>
         <name>AbleToDispenseEmailSubject</name>
         <dataType>String</dataType>
-        <expression>&apos;Able to Dispense -  &apos;  + &apos;T&apos; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &apos; -&apos; + {!$Record.Account.ZNumber__c}</expression>
+        <expression>&#39;Able to Dispense -  &#39;  + &#39;T&#39; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &#39; -&#39; + {!$Record.Account.ZNumber__c}</expression>
     </formulas>
     <formulas>
         <name>ATM</name>
@@ -794,12 +794,12 @@
     <formulas>
         <name>ATMEmail</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email}, &apos;&apos;)</expression>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_ATM_Name__r.Email}, &#39;&#39;)</expression>
     </formulas>
     <formulas>
         <name>DispensingDeniedEmailSubject</name>
         <dataType>String</dataType>
-        <expression>&apos;Dispensing Denied -  &apos; + &apos;T&apos; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &apos; -&apos; + {!$Record.Account.ZNumber__c}</expression>
+        <expression>&#39;Dispensing Denied -  &#39; + &#39;T&#39; + TEXT({!$Record.Facility__r.CT_Territory__r.CT_Territory_Code__c})+ &#39; -&#39; + {!$Record.Account.ZNumber__c}</expression>
     </formulas>
     <formulas>
         <name>MedicaidPatient</name>
@@ -809,17 +809,17 @@
     <formulas>
         <name>OrderURL</name>
         <dataType>String</dataType>
-        <expression>LEFT($Api.Partner_Server_URL_340, FIND( &apos;/services&apos;, $Api.Partner_Server_URL_340)) &amp; {!$Record.Id}</expression>
+        <expression>LEFT($Api.Partner_Server_URL_340, FIND( &#39;/services&#39;, $Api.Partner_Server_URL_340)) &amp; {!$Record.Id}</expression>
     </formulas>
     <formulas>
         <name>PatientName</name>
         <dataType>String</dataType>
-        <expression>{!$Record.Account.FirstName} + &apos; &apos;  + {!$Record.Account.MiddleName} + &apos; &apos; + {!$Record.Account.LastName}</expression>
+        <expression>{!$Record.Account.FirstName} + &#39; &#39;  + {!$Record.Account.MiddleName} + &#39; &#39; + {!$Record.Account.LastName}</expression>
     </formulas>
     <formulas>
         <name>RecipientEmails</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!TMEmail}), &apos;&apos;,{!TMEmail} +&apos;,&apos; ) &amp; IF(ISBLANK({!ATMEmail}), &apos;&apos;,{!RMEmail}+&apos;,&apos; ) &amp; IF(ISBLANK({!RMEmail}), &apos;&apos;,{!RMEmail})</expression>
+        <expression>IF(ISBLANK({!TMEmail}), &#39;&#39;,{!TMEmail} +&#39;,&#39; ) &amp; IF(ISBLANK({!ATMEmail}), &#39;&#39;,{!RMEmail}+&#39;,&#39; ) &amp; IF(ISBLANK({!RMEmail}), &#39;&#39;,{!RMEmail})</expression>
     </formulas>
     <formulas>
         <name>RereviewCountFormula</name>
@@ -830,12 +830,12 @@
     <formulas>
         <name>RMEmail</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} ,&apos;&apos;)</expression>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Region_Manager__r.Email} ,&#39;&#39;)</expression>
     </formulas>
     <formulas>
         <name>SalesTypeFormula</name>
         <dataType>String</dataType>
-        <expression>IF(ISPICKVAL({!$Record.Service_Type__c}, &apos;LifeVest&apos;), &apos;LifeVest&apos;, IF(NOT(ISPICKVAL({!$Record.Service_Type__c}, &apos;&apos;)), &apos;CDx&apos;, null))</expression>
+        <expression>IF(ISPICKVAL({!$Record.Service_Type__c}, &#39;LifeVest&#39;), &#39;LifeVest&#39;, IF(NOT(ISPICKVAL({!$Record.Service_Type__c}, &#39;&#39;)), &#39;CDx&#39;, null))</expression>
     </formulas>
     <formulas>
         <name>TM</name>
@@ -845,7 +845,7 @@
     <formulas>
         <name>TMEmail</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} ,&apos;&apos;)</expression>
+        <expression>IF({!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} !=null,{!$Record.Facility__r.CT_Territory__r.CT_Territory_Manager__r.Email} ,&#39;&#39;)</expression>
     </formulas>
     <interviewLabel>Post Dispensing Decision Actions {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Post Dispensing Decision Actions</label>
@@ -1363,7 +1363,7 @@
         <connector>
             <targetReference>GetPrimaryInsurance</targetReference>
         </connector>
-        <filterFormula>NOT(ISPICKVAL({!$Record.Dispensing_Decision__c}, &quot;&quot;)) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Dispensing_Decision__c}))</filterFormula>
+        <filterFormula>NOT(ISPICKVAL({!$Record.Dispensing_Decision__c}, &quot;&quot;)) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Decision_Date__c}))</filterFormula>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

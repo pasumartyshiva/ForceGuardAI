@@ -751,7 +751,7 @@
                     <criteria>
                         <leftValue>{!Record.Has_Patient_had_prior_CEM__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Yes</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -985,12 +985,6 @@
                 <fieldItem>Record.Current_Sub_Cutaneous_ICD_LVAD__c</fieldItem>
                 <identifier>RecordCurrent_Sub_Cutaneous_ICD_LVAD_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>MCT</rightValue>
-                    </criteria>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1068,7 +1062,7 @@
                     <criteria>
                         <leftValue>{!Record.Has_had_previous_Ablation_procedure__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Yes</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>

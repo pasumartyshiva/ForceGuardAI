@@ -9,6 +9,16 @@
                         <valueListItems>
                             <value>Edit</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Account.Add_MD_Alert</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Add_MD_Alert}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -175,6 +185,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.CT_Territory__c</fieldItem>
                 <identifier>RecordCT_Territory_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Patient_Qualifies_for_Medicaid_Pending__c</fieldItem>
+                <identifier>RecordPatient_Qualifies_for_Medicaid_Pending_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5d63d9a7-2e2e-429e-a468-401b3b9bea10</name>
@@ -1014,7 +1034,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>flexcardName</name>
-                    <value>ServiceExcellenceGenericAlertCard</value>
+                    <value>Show_MD_Alerts</value>
                 </componentInstanceProperties>
                 <componentName>runtime_omnistudio:flexcard</componentName>
                 <identifier>runtime_omnistudio_flexcard2</identifier>

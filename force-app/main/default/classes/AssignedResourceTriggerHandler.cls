@@ -36,22 +36,31 @@ public without sharing class AssignedResourceTriggerHandler {
                 }
                 else if (Trigger.isAfter && (Trigger.isInsert || Trigger.isUpdate))
                 {
+                    decimal roundTrip=0;
+                    WorkOrder WO=servAppts.get(assignedResource.ServiceAppointmentId).ParentRecord;
+                    if(assignedResource.FSL__EstimatedTravelDistanceFrom__c!=null && assignedResource.FSL__EstimatedTravelDistanceTo__c!=null)
+                    {
+                        roundTrip= assignedResource.FSL__EstimatedTravelDistanceFrom__c + assignedResource.FSL__EstimatedTravelDistanceTo__c;
+                    }
                     if (servAppts.get(assignedResource.ServiceAppointmentId).Assigned_Resource__c != assignedResource.ServiceResourceId)
                     {
                         System.debug('Setting Assigned_Resource__c on AssignedResource insert or update');
                         servAppts.get(assignedResource.ServiceAppointmentId).Assigned_Resource__c = assignedResource.ServiceResourceId;
-                        WorkOrder WO=servAppts.get(assignedResource.ServiceAppointmentId).ParentRecord;
                         WO.Assigned_Resource__c=assignedResource.ServiceResourceId;
-                        if(assignedResource.FSL__EstimatedTravelDistanceFrom__c!=null && assignedResource.FSL__EstimatedTravelDistanceTo__c!=null)
-                        {
-                        WO.Total_Roundtrip_Mileage__c= assignedResource.FSL__EstimatedTravelDistanceFrom__c + assignedResource.FSL__EstimatedTravelDistanceTo__c;
-                        }
-                        WOtoUpdate.add(WO);
+						WO.Total_Roundtrip_Mileage__c= roundTrip;
+                        //set ServiceAppointment and WorkOrder status to Dispatched
                         if(servAppts.get(assignedResource.ServiceAppointmentId).Status=='Scheduled')
                         {
                             servAppts.get(assignedResource.ServiceAppointmentId).Status='Dispatched';
+                            WO.Status='Dispatched';
                         }
+                        WOtoUpdate.add(WO);
                         ServiceApptIDsToUpdate.add(assignedResource.ServiceAppointmentId);
+                    }
+                    else if(WO.Total_Roundtrip_Mileage__c!=roundTrip)
+                    {
+                        WO.Total_Roundtrip_Mileage__c= roundTrip;
+                        WOtoUpdate.add(WO);
                     }
                 }
             }

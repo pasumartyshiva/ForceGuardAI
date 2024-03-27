@@ -10,59 +10,33 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Send_to_VA</value>
+                            <value>Case.Dispensing_Check</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2</booleanFilter>
+                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.Account.Active_VA_Plan__c}</leftValue>
-                                    <operator>GT</operator>
-                                    <rightValue>0</rightValue>
+                                    <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
                                 </criteria>
                                 <criteria>
-                                    <leftValue>{!Record.Show_Button__c}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>No VA</rightValue>
+                                    <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>HFMS</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>HST</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Send_to_FRS</value>
-                            <visibilityRule>
-                                <booleanFilter>(1 AND 2 AND 3 AND 4 ) AND (5 OR 6) AND 7</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Name}</leftValue>
-                                    <operator>NE</operator>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Target_Account__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__r.Username}</leftValue>
-                                    <operator>NE</operator>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Show_Button__c}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>No FRS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.AuthorizationRequired__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>AABF</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.AuthorizationRequired__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>ASBF</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Benefit_Count__c}</leftValue>
-                                    <operator>GT</operator>
-                                    <rightValue>0</rightValue>
-                                </criteria>
-                            </visibilityRule>
+                            <value>Case.Send_to_Queue</value>
                         </valueListItems>
                         <valueListItems>
                             <value>ChangeOwnerOne</value>
@@ -181,48 +155,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Submit_for_Dispensing</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Status}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Dispensing</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Dispensing_Check</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>false</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>false</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>HFMS</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Service_Type__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>HST</rightValue>
-                                </criteria>
-                            </visibilityRule>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -672,10 +604,20 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.MO_Received_Date_Time__c</fieldItem>
                 <identifier>RecordMO_Received_Date_Time_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.EF__c</fieldItem>
+                <identifier>RecordEF_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -830,7 +772,7 @@
                     <criteria>
                         <leftValue>{!Record.Has_Patient_had_prior_CEM__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Yes</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -885,6 +827,33 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Deposit_Received__c</fieldItem>
+                <identifier>RecordDeposit_Received_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Medicaid</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Prescriber_Requirements_Met__c</fieldItem>
+                <identifier>RecordPrescriber_Requirements_Met_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Additional_Comments_for_this_save__c</fieldItem>
                 <identifier>RecordAdditional_Comments_for_this_save_cField</identifier>
             </fieldInstance>
@@ -911,6 +880,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Priority</fieldItem>
                 <identifier>RecordPriorityField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HPA_Price_Option__c</fieldItem>
+                <identifier>RecordHPA_Price_Option_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1084,12 +1063,6 @@
                 <fieldItem>Record.Current_Sub_Cutaneous_ICD_LVAD__c</fieldItem>
                 <identifier>RecordCurrent_Sub_Cutaneous_ICD_LVAD_cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>MCT</rightValue>
-                    </criteria>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
@@ -1167,9 +1140,36 @@
                     <criteria>
                         <leftValue>{!Record.Has_had_previous_Ablation_procedure__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Yes</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Fit_Payment_collected__c</fieldItem>
+                <identifier>RecordFit_Payment_collected_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Patient Pay</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Required_Forms_Signed_and_Attached__c</fieldItem>
+                <identifier>RecordRequired_Forms_Signed_and_Attached_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -1849,48 +1849,41 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Decision__c</fieldItem>
-                <identifier>RecordDispensing_Decision_cField2</identifier>
-                <visibilityRule>
-                    <booleanFilter>(( 1 AND 2 ) OR ( 3 AND ( 4 OR 5) )) AND 6</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>HFMS</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>HFMS</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>flexcardName</name>
+                    <value>RequiredChecksforATD</value>
+                </componentInstanceProperties>
+                <componentName>runtime_omnistudio:flexcard</componentName>
+                <identifier>runtime_omnistudio_flexcard2</identifier>
+            </componentInstance>
         </itemInstances>
+        <name>Facet-b3db8d6e-55d6-4306-b465-1277c5b32c05</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>active</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-b3db8d6e-55d6-4306-b465-1277c5b32c05</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Required Checks</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab8</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-8cfae8c0-da0e-4cb9-96e9-36dbc8a80dc3</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -1899,100 +1892,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Dispensing_Decision__c</fieldItem>
                 <identifier>RecordDispensing_Decision_cField4</identifier>
-                <visibilityRule>
-                    <booleanFilter>(( 1 AND 2 ) OR ( 3 AND ( 4 OR 5 ))) AND 6</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>HFMS</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Check_Performed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>HFMS</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>HST</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Review_Needed__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.SpecificReasonforDenial__c</fieldItem>
                 <identifier>RecordSpecificReasonforDenial_cField</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Dispensing Denied</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Deny Deny</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Pending Deny</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Decision_Date__c</fieldItem>
-                <identifier>RecordDecision_Date_cField</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 AND ( 2 OR 3 OR 4)</booleanFilter>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Trainees}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2003,24 +1912,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Decision_Date__c</fieldItem>
                 <identifier>RecordDecision_Date_cField2</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.FRS_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.VA_Team}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Dispensing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>false</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2811,7 +2702,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;This Order doesn&apos;t have any active Primary Plan associated to it. Please identify the Primary Insurance on the Patient&apos;s record.&lt;/span&gt;&lt;/p&gt;</value>
+                    <value>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;This Order doesn&#39;t have any active Primary Plan associated to it. Please identify the Primary Insurance on the Patient&#39;s record.&lt;/span&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText2</identifier>
@@ -3070,6 +2961,29 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-8cfae8c0-da0e-4cb9-96e9-36dbc8a80dc3</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>flexipage_tabset3</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Status}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Dispensing</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Able to Dispense</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>

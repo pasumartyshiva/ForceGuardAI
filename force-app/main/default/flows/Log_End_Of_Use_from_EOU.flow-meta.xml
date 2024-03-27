@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
         <name>ChatterPostOnTask</name>
         <label>ChatterPostOnTask</label>
         <locationX>264</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
@@ -28,14 +28,492 @@
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <choices>
+        <name>Awaiting_Authorization_Insurance</name>
+        <choiceText>Awaiting Authorization - Insurance</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Awaiting Authorization - Insurance</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Awaiting_Payment_PAP_Lease</name>
+        <choiceText>Awaiting Payment - PAP/Lease</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Awaiting Payment - PAP/Lease</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Benefits</name>
+        <choiceText>Benefits</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Benefits</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Condition_Deteriorated</name>
+        <choiceText>Condition Deteriorated</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Condition Deteriorated</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Condition_Deteriorated_Post_Setup</name>
+        <choiceText>Condition Deteriorated Post-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Condition Deteriorated Post-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Condition_Deteriorated_Pre_Setup</name>
+        <choiceText>Condition Deteriorated Pre-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Condition Deteriorated Pre-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Criteria</name>
+        <choiceText>Criteria</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Criteria</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>D_C_Delayed</name>
+        <choiceText>D/C Delayed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>D/C Delayed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Deceased</name>
+        <choiceText>Deceased</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Deceased</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Denied_by_insurance</name>
+        <choiceText>Denied by insurance</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Denied by insurance</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Denied_by_Intake</name>
+        <choiceText>Denied by Intake</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Denied by Intake </stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Died</name>
+        <choiceText>Died</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Died</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Doctor_Request</name>
+        <choiceText>Doctor Request</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Doctor Request</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>EF_Improved</name>
+        <choiceText>EF Improved</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>EF Improved</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Equipment_Returned_Unspecified_Post_Setup</name>
+        <choiceText>Equipment Returned Unspecified Post-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Equipment Returned Unspecified Post-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Equipment_Returned_Unspecified_Pre_Setup</name>
+        <choiceText>Equipment Returned Unspecified Pre-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Equipment Returned Unspecified Pre-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Equipment_Returned_Unspecified_Reason</name>
+        <choiceText>Equipment Returned - Unspecified Reason</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Equipment Returned - Unspecified Reason</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Incapable</name>
+        <choiceText>Incapable</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incapable</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>MO_Not_Dispensable</name>
+        <choiceText>MO Not Dispensable</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>MO Not Dispensable</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No_Medical_Order_Received</name>
+        <choiceText>No Medical Order Received</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No Medical Order Received</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Non_Compliant</name>
+        <choiceText>Non-Compliant</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Non-Compliant</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Non_ZOLL_WCD</name>
+        <choiceText>Non-ZOLL WCD</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Non-ZOLL WCD</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Other</name>
+        <choiceText>Other</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Other</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Outstanding_Equipment_Balance</name>
+        <choiceText>Outstanding Equipment / Balance</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Outstanding Equipment / Balance</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Decision</name>
+        <choiceText>Patient Decision</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Decision</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Decision_Dr_Aware</name>
+        <choiceText>Patient Decision - Dr Aware</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Decision - Dr Aware</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Decision_Dr_Unaware</name>
+        <choiceText>Patient Decision - Dr Unaware</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Decision - Dr Unaware</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Refused_Insurance_Concern</name>
+        <choiceText>Patient Refused - Insurance Concern</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Refused - Insurance Concern</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Uncomfortable</name>
+        <choiceText>Patient Uncomfortable</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Uncomfortable</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Patient_Undecided</name>
+        <choiceText>Patient Undecided</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Patient Undecided</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Physician_Decision_MO_Expired</name>
+        <choiceText>Physician Decision - MO Expired</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Physician Decision - MO Expired</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Physician_Decision_Patient_Not_Compliant</name>
+        <choiceText>Physician Decision - Patient Not Compliant</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Physician Decision - Patient Not Compliant </stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Planned_Finish</name>
+        <choiceText>Planned Finish</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Planned Finish</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Planned_FinishLV</name>
+        <choiceText>Planned Finish</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Planned Finish</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Prescriber_Decision</name>
+        <choiceText>Prescriber Decision</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Prescriber Decision</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Prescription_Cancelled</name>
+        <choiceText>Prescription Cancelled</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Prescription Cancelled</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Received_ICD</name>
+        <choiceText>Received ICD</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Received ICD</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Received_ICDLV</name>
+        <choiceText>Received ICD</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Received ICD</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Refused</name>
+        <choiceText>Refused</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Refused</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Refused_Data_Transmission_Challenge</name>
+        <choiceText>Refused - Data Transmission Challenge</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Refused - Data Transmission Challenge </stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Refused_Skin_Irritation</name>
+        <choiceText>Refused - Skin Irritation</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Refused - Skin Irritation</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Refused_Unknown_Prescriber</name>
+        <choiceText>Refused - Unknown Prescriber</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Refused - Unknown Prescriber</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Refused_Unspecified</name>
+        <choiceText>Refused - Unspecified</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Refused - Unspecified</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Second_Opinion</name>
+        <choiceText>Second Opinion</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Second Opinion</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Skin_condition_prohibits_use</name>
+        <choiceText>Skin condition prohibits use</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Skin condition prohibits use</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Skin_Irritation</name>
+        <choiceText>Skin Irritation</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Skin Irritation</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>SNF</name>
+        <choiceText>SNF</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>SNF</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Transition_of_Care</name>
+        <choiceText>Transition of Care</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Transition of Care</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unable_to_Reach_Patient</name>
+        <choiceText>Unable to Reach Patient</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unable to Reach Patient </stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unable_to_Reach_PatientLV</name>
+        <choiceText>Unable to Reach Patient</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unable to Reach Patient </stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Uncomfortable_Dr_Aware</name>
+        <choiceText>Uncomfortable - Dr. Aware</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Uncomfortable - Dr. Aware</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Uncomfortable_Dr_Unaware</name>
+        <choiceText>Uncomfortable - Dr. Unaware</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Uncomfortable - Dr. Unaware</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Uncovered</name>
+        <choiceText>Uncovered</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Uncovered</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unknown</name>
+        <choiceText>Unknown</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unknown</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unknown_Other_Post_Setup</name>
+        <choiceText>Unknown/Other Post-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unknown/Other Post-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unknown_Other_Pre_Setup</name>
+        <choiceText>Unknown/Other Pre-Setup</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unknown/Other Pre-Setup</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Unresponsive</name>
+        <choiceText>Unresponsive</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unresponsive</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>VA_Patient_Engagement_Initiative</name>
+        <choiceText>VA Patient Engagement Initiative</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>VA Patient Engagement Initiative</stringValue>
+        </value>
+    </choices>
+    <description>ZCSI-632 CDx EOU reasons &amp; NPS Capture</description>
+    <dynamicChoiceSets>
+        <name>EOUCategoryPickVal</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>End_Of_Use_Category__c</picklistField>
+        <picklistObject>End_Of_Use_Request__c</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>FinalEOUReason</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetCase.Service_Type__c},&quot;LifeVest&quot;),IF({!End_Of_Use_Category}==&quot;Prefit EOU&quot;,{!EndOfUseReasonLVPrefit},{!EndOfUseReasonLVPostfit}),IF({!End_Of_Use_Category}==&quot;Prefit EOU&quot;,{!EndOfUseReasonCDxPrefit},{!EndOfUseReasonCDxPostFit}))</expression>
+    </formulas>
     <interviewLabel>Log End Of Use from EOU {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Log End Of Use from EOU</label>
     <loops>
         <name>For_Each_Open_Task</name>
         <label>For Each Open Task</label>
         <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <collectionReference>Get_Tasks</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -71,7 +549,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Log_End_of_Use</targetReference>
+            <targetReference>GetCase</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -89,7 +567,7 @@
         <name>Get_Tasks</name>
         <label>Get Tasks</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>For_Each_Open_Task</targetReference>
@@ -113,11 +591,32 @@
         <object>Task</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>GetCase</name>
+        <label>GetCase</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Log_End_of_Use</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_EOU.Order__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Update_Assets</name>
         <label>Update Assets</label>
         <locationX>176</locationX>
-        <locationY>974</locationY>
+        <locationY>1082</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -138,7 +637,7 @@
         <name>Update_EOU</name>
         <label>Update EOU</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <connector>
             <targetReference>Update_Order_Case</targetReference>
         </connector>
@@ -162,7 +661,7 @@
         <name>Update_Order_Case</name>
         <label>Update Case(Order)</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <connector>
             <targetReference>Get_Tasks</targetReference>
         </connector>
@@ -177,7 +676,7 @@
         <inputAssignments>
             <field>End_Of_Use_Category__c</field>
             <value>
-                <elementReference>Specific_End_Of_Use_Reason.topValue</elementReference>
+                <elementReference>End_Of_Use_Category</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -188,9 +687,6 @@
         </inputAssignments>
         <inputAssignments>
             <field>Specific_End_Of_Use_Reason__c</field>
-            <value>
-                <elementReference>Specific_End_Of_Use_Reason.middleValue</elementReference>
-            </value>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
@@ -199,7 +695,7 @@
         <name>Log_End_of_Use</name>
         <label>Log End of Use</label>
         <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -218,66 +714,189 @@
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Specific_End_Of_Use_Reason</name>
-            <extensionName>flowruntime:dependentPicklists</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>dependencyWrapperApiName</name>
-                <value>
-                    <stringValue>Case</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>topPicklistApiName</name>
-                <value>
-                    <stringValue>End_Of_Use_Category__c</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>middlePicklistApiName</name>
-                <value>
-                    <stringValue>Specific_End_Of_Use_Reason__c</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>topLabel</name>
-                <value>
-                    <stringValue>End Of Use Category</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>topRequired</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>topValue</name>
-                <value>
-                    <elementReference>EndOfUseCategoryValue</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>middleLabel</name>
-                <value>
-                    <stringValue>Specific End Of Use Reason</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>middleRequired</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>middleValue</name>
-                <value>
-                    <elementReference>SpecificEndOfUseReasonvalue</elementReference>
-                </value>
-            </inputParameters>
+            <name>End_Of_Use_Category</name>
+            <choiceReferences>EOUCategoryPickVal</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>EndOfUseCategoryValue</elementReference>
+            </defaultValue>
+            <fieldText>End Of Use Category</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>EndOfUseReasonCDxPrefit</name>
+            <choiceReferences>Unresponsive</choiceReferences>
+            <choiceReferences>Deceased</choiceReferences>
+            <choiceReferences>Unable_to_Reach_Patient</choiceReferences>
+            <choiceReferences>Refused_Unknown_Prescriber</choiceReferences>
+            <choiceReferences>Refused_Data_Transmission_Challenge</choiceReferences>
+            <choiceReferences>Refused_Unspecified</choiceReferences>
+            <choiceReferences>Refused_Skin_Irritation</choiceReferences>
+            <choiceReferences>Denied_by_Intake</choiceReferences>
+            <choiceReferences>Condition_Deteriorated_Pre_Setup</choiceReferences>
+            <choiceReferences>Prescription_Cancelled</choiceReferences>
+            <choiceReferences>Equipment_Returned_Unspecified_Pre_Setup</choiceReferences>
+            <choiceReferences>Unknown_Other_Pre_Setup</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>SpecificEndOfUseReasonvalue</elementReference>
+            </defaultValue>
+            <fieldText>Reason For End Of Use</fieldText>
+            <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>GetCase.Service_Type__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Prefit EOU</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>EndOfUseReasonCDxPostFit</name>
+            <choiceReferences>Planned_Finish</choiceReferences>
+            <choiceReferences>Patient_Decision</choiceReferences>
+            <choiceReferences>Patient_Uncomfortable</choiceReferences>
+            <choiceReferences>Skin_Irritation</choiceReferences>
+            <choiceReferences>Prescriber_Decision</choiceReferences>
+            <choiceReferences>Died</choiceReferences>
+            <choiceReferences>Condition_Deteriorated_Post_Setup</choiceReferences>
+            <choiceReferences>Non_Compliant</choiceReferences>
+            <choiceReferences>Equipment_Returned_Unspecified_Post_Setup</choiceReferences>
+            <choiceReferences>Unknown_Other_Post_Setup</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>SpecificEndOfUseReasonvalue</elementReference>
+            </defaultValue>
+            <fieldText>Reason For End Of Use</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>GetCase.Service_Type__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Post fit EOU</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>EndOfUseReasonLVPrefit</name>
+            <choiceReferences>Awaiting_Authorization_Insurance</choiceReferences>
+            <choiceReferences>Awaiting_Payment_PAP_Lease</choiceReferences>
+            <choiceReferences>Benefits</choiceReferences>
+            <choiceReferences>Criteria</choiceReferences>
+            <choiceReferences>D_C_Delayed</choiceReferences>
+            <choiceReferences>Deceased</choiceReferences>
+            <choiceReferences>Incapable</choiceReferences>
+            <choiceReferences>Doctor_Request</choiceReferences>
+            <choiceReferences>MO_Not_Dispensable</choiceReferences>
+            <choiceReferences>No_Medical_Order_Received</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <choiceReferences>Patient_Undecided</choiceReferences>
+            <choiceReferences>Received_ICD</choiceReferences>
+            <choiceReferences>Refused</choiceReferences>
+            <choiceReferences>Patient_Refused_Insurance_Concern</choiceReferences>
+            <choiceReferences>Second_Opinion</choiceReferences>
+            <choiceReferences>SNF</choiceReferences>
+            <choiceReferences>Uncovered</choiceReferences>
+            <choiceReferences>Outstanding_Equipment_Balance</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>SpecificEndOfUseReasonvalue</elementReference>
+            </defaultValue>
+            <fieldText>Reason For End Of Use</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>GetCase.Service_Type__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Prefit EOU</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>EndOfUseReasonLVPostfit</name>
+            <choiceReferences>Unknown</choiceReferences>
+            <choiceReferences>Condition_Deteriorated</choiceReferences>
+            <choiceReferences>Denied_by_insurance</choiceReferences>
+            <choiceReferences>Died</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <choiceReferences>Planned_FinishLV</choiceReferences>
+            <choiceReferences>Received_ICDLV</choiceReferences>
+            <choiceReferences>Skin_condition_prohibits_use</choiceReferences>
+            <choiceReferences>EF_Improved</choiceReferences>
+            <choiceReferences>Equipment_Returned_Unspecified_Reason</choiceReferences>
+            <choiceReferences>Patient_Decision_Dr_Aware</choiceReferences>
+            <choiceReferences>Patient_Decision_Dr_Unaware</choiceReferences>
+            <choiceReferences>Physician_Decision_MO_Expired</choiceReferences>
+            <choiceReferences>Physician_Decision_Patient_Not_Compliant</choiceReferences>
+            <choiceReferences>Uncomfortable_Dr_Aware</choiceReferences>
+            <choiceReferences>Uncomfortable_Dr_Unaware</choiceReferences>
+            <choiceReferences>Unable_to_Reach_PatientLV</choiceReferences>
+            <choiceReferences>Transition_of_Care</choiceReferences>
+            <choiceReferences>VA_Patient_Engagement_Initiative</choiceReferences>
+            <choiceReferences>Non_ZOLL_WCD</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>SpecificEndOfUseReasonvalue</elementReference>
+            </defaultValue>
+            <fieldText>Reason For End Of Use</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>GetCase.Service_Type__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Post fit EOU</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -294,7 +913,7 @@
     <textTemplates>
         <name>ChatterMessage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>@[{!For_Each_Open_Task.OwnerId}]  End Of Use has been logged on the order with Date : {!End_of_Use_Date} and Reason : {!Specific_End_Of_Use_Reason.middleValue}</text>
+        <text>@[{!For_Each_Open_Task.OwnerId}]  End Of Use has been logged on the order with Date : {!End_of_Use_Date} and Reason : {!FinalEOUReason}</text>
     </textTemplates>
     <variables>
         <name>ContentDocumentLink</name>

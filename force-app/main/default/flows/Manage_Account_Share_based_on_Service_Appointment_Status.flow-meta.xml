@@ -1,11 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>Remove_Jeopardy_Fields</name>
+        <label>Remove Jeopardy Fields</label>
+        <locationX>347</locationX>
+        <locationY>2711</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Work_Order.In_Jeopardy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Work_Order.In_Jeopardy_Reason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.FSL__InJeopardy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.FSL__InJeopardyReason__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Work_Order</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Check_Account</name>
         <label>Check Account</label>
         <locationX>479</locationX>
-        <locationY>647</locationY>
+        <locationY>3227</locationY>
         <defaultConnectorLabel>No Account</defaultConnectorLabel>
         <rules>
             <name>Account_Found</name>
@@ -27,7 +58,7 @@
         <name>Check_Account_Share</name>
         <label>Check Account Share</label>
         <locationX>50</locationX>
-        <locationY>1079</locationY>
+        <locationY>3659</locationY>
         <defaultConnector>
             <targetReference>Create_Account_Share</targetReference>
         </defaultConnector>
@@ -49,7 +80,7 @@
         <name>Check_Assigned_Resource</name>
         <label>Check Assigned Resource</label>
         <locationX>248</locationX>
-        <locationY>863</locationY>
+        <locationY>3443</locationY>
         <defaultConnectorLabel>Assigned Resource Not Found</defaultConnectorLabel>
         <rules>
             <name>Assigned_Resource_Found</name>
@@ -65,6 +96,106 @@
                 <targetReference>Get_Account_Share</targetReference>
             </connector>
             <label>Assigned Resource Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Fitting_WO</name>
+        <label>Check Fitting WO</label>
+        <locationX>479</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Check_Work_Order_Jeopardy</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Fitting</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Patient_Acknowledgement_Record_Type</targetReference>
+            </connector>
+            <label>Fitting</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Pt</name>
+        <label>Check Patient Agreement WOLI Present</label>
+        <locationX>325</locationX>
+        <locationY>1595</locationY>
+        <defaultConnector>
+            <targetReference>Get_Wear_Checklist_Report_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Do Not Create</defaultConnectorLabel>
+        <rules>
+            <name>Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Patient_Agreement_WOLI</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Patient_Agreement_WOLI</targetReference>
+            </connector>
+            <label>Create</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Wear_Checklist_WOLI_Present</name>
+        <label>Check Wear Checklist WOLI Present</label>
+        <locationX>325</locationX>
+        <locationY>2219</locationY>
+        <defaultConnector>
+            <targetReference>Check_Work_Order_Jeopardy</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Do Not Create</defaultConnectorLabel>
+        <rules>
+            <name>Create_WOLI</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Wear_CheckList_WOLI</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Wear_Checklist_WOLI</targetReference>
+            </connector>
+            <label>Create</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Work_Order_Jeopardy</name>
+        <label>Check Work Order Jeopardy</label>
+        <locationX>479</locationX>
+        <locationY>2603</locationY>
+        <defaultConnector>
+            <targetReference>Get_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not In Jeopardy</defaultConnectorLabel>
+        <rules>
+            <name>In_Jeopardy</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.In_Jeopardy__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_Jeopardy_Fields</targetReference>
+            </connector>
+            <label>In Jeopardy</label>
         </rules>
     </decisions>
     <decisions>
@@ -84,9 +215,34 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Account</targetReference>
+                <targetReference>Check_Fitting_WO</targetReference>
             </connector>
             <label>Work Order Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Patient_Acknowledgement_WOLI_Present</name>
+        <label>Patient Acknowledgement WOLI Present</label>
+        <locationX>325</locationX>
+        <locationY>971</locationY>
+        <defaultConnector>
+            <targetReference>Get_Patient_Agreement_Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Do Not Create</defaultConnectorLabel>
+        <rules>
+            <name>Outcome_1_of_Decision_6</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Patient_Acknowledgement_WOLI</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Patient_Acknowledgement_WOLI</targetReference>
+            </connector>
+            <label>Create</label>
         </rules>
     </decisions>
     <description>This flow creates an AccountShare record when a Service Appointment is dispatched to the Service Resource</description>
@@ -116,7 +272,7 @@
         <name>Create_Account_Share</name>
         <label>Create Account Share</label>
         <locationX>182</locationX>
-        <locationY>1187</locationY>
+        <locationY>3767</locationY>
         <inputAssignments>
             <field>AccountAccessLevel</field>
             <value>
@@ -144,11 +300,116 @@
         <object>AccountShare</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordCreates>
+        <name>Create_Patient_Acknowledgement_WOLI</name>
+        <label>Create Patient Acknowledgement WOLI</label>
+        <locationX>193</locationX>
+        <locationY>1079</locationY>
+        <connector>
+            <targetReference>Get_Patient_Agreement_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Patient_Acknowledgement_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ServiceReportTemplateId</field>
+            <value>
+                <elementReference>Get_Service_Report_Patient_Acknowledgement.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Patient Acknowledgement</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WorkOrderId</field>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkOrderLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Patient_Agreement_WOLI</name>
+        <label>Create Patient Agreement WOLI</label>
+        <locationX>193</locationX>
+        <locationY>1703</locationY>
+        <connector>
+            <targetReference>Get_Wear_Checklist_Report_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Patient_Agreement_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ServiceReportTemplateId</field>
+            <value>
+                <elementReference>Get_Patient_Agreement_Service_Report.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Patient Agreement</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WorkOrderId</field>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkOrderLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Wear_Checklist_WOLI</name>
+        <label>Create Wear Checklist WOLI</label>
+        <locationX>193</locationX>
+        <locationY>2327</locationY>
+        <connector>
+            <targetReference>Check_Work_Order_Jeopardy</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Wear_Checklist_Report_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ServiceReportTemplateId</field>
+            <value>
+                <elementReference>Get_Wear_Checklist_Service_Report.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>WEAR Checklist</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WorkOrderId</field>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkOrderLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
     <recordLookups>
         <name>Get_Account</name>
         <label>Get Account</label>
         <locationX>479</locationX>
-        <locationY>539</locationY>
+        <locationY>3119</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Account</targetReference>
@@ -169,7 +430,7 @@
         <name>Get_Account_Share</name>
         <label>Get Account Share</label>
         <locationX>50</locationX>
-        <locationY>971</locationY>
+        <locationY>3551</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Account_Share</targetReference>
@@ -197,7 +458,7 @@
         <name>Get_Assigned_Resource</name>
         <label>Get Assigned Resource</label>
         <locationX>248</locationX>
-        <locationY>755</locationY>
+        <locationY>3335</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Assigned_Resource</targetReference>
@@ -212,6 +473,237 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>AssignedResource</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Patient_Acknowledgement_Record_Type</name>
+        <label>Get Patient Acknowledgement Record Type</label>
+        <locationX>325</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Service_Report_Patient_Acknowledgement</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrderLineItem</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient_Acknowledgement</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Patient_Acknowledgement_WOLI</name>
+        <label>Get Patient Acknowledgement WOLI</label>
+        <locationX>325</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Patient_Acknowledgement_WOLI_Present</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WorkOrderId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Patient_Acknowledgement_Record_Type.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkOrderLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Patient_Agreement_Record_Type</name>
+        <label>Get Patient Agreement Record Type</label>
+        <locationX>325</locationX>
+        <locationY>1271</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Patient_Agreement_Service_Report</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrderLineItem</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient_Agreement</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Patient_Agreement_Service_Report</name>
+        <label>Get Patient Agreement Service Report</label>
+        <locationX>325</locationX>
+        <locationY>1379</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Patient_Agreement_WOLI</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient Agreement</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceReportLayout</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Patient_Agreement_WOLI</name>
+        <label>Get Patient Agreement WOLI</label>
+        <locationX>325</locationX>
+        <locationY>1487</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Pt</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WorkOrderId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_Record_Type.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkOrderLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Service_Report_Patient_Acknowledgement</name>
+        <label>Get Service Report Patient Acknowledgement</label>
+        <locationX>325</locationX>
+        <locationY>755</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Patient_Acknowledgement_WOLI</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient Acknowledgement</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceReportLayout</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Wear_Checklist_Report_Type</name>
+        <label>Get Wear Checklist Record Type</label>
+        <locationX>325</locationX>
+        <locationY>1895</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Wear_Checklist_Service_Report</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WorkOrderLineItem</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WEAR_Checklist</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Wear_Checklist_Service_Report</name>
+        <label>Get Wear Checklist Service Report</label>
+        <locationX>325</locationX>
+        <locationY>2003</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Wear_CheckList_WOLI</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WEAR Checklist</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceReportLayout</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Wear_CheckList_WOLI</name>
+        <label>Get Wear CheckList WOLI</label>
+        <locationX>325</locationX>
+        <locationY>2111</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Wear_Checklist_WOLI_Present</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WorkOrderId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Wear_Checklist_Report_Type.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkOrderLineItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -235,6 +727,26 @@
         <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_Service_Appointment</name>
+        <label>Update Service Appointment</label>
+        <locationX>347</locationX>
+        <locationY>2927</locationY>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order</name>
+        <label>Update Work Order</label>
+        <locationX>347</locationX>
+        <locationY>2819</locationY>
+        <connector>
+            <targetReference>Update_Service_Appointment</targetReference>
+        </connector>
+        <inputReference>Get_Work_Order</inputReference>
+    </recordUpdates>
     <start>
         <locationX>600</locationX>
         <locationY>0</locationY>

@@ -156,6 +156,16 @@
                 <identifier>RecordIncumbent_HSAT_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Continuum__c</fieldItem>
+                <identifier>RecordContinuum_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-78268058-21ae-4adb-bf01-8bd21ed92b24</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -720,11 +730,6 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>adminFilters</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>RecordType_DevName__c|EQUALS|Payer</value>
-                        </valueListItems>
-                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>
@@ -736,7 +741,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>relatedListApiName</name>
-                    <value>Patients__r</value>
+                    <value>HealthCloudGA__RelatedFromAccounts__r</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>relatedListDisplayType</name>
@@ -746,19 +751,19 @@
                     <name>relatedListFieldAliases</name>
                     <valueList>
                         <valueListItems>
-                            <value>ACCOUNT.NAME</value>
+                            <value>NAME</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>ACCOUNT.ADDRESS1_CITY</value>
+                            <value>HealthCloudGA__RelatedAccount__c</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>ACCOUNT.PHONE1</value>
+                            <value>HealthCloudGA__Role__c</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>relatedListLabel</name>
-                    <value>Affiliate Payers</value>
+                    <value>Related Accounts</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showActionBar</name>

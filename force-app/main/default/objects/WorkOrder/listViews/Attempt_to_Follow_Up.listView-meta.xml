@@ -6,6 +6,7 @@
     <columns>ParentWorkOrder</columns>
     <columns>Parent_Work_Order_Fee_for_Service__c</columns>
     <columns>Status</columns>
+    <columns>Assigned_Resource__c</columns>
     <columns>Date_of_Attempt__c</columns>
     <columns>Fee_for_Service__c</columns>
     <columns>Original_Fee_for_Service__c</columns>
@@ -17,6 +18,11 @@
         <field>WorkType</field>
         <operation>equals</operation>
         <value>Attempt to Follow-Up</value>
+    </filters>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+        <value>WorkOrder.Attempt_to_Follow_Up</value>
     </filters>
     <label>Attempt to Follow-Up</label>
 </ListView>

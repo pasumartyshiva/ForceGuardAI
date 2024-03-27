@@ -122,6 +122,25 @@ public class TestUtils {
         workOrders.add(wo);
         return workOrders;
     }
+    public static List<WorkOrder> prepareFittingWorkOrders(List<WorkType> workTypes, integer count){
+        List<WorkOrder> workOrders = new List<WorkOrder>();
+        String workTypeId;
+        for(WorkType wt : workTypes){
+            if(wt.Name == 'Fitting'){
+                workTypeId = wt.Id;
+            }
+        }
+        for(integer i=0;i<count;i++)
+        {
+        WorkOrder wo = new WorkOrder();
+        wo.WorkTypeId = workTypeId;
+        wo.Status = 'In Progress';
+            wo.Fitting_Completed_Date_Time__c=system.datetime.now()-4;
+            wo.Fee_for_Service__c=165;
+        workOrders.add(wo);
+        }
+        return workOrders;
+    }
     
      public static List<WorkOrder> prepareCriticalWorkOrders(List<WorkType> workTypes, integer count){
         List<WorkOrder> workOrders = new List<WorkOrder>();
@@ -216,4 +235,12 @@ public class TestUtils {
         member.EffectiveStartDate = System.today()-10;
         return member;
     }
+    
+    public static Case prepareCCR(){
+        Case ccr = new Case();
+        ccr.recordtype = [Select Name from RecordType where ID =:SObjectType.Case.getRecordTypeInfosByName().get('LifeVest CCR').getRecordTypeId()];
+        ccr.Origin = 'Email';
+        return ccr;
+    }
+    
 }

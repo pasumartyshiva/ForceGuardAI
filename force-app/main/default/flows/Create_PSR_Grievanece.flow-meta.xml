@@ -86,6 +86,7 @@
             <label>CCR Page</label>
         </rules>
     </decisions>
+    <description>This screen flow allows Tech Support users to log a Grievance record against a PSR, to be reviewed and actioned by PSR Coordinators</description>
     <environments>Default</environments>
     <interviewLabel>Create PSR Grievanece {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Grievance</label>
@@ -190,9 +191,9 @@
         <label>CCR Grievance Input Screen</label>
         <locationX>50</locationX>
         <locationY>566</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>GrievanceFieldsAssignment</targetReference>
         </connector>
@@ -326,19 +327,7 @@
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
-        <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Resolution__c</objectFieldReference>
-        </fields>
-        <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Outcome__c</objectFieldReference>
-        </fields>
-        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -347,9 +336,9 @@
         <label>PSR Grievance Input Screen</label>
         <locationX>314</locationX>
         <locationY>566</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Assign_Grievance_Fields</targetReference>
         </connector>
@@ -483,19 +472,7 @@
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
-        <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Resolution__c</objectFieldReference>
-        </fields>
-        <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Outcome__c</objectFieldReference>
-        </fields>
-        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>

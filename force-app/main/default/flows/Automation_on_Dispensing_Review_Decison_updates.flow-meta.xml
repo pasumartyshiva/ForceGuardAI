@@ -55,7 +55,7 @@
     <formulas>
         <name>OrderOwner</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!$Record.Dispensing_Correction_By__c}) || {!$Record.Dispensing_Correction_By__c} = {!$Record.Dispensing_Decision_Submitted_By__c},{!$Record.Dispensing_Decision_Submitted_By__c},{!$Record.OwnerId})</expression>
+        <expression>IF(ISBLANK(TEXT({!$Record.Dispensing_Correction_By_Picklist__c})) || ISPICKVAL({!$Record.Dispensing_Correction_By_Picklist__c},&quot;Submitter&quot;),{!$Record.Dispensing_Decision_Submitted_By__c},{!$Record.OwnerId})</expression>
     </formulas>
     <interviewLabel>Automation on Dispensing Review Decisons {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Automation on Dispensing Review Decison updates</label>
@@ -106,6 +106,12 @@
             <field>Dispensing_Decision__c</field>
             <value>
                 <elementReference>$Record.Dispensing_Reviewee_Decision__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Dispensing_Review_Credit__c</field>
+            <value>
+                <stringValue>Reviewer</stringValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>

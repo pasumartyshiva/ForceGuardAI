@@ -8,7 +8,10 @@
     <columns>Order_Status__c</columns>
     <columns>Subject</columns>
     <columns>Requires_Fit_By__c</columns>
+    <columns>Requires_Fit_By_in__c</columns>
     <columns>Status</columns>
+    <columns>SLA__c</columns>
+    <columns>Assigned_Resource__c</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
     <filterScope>Everything</filterScope>
@@ -21,6 +24,16 @@
         <field>Status</field>
         <operation>notEqual</operation>
         <value>Closed,Canceled</value>
+    </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+        <value>WorkOrder.Fitting</value>
     </filters>
     <label>Active Observation Fittings</label>
 </ListView>

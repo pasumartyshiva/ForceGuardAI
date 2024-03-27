@@ -72,7 +72,7 @@ public class WorkOrder_CandidatesSelectorController {
                 candidate.Name = srMap.get(srId).Name;
                 candidate.Email = srMap.get(srId).Email__c;
                 candidate.PhoneNumber = srMap.get(srId).Phone_Number__c;
-                candidate.WeeklyActivityCount = integer.valueOf(srMap.get(srId).Weekly_Activity_Count__c);
+                candidate.WeeklyActivityCount = srMap.get(srId).Weekly_Activity_Count__c;
                 candidate.MonthlyFittingCount = integer.valueOf(srMap.get(srId).Monthly_Fitting_Count__c);
                 candidate.PrimaryLanguage = srMap.get(srId).Primary_Language__c;
                 candidate.SecondaryLanguages = srMap.get(srId).Secondary_Languages__c;

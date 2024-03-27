@@ -6,6 +6,7 @@
     <columns>ServiceTerritory</columns>
     <columns>Subject</columns>
     <columns>Status</columns>
+    <columns>Assigned_Resource__c</columns>
     <columns>Due_Date__c</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
@@ -19,6 +20,16 @@
         <field>Status</field>
         <operation>notEqual</operation>
         <value>Closed,Canceled</value>
+    </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+        <value>WorkOrder.Equipment_Retrieval</value>
     </filters>
     <label>Active Equipment Retrieval</label>
 </ListView>

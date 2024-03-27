@@ -25,6 +25,22 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_Fitting_Complete_Date_in_WO</name>
+        <label>Assign Fitting Complete Date in WO</label>
+        <locationX>50</locationX>
+        <locationY>1487</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Work_Order.Fitting_Completed_Date_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.First_Download_Date_Time__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Work_Order</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_WorkOrder_Lookup</name>
         <label>Assign WorkOrder Lookup</label>
         <locationX>50</locationX>
@@ -87,12 +103,34 @@
             <label>Serialized Product Present</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Check_WO_Present</name>
+        <label>Check WO Present</label>
+        <locationX>182</locationX>
+        <locationY>1379</locationY>
+        <defaultConnectorLabel>WO Not Present</defaultConnectorLabel>
+        <rules>
+            <name>WO_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Fitting_Complete_Date_in_WO</targetReference>
+            </connector>
+            <label>WO Present</label>
+        </rules>
+    </decisions>
     <description>This flow set the Asset, Work Order and Patient Account lookup fields on creation of a Device Download Data record</description>
     <environments>Default</environments>
     <formulas>
         <name>ColorTest</name>
         <dataType>String</dataType>
-        <expression>&apos;&lt;html&gt;&lt;body&gt;&lt;div style=&quot;color: red;&quot;&gt;&lt;b&gt;&apos;&amp;Text({!$Record.Energy1_Joules__c}) &amp;&apos;&lt;/b&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&apos;</expression>
+        <expression>&#39;&lt;html&gt;&lt;body&gt;&lt;div style=&quot;color: red;&quot;&gt;&lt;b&gt;&#39;&amp;Text({!$Record.Energy1_Joules__c}) &amp;&#39;&lt;/b&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;&#39;</expression>
     </formulas>
     <interviewLabel>Update Device Download Data to Set WO and Asset {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Device Download Data to Set WO and Asset</label>
@@ -185,12 +223,43 @@
         <object>SerializedProductTransaction</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Order</name>
+        <label>Get Work Order</label>
+        <locationX>182</locationX>
+        <locationY>1271</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_WO_Present</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Work_Order__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Update_The_Device_Download_Record</name>
         <label>Update The Device Download Record</label>
         <locationX>182</locationX>
         <locationY>1163</locationY>
+        <connector>
+            <targetReference>Get_Work_Order</targetReference>
+        </connector>
         <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order</name>
+        <label>Update Work Order</label>
+        <locationX>50</locationX>
+        <locationY>1595</locationY>
+        <inputReference>Get_Work_Order</inputReference>
     </recordUpdates>
     <start>
         <locationX>210</locationX>

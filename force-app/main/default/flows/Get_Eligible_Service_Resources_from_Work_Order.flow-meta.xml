@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Send_Push_Notification</name>
         <label>Send Push Notification</label>
-        <locationX>270</locationX>
-        <locationY>1922</locationY>
+        <locationX>765</locationX>
+        <locationY>2264</locationY>
         <actionName>customNotificationAction</actionName>
         <actionType>customNotificationAction</actionType>
         <connector>
@@ -53,8 +53,8 @@
     <actionCalls>
         <name>Show_Toast</name>
         <label>Show Toast</label>
-        <locationX>182</locationX>
-        <locationY>2330</locationY>
+        <locationX>677</locationX>
+        <locationY>2672</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -78,13 +78,29 @@
     <assignments>
         <name>Assign_Existing_SA_Id</name>
         <label>Assign Existing SA Id</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Get_Service_Appointment.Id</elementReference>
+                <elementReference>Get_Service_Appointment_One.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Eligible_Candidates_Screen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Existing_SA_Id_2</name>
+        <label>Assign Existing SA Id</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>ServiceAppointmentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Open_Service_Appointment.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -94,8 +110,8 @@
     <assignments>
         <name>Assign_New_SA_Id</name>
         <label>Assign New SA Id</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentId</assignToReference>
             <operator>Assign</operator>
@@ -110,8 +126,8 @@
     <assignments>
         <name>Assign_Recipient_IDs</name>
         <label>Assign Recipient IDs</label>
-        <locationX>270</locationX>
-        <locationY>1706</locationY>
+        <locationX>765</locationX>
+        <locationY>2048</locationY>
         <assignmentItems>
             <assignToReference>RecipientIDs</assignToReference>
             <operator>Add</operator>
@@ -147,8 +163,8 @@
     <assignments>
         <name>Assign_Service_Resource_Conversation_Collection</name>
         <label>Assign Service Resource Conversation Collection</label>
-        <locationX>270</locationX>
-        <locationY>1190</locationY>
+        <locationX>765</locationX>
+        <locationY>1532</locationY>
         <assignmentItems>
             <assignToReference>ServiceResourceConversationCollection</assignToReference>
             <operator>Add</operator>
@@ -163,8 +179,8 @@
     <assignments>
         <name>Assign_Service_Resource_Conversation_Variables</name>
         <label>Assign Service Resource Conversation Variables</label>
-        <locationX>270</locationX>
-        <locationY>1082</locationY>
+        <locationX>765</locationX>
+        <locationY>1424</locationY>
         <assignmentItems>
             <assignToReference>ServiceResourceConversation.Service_Resource__c</assignToReference>
             <operator>Assign</operator>
@@ -207,8 +223,8 @@
     <assignments>
         <name>Assign_to_Share_Collection</name>
         <label>Assign to Share Collection</label>
-        <locationX>270</locationX>
-        <locationY>1814</locationY>
+        <locationX>765</locationX>
+        <locationY>2156</locationY>
         <assignmentItems>
             <assignToReference>SRConversationShareCollection</assignToReference>
             <operator>Add</operator>
@@ -223,8 +239,8 @@
     <assignments>
         <name>Empty_Recipient_ID</name>
         <label>Empty Recipient ID</label>
-        <locationX>270</locationX>
-        <locationY>2030</locationY>
+        <locationX>765</locationX>
+        <locationY>2372</locationY>
         <assignmentItems>
             <assignToReference>RecipientIDs</assignToReference>
             <operator>RemoveAll</operator>
@@ -234,28 +250,150 @@
         </connector>
     </assignments>
     <decisions>
-        <name>Open_SA_found</name>
-        <label>Open SA found?</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
+        <name>Check_ServiceAppointment_Count</name>
+        <label>Check ServiceAppointment Count</label>
+        <locationX>677</locationX>
+        <locationY>242</locationY>
         <defaultConnector>
-            <targetReference>Create_Service_Appointment</targetReference>
+            <targetReference>Get_Open_Service_Appointment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>More than One ServiceAppointments Present</defaultConnectorLabel>
+        <rules>
+            <name>No_ServiceAppointments_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.ServiceAppointmentCount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Service_Appointment</targetReference>
+            </connector>
+            <label>No ServiceAppointments Present</label>
+        </rules>
+        <rules>
+            <name>One_Service_Appointment_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.ServiceAppointmentCount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Service_Appointment_One</targetReference>
+            </connector>
+            <label>One Service Appointment Present</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Status</name>
+        <label>Check Status</label>
+        <locationX>578</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>InProgress_Completed_Screen</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>Service_Appointment_Found</name>
+            <name>New</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Service_Appointment_One.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Service_Appointment_One.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Scheduled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Existing_SA_Id</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+        <rules>
+            <name>Cancelled_Cannot_Complete</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Service_Appointment_One.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Service_Appointment_One.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cannot Complete</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Create_Service_Appointment</targetReference>
+            </connector>
+            <label>Cancelled or Cannot Complete</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>In_Progress_Completed_Appointments_Found</name>
+        <label>In Progress/Completed Appointments Found</label>
+        <locationX>1502</locationX>
+        <locationY>674</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Create_Service_Appointment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Found_InProgress_or_Completed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Service_Appointment</leftValueReference>
+                <leftValueReference>Get_In_Progress_Completed_Service_Appointments</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Existing_SA_Id</targetReference>
+                <isGoTo>true</isGoTo>
+                <targetReference>InProgress_Completed_Screen</targetReference>
             </connector>
-            <label>Service Appointment Found</label>
+            <label>Found - InProgress or Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Open_Service_Appointment_Found</name>
+        <label>Open Service Appointment Found</label>
+        <locationX>1304</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>Get_In_Progress_Completed_Service_Appointments</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Open_Service_Appointment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Existing_SA_Id_2</targetReference>
+            </connector>
+            <label>Found</label>
         </rules>
     </decisions>
     <environments>Default</environments>
@@ -278,8 +416,8 @@
     <loops>
         <name>Loop_Through_Created_SR_Conversations</name>
         <label>Loop Through Created SR Conversations</label>
-        <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationX>677</locationX>
+        <locationY>1940</locationY>
         <collectionReference>ServiceResourceConversationCollection</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -292,8 +430,8 @@
     <loops>
         <name>Loop_Through_Selected_SRs</name>
         <label>Loop Through Selected SRs</label>
-        <locationX>182</locationX>
-        <locationY>974</locationY>
+        <locationX>677</locationX>
+        <locationY>1316</locationY>
         <collectionReference>GetEligibleResources.SelectedResourceIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -325,8 +463,8 @@
     <recordCreates>
         <name>Create_Service_Appointment</name>
         <label>Create Service Appointment</label>
-        <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Assign_New_SA_Id</targetReference>
         </connector>
@@ -393,7 +531,7 @@
         <inputAssignments>
             <field>StateCode</field>
             <value>
-                <elementReference>Get_Work_Order.StateCode</elementReference>
+                <elementReference>Get_Work_Order.Fitting_Address__StateCode__s</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -420,8 +558,8 @@
     <recordCreates>
         <name>Create_SR_Conversation_Share_Records</name>
         <label>Create SR Conversation Share Records</label>
-        <locationX>182</locationX>
-        <locationY>2222</locationY>
+        <locationX>677</locationX>
+        <locationY>2564</locationY>
         <connector>
             <targetReference>Show_Toast</targetReference>
         </connector>
@@ -430,8 +568,8 @@
     <recordCreates>
         <name>Create_SR_Conversations</name>
         <label>Create SR Conversations</label>
-        <locationX>182</locationX>
-        <locationY>1382</locationY>
+        <locationX>677</locationX>
+        <locationY>1724</locationY>
         <connector>
             <targetReference>Get_Custom_Notification_Type</targetReference>
         </connector>
@@ -440,8 +578,8 @@
     <recordLookups>
         <name>Get_Custom_Notification_Type</name>
         <label>Get Custom Notification Type</label>
-        <locationX>182</locationX>
-        <locationY>1490</locationY>
+        <locationX>677</locationX>
+        <locationY>1832</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Created_SR_Conversations</targetReference>
@@ -459,20 +597,69 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Service_Appointment</name>
-        <label>Get Service Appointment</label>
-        <locationX>182</locationX>
-        <locationY>242</locationY>
+        <name>Get_In_Progress_Completed_Service_Appointments</name>
+        <label>Get In Progress / Completed Service Appointments</label>
+        <locationX>1502</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Open_SA_found</targetReference>
+            <targetReference>In_Progress_Completed_Appointments_Found</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5)</filterLogic>
+        <filters>
+            <field>ParentRecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Dispatched</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Confirmed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>On-Site</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceAppointment</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Open_Service_Appointment</name>
+        <label>Get Open Service Appointment</label>
+        <locationX>1304</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Open_Service_Appointment_Found</targetReference>
         </connector>
         <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>ParentRecordId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>recordId</elementReference>
+                <elementReference>Get_Work_Order.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -491,16 +678,39 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ServiceAppointment</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Service_Appointment_One</name>
+        <label>Get Service Appointment</label>
+        <locationX>578</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentRecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Work_Order.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceAppointment</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>182</locationX>
+        <locationX>677</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Service_Appointment</targetReference>
+            <targetReference>Check_ServiceAppointment_Count</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -518,8 +728,8 @@
     <screens>
         <name>Get_Eligible_Candidates_Screen</name>
         <label>Get Eligible Candidates Screen</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationX>677</locationX>
+        <locationY>1100</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -556,10 +766,26 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>InProgress_Completed_Screen</name>
+        <label>InProgress / Completed Screen</label>
+        <locationX>842</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>InProgress_Text</name>
+            <fieldText>&lt;p&gt;Service Appointment &lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Get_Service_Appointment_One.AppointmentNumber} &lt;/strong&gt;for this Work Order has already been scheduled and is in status &lt;strong&gt;{!Get_Service_Appointment_One.Status} &lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Work_Broadcast_Screen</name>
         <label>Work Broadcast Screen</label>
-        <locationX>182</locationX>
-        <locationY>866</locationY>
+        <locationX>677</locationX>
+        <locationY>1208</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -586,7 +812,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>551</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Order</targetReference>

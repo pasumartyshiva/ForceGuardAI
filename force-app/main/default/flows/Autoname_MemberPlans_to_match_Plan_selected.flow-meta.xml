@@ -6,7 +6,7 @@
     <formulas>
         <name>NameFormula</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!$Record.PlanId}), TEXT({!$Record.Coverage_Sheet_Type__c}), {!$Record.Plan.Name})</expression>
+        <expression>IF(ISBLANK({!$Record.PlanId}), TEXT({!$Record.Coverage_Sheet_Type__c}), {!$Record.Plan.Name}) &amp; IF({!$Record.Pending__c}, &#39; Pending&#39;, &#39;&#39;)</expression>
     </formulas>
     <interviewLabel>Populate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Autoname MemberPlans to match Plan selected</label>
@@ -34,12 +34,30 @@
         <label>Update Member Plan Name</label>
         <locationX>176</locationX>
         <locationY>287</locationY>
+        <connector>
+            <targetReference>Update_Member_Plan_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>NameFormula</elementReference>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Name</field>
             <value>
                 <elementReference>NameFormula</elementReference>
             </value>
         </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Member_Plan_Type</name>
+        <label>Update Member Plan Type</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
         <inputAssignments>
             <field>Purchaser_Plan_Type__c</field>
             <value>
@@ -54,7 +72,7 @@
         <connector>
             <targetReference>Update_Member_Plan_Name</targetReference>
         </connector>
-        <filterFormula>ISNEW() || ISCHANGED({!$Record.PlanId}) || ISCHANGED({!$Record.Coverage_Sheet_Type__c})</filterFormula>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.PlanId}) || ISCHANGED({!$Record.Coverage_Sheet_Type__c}) || ISCHANGED({!$Record.Pending__c})</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

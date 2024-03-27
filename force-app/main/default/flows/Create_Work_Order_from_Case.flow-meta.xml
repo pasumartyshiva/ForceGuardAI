@@ -1,10 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
+        <name>Create_SNF_POD_Document</name>
+        <label>Create SNF/POD Document</label>
+        <locationX>1106</locationX>
+        <locationY>2306</locationY>
+        <actionName>createServiceDocument</actionName>
+        <actionType>createServiceDocument</actionType>
+        <connector>
+            <targetReference>Success_Toast</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <stringValue>SNF/POD Agreement</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>templateId</name>
+            <value>
+                <stringValue>0M06w000000H5JYCA0</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>createServiceDocument</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
         <locationX>1238</locationX>
-        <locationY>2306</locationY>
+        <locationY>2606</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -22,7 +55,7 @@
         <name>Success_Toast</name>
         <label>Success Toast</label>
         <locationX>1238</locationX>
-        <locationY>2198</locationY>
+        <locationY>2498</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -830,28 +863,53 @@
             <label>AC Leadership and Tech Support Only</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Is_SNF_POD</name>
+        <label>Is SNF/POD?</label>
+        <locationX>1238</locationX>
+        <locationY>2198</locationY>
+        <defaultConnector>
+            <targetReference>Success_Toast</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not SNF/POD</defaultConnectorLabel>
+        <rules>
+            <name>SNF_POD_Work_Order</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SNF/POD</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_SNF_POD_Document</targetReference>
+            </connector>
+            <label>SNF/POD</label>
+        </rules>
+    </decisions>
     <description>This screen flow allows creation of Refit, Follow-Up, SNF/POD, Equipment Retrieval and Document Collection Work Orders from Case based on custom permissions</description>
     <dynamicChoiceSets>
         <name>chSystemLevel</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
         <picklistField>System_Level__c</picklistField>
         <picklistObject>WorkOrder</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>chWOPriority</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
         <picklistField>Priority</picklistField>
         <picklistObject>WorkOrder</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>WorkOrderPriority</name>
         <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
         <picklistField>Priority</picklistField>
         <picklistObject>WorkOrder</picklistObject>
     </dynamicChoiceSets>
@@ -860,17 +918,17 @@
         <name>DefaultDueDateFollowUp</name>
         <dataType>DateTime</dataType>
         <expression>CASE(TEXT({!Get_Case.Urgency__c}), 
-&apos;Critical | Unprotected Patient, treatment event&apos;, IF(NOT(ISBLANK({!Get_Case.ER_Date_Time_Start__c})), {!Get_Case.ER_Date_Time_Start__c} + 1, {!Get_Case.CreatedDate} + 1), 
-&apos;Urgent | Continuous Alarms, PSR visit required&apos;,  {!$Flow.CurrentDateTime} + 2,
+&#39;Critical | Unprotected Patient, treatment event&#39;, IF(NOT(ISBLANK({!Get_Case.ER_Date_Time_Start__c})), {!Get_Case.ER_Date_Time_Start__c} + 1, {!Get_Case.CreatedDate} + 1), 
+&#39;Urgent | Continuous Alarms, PSR visit required&#39;,  {!$Flow.CurrentDateTime} + 2,
 {!$Flow.CurrentDateTime} + 3)</expression>
     </formulas>
     <formulas>
         <name>DefaultPriorityFollowUp</name>
         <dataType>String</dataType>
         <expression>CASE(TEXT({!Get_Case.Urgency__c}), 
-&apos;Critical | Unprotected Patient, treatment event&apos;, &apos;Critical&apos;, 
-&apos;Urgent | Continuous Alarms, PSR visit required&apos;, &apos;Urgent&apos;,
-&apos;Normal&apos;)</expression>
+&#39;Critical | Unprotected Patient, treatment event&#39;, &#39;Critical&#39;, 
+&#39;Urgent | Continuous Alarms, PSR visit required&#39;, &#39;Urgent&#39;,
+&#39;Normal&#39;)</expression>
     </formulas>
     <formulas>
         <name>WorkOrderDueDate</name>
@@ -880,7 +938,7 @@
     <formulas>
         <name>WorkOrderSubject_SNF_POD</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Facility_Name}),  &apos;New SNF/POD Work Order&apos;,  &apos;New SNF/POD Work Order in &apos; + {!Facility_Name})</expression>
+        <expression>IF(ISBLANK({!Facility_Name}),  &#39;New SNF/POD Work Order&#39;,  &#39;New SNF/POD Work Order in &#39; + {!Facility_Name})</expression>
     </formulas>
     <interviewLabel>Create Work Order from Case {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from Case</label>
@@ -909,7 +967,7 @@
         <locationX>1238</locationX>
         <locationY>2090</locationY>
         <connector>
-            <targetReference>Success_Toast</targetReference>
+            <targetReference>Is_SNF_POD</targetReference>
         </connector>
         <inputReference>WorkOrderRecord</inputReference>
     </recordCreates>

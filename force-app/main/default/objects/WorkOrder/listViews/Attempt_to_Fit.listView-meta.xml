@@ -6,6 +6,7 @@
     <columns>ParentWorkOrder</columns>
     <columns>Parent_Work_Order_Fee_for_Service__c</columns>
     <columns>Status</columns>
+    <columns>Assigned_Resource__c</columns>
     <columns>Date_of_Attempt__c</columns>
     <columns>Fee_for_Service__c</columns>
     <columns>Original_Fee_for_Service__c</columns>
@@ -17,6 +18,16 @@
         <field>WorkType</field>
         <operation>equals</operation>
         <value>Attempt to Fit</value>
+    </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+        <value>WorkOrder.Attempt_to_Fit</value>
     </filters>
     <label>Attempt to Fit</label>
 </ListView>

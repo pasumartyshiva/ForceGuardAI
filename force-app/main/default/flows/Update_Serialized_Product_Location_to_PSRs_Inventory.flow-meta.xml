@@ -17,6 +17,10 @@
             <assignToReference>$Record.Destination_Location_Id__c</assignToReference>
             <operator>Assign</operator>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.AssetId</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
         <connector>
             <targetReference>Update_Serialized_Product</targetReference>
         </connector>
@@ -35,6 +39,10 @@
         </assignmentItems>
         <assignmentItems>
             <assignToReference>$Record.Destination_Location_Id__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.AssetId</assignToReference>
             <operator>Assign</operator>
         </assignmentItems>
         <connector>
@@ -66,7 +74,7 @@
             <label>Destination ProductItem Found</label>
         </rules>
     </decisions>
-    <description>This flow updated the ProductItem value of a SerializedProuct record to PSR&apos;s Inventory Location - the pickup of inventory is triggered by the PSR using SFS Mobile app</description>
+    <description>This flow updated the ProductItem value of a SerializedProuct record to PSR&#39;s Inventory Location - the pickup of inventory is triggered by the PSR using SFS Mobile app</description>
     <environments>Default</environments>
     <interviewLabel>Update Serialized Product Location to PSR {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Serialized Product Location to PSRs Inventory</label>
