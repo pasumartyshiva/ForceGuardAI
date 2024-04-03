@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Facility_Id_Numeric_Restriction</fullName>
+    <active>true</active>
+    <errorConditionFormula>!ISBLANK(Facility_Id__c) &amp;&amp; NOT(REGEX(Facility_Id__c, &quot;^\\d+$&quot;))</errorConditionFormula>
+    <errorDisplayField>Facility_Id__c</errorDisplayField>
+    <errorMessage>This field only support Numbers. Please enter only Number as a input for this field.</errorMessage>
+</ValidationRule>

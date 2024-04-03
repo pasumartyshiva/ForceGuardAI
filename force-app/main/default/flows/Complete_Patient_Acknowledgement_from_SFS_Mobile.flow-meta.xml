@@ -3,15 +3,8 @@
     <assignments>
         <name>Assign_Variables</name>
         <label>Assign Variables</label>
-        <locationX>314</locationX>
-        <locationY>1190</locationY>
-        <assignmentItems>
-            <assignToReference>WorkOrderLineItemId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>WorkOrderLineItem.Id</elementReference>
-            </value>
-        </assignmentItems>
+        <locationX>50</locationX>
+        <locationY>1082</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderLineItem.Patients_Full_Printed_Name__c</assignToReference>
             <operator>Assign</operator>
@@ -41,28 +34,30 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>WorkOrderLineItem.ServiceReportTemplateId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>ServiceReportTemplate.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>WorkOrderLineItem.Patient_or_Legal_Representative__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Is_the_Patient_or_a_Legal_Representative_Signing</elementReference>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>Update_WOLI</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_WorkOrderLineItemId</name>
+        <label>Assign WorkOrderLineItemId</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
-            <assignToReference>WorkOrderLineItem.Subject</assignToReference>
+            <assignToReference>WorkOrderLineItemId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Patient Acknowledgement</stringValue>
+                <elementReference>WorkOrderLineItem.Id</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_WOLI</targetReference>
+            <targetReference>Data_Input_Screen_1</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -82,35 +77,35 @@
         </value>
     </choices>
     <decisions>
-        <name>Assess_WOLI</name>
-        <label>Assess WOLI</label>
-        <locationX>182</locationX>
-        <locationY>1082</locationY>
+        <name>Check_if_WOLI_Found</name>
+        <label>Check if WOLI Found</label>
+        <locationX>226</locationX>
+        <locationY>458</locationY>
         <defaultConnector>
-            <targetReference>Assign_Variables</targetReference>
+            <targetReference>WOLINotFound_Screen</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Update WOLI</defaultConnectorLabel>
+        <defaultConnectorLabel>WOLI Not Found</defaultConnectorLabel>
         <rules>
-            <name>CreateWOLI</name>
+            <name>WOLI_Found</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>WorkOrderLineItem</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Create_WOLI</targetReference>
+                <targetReference>Assign_WorkOrderLineItemId</targetReference>
             </connector>
-            <label>Create WOLI</label>
+            <label>WOLI Found</label>
         </rules>
     </decisions>
     <decisions>
         <name>Patient_or_Legal_Rep</name>
         <label>Patient or Legal Rep ?</label>
-        <locationX>182</locationX>
-        <locationY>674</locationY>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Data_Input_Screen_2</targetReference>
         </defaultConnector>
@@ -126,7 +121,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Service_Report_Template</targetReference>
+                <targetReference>Assign_Variables</targetReference>
             </connector>
             <label>Patient</label>
         </rules>
@@ -154,128 +149,14 @@
         </value>
     </processMetadataValues>
     <processType>FieldServiceMobile</processType>
-    <recordCreates>
-        <name>Create_WOLI</name>
-        <label>Create WOLI</label>
-        <locationX>50</locationX>
-        <locationY>1190</locationY>
-        <assignRecordIdToReference>WorkOrderLineItemId</assignRecordIdToReference>
-        <connector>
-            <targetReference>Update_Work_Step</targetReference>
-        </connector>
-        <inputAssignments>
-            <field>Date_Signed__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Name_of_Legal_Representative__c</field>
-            <value>
-                <elementReference>Name_of_Legal_Representative</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Patients_Date_Of_Birth__c</field>
-            <value>
-                <elementReference>Patients_Date_of_Birth</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Patients_Full_Printed_Name__c</field>
-            <value>
-                <elementReference>Patients_Full_Printed_Name</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>RecordTypeId</field>
-            <value>
-                <elementReference>WOLIRecordType.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Relationship_of_Legal_Rep_to_Patient__c</field>
-            <value>
-                <elementReference>Relationship_of_Legal_Representative_to_Patient</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ServiceReportTemplateId</field>
-            <value>
-                <elementReference>ServiceReportTemplate.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Subject</field>
-            <value>
-                <stringValue>Patient Acknowledgement</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>WorkOrderId</field>
-            <value>
-                <elementReference>WorkOrder.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>WorkOrderLineItem</object>
-    </recordCreates>
-    <recordLookups>
-        <name>Get_Record_Type</name>
-        <label>Get Record Type</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_WOLI</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>SobjectType</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>WorkOrderLineItem</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Patient_Acknowledgement</stringValue>
-            </value>
-        </filters>
-        <object>RecordType</object>
-        <outputReference>WOLIRecordType</outputReference>
-        <queriedFields>Id</queriedFields>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Service_Report_Template</name>
-        <label>Get Service Report Template</label>
-        <locationX>182</locationX>
-        <locationY>974</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Assess_WOLI</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Patient Acknowledgement</stringValue>
-            </value>
-        </filters>
-        <object>ServiceReportLayout</object>
-        <outputReference>ServiceReportTemplate</outputReference>
-        <queriedFields>Id</queriedFields>
-    </recordLookups>
     <recordLookups>
         <name>Get_WOLI</name>
         <label>Get WOLI</label>
-        <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationX>226</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Data_Input_Screen_1</targetReference>
+            <targetReference>Check_if_WOLI_Found</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -286,10 +167,10 @@
             </value>
         </filters>
         <filters>
-            <field>RecordTypeId</field>
+            <field>Subject</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>WOLIRecordType.Id</elementReference>
+                <stringValue>Patient Acknowledgement</stringValue>
             </value>
         </filters>
         <object>WorkOrderLineItem</object>
@@ -304,11 +185,11 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>182</locationX>
+        <locationX>226</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Record_Type</targetReference>
+            <targetReference>Get_WOLI</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -325,7 +206,7 @@
     <recordLookups>
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
-        <locationX>182</locationX>
+        <locationX>226</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -349,42 +230,18 @@
     <recordUpdates>
         <name>Update_WOLI</name>
         <label>Update WOLI</label>
-        <locationX>314</locationX>
-        <locationY>1298</locationY>
-        <connector>
-            <targetReference>Update_Work_Step</targetReference>
-        </connector>
-        <inputReference>WorkOrderLineItem</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Update_Work_Step</name>
-        <label>Update Work Step</label>
-        <locationX>182</locationX>
-        <locationY>1490</locationY>
+        <locationX>50</locationX>
+        <locationY>1190</locationY>
         <connector>
             <targetReference>Submit_Screen3</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </inputAssignments>
-        <object>WorkStep</object>
+        <inputReference>WorkOrderLineItem</inputReference>
     </recordUpdates>
     <screens>
         <name>Data_Input_Screen_1</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -394,23 +251,15 @@
         <fields>
             <name>Patients_Full_Printed_Name</name>
             <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>WorkOrderLineItem.Patients_Full_Printed_Name__c</elementReference>
-            </defaultValue>
             <fieldText>Patient&#39;s Full Printed Name</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Patients_Date_of_Birth</name>
             <dataType>Date</dataType>
-            <defaultValue>
-                <elementReference>WorkOrderLineItem.Patients_Date_Of_Birth__c</elementReference>
-            </defaultValue>
             <fieldText>Patient&#39;s Date of Birth</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -418,12 +267,8 @@
             <choiceReferences>chPatient</choiceReferences>
             <choiceReferences>chLegalRep</choiceReferences>
             <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>WorkOrderLineItem.Patient_or_Legal_Representative__c</elementReference>
-            </defaultValue>
             <fieldText>Is the Patient or a Legal Representative Signing?</fieldText>
             <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
@@ -432,34 +277,26 @@
     <screens>
         <name>Data_Input_Screen_2</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>270</locationX>
-        <locationY>782</locationY>
+        <locationX>138</locationX>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Get_Service_Report_Template</targetReference>
+            <targetReference>Assign_Variables</targetReference>
         </connector>
         <fields>
             <name>Name_of_Legal_Representative</name>
             <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>WorkOrderLineItem.Name_of_Legal_Representative__c</elementReference>
-            </defaultValue>
             <fieldText>Name of Legal Representative</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Relationship_of_Legal_Representative_to_Patient</name>
             <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>WorkOrderLineItem.Relationship_of_Legal_Rep_to_Patient__c</elementReference>
-            </defaultValue>
             <fieldText>Relationship of Legal Representative to Patient</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
@@ -468,21 +305,37 @@
     <screens>
         <name>Submit_Screen3</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationX>50</locationX>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>HeaderText_3</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Click to generate the &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Patient Acknowledgement &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;form for preview and signature:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!PatientAcknowledgement_DeepLink} &lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Click to generate the &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Patient Acknowledgement &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;form for preview and signature:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;{!PatientAcknowledgement_DeepLink} &lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>true</showHeader>
     </screens>
+    <screens>
+        <name>WOLINotFound_Screen</name>
+        <label>PATIENT ACKNOWLEDGEMENT</label>
+        <locationX>402</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>WOLI_Error</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Unable to find required object to initiate Patient Acknowledgement completion. Please refresh and try again&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>100</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Step</targetReference>
@@ -492,7 +345,7 @@
     <textTemplates>
         <name>PatientAcknowledgement_DeepLink</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>&lt;a href=&#39;com.salesforce.fieldservice://v1/sObject/{!WorkOrderLineItemId}/flow/Service_Report_Flow&#39;&gt;Generate Patient Acknowledgement Form&lt;/a&gt;</text>
+        <text>&lt;a href=&#39;com.salesforce.fieldservice://v1/sObject/{!WorkOrderLineItemId}/flow/Service_Report_Flow&#39;&gt;Generate Patient Acknowledgement&lt;/a&gt;</text>
     </textTemplates>
     <variables>
         <name>Id</name>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payors</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>FRS_Target_Payor__c</columns>
+    <columns>FRS_State_Payor__c</columns>
+    <columns>ACCOUNT.LAST_ACTIVITY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.HealthCloudGA__IndustriesPayer,Account.Payor</value>
+    </filters>
+    <label>Payors</label>
+    <sharedTo>
+        <group>IDN_Directors</group>
+        <group>National_Accounts</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>If_Delivered_no_editing_FCR_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Profile.Name&lt;&gt;&quot;System Administrator&quot;,
+OR(
+ISCHANGED(Field_Ride_Date__c),
+ISCHANGED(Assigned_User__c)
+),
+NOT(ISBLANK(Date_Delivered__c))
+)</errorConditionFormula>
+    <errorMessage>You cannot edit this record once it has been delivered.</errorMessage>
+</ValidationRule>

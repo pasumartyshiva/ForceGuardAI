@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Holding_Status__c</fullName>
+    <externalId>false</externalId>
+    <label>Holding Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Segment End</fullName>
+                <default>false</default>
+                <label>Segment End</label>
+            </value>
+            <value>
+                <fullName>Period End</fullName>
+                <default>false</default>
+                <label>Period End</label>
+            </value>
+            <value>
+                <fullName>Further Review</fullName>
+                <default>false</default>
+                <label>Further Review</label>
+            </value>
+            <value>
+                <fullName>New Patient Order Needed</fullName>
+                <default>false</default>
+                <label>New Patient Order Needed</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Holding</controllingFieldValue>
+            <valueName>Segment End</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Holding</controllingFieldValue>
+            <valueName>Period End</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Holding</controllingFieldValue>
+            <valueName>Further Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Holding</controllingFieldValue>
+            <valueName>New Patient Order Needed</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

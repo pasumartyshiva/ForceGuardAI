@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Care_Auth_with_CDx_Dispensing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Share Care Auth with CDx Dispensing</label>
+        <sharedTo>
+            <group>CDx_Dispensing</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Name</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Care_Auth_with_LV_Dispensing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Share Care Auth with LV Dispensing</label>
+        <sharedTo>
+            <group>LV_Dispensing</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Name</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

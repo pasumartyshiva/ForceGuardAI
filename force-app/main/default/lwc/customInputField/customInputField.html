@@ -1,0 +1,134 @@
+<template>
+    <template if:true={isUrl}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="url"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isDatetime}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="datetime"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isDate}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="date"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isEmail}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="email"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isPhone}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="tel"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isDouble}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="number"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isString}>
+        <lightning-input label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="text"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isBoolean}>
+        <lightning-input variant="label-stacked"
+                         label={fieldLabel}
+                         value={value}
+                         required={isRequired}
+                         type="checkbox"
+                         onchange={handleChange}
+                         read-only={isReadOnly}></lightning-input>
+    </template>
+    <template if:true={isPicklist}>
+        <lightning-combobox label={fieldLabel}
+                            value={value}
+                            required={isRequired}
+                            options={_picklistOptions}
+                            onchange={handleChange}
+                            read-only={isReadOnly}></lightning-combobox>
+    </template>
+    <template if:true={isMultiPicklist}>
+        <div class="slds-grid slds-nowrap">
+            <div class="slds-col slds-size_11-of-12">
+                <lightning-input class="slds-input_borders"
+                                 label={fieldLabel}
+                                 value={value}
+                                 required={isRequired}
+                                 read-only="true"></lightning-input>
+            </div>
+            <template if:false={isReadOnly}>
+                <div class="slds-col slds-size_1-of-12">
+                    <lightning-button-icon icon-name="utility:edit"
+                                           variant="bare"
+                                           onclick={showMultiselectModal}></lightning-button-icon>
+                </div>
+            </template>
+        </div>
+        <c-ct-custom-modal modal-class="slds-modal slds-fade-in-open slds-medium">
+            <span slot="modalHeader" class="slds-text-heading_medium">Select Values</span>
+            <span slot="modalBody" class="slds-text-align_center">
+                <lightning-dual-listbox label="Select Values"
+                                        source-label="Available"
+                                        selected-label="Selected"
+                                        options={_picklistOptions}
+                                        value={value}
+                                        onchange={handleChange}></lightning-dual-listbox>
+            </span>
+            <div slot="modalFooter">
+                <div class="slds-align_absolute-center">
+                    <button data-id="btnClose" class="slds-button slds-button_brand"
+                            onclick={hideMultiselectModal}>
+                        Close
+                    </button>
+                </div>
+            </div>
+        </c-ct-custom-modal>
+    </template>
+    <template if:true={isAddress}>
+        <lightning-input-address address-label="Address"
+                                 street-label="Street"
+                                 city-label="City"
+                                 country-label="Country"
+                                 postal-code-label="PostalCode"
+                                 street={address.street}
+                                 city={address.city}
+                                 country={address.country}
+                                 postal-code={address.postalCode}
+                                 onchange={handleChange}
+                                 required={isRequired}></lightning-input-address>
+    </template>
+    <template if:true={isReference}>
+        <c-custom-lookup-field label={fieldLabel}
+                               icon-name={referenceData.iconName}
+                               s-object-api-name={referenceData.relationObject}
+                               onlookupupdate={handleChange}
+                               default-record-id={value}
+                               placeholder="Search for record Name...">
+        </c-custom-lookup-field>
+    </template>
+</template>

@@ -157,7 +157,7 @@
     <formulas>
         <name>UserNameVariable</name>
         <dataType>String</dataType>
-        <expression>{!Get_Candidate.Email__c}&amp;&apos;.ZOLLQA&apos;</expression>
+        <expression>{!Get_Candidate.Email__c}&amp;&#39;.ZOLLQA&#39;</expression>
     </formulas>
     <interviewLabel>Activate Candidate as Service Resource {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Activate Candidate as Service Resource</label>
@@ -816,7 +816,6 @@
                     <dataType>String</dataType>
                     <fieldText>SSN #</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -835,7 +834,6 @@
                     <dataType>Date</dataType>
                     <fieldText>Date of Birth</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>

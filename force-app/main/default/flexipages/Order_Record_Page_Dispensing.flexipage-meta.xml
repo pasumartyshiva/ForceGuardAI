@@ -646,6 +646,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Estimated_Length_Of_Need_Units__c</fieldItem>
+                <identifier>RecordEstimated_Length_Of_Need_Units_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Off_the_Shelf__c</fieldItem>
                 <identifier>RecordOff_the_Shelf_cField</identifier>
                 <visibilityRule>
@@ -844,16 +854,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Prescriber_Requirements_Met__c</fieldItem>
-                <identifier>RecordPrescriber_Requirements_Met_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Additional_Comments_for_this_save__c</fieldItem>
                 <identifier>RecordAdditional_Comments_for_this_save_cField</identifier>
             </fieldInstance>
@@ -940,16 +940,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Date_of_Signed_Face_To_Face_Encounter__c</fieldItem>
                 <identifier>RecordDate_of_Signed_Face_To_Face_Encounter_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Estimated_Length_Of_Need_Units__c</fieldItem>
-                <identifier>RecordEstimated_Length_Of_Need_Units_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1154,12 +1144,28 @@
                 <fieldItem>Record.Fit_Payment_collected__c</fieldItem>
                 <identifier>RecordFit_Payment_collected_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Patient Pay</rightValue>
                     </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>PAP (Patient Assistance Program)</rightValue>
+                    </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Prescriber_Requirements_Met__c</fieldItem>
+                <identifier>RecordPrescriber_Requirements_Met_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1773,6 +1779,112 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>flowArguments</name>
+                    <value>[{&quot;label&quot;:&quot;recordId&quot;,&quot;dataType&quot;:&quot;String&quot;,&quot;supportsRecordId&quot;:true,&quot;value&quot;:&quot;{!Record.Id}&quot;}]</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>flowLayout</name>
+                    <value>oneColumn</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>flowName</name>
+                    <value>Upload_Insurance_Forms</value>
+                </componentInstanceProperties>
+                <componentName>flowruntime:interview</componentName>
+                <identifier>flowruntime_interview5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-528c5c46-f6d6-4d26-bd16-03e541e2598b</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>AttachedContentDocuments</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer6</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-efded6ef-1eed-41f0-a0f2-bd079d2866c8</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-528c5c46-f6d6-4d26-bd16-03e541e2598b</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Upload Files</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>name</name>
+                    <value>accordionSection1</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:accordionSection</componentName>
+                <identifier>flexipage_accordionSection</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-efded6ef-1eed-41f0-a0f2-bd079d2866c8</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Files</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>name</name>
+                    <value>accordionSection2</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:accordionSection</componentName>
+                <identifier>flexipage_accordionSection2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-8ca819ee-8764-440f-975c-42e3e3827ce3</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>accordionSections</name>
+                    <value>Facet-8ca819ee-8764-440f-975c-42e3e3827ce3</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:accordion</componentName>
+                <identifier>flexipage_accordion</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-bc9e2b98-d5d4-42b8-9410-2d5587a3fb73</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -1814,6 +1926,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-bc9e2b98-d5d4-42b8-9410-2d5587a3fb73</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Upload Documents</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab9</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-6d99d144-1ed6-4873-a973-19c021bd61c6</name>
@@ -1943,10 +2069,16 @@
                 <fieldItem>Record.PAP_Percentage_Approved__c</fieldItem>
                 <identifier>RecordPAP_Percentage_Approved_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Able to Dispense</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Account.Active_Primary_Member_Plan__r.Coverage_Sheet_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>PAP (Patient Assistance Program)</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -2580,32 +2712,6 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList7</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>parentFieldApiName</name>
-                    <value>Case.Id</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListApiName</name>
-                    <value>AttachedContentDocuments</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer3</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>

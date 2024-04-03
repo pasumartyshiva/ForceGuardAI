@@ -3,6 +3,6 @@
     <fullName>NewHireCannotCloseCCR</fullName>
     <active>true</active>
     <description>New Hire cannot close CCR</description>
-    <errorConditionFormula>ISCHANGED(Status) &amp;&amp; NOT(ISPICKVAL(Status, &apos;New&apos;) || ISPICKVAL(Status, &apos;In Progress&apos;) || ISPICKVAL(Status, &apos;Review Needed&apos;)) &amp;&amp; $Permission.Tech_Support_New_Hire &amp;&amp; (RecordType.DeveloperName == &quot;CDx_CCR&quot; || RecordType.DeveloperName == &quot;LifeVest_CCR&quot;)</errorConditionFormula>
+    <errorConditionFormula>ISCHANGED(Status) &amp;&amp; NOT(ISPICKVAL(Status, &#39;New&#39;) || ISPICKVAL(Status, &#39;In Progress&#39;) || ISPICKVAL(Status, &#39;Review Needed&#39;)) &amp;&amp; $Permission.Tech_Support_New_Hire &amp;&amp; (RecordType.DeveloperName == &quot;CDx_CCR&quot; || RecordType.DeveloperName == &quot;LifeVest_CCR&quot;)</errorConditionFormula>
     <errorMessage>Unfortunately, as a New Hire you are unable to close a CCR yourself. Please review with your mentor who will close it for you.</errorMessage>
 </ValidationRule>

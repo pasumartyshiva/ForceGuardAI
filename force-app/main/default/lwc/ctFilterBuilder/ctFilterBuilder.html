@@ -1,0 +1,215 @@
+<template>
+    <c-ct-custom-toast auto-close="true"></c-ct-custom-toast>
+
+    <div class="slds-spinner_container" if:true={isLoading}>
+        <div class="slds-spinner_brand slds-spinner slds-spinner_medium" aria-hidden="false" role="alert">
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+
+    <div class="slds-panel__section">
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+            <thead>
+            <tr class="slds-text-title_caps">
+                <th scope="col">
+                    <div class="slds-truncate" title="Index">№</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate" title="Field">Field</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate" title="Operator">Operator</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate" title="Value">Value</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate" title="Filter Logic"></div>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <template for:each={filterConditionItems} for:item="item" for:index="index">
+                <tr key={item.orderNumber}>
+                    <td scope="col">
+                        <div class="slds-truncate" title="Index">{item.orderNumber}</div>
+                    </td>
+                    <td scope="row" data-label="Field">
+                        <template if:true={item.required} class="slds-truncate" title="Field">
+                            <span class="required">*</span>
+                            <h3 class="slds-text-heading_small">{item.label}</h3>
+                        </template>
+                        <template if:false={item.required} class="slds-truncate" title="Field">
+                            <lightning-combobox data-id={item.orderNumber}
+                                                variant="label-hidden"
+                                                label="Select Field:"
+                                                name="field-select"
+                                                value={item.field}
+                                                options={picklistItems}
+                                                placeholder="Select Field:"
+                                                onchange={onItemFieldValueChange}
+                                                read-only={isNotEditView}></lightning-combobox>
+                        </template>
+                    </td>
+                    <td data-label="Operator">
+                        <template if:true={item.required}>
+                            <h3 class="slds-text-heading_small">{item.operator}</h3>
+                        </template>
+                        <template if:false={item.required}>
+                            <lightning-combobox data-id={item.orderNumber}
+                                                variant="label-hidden"
+                                                label="Select Operator:"
+                                                name="operator-select"
+                                                value={item.operator}
+                                                options={item.operatorOptions}
+                                                placeholder="Select Operator:"
+                                                onchange={handleOperatorSelect}
+                                                read-only={isNotEditView}></lightning-combobox>
+                        </template>
+                    </td>
+                    <td data-label="Value">
+                        <template if:true={item.inputType.date}>
+                            <lightning-input data-id={item.orderNumber}
+                                             variant="label-hidden"
+                                             label="Put value:"
+                                             value={item.value}
+                                             required="true"
+                                             type="date"
+                                             onchange={handleValueChange}
+                                             read-only={isNotEditView}></lightning-input>
+                        </template>
+                        <template if:true={item.inputType.datetime}>
+                            <lightning-input data-id={item.orderNumber}
+                                             variant="label-hidden"
+                                             label="Put value:"
+                                             value={item.value}
+                                             required="true"
+                                             type="datetime"
+                                             onchange={handleValueChange}
+                                             disabled={isNotEditView}></lightning-input>
+                        </template>
+                        <template if:true={item.inputType.text}>
+                            <lightning-input data-id={item.orderNumber}
+                                             variant="label-hidden"
+                                             label="Put value:"
+                                             value={item.value}
+                                             required="true"
+                                             type="text"
+                                             placeholder="Put value:"
+                                             max-length="600"
+                                             onchange={handleValueChange}
+                                             read-only={isNotEditView}></lightning-input>
+                        </template>
+                        <template if:true={item.inputType.picklist}>
+                            <lightning-combobox data-id={item.orderNumber}
+                                                variant="label-hidden"
+                                                label="Put value:"
+                                                name="value-select"
+                                                value={item.value}
+                                                required="true"
+                                                options={item.picklistOptionsLabelByValues}
+                                                onchange={handleValueChange}
+                                                read-only={isNotEditView}></lightning-combobox>
+                        </template>
+                        <template if:true={item.inputType.multipicklist}>
+                            <div class="slds-grid slds-nowrap">
+                                <div class="slds-col slds-size_11-of-12">
+                                    <lightning-input data-id={item.orderNumber}
+                                                     class="slds-input_borders"
+                                                     variant="label-hidden"
+                                                     label="Put value:"
+                                                     name="value-select"
+                                                     value={item.valueLabel}
+                                                     required="true"
+                                                     read-only="true"></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-12">
+                                    <lightning-button-icon data-id={item.orderNumber}
+                                                           icon-name="utility:edit"
+                                                           variant="bare"
+                                                           name="value-select"
+                                                           onclick={showMultiselectModal}></lightning-button-icon>
+                                </div>
+                            </div>
+                            <c-ct-custom-modal modal-class="slds-modal slds-fade-in-open slds-medium">
+                                <span slot="modalHeader" class="slds-text-heading_medium">Select Values</span>
+                                <span slot="modalBody" class="slds-text-align_center">
+                                    <lightning-dual-listbox data-id={item.orderNumber}
+                                                            name="value-select"
+                                                            label="Select Values"
+                                                            source-label="Available"
+                                                            selected-label="Selected"
+                                                            options={item.picklistOptionsLabelByValues}
+                                                            value={item.value}
+                                                            onchange={addMultiSelectValue}></lightning-dual-listbox>
+                                </span>
+                                <div slot="modalFooter">
+                                    <div class="slds-align_absolute-center">
+                                        <button data-id="btnClose" class="slds-button slds-button_brand"
+                                                onclick={handleModalClose}>
+                                            Close
+                                        </button>
+                                    </div>
+                                </div>
+                            </c-ct-custom-modal>
+                        </template>
+                    </td>
+                    <td data-label="Filter Logic">
+                        <template if:false={isCustomFilterLogic}>
+                            <template if:false={item.isLast}>
+                                <div class="slds-truncate" title="Filter Logic">
+                                    <h3 class="slds-text-heading_small">AND</h3>
+                                </div>
+                            </template>
+                        </template>
+                    </td>
+                </tr>
+            </template>
+            </tbody>
+        </table>
+    </div>
+    <template if:true={isEditView}>
+        <div class="slds-p-horizontal_small slds-size_1-of-1 slds-large-size_1-of-3 slds-m-around_medium">
+            <lightning-button data-id="addRowBtn"
+                              variant="brand"
+                              onclick={addItem}
+                              label="Add Row"></lightning-button>
+            <lightning-button data-id="removeRowBtn"
+                              variant="neutral"
+                              onclick={removeItem}
+                              label="Remove Row"
+                              disabled={isRemovingItemsNotPossible}></lightning-button>
+        </div>
+        <div class="slds-p-horizontal_small slds-size_1-of-1 slds-large-size_1-of-3 slds-m-around_medium">
+            <lightning-input type="toggle"
+                             label="Custom filter logic"
+                             name="custom-logic"
+                             checked={isCustomFilterLogic}
+                             onchange={handleCustomLogicToggle}></lightning-input>
+        </div>
+    </template>
+    <template if:true={isCustomFilterLogic}>
+        <div class="slds-form-element__control slds-p-horizontal_small slds-size_1-of-1 slds-large-size_1-of-3 slds-m-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_pull-padded">
+                <div class="slds-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_6-of-12 slds-p-around_small">
+                    <lightning-input data-id="filterLogic"
+                                     type="text"
+                                     value={filterLogic}
+                                     label="Filter Logic:"
+                                     required="true"
+                                     read-only={isNotEditView}
+                                     onchange={saveCustomLogic}></lightning-input>
+                </div>
+                <div class="slds-size_3-of-12 slds-medium-size_2-of-12 slds-large-size_2-of-12 slds-align_absolute-center">
+                    <a target="_blank" href="https://help.salesforce.com/articleView?id=filter_logic.htm">
+                        Tips
+                        <lightning-icon class="slds-button__icon_small slds-m-around_x-small"
+                                        icon-name="utility:info"
+                                        size="xx-small"></lightning-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

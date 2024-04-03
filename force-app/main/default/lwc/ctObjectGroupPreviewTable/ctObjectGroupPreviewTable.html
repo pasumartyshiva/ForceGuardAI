@@ -1,0 +1,123 @@
+<template>
+    <c-ct-custom-toast auto-close="true"></c-ct-custom-toast>
+
+    <div class="slds-spinner_container" if:true={isLoading}>
+        <div class="slds-spinner_brand slds-spinner slds-spinner_medium" aria-hidden="false" role="alert">
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+
+    <div class="slds-p-top_medium slds-card__footer">
+        <div class="slds-grid">
+            <div class="slds-col_bump-left">
+                <template if:true={showSelectAll}>
+                    <lightning-button-icon data-id="selectAllBtn"
+                                           class="slds-p-left_small"
+                                           icon-name="utility:mark_all_as_read"
+                                           variant="border-filled"
+                                           title="addAll"
+                                           alternative-text="AddAll"
+                                           onclick={openSelectAllModal}></lightning-button-icon>
+                </template>
+                <lightning-button-icon data-id="settingBtn"
+                                       class="slds-p-left_small"
+                                       icon-name="utility:settings"
+                                       variant="border-filled"
+                                       title="setting"
+                                       alternative-text="Setting"
+                                       onclick={openSettingModal}></lightning-button-icon>
+                <lightning-button-icon data-id="selectBtn"
+                                       class="slds-p-left_small"
+                                       icon-name="utility:refresh"
+                                       variant="border-filled"
+                                       title="Refresh"
+                                       alternative-text="Refresh"
+                                       onclick={refreshPreview}></lightning-button-icon>
+            </div>
+        </div>
+
+        <div class="slds-p-top_medium" style="height: 500px">
+            <lightning-datatable key-field="id"
+                                 columns={generatedColumnHeaders}
+                                 data={generatedTableData}
+                                 hide-checkbox-column
+                                 onrowaction={handleRowAction}
+                                 default-sort-direction="asc"
+                                 sorted-direction={sortDirection}
+                                 sorted-by={sortedBy}
+                                 onsort={handleSort}
+                                 enable-infinite-loading="true"
+                                 onloadmore={loadMorePreviewRecords}
+            ></lightning-datatable>
+        </div>
+        <template if:true={loadMoreStatus}>
+            {loadMoreStatus}
+        </template>
+    </div>
+
+    <c-ct-custom-modal data-id="selectColumnsSettingModal" modal-class="slds-modal slds-fade-in-open slds-modal_small">
+        <div slot="modalHeader">
+            <h2 class="slds-card__tile slds-align_absolute-center">{selectColumnsSettingTitle}</h2>
+        </div>
+
+        <div slot="modalBody">
+            <lightning-dual-listbox name="value-select"
+                                    label="Select Fields"
+                                    source-label="Available"
+                                    selected-label="Selected"
+                                    options={availableColumns}
+                                    required-options={requiredColumns}
+                                    value={selectedColumns}
+                                    max="15"
+                                    onchange={changeColumns}></lightning-dual-listbox>
+        </div>
+
+        <div slot="modalFooter">
+            <div class="slds-grid slds-grid_align-end">
+                <lightning-button label="Cancel"
+                                  title="cancel"
+                                  onclick={closeSettingModal}></lightning-button>
+                <lightning-button class="slds-m-left_x-small"
+                                  variant="brand"
+                                  label="Show"
+                                  title="Show"
+                                  onclick={closeSettingModalAndRefresh}></lightning-button>
+                <template if:true={isEditing}>
+                    <lightning-button class="slds-m-left_x-small"
+                                      variant="brand"
+                                      label="Save"
+                                      title="save"
+                                      onclick={saveSettingModal}></lightning-button>
+                </template>
+            </div>
+        </div>
+    </c-ct-custom-modal>
+
+    <c-ct-custom-modal data-id="addAllSelectedSObjects" modal-class="slds-modal slds-fade-in-open slds-small">
+        <div slot="modalHeader">
+            <h2>Group Calculation</h2>
+        </div>
+        <div slot="modalBody">
+            <div class="slds-align_absolute-center">
+                {selectAllStatusInfo}
+            </div>
+        </div>
+        <template if:false={isLoading}>
+            <div slot="modalFooter">
+                <div class="slds-align_absolute-center">
+                    <lightning-button data-id="confirmationModal"
+                                      label="No"
+                                      title="no"
+                                      onclick={closeSelectAllModal}></lightning-button>
+                    <lightning-button data-id="confirmationModal"
+                                      class="slds-m-left_x-small"
+                                      variant="brand"
+                                      label="Yes"
+                                      title="yes"
+                                      onclick={initAllCalculation}></lightning-button>
+                </div>
+            </div>
+        </template>
+    </c-ct-custom-modal>
+</template>

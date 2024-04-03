@@ -3,41 +3,13 @@
     <assignments>
         <name>Assign_Variables</name>
         <label>Assign Variables</label>
-        <locationX>182</locationX>
-        <locationY>1190</locationY>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderLineItem.Patients_Full_Printed_Name__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Patients_Printed_Name</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrderLineItem.WorkOrderId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>WorkOrder.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrderLineItem.RecordTypeId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>WOLIRecordType.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrderLineItem.ServiceReportTemplateId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>ServiceReportTemplate.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>WorkOrderLineItem.Subject</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>WEAR Checklist</stringValue>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -55,14 +27,14 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Assess_WOLI</targetReference>
+            <targetReference>Update_WOLI</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_WOLI_Id</name>
         <label>Assign WOLI Id</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderLineItemId</assignToReference>
             <operator>Assign</operator>
@@ -91,37 +63,12 @@
         </value>
     </choices>
     <decisions>
-        <name>Assess_WOLI</name>
-        <label>Assess WOLI</label>
-        <locationX>182</locationX>
-        <locationY>1298</locationY>
-        <defaultConnector>
-            <targetReference>Update_WOLI</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Update WOLI</defaultConnectorLabel>
-        <rules>
-            <name>CreateWOLI</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>WorkOrderLineItemId</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Create_WOLI</targetReference>
-            </connector>
-            <label>Create WOLI</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>WOLI_Found</name>
         <label>WOLI Found?</label>
         <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationY>458</locationY>
         <defaultConnector>
-            <targetReference>Screen1</targetReference>
+            <targetReference>WOLINotFound</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>WOLI Not Present</defaultConnectorLabel>
         <rules>
@@ -163,70 +110,11 @@
         </value>
     </processMetadataValues>
     <processType>FieldServiceMobile</processType>
-    <recordCreates>
-        <name>Create_WOLI</name>
-        <label>Create WOLI</label>
-        <locationX>50</locationX>
-        <locationY>1406</locationY>
-        <connector>
-            <targetReference>Update_Work_Step</targetReference>
-        </connector>
-        <inputReference>WorkOrderLineItem</inputReference>
-    </recordCreates>
-    <recordLookups>
-        <name>Get_Record_Type</name>
-        <label>Get Record Type</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_WOLI</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>SobjectType</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>WorkOrderLineItem</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>WEAR_Checklist</stringValue>
-            </value>
-        </filters>
-        <object>RecordType</object>
-        <outputReference>WOLIRecordType</outputReference>
-        <queriedFields>Id</queriedFields>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Service_Report_Template</name>
-        <label>Get Service Report Template</label>
-        <locationX>182</locationX>
-        <locationY>1082</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Assign_Variables</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>WEAR Checklist</stringValue>
-            </value>
-        </filters>
-        <object>ServiceReportLayout</object>
-        <outputReference>ServiceReportTemplate</outputReference>
-        <queriedFields>Id</queriedFields>
-    </recordLookups>
     <recordLookups>
         <name>Get_WOLI</name>
         <label>Get WOLI</label>
         <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WOLI_Found</targetReference>
@@ -240,10 +128,10 @@
             </value>
         </filters>
         <filters>
-            <field>RecordTypeId</field>
+            <field>Subject</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>WOLIRecordType.Id</elementReference>
+                <stringValue>WEAR Checklist</stringValue>
             </value>
         </filters>
         <object>WorkOrderLineItem</object>
@@ -257,7 +145,7 @@
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Record_Type</targetReference>
+            <targetReference>Get_WOLI</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -298,42 +186,18 @@
     <recordUpdates>
         <name>Update_WOLI</name>
         <label>Update WOLI</label>
-        <locationX>314</locationX>
-        <locationY>1406</locationY>
-        <connector>
-            <targetReference>Update_Work_Step</targetReference>
-        </connector>
-        <inputReference>WorkOrderLineItem</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Update_Work_Step</name>
-        <label>Update Work Step</label>
-        <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Screen3</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </inputAssignments>
-        <object>WorkStep</object>
+        <inputReference>WorkOrderLineItem</inputReference>
     </recordUpdates>
     <screens>
         <name>Screen1</name>
         <label>WEAR VERIFICATION</label>
-        <locationX>182</locationX>
-        <locationY>866</locationY>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -350,7 +214,6 @@
             <dataType>Boolean</dataType>
             <fieldText>WEAR it all day AND all night</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;Please select the check box&lt;/p&gt;</errorMessage>
@@ -362,7 +225,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Every 24 hours, change and recharge the batteries</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;Please select the check box&lt;/p&gt;</errorMessage>
@@ -374,7 +236,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Act quickly for SIREN alerts. Press the Response Buttons</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -386,7 +247,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Read the display for GONG alerts and follow the instructions on the screen</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -398,7 +258,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Pressing the response Buttons</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -410,7 +269,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Connecting and disconnecting the electrode belt</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -422,7 +280,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Changing and assembling the garment</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -434,7 +291,6 @@
             <dataType>Boolean</dataType>
             <fieldText>DO NOT put the equipment in water</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -446,7 +302,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Call ZOLL immediately if Service Code 102 is received on screen</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -458,7 +313,6 @@
             <dataType>Boolean</dataType>
             <fieldText>Wash the garment every 1-2 days</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -470,7 +324,6 @@
             <dataType>Boolean</dataType>
             <fieldText>If prompted to download data follow the instructions and do so</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Please select the check box&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -483,20 +336,19 @@
     <screens>
         <name>Screen2</name>
         <label>WEAR VERIFICATION</label>
-        <locationX>182</locationX>
-        <locationY>974</locationY>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Get_Service_Report_Template</targetReference>
+            <targetReference>Assign_Variables</targetReference>
         </connector>
         <fields>
             <name>Patients_Printed_Name</name>
             <dataType>String</dataType>
             <fieldText>Patient&#39;s Printed Name</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -506,7 +358,6 @@
             <dataType>String</dataType>
             <fieldText>If home fit, verified electrical power to charger</fieldText>
             <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
@@ -515,17 +366,33 @@
     <screens>
         <name>Screen3</name>
         <label>WEAR VERIFICATION</label>
-        <locationX>182</locationX>
-        <locationY>1706</locationY>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>HeaderText_3</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Click to generate the &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;WEAR Checklist &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;for preview and signature:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;{!WEARChecklist_DeepLink} &lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Click to generate the &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;WEAR Checklist &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;for preview and signature:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!WEARChecklist_DeepLink} &lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>WOLINotFound</name>
+        <label>WEAR VERIFICATION</label>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>WOLI_Error</name>
+            <fieldText>&lt;p&gt;Unable to find required object to initiate WEAR Checklist completion. Please refresh and try again&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>

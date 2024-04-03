@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (
+NOT(ISBLANK( Sales_Strategy__r.Business_Plan__r.Provider__c)) , TEXT(Sales_Strategy__r.Business_Plan__r.Provider__r.LV_Continuum__c), &quot;Group&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Target Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

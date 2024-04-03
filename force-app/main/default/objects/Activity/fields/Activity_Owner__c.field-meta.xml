@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Activity_Owner__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (($User.ProfileId = &#39;00e4W000000gZFqQAM&#39;) || ($User.ProfileId =&#39;00e4W000000gZFtQAM&#39;),  
+ IF ($User.Id = CreatedById,  CreatedBy.Full_Name__c , &#39;***&#39;),
+  CreatedBy.Full_Name__c)</formula>
+    <label>Activity Owner</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

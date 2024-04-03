@@ -130,10 +130,17 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>required</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Cancelation_Reason__c</fieldItem>
+                <fieldItem>Record.Cancellation_Reason__c</fieldItem>
                 <identifier>RecordCancelation_Reason_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Cancelled</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -174,6 +181,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Contracted_Items__c</fieldItem>
                 <identifier>RecordContracted_Items_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -222,7 +236,7 @@
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
-                        <rightValue>HFMS</rightValue>
+                        <rightValue>HFMSNH</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -238,7 +252,7 @@
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
-                        <operator>EQUAL</operator>
+                        <operator>CONTAINS</operator>
                         <rightValue>HFMS Hookup</rightValue>
                     </criteria>
                 </visibilityRule>
@@ -292,6 +306,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Pricing_for_Item_s__c</fieldItem>
                 <identifier>RecordPricing_for_Item_s_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -300,8 +321,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Additional_Notes__c</fieldItem>
-                <identifier>RecordAdditional_Notes_cField</identifier>
+                <fieldItem>Record.Additional_Notes_Details__c</fieldItem>
+                <identifier>RecordAdditional_Notes_Details_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-2ec7bf73-908e-4df2-88ae-5bfb84206529</name>
@@ -376,6 +397,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Contract_Status__c</fieldItem>
                 <identifier>RecordContract_Status_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -400,7 +428,7 @@
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
-                        <rightValue>CEM</rightValue>
+                        <rightValue>CEMNH</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -464,6 +492,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Line_of_Business__c</fieldItem>
                 <identifier>RecordLine_of_Business_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -514,6 +549,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Authorization_Req_d__c</fieldItem>
                 <identifier>RecordAuthorization_Req_d_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-7f1f7eb0-e814-4cdf-82cf-1bd0bf219edc</name>
@@ -800,23 +842,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.NJ_Medicare_Fixed_amount__c</fieldItem>
-                <identifier>RecordNJ_Medicare_Fixed_amount_cField2</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.New_Jersey_IDTF_Reimbursement_Type__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Fixed</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.California_IDTF_Reimbursement_Type__c</fieldItem>
                 <identifier>RecordCalifornia_IDTF_Reimbursement_Type_cField</identifier>
             </fieldInstance>
@@ -984,16 +1009,6 @@
                 <identifier>RecordContracted_Services_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Contracted_Items_Condition_Check__c</fieldItem>
-                <identifier>RecordContracted_Services_Condition_Check_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-8c4d3723-6fb1-4d85-a638-b09da805428e</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1077,7 +1092,7 @@
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Request_Type_Condition_Check__c}</leftValue>
-                        <operator>EQUAL</operator>
+                        <operator>CONTAINS</operator>
                         <rightValue>IDTF Brightree</rightValue>
                     </criteria>
                 </visibilityRule>

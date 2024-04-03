@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MN_requires_contact_account</fullName>
+    <active>true</active>
+    <description>Marketing Note has to be related to an account or contact</description>
+    <errorConditionFormula>OR(
+  ISBLANK(Related_Account__c), 
+  ISBLANK(Related_Provider__c)
+  )</errorConditionFormula>
+    <errorMessage>You must relate this record to an account or contact.</errorMessage>
+</ValidationRule>

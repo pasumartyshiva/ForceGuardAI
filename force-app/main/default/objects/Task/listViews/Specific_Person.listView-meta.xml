@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specific_Person</fullName>
+    <columns>SUBJECT</columns>
+    <columns>WHO_NAME</columns>
+    <columns>WHAT_NAME</columns>
+    <columns>DUE_DATE</columns>
+    <columns>STATUS</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>Activity_Owner__c</columns>
+    <columns>Type__c</columns>
+    <columns>My_Manager__c</columns>
+    <columns>Completed_Date__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Activity_Owner__c</field>
+        <operation>contains</operation>
+        <value>giles</value>
+    </filters>
+    <filters>
+        <field>DUE_DATE</field>
+        <operation>greaterThan</operation>
+        <value>12/3/2023 12:00 AM</value>
+    </filters>
+    <label>Specific Person</label>
+    <sharedTo>
+        <group>Control_Center</group>
+        <group>MPA</group>
+        <group>Sales_Ops</group>
+    </sharedTo>
+</ListView>

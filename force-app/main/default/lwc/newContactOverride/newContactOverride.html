@@ -1,0 +1,132 @@
+<template>
+    <div role="dialog"
+         tabindex="-1"
+         aria-labelledby="header43"
+         class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <div class="slds-modal__header">
+                <lightning-button-icon icon-name="utility:close"
+                                       onclick={closeQuickAction}
+                                       variant="bare-inverse"
+                                       class="slds-modal__close">
+                </lightning-button-icon>
+                <h2 class="slds-text-heading_medium">New Contact</h2>
+                <lightning-progress-indicator type="path"
+                                              current-step={currentStep}
+                                              variant="base">
+                    <lightning-progress-step label="Select Record Type"
+                                             value="1">
+                    </lightning-progress-step>
+                    <template if:true={showNPISearch}>
+                        <lightning-progress-step label="Search by NPI"
+                                                 value="2">
+                        </lightning-progress-step>
+                        <lightning-progress-step label="Relate Provider to Facility"
+                                                 value="3">
+                        </lightning-progress-step>
+                    </template>
+                    <template if:false={showNPISearch}>
+                        <lightning-progress-step label="Enter Contact Details"
+                                                 value="2">
+                        </lightning-progress-step>
+                    </template>
+                </lightning-progress-indicator>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium">
+                <template if:true={showRecordTypeSelection}>
+                    <lightning-radio-group name="recordType"
+                                           variant="label-inline"
+                                           label="Record Type"
+                                           options={recordTypeOptions}
+                                           value={selectedRecordTypeId}
+                                           onchange={handleRecordTypeSelected}
+                                           required
+                                           type="radio">
+                    </lightning-radio-group>
+                </template>
+                <template if:true={showCreateContact}>
+                    <template if:true={showNPISearch}>
+                        <c-npi-search record-type-id={selectedRecordTypeId}
+                                      onprovidersaved={handleProviderSaved}
+                                      hide-n-p-i-search-while-searching-facility="true"
+                                      hide-submit-button="true"
+                                      onselectedprovider={handleProviderSelected}
+                                      account-id={accountId}>
+                        </c-npi-search>
+                    </template>
+
+                    <template if:false={showNPISearch}>
+                        <span class="slds-p-left_xx-small">
+                            <template iterator:it={duplicateRecordResults}>
+                                <span key={it.value.relativeURL}>
+                                    <span class="slds-form-element__label" if:true={it.first}>Duplicate Records:</span>
+                                    <lightning-formatted-url value={it.value.relativeURL}
+                                                             label={it.value.name}
+                                                             target="_blank">
+                                    </lightning-formatted-url>
+
+                                    <span if:false={it.first}>
+                                        <span if:false={it.last}>,&nbsp;</span>
+                                    </span>
+                                    <span if:true={it.last}>.&nbsp;</span>
+                                </span>
+                            </template>
+                        </span>
+                        <template if:false={createdContact}>
+                            <c-custom-record-edit-form object-api-name="Contact"
+                                                       record-id={recordId}
+                                                       record-type-id={selectedRecordTypeId}
+                                                       layout-names-by-record-type-ids={layoutNamesByRtIdsInString}
+                                                       oncancel={closeQuickAction}
+                                                       onerror={handleCustomFormError}
+                                onsuccess={handleFormSuccess}>
+                            </c-custom-record-edit-form>
+                        </template>
+                        <template if:true={createdContact}>
+                            <lightning-record-form object-api-name="Contact"
+                                                   layout-type="Full"
+                                                   columns="2"
+                                                   onsuccess={handleFormSuccess}
+                                                   onerror={handleStandardFormError}
+                                                   record-id={recordId}
+                                                   record-type-id={selectedRecordTypeId}
+                                                   oncancel={closeQuickAction}>
+                            </lightning-record-form>
+                        </template>
+                    </template>
+                </template>
+            </div>
+            <div class="slds-modal__footer">
+                <template if:false={createdContact}>
+                    <template if:true={showPrev}>
+                        <lightning-button variant="brand-outline"
+                                          label="Previous"
+                                          title="Previous"
+                                          onclick={handlePrev}>
+                        </lightning-button>
+                    </template>
+                    <lightning-button class="slds-m-left_x-small"
+                                      variant="brand"
+                                      label={nextButtonLabel}
+                                      title={nextButtonLabel}
+                                      onclick={handleNext}></lightning-button>
+                </template>
+
+                <template if:true={createdContact}>
+                    <lightning-button variant="brand"
+                                      label="View Contact"
+                                      onclick={viewCreatedContact}>
+                    </lightning-button>
+                    <lightning-button
+                            class="slds-m-left_x-small"
+                            variant="brand"
+                            label="New Contact"
+                            onclick={resetSearch}>
+                    </lightning-button>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

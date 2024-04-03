@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Archived_Opportunities</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Archived__c</columns>
+    <columns>OPPORTUNITY.RECORDTYPE</columns>
+    <columns>Opportunity_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Archived__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Archived Opportunities</label>
+    <sharedTo>
+        <role>CT_Area_Director</role>
+        <role>CT_CEO</role>
+        <role>CT_Clinical_Evidence_Director</role>
+        <role>CT_Clinical_Research_Coordinator</role>
+        <role>CT_Clinical_Research_Manager</role>
+        <role>CT_Clinical_VP</role>
+        <role>CT_DPA</role>
+        <role>CT_Director_of_Clinical_Evidence</role>
+        <role>CT_HR</role>
+        <role>CT_HR_VP</role>
+        <role>CT_Institutional_Account_Director</role>
+        <role>CT_Institutional_Account_Director_Lead</role>
+        <role>CT_Lead_VP</role>
+        <role>CT_MPA</role>
+        <role>CT_Manager_of_Sales_Operation</role>
+        <role>CT_Marketing_VP</role>
+        <role>CT_Regional_Manager</role>
+        <role>CT_Sales_Operation</role>
+        <role>CT_Sales_Operation_Director</role>
+        <role>CT_Sales_Training</role>
+        <role>CT_Sales_Training_Director</role>
+        <role>CT_Specialty_Sales_VP</role>
+        <role>CT_Zone_VP</role>
+        <role>Patient_Admin</role>
+        <role>Sales_Training_Lead</role>
+    </sharedTo>
+</ListView>

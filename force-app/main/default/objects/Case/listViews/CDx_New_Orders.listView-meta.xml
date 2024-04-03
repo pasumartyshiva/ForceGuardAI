@@ -6,9 +6,14 @@
     <columns>PriorityScore__c</columns>
     <columns>Prescribing_Physician__c</columns>
     <columns>Status_Indicator__c</columns>
-    <columns>OWNER_NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>ZOLL_Patient_ID__c</columns>
+    <columns>Insurance_Type__c</columns>
+    <columns>Patient_Primary_Insurance__c</columns>
     <columns>Region__c</columns>
-    <columns>Medical_Order_Received_Date__c</columns>
+    <columns>Territory__c</columns>
+    <columns>MO_Received_Date_Time__c</columns>
+    <columns>OWNER_NAME</columns>
     <filterScope>Queue</filterScope>
     <filters>
         <field>CASES.STATUS</field>
@@ -19,6 +24,16 @@
         <field>Service_Type__c</field>
         <operation>notEqual</operation>
         <value>LifeVest</value>
+    </filters>
+    <filters>
+        <field>Insurance_Type__c</field>
+        <operation>notEqual</operation>
+        <value>VA</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Order</value>
     </filters>
     <label>CDx New Orders</label>
     <queue>CDx_Dispensing_Queue</queue>

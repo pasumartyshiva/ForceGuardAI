@@ -1,0 +1,23 @@
+<template>
+    <template if:true={modalIsVisible}>
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" class={modalClass}>
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h2>
+                        <slot name="modalHeader"></slot>
+                    </h2>
+                </div>
+                <div class="slds-modal__content">
+                    <div class="slds-p-around_medium">
+                        <slot name="modalBody"></slot>
+                        <slot name="modalBodyBullets"></slot>
+                    </div>
+                </div>
+                <div class="slds-modal__footer slds-modal__footer_directional">
+                    <slot name="modalFooter"></slot>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

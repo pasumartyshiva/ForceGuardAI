@@ -1,0 +1,17 @@
+<template>
+    
+				<header class="slds-modal__header">
+					
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Preview : {recordName}</h2>
+				</header>
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="min-height: 65%; min-width:80%;">
+					<iframe src={iframeURL} style="min-height:600px; height:100%; width: 100%;">
+					</iframe>
+				</div>
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_neutral" onclick={closeModal} title="Close">Close</button>
+					<button class="slds-button slds-button_brand" onclick={generateDocument} disabled={lockGenerate} title="Generate">Generate</button>
+				</footer>
+	
+		
+</template>

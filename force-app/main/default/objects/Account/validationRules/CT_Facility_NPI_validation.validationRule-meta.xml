@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_Facility_NPI_validation</fullName>
+    <active>false</active>
+    <description>Facility NPI should be 10 numbers, starting from 1</description>
+    <errorConditionFormula>AND( $Permission.StatusDraftDefault,
+ISNEW(),
+OR(
+NOT(BEGINS( Facility_NPI__c , &#39;1&#39;)),
+LEN(Facility_NPI__c)!=10
+)
+)</errorConditionFormula>
+    <errorMessage>NPI should start from 1 and be 10 characters long</errorMessage>
+</ValidationRule>

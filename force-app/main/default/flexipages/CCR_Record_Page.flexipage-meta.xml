@@ -75,27 +75,6 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Create_Work_Order</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2 AND 3</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.IsClosed}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>false</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.RecordTypeName__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>LifeVest CCR</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
                             <value>Case.Return_Order</value>
                             <visibilityRule>
                                 <criteria>
@@ -582,6 +561,16 @@
                         <rightValue>CDx_CCR</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Order_at_time_of_CCR__c</fieldItem>
+                <identifier>RecordOrder_at_time_of_CCR_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-4373665b-1946-4f8f-8a57-578d97a4d3e3</name>

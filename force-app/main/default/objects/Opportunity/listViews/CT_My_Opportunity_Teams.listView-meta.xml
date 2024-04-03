@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_My_Opportunity_Teams</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>OPPORTUNITY.RECORDTYPE</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <filterScope>SalesTeam</filterScope>
+    <filters>
+        <field>OPPORTUNITY.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>My Opportunity Teams</label>
+    <sharedTo>
+        <role>CT_CEO</role>
+        <roleAndSubordinatesInternal>CT_Clinical_VP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>CT_Lead_VP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>CT_Marketing_VP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>CT_National_Account_VP</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

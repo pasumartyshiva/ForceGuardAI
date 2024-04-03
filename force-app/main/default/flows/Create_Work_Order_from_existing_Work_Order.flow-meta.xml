@@ -694,12 +694,12 @@
     <formulas>
         <name>WorkOrderSubject_ATF</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &apos;New Attempt to Fit Work Order&apos;, &apos;New Attempt to Fit Work Order in &apos;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
+        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &#39;New Attempt to Fit Work Order&#39;, &#39;New Attempt to Fit Work Order in &#39;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
     </formulas>
     <formulas>
         <name>WorkOrderSubject_ATFollowUp</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &apos;New Attempt to Follow-Up Work Order&apos;, &apos;New Attempt to Follow-Up Work Order in &apos;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
+        <expression>IF(ISBLANK({!Get_Current_Work_Order.ServiceTerritory.Name}), &#39;New Attempt to Follow-Up Work Order&#39;, &#39;New Attempt to Follow-Up Work Order in &#39;  &amp; {!Get_Current_Work_Order.ServiceTerritory.Name})</expression>
     </formulas>
     <interviewLabel>Create Work Order from existing Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from existing Work Order</label>
@@ -1046,7 +1046,6 @@
                     <defaultSelectedChoiceReference>chAttemptToFit</defaultSelectedChoiceReference>
                     <fieldText>Work Type</fieldText>
                     <fieldType>RadioButtons</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -1054,7 +1053,6 @@
                     <dataType>Date</dataType>
                     <fieldText>Date of Attempt</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -1062,7 +1060,6 @@
                     <dataType>Currency</dataType>
                     <fieldText>Fee for Service</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                 </fields>
@@ -1142,7 +1139,6 @@
             <name>Detailed_Reason_for_Incomplete_Fitting</name>
             <fieldText>Detailed Reason for Incomplete Service</fieldText>
             <fieldType>LargeTextArea</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -1173,7 +1169,6 @@
                     <defaultSelectedChoiceReference>chAttempttoFollowUp</defaultSelectedChoiceReference>
                     <fieldText>Work Type</fieldText>
                     <fieldType>RadioButtons</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -1181,7 +1176,6 @@
                     <dataType>Date</dataType>
                     <fieldText>Date of Attempt</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -1189,7 +1183,6 @@
                     <dataType>Currency</dataType>
                     <fieldText>Fee for Service</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                 </fields>
@@ -1219,7 +1212,6 @@
             <name>Detailed_Reason_for_Incomplete_Follow_Up</name>
             <fieldText>Detailed Reason for Incomplete Service</fieldText>
             <fieldType>LargeTextArea</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -1244,7 +1236,6 @@
             <dataType>String</dataType>
             <fieldText>Please select Work Type:</fieldText>
             <fieldType>RadioButtons</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>

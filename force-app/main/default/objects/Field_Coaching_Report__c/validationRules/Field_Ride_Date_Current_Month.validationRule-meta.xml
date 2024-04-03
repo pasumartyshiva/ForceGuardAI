@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_Ride_Date_Current_Month</fullName>
+    <active>false</active>
+    <description>Validation rule for confirming the field ride date is within the current month</description>
+    <errorConditionFormula>OR (
+YEAR(  Field_Ride_Date__c  ) &lt;&gt; YEAR ( TODAY() ),
+MONTH( Field_Ride_Date__c ) &lt;&gt; MONTH ( TODAY() )
+)</errorConditionFormula>
+    <errorDisplayField>Field_Ride_Date__c</errorDisplayField>
+    <errorMessage>Field ride date must be within the current month</errorMessage>
+</ValidationRule>

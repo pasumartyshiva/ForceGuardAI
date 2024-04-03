@@ -1,0 +1,21 @@
+<template>
+    <div data-id="toastModel" class="slds-hide {toastWrapper}">
+        <div class={notificationPositionClass}>
+            <div class={mainDivClass} role="status">
+                <span class="slds-assistive-text">{variant}</span>
+              	<span class={messageDivClass} title={message} data-id="message">
+                  <lightning-icon icon-name={iconName} size="small" class="fillwhite"></lightning-icon>
+                </span>
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small textcolor text-white-space">{message}</h2>
+                </div>
+                <div class="slds-notify__close" if:true={showCloseButton}>
+                    <button class="slds-button slds-button_icon" title="Close" onclick={closeModel} >
+                        <lightning-icon icon-name="utility:close" size="small" class="fillwhite"> </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </div> 
+            </div>
+        </div>
+    </div>
+</template>

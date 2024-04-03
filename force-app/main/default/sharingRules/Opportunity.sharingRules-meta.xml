@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Contracts_Sharing_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Contracts Sharing Rule</label>
+        <sharedTo>
+            <group>Contracts_Credentialing</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>StageName</field>
+            <operation>equals</operation>
+            <value>Awaiting Internal Signature</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Contract</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Opportunities_Sharing_with_NAMA</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Opportunities Sharing with NAMA</label>
+        <sharedTo>
+            <group>NAMA</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Contract,NAD Opportunity,IDND Opportunity,FRS Opportunity</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Missing_Device_Settings</fullName>
-    <booleanFilter>1 AND 2 AND (3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9)</booleanFilter>
-    <columns>Order_Id_Clickable__c</columns>
+    <booleanFilter>1 AND 2 AND 10 AND (3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9)</booleanFilter>
     <columns>ACCOUNT.NAME</columns>
-    <columns>Priority_Score__c</columns>
-    <columns>Prescribing_Physician__c</columns>
-    <columns>Status_Indicator__c</columns>
-    <columns>OWNER_NAME</columns>
+    <columns>Order_Id_Clickable__c</columns>
     <columns>Region__c</columns>
+    <columns>Territory__c</columns>
     <columns>Medical_Order_Received_Date__c</columns>
+    <columns>Prescribing_Physician__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>Dispensing_Decision__c</field>
@@ -48,6 +48,11 @@
     <filters>
         <field>VT_Heart_Rate_BPM__c</field>
         <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
     </filters>
     <label>Missing Device Settings</label>
 </ListView>

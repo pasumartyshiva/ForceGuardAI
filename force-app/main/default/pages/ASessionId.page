@@ -1,0 +1,24 @@
+<apex:page showHeader="false">
+<html>
+<head>
+  <title>Session Id for {!$Organization.Name}</title>
+  <style>
+      input {
+        font-family: monospace;
+        width: 112ch;
+      }
+  </style>
+  <script>
+      function copyId() {
+        var idField = document.getElementById("sfsessid");
+        idField.select();
+        document.execCommand("copy");
+      }
+  </script>
+</head>
+<body>
+  <p><input id="sfsessid" size="112" type="text" value="{!$Api.Session_ID}"></input></p>
+  <p><button onclick="copyId()">Copy Session Id</button></p>
+</body>
+</html>
+</apex:page>

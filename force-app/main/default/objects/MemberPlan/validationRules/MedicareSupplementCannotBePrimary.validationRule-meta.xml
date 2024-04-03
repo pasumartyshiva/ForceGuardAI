@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>MedicareSupplementCannotBePrimary</fullName>
     <active>true</active>
-    <errorConditionFormula>ISPICKVAL(Coverage_Sheet_Type__c, &apos;Medicare Supplement&apos;) &amp;&amp; ISPICKVAL(PrimarySecondaryTertiary, &apos;Primary&apos;)</errorConditionFormula>
+    <errorConditionFormula>ISPICKVAL(Coverage_Sheet_Type__c, &#39;Medicare Supplement&#39;) &amp;&amp; ISPICKVAL(PrimarySecondaryTertiary, &#39;Primary&#39;)</errorConditionFormula>
     <errorDisplayField>PrimarySecondaryTertiary</errorDisplayField>
     <errorMessage>Medicare Supplement cannot be a Primary Plan</errorMessage>
 </ValidationRule>

@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_Service</fullName>
+    <active>true</active>
+    <label>In Service</label>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FSL__Event_Type__c</picklist>
+        <values>
+            <fullName>Resource Absence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Appointment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Fellows_Program_Type__c</picklist>
+        <values>
+            <fullName>Academic Year Target</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boot Camp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dinner Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Heart Dissection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Journal Club</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LV%2FLVN In-Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>National Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Program Director Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsored Education Attendee</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Category__c</picklist>
+        <values>
+            <fullName>Counselling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diagnosis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exercise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vaccination</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Conditions_Status__c</picklist>
+        <values>
+            <fullName>Asymptomatic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asymptomatic - Declined to Participate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Evaluated - No Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symptomatic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symptomatic - Declined to Participate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Contract_Tracing_Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incoming</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Gender__c</picklist>
+        <values>
+            <fullName>Decline to Specify</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Female</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Male</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Monitored_at_Home__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__TaskType__c</picklist>
+        <values>
+            <fullName>Administrative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncategorized</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Testing_Status__c</picklist>
+        <values>
+            <fullName>Negative Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Positive Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test Results Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test Scheduled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Testing Recommended</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>In_Person_or_Virtual__c</picklist>
+        <values>
+            <fullName>In Person</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>In_Service_Type__c</picklist>
+        <values>
+            <fullName>CDx</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Facility Payment Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>How the LifeVest Works</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicare Check List Secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ordering Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Management Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SCA BackgrounderClinical Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZPM</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Interaction_Type__c</picklist>
+        <values>
+            <fullName>CED Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In-Person</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Showpad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Text</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Meeting_Category__c</picklist>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Menu_Item__c</picklist>
+        <values>
+            <fullName>Clinical Education - Economic Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Education - Life-Saving Stories</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Education - Vest Per Protocol</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Education SCA Backgrounder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Citizenship - Women%27s Heart Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Centered Care - Patient Management Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payer Data Package</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Innovations - Cardiac Monitoring Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Innovations - HFMS Intro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Innovations - How the LifeVest Works</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Innovations - LifeVest Patient Data Management Features</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Innovations - TOZA Brochure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Service Offerings</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL Service Offerings - ZOLL Service Model</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Menu_Item_s_Reviewed__c</picklist>
+        <values>
+            <fullName>Auth %3E 30 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Study</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EXTERNAL TOZA Brochure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Economic Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HSAT Overview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Home Sleep Overview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>How the LifeVest Works</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDN Data Package</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDN Value Deck</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life-Saving Stories</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest Case Studies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest Patient Data Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest Service Model</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Management Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payor Data Package</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SCA Backgrounder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Value Deck</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZOLL CMS Product Portfolio</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Oppty_Stage_When_Created__c</picklist>
+        <values>
+            <fullName>Active Ordering Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Assessing Understanding of Data %26 Differentiating</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Earn the Right</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enrolled Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Establish the SCA Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gain Commitment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Implement %26 Build Annuity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Openers in Prospective Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preference in Data Reports %26 Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescribe LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Understand the Opportunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Understand the Opportunity %2F Clarify</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Activity__c</picklist>
+        <values>
+            <fullName>Not Selected</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Product__c</picklist>
+        <values>
+            <fullName>AMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HFAMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Respicardia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TempManagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TherOx</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Resource_s__c</picklist>
+        <values>
+            <fullName>Adabag</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BMAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CADILLAC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHAMP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CathPCI-NCDR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chung</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DANISH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DINAMIT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Epstein</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GUIDELINES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IRIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Klein</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAPS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MERIT-HF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MUSTT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meta Analysis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PARADIGM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PROLONG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VEST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VEST Per Protocol</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valiant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WEARIT-II</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zishiri</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secondary_Product_s__c</picklist>
+        <values>
+            <fullName>AMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HFMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HSAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Respicardia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TempManagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TherOx</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Type__c</picklist>
+        <values>
+            <fullName>CEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HFMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LifeVest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subject</picklist>
+        <values>
+            <fullName>Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Target_Type__c</picklist>
+        <values>
+            <fullName>CED</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proactive</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Reactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Ops</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Speaker</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type__c</picklist>
+        <values>
+            <fullName>Breakfast%2FLunch %26 Learn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Conversation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Research Conversation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conference</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dinner%2FMeeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMR Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Educational Opportunity %28In-Service%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exception Conversation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fellows Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HCP%3A Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HCP%3A Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDND Business Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDND Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDND Quality Program Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LMEP %28Initiative%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Order Conversation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opportunity Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>POA Focus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preceptorship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Roundtable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Speaker Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tradeshow%2FExhibit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification Task</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZPM Conversation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

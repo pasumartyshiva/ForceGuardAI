@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Business_Plan__c$Name</field>
+    </columns>
+    <columns>
+        <field>Business_Plan__c.Sales_Strategies__r$Name</field>
+    </columns>
+    <columns>
+        <field>Business_Plan__c.Sales_Strategies__r.Targets_and_Tactics__r$Name</field>
+    </columns>
+    <format>Tabular</format>
+    <name>BPs</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Business_Plans_with_Sales_Strategies_with_Targets_and_Tactics__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Business_Plan__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

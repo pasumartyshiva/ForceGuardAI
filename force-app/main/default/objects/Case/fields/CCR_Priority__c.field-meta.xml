@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCR_Priority__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( Hours_Critical__c &gt;15 &amp;&amp; (( ISBLANK( PSR_Name__c ) &amp;&amp;  PSR_ETA__c &lt;  ER_Date_Time_Start__c +1 ) || (!ISBLANK( PSR_Name__c ) &amp;&amp;  PSR_ETA__c &gt; NOW()+(2/24))),&quot;1-Red&quot;, 
+ IF(  ISPICKVAL( ER_Status__c ,&quot;TS to Follow&quot;)  ,&quot;2-Purple&quot;, 
+ IF( !ISBLANK( PSR_Name__c ) &amp;&amp;  PSR_ETA__c &gt; ER_Date_Time_Start__c + 1 ,&quot;3-Blue&quot;,
+ IF(Hours_Critical__c &gt;5 &amp;&amp; Hours_Critical__c &lt;15 &amp;&amp;  ISBLANK(PSR_Name__c) ,&quot;4-Yellow&quot;,
+ IF(!ISBLANK(PSR_Name__c) &amp;&amp; PSR_ETA__c &lt; NOW() + 1,&quot;5-Green&quot;, 
+ IF(!ISBLANK(PSR_Name__c) &amp;&amp;  ISBLANK(PSR_ETA__c) ,&quot;6-White&quot;,
+&quot;99-All&quot;) ) ) ) ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CCR Priority</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

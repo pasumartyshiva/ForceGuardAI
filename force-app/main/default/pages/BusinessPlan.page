@@ -1,0 +1,182 @@
+<apex:page StandardController="Business_Plan__c" extensions="BusinessPlanController" id="thePage" renderAs="PDF">
+    <head>
+        <style type="text/css">
+            .uiModal--horizontalForm .modal-container{
+                max-width:80%;
+                width:80%;
+            }
+        </style>
+        <style type="text/css" media="print">
+            body {
+                font-family: Arial Unicode MS;
+            }
+            
+            @page {
+                margin-bottom: 3cm;
+
+                @bottom-center {
+                    content: element(footer);
+                }
+            }
+
+            div.footer {
+                color: blue;
+                display: block;
+                padding: 10px;
+                position: running(footer);
+            }
+        </style>
+         
+       
+    </head>
+    
+    <apex:form >
+        <h2>
+            1. Overview </h2>
+
+        <!-- <h1>{!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanTimeFrame} {!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanName}, {!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanOwner}</h1> -->
+        <h1>{!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanName} {!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanOwner} {!businessPlanWrapper.CurrentBusinessPlan.BusinessPlanTimeFrame}</h1>
+        <h2>1.1 Goals </h2>
+        <p>{!businessPlanWrapper.CurrentBusinessPlan.OverallGoalForPlan}</p>
+
+        <h2>
+
+            1.2 Sales Strategy for this Period </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:5%">
+                    <center>Rank</center>
+                </th>
+                <th style="color:white;width:35%">
+                    <center>Strategy</center>
+                </th>
+                <th style="color:white;width:60%">
+                    <center>Action Plan</center>
+                </th>
+            </tr>
+            <apex:repeat value="{!businessPlanWrapper.BusinessPlanSalesStrategy}" var="SalesStrategy">
+                <tr>
+                    <td>{!SalesStrategy.StrategyRank}</td>
+                    <td>{!SalesStrategy.StrategyName}</td>
+                    <td>{!SalesStrategy.StrategyActionPlan}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <h2>2. Targets </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:5%">
+                    <center>Rank</center>
+                </th>
+                <th style="color:white;width:25%">
+                    <center>Target</center>
+                </th>
+                <th style="color:white;width:10%">
+                    <center>Type of Target</center>
+                </th>
+                <th style="color:white;width:60%">
+                    <center>Action Plan</center>
+                </th>
+            </tr>
+            <apex:repeat value="{!businessPlanWrapper.BusinessPlanTargets}" var="target">
+                <tr>
+                    <td style="width:5%">{!target.TargetRank}</td>
+                    <td style="width:25%">{!target.TargetName}</td>
+                    <td style="width:10%">{!target.TypeOfTarget}</td>
+                    <td style="width:60%">{!target.ActionPlan}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <h2>3. Tactics </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:15%">
+                    <center>Target/Group</center>
+                </th>
+                <th style="color:white;width:15%">
+                    <center>Type of Tactic</center>
+                </th>
+                <th style="color:white;width:60%">
+                    <center>Tactical Plan</center>
+                </th>
+            </tr>
+
+            <apex:repeat value="{!businessPlanWrapper.BusinessPlanTactics}" var="tactic">
+                <tr>
+                    <td style="width:15%">{!tactic.TargetGroup}</td>
+                    <td style="width:15%">{!tactic.TypeOfTactic}</td>
+                    <td style="width:60%">{!tactic.TacticalPlan}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        
+        <h2>4. Measurements, Methods and Progress </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:25%">
+                    <center>Measurements/Method</center>
+                </th>
+                <th style="color:white;width:25%">
+                    <center>Goal/Desired Outcome</center>
+                </th>
+                <th style="color:white;width:10%">
+                    <center>Progress/Status</center>
+                </th>
+                <th style="color:white;width:40%">
+                    <center>Progress Notes</center>
+                </th>
+            </tr>
+
+            <apex:repeat value="{!businessPlanWrapper.BusinessPlanMeasurableOutcomes}" var="measurable">
+                <tr>
+                    <td style="width:25%">{!measurable.MeasurementMethod}</td>
+                    <td style="width:25%">{!measurable.GoalDesiredOutCome}</td>
+                    <td style="width:10%">{!measurable.ProgressStatus}</td>
+                    <td style="width:40%">{!measurable.ProgressNotes}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <h2>
+            5. Personal Development 
+        </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:15%">
+                    <center>Focus Area</center>
+                </th>
+                <th style="color:white;width:35%">
+                    <center>Planned Activities</center>
+                </th>
+                <th style="color:white;width:50%">
+                    <center>Progress Tracking - Plan, Milestone, etc.</center>
+                </th>
+            </tr>
+
+            <apex:repeat value="{!businessPlanWrapper.BusinessPlanPersonalDevelopment}" var="personalDev">
+                <tr>
+                    <td style="width:15%">{!personalDev.FocusArea}</td>
+                    <td style="width:35%">{!personalDev.PlannedActivities}</td>
+                    <td style="width:50%">{!personalDev.ProgressTrackingPlan}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <h2>
+            6. Additional Planning Notes 
+        </h2>
+        <table style="width:100%">
+            <tr style="background-color:#014785">
+                <th style="color:white;width:15%">
+                    <center>Additional Planning Notes </center>
+                </th>
+            </tr>
+            <apex:repeat value="{!businessPlanWrapper.Notes}" var="note"> 
+                <tr>
+                    <td><apex:outputText value="{!note}" escape="false" /></td>
+                </tr>
+            </apex:repeat>
+        </table>
+    </apex:form>
+    <div class="footer" name="footer">
+        <p>© 2021 - ZOLL LifeVest</p>
+    </div>
+</apex:page>

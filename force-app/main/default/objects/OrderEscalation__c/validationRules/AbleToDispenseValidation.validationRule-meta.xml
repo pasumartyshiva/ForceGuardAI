@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>AbleToDispenseValidation</fullName>
     <active>true</active>
-    <description>&#39;Able to Dispense&#39; not possible if all the Order checks are not completed</description>
+    <description>&#39;Able to Dispense&#39; not possible if all the Order checks are not completed.</description>
     <errorConditionFormula>ISPICKVAL(Escalation_Sub_Status__c , &quot;Able To Dispense&quot;) &amp;&amp; NOT(Order__r.Able_to_Dispense_Allowed__c)</errorConditionFormula>
     <errorDisplayField>Escalation_Sub_Status__c</errorDisplayField>
     <errorMessage>&#39;Able to Dispense&#39; not possible since all the Checks on the linked Order are not completed.</errorMessage>

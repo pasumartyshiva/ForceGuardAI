@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Contact.NPI__c</field>
+    </columns>
+    <columns>
+        <field>Contact.Primary_Clinical_Focus__c</field>
+    </columns>
+    <columns>
+        <field>Contact.Secondary_Clinical_Focus__c</field>
+    </columns>
+    <columns>
+        <field>Contact.Tertiary_Clinical_Focus__c</field>
+    </columns>
+    <description>Displays all Contacts, NPI Number, Contact ID, Associated Account ID, Hospital ID, and Account name.  Also includes Primary, Secondary, Tertiary Clinical Focus.</description>
+    <filter>
+        <criteriaItems>
+            <column>Contact.NPI__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Copy of All Contacts</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>ContactList</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

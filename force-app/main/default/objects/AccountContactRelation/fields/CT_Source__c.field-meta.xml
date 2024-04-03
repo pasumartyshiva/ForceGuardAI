@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_Source__c</fullName>
+    <description>ZR-50 the field indicates data source when the new Contact is created or imported from an external system (ZR-9)</description>
+    <externalId>false</externalId>
+    <label>Source</label>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Manual</fullName>
+                <default>true</default>
+                <label>Manual</label>
+            </value>
+            <value>
+                <fullName>NPPES</fullName>
+                <default>false</default>
+                <label>NPPES</label>
+            </value>
+            <value>
+                <fullName>Definitive</fullName>
+                <default>false</default>
+                <label>Definitive</label>
+            </value>
+            <value>
+                <fullName>PatMan</fullName>
+                <default>false</default>
+                <label>PatMan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

@@ -237,7 +237,7 @@
         <name>Check_Garment_Count</name>
         <label>Check Garment Count</label>
         <locationX>578</locationX>
-        <locationY>2927</locationY>
+        <locationY>3035</locationY>
         <defaultConnector>
             <targetReference>Create_Order_Product_2_Garments_For_PSR</targetReference>
         </defaultConnector>
@@ -334,7 +334,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Create_Task_For_Patient_Details_Mismatch</targetReference>
+                <targetReference>Get_Group_Id</targetReference>
             </connector>
             <label>Not Matching</label>
         </rules>
@@ -502,7 +502,7 @@
         <name>Create_Order_Product_2_Garments_For_PSR</name>
         <label>Create Order Product 2 Garments For PSR</label>
         <locationX>710</locationX>
-        <locationY>3035</locationY>
+        <locationY>3143</locationY>
         <inputAssignments>
             <field>OrderId</field>
             <value>
@@ -540,7 +540,7 @@
         <name>Create_Order_Product_Garment</name>
         <label>Create Order Product Garment</label>
         <locationX>446</locationX>
-        <locationY>3035</locationY>
+        <locationY>3143</locationY>
         <connector>
             <targetReference>Create_Order_Product_Garment_for_PSR</targetReference>
         </connector>
@@ -581,7 +581,7 @@
         <name>Create_Order_Product_Garment_for_PSR</name>
         <label>Create Order Product Garment for PSR</label>
         <locationX>446</locationX>
-        <locationY>3143</locationY>
+        <locationY>3251</locationY>
         <inputAssignments>
             <field>OrderId</field>
             <value>
@@ -741,7 +741,7 @@
         <name>Create_Task_For_Patient_Details_Mismatch</name>
         <label>Create Task For Patient Details Mismatch</label>
         <locationX>446</locationX>
-        <locationY>2735</locationY>
+        <locationY>2843</locationY>
         <connector>
             <targetReference>Check_Garment_Count</targetReference>
         </connector>
@@ -749,6 +749,12 @@
             <field>Description</field>
             <value>
                 <stringValue>PA values differ from existing Patient data</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Group_Id.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -799,6 +805,27 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ProductConsumed</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Group_Id</name>
+        <label>Get Group Id</label>
+        <locationX>446</locationX>
+        <locationY>2735</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Task_For_Patient_Details_Mismatch</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>DE_R_Team</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>

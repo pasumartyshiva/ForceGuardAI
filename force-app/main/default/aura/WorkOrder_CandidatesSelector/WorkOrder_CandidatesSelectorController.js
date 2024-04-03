@@ -24,7 +24,7 @@
             {label: 'Primary Language', fieldName: 'PrimaryLanguage', type: 'String', wrapText: true},
             {label: 'Secondary Languages', fieldName: 'SecondaryLanguages', type: 'String', wrapText: true},
             {label: 'Distance (miles)', fieldName: 'Distance', type: 'Decimal', initialWidth: 150},
-            {label: 'Weekly Activity Count', fieldName: 'WeeklyActivityCount', type: 'Integer'},
+            {label: 'Weekly Activity Count', fieldName: 'WeeklyActivityCount', type: 'Decimal'},
             {label: 'Monthly Fitting Count', fieldName: 'MonthlyFittingCount', type: 'Integer'}
         ]);
         helper.getSchedulingPoliciesName(component);
@@ -59,12 +59,17 @@
     
     getSelectedResourceIds : function(component,event,helper){
         component.set("v.ResourcesSelected", false);
+        component.set("v.SingleResourcesSelected", false);  
         var selRows = event.getParam('selectedRows');
         var selectedRowsIds = [];
         for(var i=0;i<selRows.length;i++){
             selectedRowsIds.push(selRows[i].ResourceId);  
             component.set("v.ResourcesSelected", true);
         } 
+        if(selectedRowsIds.length==1)
+        {
+            component.set("v.SingleResourcesSelected", true);  
+        }
         component.set("v.SelectedResourceIds", selectedRowsIds);
     },
     
@@ -79,6 +84,26 @@
         
         var navigate = component.get('v.navigateFlow');  
         navigate(action); 
+        
+    } ,
+    handleScheduleButtonClick : function(component,event,helper){
+        
+        var flow = component.find("myFlow");
+        var inputVariables = [
+            {
+                name : 'SAID',
+                type : 'String',
+                value : component.get("v.ServiceAppointmentId")
+            },
+            {
+                name : 'SRID',
+                type : 'String',
+                value : component.get("v.SelectedResourceIds")
+            }
+            ];
+        
+        flow.startFlow("Schedule_Service_Appointment_from_Get_Candidates",inputVariables); 
+   
         
     } 
     

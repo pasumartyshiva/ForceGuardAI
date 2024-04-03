@@ -1,0 +1,74 @@
+<template>
+    <c-ct-custom-toast auto-close="true"></c-ct-custom-toast>
+
+    <template for:each={sections} for:item="section">
+        <template if:false={section.isLabelHidden}>
+            <h3 key={section.label} class="slds-section-title_divider slds-button_full-width">{section.label}</h3>
+        </template>
+        <div key={section.label} class="slds-form_stacked slds-p-bottom_medium slds-p-top_medium slds-m-bottom_x-small">
+            <div class="slds-form-element">
+                <template for:each={section.rows} for:item="row">
+                    <div key={row.rowNumber} class="slds-grid">
+                        <template for:each={row.fields} for:item="fieldRecord">
+                            <div key={fieldRecord.apiName} class="slds-col slds-size_1-of-2">
+                                <template if:true={fieldRecord.isVisible}>
+                                    <div class="slds-p-around_x-small">
+                                        <template if:true={fieldRecord.isComposedField}>
+                                            <div class="slds-grid slds-grid_vertical">
+                                                <div class="slds-col slds-form-element__label slds-form-element__legend slds-p-bottom_small">
+                                                    <template if:true={fieldRecord.isRequired}><abbr
+                                                            class="slds-required" title="required">*</abbr>
+                                                    </template>
+                                                    <span>{fieldRecord.label}</span>
+                                                </div>
+                                                <div class="slds-col">
+                                                    <template for:each={fieldRecord.childFieldDescribes}
+                                                              for:item="childFieldRecord">
+                                                        <div key={childFieldRecord.apiName}>
+                                                            <c-custom-input-field api-name={childFieldRecord.apiName}
+                                                                                  field-label={childFieldRecord.label}
+                                                                                  value={childFieldRecord.value}
+                                                                                  input-type={childFieldRecord.inputType}
+                                                                                  is-required={childFieldRecord.isRequired}
+                                                                                  is-read-only={childFieldRecord.viewOnly}
+                                                                                  picklist-options-label-by-values={childFieldRecord.picklistOptionsLabelByValues}
+                                                                                  reference-data={childFieldRecord.referenceData}
+                                                                                  onvaluechange={onFieldChange}>
+                                                            </c-custom-input-field>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={fieldRecord.isComposedField}>
+                                            <c-custom-input-field api-name={fieldRecord.apiName}
+                                                                  field-label={fieldRecord.label}
+                                                                  value={fieldRecord.value}
+                                                                  input-type={fieldRecord.inputType}
+                                                                  is-required={fieldRecord.isRequired}
+                                                                  is-read-only={fieldRecord.viewOnly}
+                                                                  picklist-options-label-by-values={fieldRecord.picklistOptionsLabelByValues}
+                                                                  reference-data={fieldRecord.referenceData}
+                                                                  onvaluechange={onFieldChange}>
+                                            </c-custom-input-field>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+    <div class="slds-grid slds-align_absolute-center">
+        <lightning-button class="slds-p-right_small"
+                          variant="neutral"
+                          onclick={handleCancel}
+                          label="Cancel"></lightning-button>
+        <lightning-button class="slds-p-left_small"
+                          variant="brand"
+                          onclick={handleSave}
+                          label="Save"></lightning-button>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email template to send assignor of task an email notification that the task has been completed by the asignee.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Task Completed Email</name>
+    <style>none</style>
+    <subject>Task - {!Task.Subject} Has Been Completed</subject>
+    <textOnly>Hello {!Task.CreatedBy},
+
+The assigned task has been completed by {!Task.LastModifiedBy}.
+
+Click to view the completed task!
+
+Thank you,
+
+Sales Ops Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

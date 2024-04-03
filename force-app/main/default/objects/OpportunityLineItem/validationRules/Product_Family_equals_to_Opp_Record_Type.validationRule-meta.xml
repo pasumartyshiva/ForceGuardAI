@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Family_equals_to_Opp_Record_Type</fullName>
+    <active>true</active>
+    <description>user can choose only Opportunity Product that corresponds to Opportunity Record Type</description>
+    <errorConditionFormula>Opportunity.RecordType.DeveloperName  &lt;&gt;  TEXT(Product2.Family)</errorConditionFormula>
+    <errorMessage>Choose a Product Family that matches the Opportunity Record Type</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_Group_Member__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;/&quot; &amp; Id, 
+Case(CT_Group__r.CT_Object__c, 
+&#39;Account&#39;,CT_Account__r.Name,
+&#39;Contact&#39;,  CT_Contact__r.FirstName &amp; &quot; &quot; &amp; CT_Contact__r.LastName ,
+&#39;Opportunity&#39;, CT_Opportunity__r.Name,
+Name), &quot;_self&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Group Member</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marketing_Colleatral_Compulsory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Marketing_POA__c,&#39;FSM2023&#39;),
+ ISBLANK(Marketing_Collateral__c))</errorConditionFormula>
+    <errorDisplayField>Marketing_Collateral__c</errorDisplayField>
+    <errorMessage>Please select at least one value.</errorMessage>
+</ValidationRule>

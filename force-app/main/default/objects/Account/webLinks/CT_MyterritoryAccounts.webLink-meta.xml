@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_MyterritoryAccounts</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>My Accounts</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/{!IF(
+OR(
+$UserRole.DeveloperName = &#39;CT_Territory_Manager&#39;,
+$UserRole.DeveloperName = &#39;CT_Area_Director&#39;,
+$UserRole.DeveloperName = &#39;CT_ATM&#39;,
+$UserRole.DeveloperName = &#39;CT_Regional_Manager&#39;
+),
+
+$Label.My_territory_Accounts_link
+,
+
+$Label.CT_My_Teams_Accounts
+)}</url>
+</WebLink>

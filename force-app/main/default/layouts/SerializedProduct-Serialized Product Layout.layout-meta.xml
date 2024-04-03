@@ -18,10 +18,6 @@
                 <behavior>Edit</behavior>
                 <field>ProductItemId</field>
             </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Destination_Location_Id__c</field>
-            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -35,10 +31,6 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Status</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>ExpirationDate</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -67,11 +59,20 @@
         <detailHeading>true</detailHeading>
         <editHeading>false</editHeading>
         <label>Custom Links</label>
-        <layoutColumns/>
-        <layoutColumns/>
-        <layoutColumns/>
+        <layoutColumns />
+        <layoutColumns />
+        <layoutColumns />
         <style>CustomLinks</style>
     </layoutSections>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>SourceLocation</fields>
+        <fields>DestinationLocation</fields>
+        <fields>ReturnOrder</fields>
+        <fields>Status</fields>
+        <fields>TrackingNumber</fields>
+        <relatedList>Shipment.Serialized_Product__c</relatedList>
+    </relatedLists>
     <relatedLists>
         <fields>Name</fields>
         <fields>RelatedRecord</fields>
@@ -80,6 +81,22 @@
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>LastModifiedBy</fields>
+        <fields>ReturnOrder</fields>
+        <fields>ProductRequestLineItem</fields>
+        <fields>OrderItem</fields>
+        <fields>ProductItem</fields>
+        <fields>Product2</fields>
+        <fields>SourceLocation</fields>
+        <fields>DestinationLocation</fields>
+        <fields>Asset</fields>
+        <fields>ProductServiceCampaign</fields>
+        <fields>ProductServiceCampaignItem</fields>
+        <relatedList>ReturnOrderLineItem.Serialized_Inventory__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>

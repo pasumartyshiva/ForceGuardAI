@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JIRA_Nominiation_Request_URL__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(  ISBLANK( Nominiation_LMEP__c ), &quot;No URL. Please provide a Nomination LMEP #.&quot;, HYPERLINK((&quot;https://salesjira.zoll-lifevest.com/browse/LMEP-&quot;&amp; Nominiation_LMEP__c ), (&quot;JIRA Nomination - #&quot;&amp; Nominiation_LMEP__c)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>JIRA Nominiation Request URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

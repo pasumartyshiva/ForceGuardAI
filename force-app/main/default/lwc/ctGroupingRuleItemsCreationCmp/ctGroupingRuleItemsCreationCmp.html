@@ -1,0 +1,62 @@
+<template>
+    <c-ct-custom-toast auto-close="true"></c-ct-custom-toast>
+
+    <div class="slds-spinner_container" if:true={isLoading}>
+        <div class="slds-spinner_brand slds-spinner slds-spinner_medium" aria-hidden="false" role="alert">
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+
+    <lightning-card icon-name="action:edit_groups">
+        <template if:true={isEditing}>
+            <h2 class="slds-text-heading_medium" slot="title">Grouping Rule Items Creation Cmp</h2>
+        </template>
+        <template if:false={isEditing}>
+            <h2 class="slds-text-heading_medium" slot="title">{currentTab} Filters</h2>
+        </template>
+
+        <template if:true={isEditAccess}>
+            <div slot="actions">
+                <template if:true={isEditing}>
+                    <button class="slds-button slds-button_brand" value={currentTab}>{currentTab}</button>
+                </template>
+                <template if:false={isEditing}>
+
+                    <lightning-button data-id="editBtn" label="Edit"
+                                      onclick={openEditMode}></lightning-button>
+                </template>
+            </div>
+        </template>
+        <c-ct-filter-builder parent-obj-id={recordId}
+                             s-object-name={currentTab}
+                             show-only-defined-fields={showOnlyDefinedFields}
+                             is-edit-view={isEditing}></c-ct-filter-builder>
+
+        <div slot="footer">
+            <lightning-button data-id="selectorBtn"
+                              label={tableButtonLabel}
+                              onclick={handleShowRecordTable}></lightning-button>
+            <template if:true={isEditing} class=slds-align_absolute-center>
+                <lightning-button data-id="cancelBtn"
+                                  class="slds-p-left_small"
+                                  label="Cancel"
+                                  onclick={cancelEditing}></lightning-button>
+                <lightning-button data-id="saveBtn"
+                                  class="slds-p-left_small"
+                                  variant="brand"
+                                  label="Save Rule"
+                                  onclick={saveGrouping}></lightning-button>
+            </template>
+            <template if:true={showSelectorTable}>
+                <c-ct-object-group-preview-table record-id={recordId}
+                                                 filters={currentFilters}
+                                                 filter-logic={currentFilterLogic}
+                                                 is-editing={isEditing}
+                                                 is-validation-required="true"
+                                                 onvalidation={validateFiltersAndUpdateFilters}
+                                                 is-edit-access={isEditAccess}></c-ct-object-group-preview-table>
+            </template>
+        </div>
+    </lightning-card>
+</template>

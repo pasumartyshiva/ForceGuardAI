@@ -1,0 +1,21 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+	<aura:html tag="style">
+        .cuf-content {
+            padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+            padding: 0rem !important;
+        }       
+        .slds-modal__content{
+            overflow-y:hidden !important;
+            height:unset !important;
+            max-height:unset !important;
+        }
+		.slds-modal__container{
+			width: 80% !important;
+			max-width: 80% !important;
+		}
+    </aura:html>
+	<c:generatePDF onrefreshview="{!c.refresh}" recordId="{!v.recordId}" onclose="{!c.close}"/>
+
+</aura:component>

@@ -1,0 +1,51 @@
+<template>
+    <span class="slds-text-heading_medium">Selected records ({recordsCount})</span>
+    <div class="slds-var-m-top_medium">
+        <div class="slds-scrollable_y" style="max-height: 300px;">
+          <!-- Table for Contacts -->
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="Record Name">Record Name</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="NPI">NPI</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Related Account">Related Account</div>
+                </th>
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="Actions">Actions</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+                <template for:each={records} for:item="record">
+                    <tr key={record.Id} class="slds-hint-parent">
+                        <th data-label="Record Name" scope="row">
+                          <div class="slds-truncate" title={record.Name}>
+                            {record.Name}
+                          </div>
+                        </th>
+                        <th data-label="Record Name" scope="row">
+                          <div class="slds-truncate" title={record.NPI}>
+                            {record.NPI}
+                          </div>
+                        </th>
+                        <th data-label="Record Name" scope="row">
+                          <div class="slds-truncate" title={record.AccountName}>
+                            {record.AccountName}
+                          </div>
+                        </th>
+                        <td data-label="Actions">
+                          <lightning-icon style="cursor: pointer;" icon-name="action:remove" size="xx-small" onclick={deleteRecord} data-id={record.Id}></lightning-icon>
+                        </td>
+                      </tr>
+                </template>
+            </tbody>
+          </table>
+        </div>
+    </div>
+    
+</template>

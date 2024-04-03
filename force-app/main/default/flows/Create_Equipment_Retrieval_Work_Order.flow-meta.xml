@@ -350,7 +350,7 @@
             <label>Has Permission</label>
         </rules>
     </decisions>
-    <description>This screen flow allows Asset Recovery team members to create a Work Order of type &apos;Equipment Retrieval&apos; from the Asset Recovery app</description>
+    <description>This screen flow allows Asset Recovery team members to create a Work Order of type &#39;Equipment Retrieval&#39; from the Asset Recovery app</description>
     <environments>Default</environments>
     <formulas>
         <name>DueDate</name>
@@ -369,12 +369,12 @@
     <formulas>
         <name>WorkOrderSubject_OnlyST</name>
         <dataType>String</dataType>
-        <expression>&apos;New Equipment Retrieval Work Order in  &apos; + {!ServiceTerritory.recordName}</expression>
+        <expression>&#39;New Equipment Retrieval Work Order in  &#39; + {!ServiceTerritory.recordName}</expression>
     </formulas>
     <formulas>
         <name>WorkOrderSubject_WithFacility</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!ServiceTerritory.recordId}),  &apos;New Equipment Retrieval Work Order from &apos;+ {!Get_Facility.Name},  &apos;New Equipment Retrieval Work Order in &apos; + {!ServiceTerritory.recordName} + &apos; from &apos; + {!Get_Facility.Name})</expression>
+        <expression>IF(ISBLANK({!ServiceTerritory.recordId}),  &#39;New Equipment Retrieval Work Order from &#39;+ {!Get_Facility.Name},  &#39;New Equipment Retrieval Work Order in &#39; + {!ServiceTerritory.recordName} + &#39; from &#39; + {!Get_Facility.Name})</expression>
     </formulas>
     <interviewLabel>Create Equipment Retrieval Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Equipment Retrieval Work Order</label>
@@ -908,7 +908,6 @@
                     </defaultValue>
                     <fieldText>Due Date</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -916,7 +915,6 @@
                     <dataType>String</dataType>
                     <fieldText>Notes/Special Instructions</fieldText>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                 </fields>
                 <inputParameters>

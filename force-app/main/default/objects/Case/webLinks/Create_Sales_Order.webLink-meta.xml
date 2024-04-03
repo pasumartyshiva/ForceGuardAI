@@ -9,5 +9,5 @@
     <masterLabel>Create Sales Order</masterLabel>
     <openType>sidebar</openType>
     <protected>false</protected>
-    <url>/lightning/o/Order/new?defaultFieldValues=Status=Draft,EffectiveDate={!TEXT(TODAY())},Order__c={!Case.Id},Who_is_the_Inventory_for__c=Patient,Where_should_it_be_sent__c=self,Patient_Inventory_Is_For__c={!Case.AccountId},AccountId={!Case.AccountId},Type={!IF(ISPICKVAL(Case.Service_Type__c,&apos;LifeVest&apos;),&apos;LifeVest&apos;,&apos;CDx&apos;)}</url>
+    <url>/lightning/o/Order/new?defaultFieldValues=Status=Draft,EffectiveDate={!TEXT(TODAY())},Order__c={!Case.Id},Who_is_the_Inventory_for__c=Patient,Where_should_it_be_sent__c=self,Patient_Inventory_Is_For__c={!Case.AccountId},AccountId={!Case.AccountId},Type={!IF(ISPICKVAL(Case.Service_Type__c,&#39;LifeVest&#39;),&#39;LifeVest&#39;,&#39;CDx&#39;)}</url>
 </WebLink>

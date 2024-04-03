@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Managed_FCRs</fullName>
+    <columns>NAME</columns>
+    <columns>FCR_Name__c</columns>
+    <columns>Field_Ride_Date__c</columns>
+    <columns>Date_Delivered__c</columns>
+    <columns>Manager_Signoff_Date__c</columns>
+    <columns>User_Signoff_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Manager_Running_User_Match__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Managed FCRs</label>
+</ListView>

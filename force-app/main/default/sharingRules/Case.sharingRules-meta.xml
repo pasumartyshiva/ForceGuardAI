@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>CCR_Case_Sharing_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share CCR with all Internal Users</description>
+        <label>CCR Case Sharing Rule</label>
+        <sharedTo>
+            <allInternalUsers></allInternalUsers>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CDx CCR,LifeVest CCR</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Internal_NonSales</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Internal NonSales</label>
+        <sharedTo>
+            <role>Non_Sales</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Order,LifeVest CCR,Reactivation,ReOrder,CDx CCR</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Order_Sharing_with_Clinical_Summary_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Order Sharing with Clinical Summary Group</label>
+        <sharedTo>
+            <group>KX_Clinical_Summary</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Order</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Order_Sharing_with_KX_Review</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Order Sharing with KX Review</label>
+        <sharedTo>
+            <group>KX_Review</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Order</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

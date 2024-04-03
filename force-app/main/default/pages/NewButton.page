@@ -1,0 +1,15 @@
+<apex:page id="NewButton" controller="NewButtonController">
+    <apex:includeLightning />
+    <div id="lightning"></div>
+    <script>
+        $Lightning.use("c:qaNewContactFromNPIApp", function () {
+            $Lightning.createComponent(
+                "c:qaNewContactFromNPI",
+                {layoutContactNameByRecordTypeIds: {!layoutNamesByRtIdsInString}},
+                "lightning",
+                function () {
+                }
+            );
+        });
+    </script>
+</apex:page>

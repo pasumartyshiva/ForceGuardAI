@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manager_Locked_When_Signed_Off</fullName>
+    <active>true</active>
+    <description>A manager should not be allowed to edit fields once they sign off on the FCR.</description>
+    <errorConditionFormula>AND(
+$Profile.Name&lt;&gt;&quot;System Administrator&quot;,
+OR(
+RecordType.DeveloperName=&quot;SSR_FCR_Mgr_No_Edit&quot;,
+RecordType.DeveloperName=&quot;TM_FCR_Mgr_No_Edit&quot;
+),
+DATETIMEVALUE(LastModifiedDate)&lt;&gt;DATETIMEVALUE(Mgr_Signed_Date_Time__c),
+NOT(ISBLANK(Mgr_Signed_Date_Time__c))
+)</errorConditionFormula>
+    <errorMessage>You do not have edit rights on this record.</errorMessage>
+</ValidationRule>

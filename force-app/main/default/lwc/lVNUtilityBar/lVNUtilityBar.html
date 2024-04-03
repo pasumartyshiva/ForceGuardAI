@@ -1,0 +1,7 @@
+<template>
+	<iframe if:false={hasError} src={lvnUrl} frameborder="0" height={windowHeight} width="100%"></iframe>
+
+	<p class="slds-text-color_destructive slds-text-heading_medium slds-text-align_center slds-p-around_x-small" if:true={hasError}>
+		{lvnError}
+	</p>
+</template>

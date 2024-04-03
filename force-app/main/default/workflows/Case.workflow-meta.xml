@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Alert_Control_Center_of_Data_Correction</fullName>
+        <description>Alert Control Center of Data Correction</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>emoyer@zoll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>macklin@zoll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>ssadecky@zoll.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL/DataCorrection_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_alert_for_new_territory_management_request</fullName>
+        <description>Email alert for new territory management request</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Territory_Management_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>Territory_Update_Request_Approved</fullName>
+        <description>Territory Update Request - Approved</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Territory_Update_Request_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Territory_Update_Request_Denied</fullName>
+        <description>Territory Update Request - Denied</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Territory_Update_Request_Denied</template>
+    </alerts>
+    <alerts>
+        <fullName>Territory_Update_Request_Holding</fullName>
+        <description>Territory Update Request - Holding</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Territory_Update_Request_Holding</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Update_Case_Owner_Sales_Ops</fullName>
+        <description>Update case owner to Sales Ops Queue for Approval</description>
+        <field>OwnerId</field>
+        <lookupValue>Sales_Ops</lookupValue>
+        <lookupValueType>Queue</lookupValueType>
+        <name>Update Case Owner Sales Ops</name>
+        <notifyAssignee>true</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Case_Owner_Territory_Management</fullName>
+        <description>Update case owner to Territory Management Queue for system updates</description>
+        <field>OwnerId</field>
+        <lookupValue>Territory_Management</lookupValue>
+        <lookupValueType>Queue</lookupValueType>
+        <name>Update Case Owner Territory Management</name>
+        <notifyAssignee>true</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Case_Status_Approved</fullName>
+        <field>Status</field>
+        <literalValue>Approved</literalValue>
+        <name>Update Case Status - Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Case_Status_Denied</fullName>
+        <field>Status</field>
+        <literalValue>Denied</literalValue>
+        <name>Update Case Status - Denied</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

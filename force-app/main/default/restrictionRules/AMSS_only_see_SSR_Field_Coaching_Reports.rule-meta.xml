@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RestrictionRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <description>AMSS only see SSR Field Coaching Reports with SSR user assigned</description>
+    <enforcementType>Restrict</enforcementType>
+    <masterLabel>AMSS only see SSR Field Coaching Reports</masterLabel>
+    <recordFilter>Assigned_User__r.ProfileId=&#39;00e4W000000gZFq&#39;</recordFilter>
+    <targetEntity>Field_Coaching_Report__c</targetEntity>
+    <userCriteria>$User.ProfileId=&#39;00e4W000000gZFb&#39;</userCriteria>
+    <version>1</version>
+</RestrictionRule>

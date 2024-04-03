@@ -36,19 +36,6 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>WorkOrder.Generate_SNF_POD_Agreement</value>
-                            <visibilityRule>
-                                <criteria>
-                                    <leftValue>{!Record.WorkType.Name}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>SNF/POD</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CustomButton.WorkOrder.Create_Service_Adjustment</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>Submit</value>
                             <visibilityRule>
                                 <booleanFilter>3 AND ((1 AND 4) OR (2 AND 5) OR (2 AND 4))</booleanFilter>
@@ -700,6 +687,32 @@
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
                 <identifier>force_relatedListSingleContainer14</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>WorkOrder.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Assets__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer15</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>

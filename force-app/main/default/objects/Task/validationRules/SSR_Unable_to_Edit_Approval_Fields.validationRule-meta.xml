@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SSR_Unable_to_Edit_Approval_Fields</fullName>
+    <active>false</active>
+    <description>An SSR cannot update Approval Status or Approval Date and time</description>
+    <errorConditionFormula>AND( ISCHANGED(  Approval_Status__c  ), $Profile.Name = &quot;SSR (Sales Support Representative)&quot; )</errorConditionFormula>
+    <errorDisplayField>Approval_Status__c</errorDisplayField>
+    <errorMessage>Unable to edit Approval Status field</errorMessage>
+</ValidationRule>

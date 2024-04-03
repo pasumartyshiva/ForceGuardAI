@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>FCR_Sharing_with_HR</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>FCR Sharing with HR</label>
+        <sharedTo>
+            <group>Human_Resources</group>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>FCR_Sharing_with_STL</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>FCR Sharing with STL</label>
+        <sharedTo>
+            <role>Sales_Training_Lead</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>CT_Regional_Manager</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>PA_Acces</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>PA Acces</label>
+        <sharedTo>
+            <role>Patient_Admin</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>CT_DPA</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

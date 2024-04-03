@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Strategic_Initiative</fullName>
+    <active>true</active>
+    <businessProcess>Strategic Initiative</businessProcess>
+    <label>Strategic Initiative</label>
+    <picklistValues>
+        <picklist>Expansion_Status__c</picklist>
+        <values>
+            <fullName>Current</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Future</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>National</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__InsuranceType__c</picklist>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self-pay</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Priority__c</picklist>
+        <values>
+            <fullName>Emergent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Routine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Urgent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__ReasonForOutOfNetworkReferral__c</picklist>
+        <values>
+            <fullName>Insurance Not Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Limited Provider Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Preference</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Provider Preference</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Not Offered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__Specialty__c</picklist>
+        <values>
+            <fullName>Cardiology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Neurosurgery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oncology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Orthopedics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>HealthCloudGA__TypeOfService__c</picklist>
+        <values>
+            <fullName>2nd Opinion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lab Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other %28please specify in comments%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Radiology Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surgery</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IAD_Strategic_Initiative_Type__c</picklist>
+        <values>
+            <fullName>CDx</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Care Pathways</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HFMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospital Engagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Itamar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Respicardia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SCA Protocols</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic Account Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google AdWords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>Lost to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Budget %2F Lost Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Decision %2F Non-Responsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Marketing_Collateral__c</picklist>
+        <values>
+            <fullName>AArD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BMAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ECG Classifier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maps Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VEST per Protocol</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WEARIT-II %2B 1 One-year</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Marketing_POA__c</picklist>
+        <values>
+            <fullName>FSM2023</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Opportunity_Type__c</picklist>
+        <values>
+            <fullName>Clean Order Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Evidence Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMR Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAD Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IDND - Quality Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Master HPA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNF Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Speaker Prospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOZA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZPM</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Target__c</picklist>
+        <values>
+            <fullName>Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Business</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Agreement__c</picklist>
+        <values>
+            <fullName>Agreement Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Amendment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Agreement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>dhcsf__DeliveryInstallationStatus__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yet to begin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

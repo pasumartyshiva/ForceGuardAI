@@ -7,8 +7,22 @@
     <description>This permission set gives access to &quot;Add MD Alert&quot; Quick Action on Patients.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Add MD Alert</label>
-    <userPermissions>
-        <enabled>true</enabled>
-        <name>FSCAlertFrameworkUserAccess</name>
-    </userPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Case</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>RecordAlert</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
 </PermissionSet>

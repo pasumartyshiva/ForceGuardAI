@@ -1,0 +1,11 @@
+<aura:component
+        implements="lightning:actionOverride,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:isUrlAddressable,flexipage:availableForAllPageTypes"
+        access="global"
+>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="layoutContactNameByRecordTypeIds" type="String"/>
+    <c:newContactOverride onclose="{!c.closeAction}"
+                          layoutNamesByRtIdsInString="{!v.layoutContactNameByRecordTypeIds}">
+    </c:newContactOverride>
+</aura:component>

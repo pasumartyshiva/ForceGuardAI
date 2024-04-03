@@ -1,0 +1,17 @@
+<apex:page >
+    <!-- this vf page is apex:included in the separate showpadd_app pages -->
+    <script> 
+    window.addEventListener("DOMContentLoaded", function() {
+        var showpadCanvasIframe = document.getElementsByTagName('IFRAME')[0];
+        var theme = '{!$User.UIThemeDisplayed }';
+        
+        if (theme === 'Theme3') { // Support classic view: scrolling inside iframe, resize with screen viewport
+            showpadCanvasIframe.style.height = 'calc(100vh - ' + (showpadCanvasIframe.getBoundingClientRect().top + 10) + 'px)';
+        }
+        
+        else if (theme.indexOf('Theme4') === 0) { // Support lightning view: expand
+            showpadCanvasIframe.style.height = '100vh';
+        }
+    });
+</script>
+</apex:page>

@@ -1,0 +1,71 @@
+<template>
+    <lightning-modal-header class="slds-text-heading_medium" label="New Department Member"></lightning-modal-header>
+    <lightning-modal-body>
+        <div style="min-height: 425px">
+            <div class="header-gray">Information</div>
+            <lightning-formatted-text value="Department Member Name"></lightning-formatted-text>
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="2" padding="around-small" class="align-label">
+                    <div class="label">
+                        <abbr class="slds-required" title="required">*</abbr>
+                        <span>Department</span>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" padding="around-small">
+                    <template if:true={departmentId}>
+                        <div class="slds-pill_container">
+                            <span class="slds-pill slds-size_full" style="justify-content: start">
+                                <span class="slds-pill__icon_container">
+                                    <lightning-icon icon-name="custom:custom15"
+                                                    alternative-text="custom:custom15"></lightning-icon>
+                                </span>
+                                <span class="slds-pill__label">{departmentInfoField}</span>
+                            </span>
+                        </div>
+                    </template>
+                    <template if:false={departmentId}>
+                        <c-custom-lookup icon-name="custom:custom15"
+                                         s-object-api-name="department__c"
+                                         label="Department"
+                                         onlookupupdate={handleDepartmentUpdate}
+                                         default-record-id={departmentId}
+                                         placeholder="Search Departments..."
+                                         lst-result={departmentsList}
+                                         account-id={accountId}
+                                         is-predefined={isDepartmentPredefined}>
+                        </c-custom-lookup>
+                    </template>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="2" padding="around-small" class="align-label">
+                    <div class="label">
+                        <abbr class="slds-required" title="required">*</abbr>
+                        <span>Contact</span>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="6" padding="around-small">
+                    <c-custom-lookup icon-name="standard:contact"
+                                     s-object-api-name="contact"
+                                     label="Contact"
+                                     onlookupupdate={handleContactUpdate}
+                                     default-record-id={contactId}
+                                     placeholder="Search Contacts..."
+                                     lst-result={contactsList}
+                                     account-id={accountId}
+                                     is-predefined={isContactPredefined}>
+                    </c-custom-lookup>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <div class="slds-p-around_small button-group">
+            <lightning-button label="Cancel" class="slds-p-horizontal_small" onclick={handleCancel}></lightning-button>
+            <lightning-button label="Save & New" class="slds-p-horizontal_small" onclick={handleSave}></lightning-button>
+            <lightning-button label="Save" class="slds-p-horizontal_small" variant="brand"
+                              onclick={handleOnlySave}></lightning-button>
+        </div>
+    </lightning-modal-footer>
+</template>

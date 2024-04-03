@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PrimaryCodeValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>Primary_Diagnosis_Code__c &amp;&amp; NOT(Code_Set__r.IsPrimary)</errorConditionFormula>
+    <errorMessage>Primary Diagnosis is only applicable for Primary Code Sets</errorMessage>
+</ValidationRule>

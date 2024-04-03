@@ -3,7 +3,7 @@
     <baseObject>User</baseObject>
     <category>other</category>
     <deployed>true</deployed>
-    <description>Report type to track user&apos;s dispensing decision approval rate.</description>
+    <description>Report type to track user&#39;s dispensing decision approval rate.</description>
     <join>
         <outerJoin>false</outerJoin>
         <relationship>Cases4__r</relationship>
@@ -820,11 +820,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Interpreting_Physician_Formula__c</field>
-            <table>User.Cases4__r</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Possible_Reorder__c</field>
             <table>User.Cases4__r</table>
         </columns>
@@ -1501,6 +1496,16 @@
         <masterLabel>Cases (Dispensing Decision Submitted By)</masterLabel>
     </sections>
     <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Patient_Active_Member_Plan_Id__c</field>
+            <table>User.Cases4__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Able_to_Dispense_Allowed__c</field>
+            <table>User.Cases4__r</table>
+        </columns>
         <masterLabel>Cases</masterLabel>
     </sections>
 </ReportType>

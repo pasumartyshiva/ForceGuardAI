@@ -10,6 +10,8 @@
     <aura:attribute name="CandidatesExist" type="boolean" default="false"/>
     <aura:attribute name="Spinner" type="boolean" default="true"/>
     <aura:attribute name="ResourcesSelected" type="boolean" default="false"/>
+    
+    <aura:attribute name="SingleResourcesSelected" type="boolean" default="false"/>
     <aura:attribute name="nextButtonLabel" type="String" default="Next"/>
     
     <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
@@ -45,7 +47,6 @@
                     </div>
                     <br/>
                     <aura:if isTrue="{!v.CandidatesExist}">
-                        <p>Select one or more eligible Service Resources and click Next to broadcast work request:</p>
                         <br/>
                         <lightning:datatable
                                              columns="{!v.columns}"
@@ -58,12 +59,19 @@
                         <br/>
                         <aura:if isTrue="{!v.ResourcesSelected}">
                         <lightning:buttonGroup>    
-                            <div class="buttonBar" >
-                               <lightning:button variant="brand" label="Next" onclick="{!c.handleNextButtonClick}" />
+                            <div class="slds-col slds-align-bottom slds-size-3-of-8">
+                               <lightning:button variant="brand" label="Broadcast Work Request" onclick="{!c.handleNextButtonClick}" />
                             </div>  
                         </lightning:buttonGroup>
+                        </aura:if> 
+                        <aura:if isTrue="{!v.SingleResourcesSelected}">
+                           <lightning:buttonGroup>  
+                            <div class="slds-col slds-align-bottom slds-size-3-of-8">
+                                <lightning:button label="Schedule to Selected Resource" variant="brand" onclick="{!c.handleScheduleButtonClick}" />
+                            </div> 
+                        </lightning:buttonGroup>
                         </aura:if>
-
+                        <lightning:flow aura:id="myFlow"/>
                         <aura:set attribute="else">
                             <b>No Eligible Service Resources Found</b>
                         </aura:set>
