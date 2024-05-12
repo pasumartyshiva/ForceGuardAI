@@ -2,6 +2,6 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>DispensingDecisionPrimaryPlanRequired</fullName>
     <active>true</active>
-    <errorConditionFormula>ISBLANK(Patient_Primary_Insurance__c) &amp;&amp;  ISPICKVAL( Dispensing_Decision__c , &quot;Able to Dispense&quot;) &amp;&amp; ISCHANGED(Dispensing_Decision__c)</errorConditionFormula>
+    <errorConditionFormula>ISBLANK(Account.Primary_Insurance__c) &amp;&amp;  ISPICKVAL( Dispensing_Decision__c , &quot;Able to Dispense&quot;) &amp;&amp; ISCHANGED(Dispensing_Decision__c)</errorConditionFormula>
     <errorMessage>No Primary Payer has been identified, please update the insurance details on the Patient record</errorMessage>
 </ValidationRule>

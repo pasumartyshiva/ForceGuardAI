@@ -2,7 +2,7 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Name_Mandatory_Check</fullName>
     <active>false</active>
-    <errorConditionFormula>ISBLANK(WhoId)</errorConditionFormula>
+    <errorConditionFormula>ISBLANK(WhoId) &amp;&amp;  RecordType.Name !=&quot;Field Facing Note&quot;</errorConditionFormula>
     <errorDisplayField>WhoId</errorDisplayField>
     <errorMessage>Please Enter Value.</errorMessage>
 </ValidationRule>

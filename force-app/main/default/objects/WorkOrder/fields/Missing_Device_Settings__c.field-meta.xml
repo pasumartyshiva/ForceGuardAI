@@ -5,13 +5,13 @@
     <formula>AND(
  RecordType.DeveloperName = &#39;Fitting&#39;,
 OR( 
- ISBLANK(Case.Energy1_Joules__c),
- ISBLANK(Case.Energy2_Joules__c),
- ISBLANK(Case.Energy3_Joules__c),
- ISBLANK(Case.Energy4_Joules__c),
- ISBLANK(Case.Energy5_Joules__c),
- ISBLANK(Case.VF_Heart_Rate_BPM__c),
- ISBLANK(Case.VT_Heart_Rate_BPM__c)
+ ISBLANK(TEXT(Case.Energy1_Joules__c)),
+ ISBLANK(TEXT(Case.Energy2_Joules__c)),
+ ISBLANK(TEXT(Case.Energy3_Joules__c)),
+ ISBLANK(TEXT(Case.Energy4_Joules__c)),
+ ISBLANK(TEXT(Case.Energy5_Joules__c)),
+ ISBLANK(TEXT(Case.VF_Heart_Rate_BPM__c)),
+ ISBLANK(TEXT(Case.VT_Heart_Rate_BPM__c))
 )
 )</formula>
     <label>Missing Device Settings</label>

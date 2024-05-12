@@ -6,7 +6,9 @@
     ISCHANGED(Status__c),
     OR(
         ISPICKVAL(Status__c, &#39;Pending Training Dates&#39;),
-        ISPICKVAL(Status__c, &#39;Awaiting Training&#39;)
+        ISPICKVAL(Status__c, &#39;Awaiting Training&#39;),
+        ISPICKVAL(Status__c, &#39;Completed Training&#39;),
+        ISPICKVAL(Status__c, &#39;Contracted&#39;)
     ),
     ISPICKVAL(PRIORVALUE(Status__c), &#39;Unassigned&#39;),
     NOT(Fingerprinting_Verified__c),
@@ -15,7 +17,5 @@
         ISPICKVAL( Address__StateCode__s , &#39;FL&#39;)
     )
 )</errorConditionFormula>
-    <errorMessage>Candidate States from OH or FL must have fingerprint verified. Please make sure candidate is verified and checkbox is checked.
-
-‘Fingerprinting Verified’ checkbox field value not selected</errorMessage>
+    <errorMessage>Candidates from OH and FL must have fingerprinting verified. Please make sure Candidate is verified and checkbox &#39;Fingerprinting Verified&#39; is checked</errorMessage>
 </ValidationRule>

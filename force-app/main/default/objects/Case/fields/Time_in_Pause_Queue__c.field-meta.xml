@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_in_Pause_Queue__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(DateTime_leaving_Pause_Queue__c),(NOW() -DateTime_entering_Pause_Queue__c)*24,(DateTime_leaving_Pause_Queue__c-DateTime_entering_Pause_Queue__c)*24)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Time in Pause Queue</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -4,7 +4,15 @@
         <field>Management_Approval_Date__c</field>
         <formula>TODAY()</formula>
     </fieldOverrides>
-    <label>Add Mgr Approval</label>
+    <fieldOverrides>
+        <field>Order_Review_Date__c</field>
+        <formula>NOW()</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>SubStatus__c</field>
+        <literalValue>Field ReReview</literalValue>
+    </fieldOverrides>
+    <label>SMA</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <quickActionLayout>
         <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>
@@ -25,6 +33,11 @@
                 <emptySpace>false</emptySpace>
                 <field>Management_Approval_Date__c</field>
                 <uiBehavior>Readonly</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>PO_Pending__c</field>
+                <uiBehavior>Edit</uiBehavior>
             </quickActionLayoutItems>
         </quickActionLayoutColumns>
     </quickActionLayout>

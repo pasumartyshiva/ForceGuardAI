@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
-    <excludeButtons>Submit</excludeButtons>
     <layoutSections>
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
@@ -96,18 +95,22 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Status</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Date_of_Attempt__c</field>
+                <field>Territory__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>ServiceTerritoryId</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Date_of_Attempt__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Status</field>
+            </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Fee_for_Service__c</field>
@@ -314,6 +317,7 @@
         <fields>Date_of_Service__c</fields>
         <fields>Service_Resource__c</fields>
         <fields>Type_of_Adjustment__c</fields>
+        <fields>Deduction_Type__c</fields>
         <fields>Status__c</fields>
         <relatedList>Service_Adjustment__c.Work_Order__c</relatedList>
     </relatedLists>

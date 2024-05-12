@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Type__c</fullName>
+    <externalId>false</externalId>
+    <label>Sub Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Add</fullName>
+                <default>false</default>
+                <label>Add</label>
+            </value>
+            <value>
+                <fullName>BT Configuration</fullName>
+                <default>false</default>
+                <label>BT Configuration</label>
+            </value>
+            <value>
+                <fullName>EDI</fullName>
+                <default>false</default>
+                <label>EDI</label>
+            </value>
+            <value>
+                <fullName>Eligibility</fullName>
+                <default>false</default>
+                <label>Eligibility</label>
+            </value>
+            <value>
+                <fullName>ERA / EFT</fullName>
+                <default>false</default>
+                <label>ERA / EFT</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Update</fullName>
+                <default>false</default>
+                <label>Update</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Payer Add/Update</controllingFieldValue>
+            <controllingFieldValue>Job Aid / SOP</controllingFieldValue>
+            <valueName>Add</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Payer Add/Update</controllingFieldValue>
+            <controllingFieldValue>Job Aid / SOP</controllingFieldValue>
+            <valueName>Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>BT Configuration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Enrollment Required</controllingFieldValue>
+            <valueName>EDI</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Enrollment Required</controllingFieldValue>
+            <valueName>Eligibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Enrollment Required</controllingFieldValue>
+            <valueName>ERA / EFT</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

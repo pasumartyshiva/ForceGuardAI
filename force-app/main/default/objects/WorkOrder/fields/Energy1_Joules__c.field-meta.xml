@@ -2,11 +2,11 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Energy1_Joules__c</fullName>
     <externalId>false</externalId>
-    <formula>Case.Energy1_Joules__c</formula>
+    <formula>IF(RecordType.DeveloperName = &quot;Follow_Up&quot;, VALUE(TEXT(Case.Order_at_time_of_CCR__r.Energy1_Joules__c)), VALUE(TEXT(Case.Energy1_Joules__c)))</formula>
     <label>Energy1 (Joules)</label>
     <precision>18</precision>
     <required>false</required>
-    <scale>2</scale>
+    <scale>0</scale>
     <trackHistory>false</trackHistory>
     <type>Number</type>
     <unique>false</unique>

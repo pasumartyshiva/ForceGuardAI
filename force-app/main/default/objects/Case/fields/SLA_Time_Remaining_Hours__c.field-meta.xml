@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Time_Remaining_Hours__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(SLA_End_Date_Time__c)) &amp;&amp; SLA_End_Date_Time__c &gt;= NOW() &amp;&amp; BEGINS(TEXT(TRUNC((SLA_End_Date_Time__c - NOW()) * 24,2)), &quot;.&quot;), &quot;0&quot; &amp; TEXT(TRUNC((SLA_End_Date_Time__c - NOW()) * 24,2)), IF(NOT(ISBLANK(SLA_End_Date_Time__c)) &amp;&amp; SLA_End_Date_Time__c &gt;= NOW(), TEXT(TRUNC((SLA_End_Date_Time__c - NOW()) * 24,2)), IF(NOT(ISBLANK(SLA_End_Date_Time__c)) &amp;&amp; SLA_End_Date_Time__c &lt; NOW() &amp;&amp; BEGINS(TEXT(TRUNC((NOW() - SLA_End_Date_Time__c) * 24,2)), &quot;.&quot;), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;SLA Exceeds&quot;) &amp; &quot; 0&quot; &amp; TEXT(TRUNC((NOW() - SLA_End_Date_Time__c) * 24,2)), IF(NOT(ISBLANK(SLA_End_Date_Time__c)) &amp;&amp; SLA_End_Date_Time__c &lt; NOW(), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;SLA Exceeds&quot;) &amp; &quot; &quot; &amp; TEXT(TRUNC((NOW() - SLA_End_Date_Time__c) * 24,2)), &quot;&quot;))))</formula>
+    <label>SLA Time Remaining (Hours)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

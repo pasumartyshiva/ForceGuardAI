@@ -7,9 +7,24 @@
     <lookupFilter>
         <active>true</active>
         <filterItems>
-            <field>$Source.RecordTypeId</field>
+            <field>Case.RecordTypeId</field>
             <operation>equals</operation>
             <value>Order</value>
+        </filterItems>
+        <filterItems>
+            <field>Case.AccountId</field>
+            <operation>equals</operation>
+            <valueField>$Source.AccountId</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Case.Service_Type__c</field>
+            <operation>equals</operation>
+            <value>LifeVest</value>
+        </filterItems>
+        <filterItems>
+            <field>Case.IsClosed</field>
+            <operation>equals</operation>
+            <value>False</value>
         </filterItems>
         <isOptional>true</isOptional>
     </lookupFilter>

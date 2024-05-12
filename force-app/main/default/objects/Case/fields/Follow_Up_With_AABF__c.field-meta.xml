@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Follow_Up_With_AABF__c</fullName>
     <externalId>false</externalId>
-    <formula>IF( ISPICKVAL(AuthorizationRequired__c,&quot;AABF&quot;) &amp;&amp; (ISPICKVAL(Dispensing_Decision__c,&quot;Dispensing Denied&quot;) || ISPICKVAL(Dispensing_Decision__c,&quot;Deny Deny&quot;) || ISPICKVAL(Dispensing_Decision__c,&quot;Pending Deny&quot;)),true,false)</formula>
+    <formula>IF( ISPICKVAL(AuthorizationRequired__c,&quot;AABF&quot;) &amp;&amp; (ISPICKVAL(Dispensing_Decision__c,&quot;Dispensing Denied&quot;) || ISPICKVAL(Dispensing_Decision__c,&quot;Deny - Sales Team Action Required&quot;) || ISPICKVAL(Dispensing_Decision__c,&quot;Deny - Intake Team Action Required&quot;)),true,false)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Follow Up With AABF</label>
     <trackHistory>false</trackHistory>

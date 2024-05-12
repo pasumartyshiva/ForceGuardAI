@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>CDx</fullName>
     <active>true</active>
+    <compactLayoutAssignment>CDx_Work_Order_Compact_Layout</compactLayoutAssignment>
     <description>Record Type for CDx Work Orders</description>
     <label>CDx</label>
     <picklistValues>
@@ -103,6 +104,37 @@
         </values>
         <values>
             <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Field_Sales_Assignment_Reason__c</picklist>
+        <values>
+            <fullName>Existing TM Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New TM Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR Over-utilization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSRs Not Available</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Same Day Visit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Availability</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -233,6 +265,17 @@
         </values>
         <values>
             <fullName>Waiting for docs</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Paused_by__c</picklist>
+        <values>
+            <fullName>Automated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -386,6 +429,25 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Service_Fee_Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Service_Location__c</picklist>
         <values>
             <fullName>Clinic</fullName>
@@ -406,10 +468,6 @@
     </picklistValues>
     <picklistValues>
         <picklist>Status</picklist>
-        <values>
-            <fullName>Canceled</fullName>
-            <default>false</default>
-        </values>
         <values>
             <fullName>Closed</fullName>
             <default>false</default>

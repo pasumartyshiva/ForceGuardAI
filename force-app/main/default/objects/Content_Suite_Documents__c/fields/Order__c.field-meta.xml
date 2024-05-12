@@ -4,11 +4,21 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <externalId>false</externalId>
     <label>Order</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Order selected is not for the same Patient that this document is linked to</errorMessage>
+        <filterItems>
+            <field>Case.AccountId</field>
+            <operation>equals</operation>
+            <valueField>$Source.Patient__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>Case</referenceTo>
     <relationshipLabel>Content Suite Documents</relationshipLabel>
     <relationshipName>Content_Suite_Documents</relationshipName>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
 </CustomField>

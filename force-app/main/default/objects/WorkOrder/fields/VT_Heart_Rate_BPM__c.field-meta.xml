@@ -2,11 +2,11 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>VT_Heart_Rate_BPM__c</fullName>
     <externalId>false</externalId>
-    <formula>Case.VT_Heart_Rate_BPM__c</formula>
+    <formula>IF(RecordType.DeveloperName = &quot;Follow_Up&quot;, VALUE(TEXT(Case.Order_at_time_of_CCR__r.VT_Heart_Rate_BPM__c)), VALUE(TEXT(Case.VT_Heart_Rate_BPM__c)))</formula>
     <label>VT Heart Rate (BPM)</label>
     <precision>18</precision>
     <required>false</required>
-    <scale>2</scale>
+    <scale>0</scale>
     <trackHistory>false</trackHistory>
     <type>Number</type>
     <unique>false</unique>

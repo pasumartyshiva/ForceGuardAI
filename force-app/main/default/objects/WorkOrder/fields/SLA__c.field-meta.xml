@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>SLA__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(Requires_Fit_By__c  &lt;  NOW() , 
+    <formula>IF(Anticipated_Discharge_Date__c  &lt;  NOW() , 
 IMAGE(&quot;/resource/Reddot&quot;, &quot;red&quot;, 22, 22),
-IF( Requires_Fit_By__c  &gt;  NOW(),
+IF(Anticipated_Discharge_Date__c  &gt;  NOW(),
 IMAGE(&quot;/resource/Greendot&quot;, &quot;green&quot;, 26, 26),
 &#39;&#39;
 ))</formula>

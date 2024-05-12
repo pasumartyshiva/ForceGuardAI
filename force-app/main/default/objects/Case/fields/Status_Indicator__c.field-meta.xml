@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Status_Indicator__c</fullName>
     <externalId>false</externalId>
-    <formula>IF( AND(ISPICKVAL( Status , &quot;New&quot;), ISPICKVAL( Dispensing_Decision__c , &quot;&quot;)), IMAGE(&quot;/resource/RedCaseStatusIndicator&quot;, &quot;Red&quot;, 30, 30), IF( AND(ISPICKVAL( Status , &quot;New&quot;), ISPICKVAL( Dispensing_Decision__c , &quot;Dispensing Denied&quot;)), IMAGE(&quot;/resource/OrangeCaseStatusIndicator&quot;, &quot;Orange&quot;, 30, 30), &quot;&quot;))</formula>
+    <formula>IF(ISPICKVAL( Status , &quot;New&quot;) &amp;&amp; ISPICKVAL( Dispensing_Decision__c , &quot;&quot;), IMAGE(&quot;/resource/RedSquare&quot;, &quot;Red&quot;, 30, 30), IF((ISPICKVAL( Status , &quot;New&quot;) &amp;&amp; NOT(ISPICKVAL(Dispensing_Decision__c, &quot;Able to Dispense&quot;))), IMAGE(&quot;/resource/OrangeCaseStatusIndicator&quot;, &quot;Orange&quot;, 30, 30), &quot;&quot;))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Status Indicator</label>
     <required>false</required>
