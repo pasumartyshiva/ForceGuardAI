@@ -81,6 +81,31 @@
             <stringValue>UPS Discrepancy</stringValue>
         </value>
     </choices>
+    <decisions>
+        <name>IfTeamsAreSame</name>
+        <label>IfTeamsAreSame</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>GetQueueId</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfSameTeam</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Please_select_a_team_to_pass_the_record_to</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>GetReturnOrder.Owner:Group.DeveloperName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ErrScreen</targetReference>
+            </connector>
+            <label>IfSameTeam</label>
+        </rules>
+    </decisions>
     <description>Pass Return order to different team queues. ZCSI-633</description>
     <environments>Default</environments>
     <interviewLabel>Pass to Team {!$Flow.CurrentDateTime}</interviewLabel>
@@ -107,8 +132,8 @@
     <recordLookups>
         <name>GetQueueId</name>
         <label>GetQueueId</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>UpdateReturnOrder</targetReference>
@@ -135,7 +160,7 @@
     <recordLookups>
         <name>GetReturnOrder</name>
         <label>GetReturnOrder</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -156,8 +181,8 @@
     <recordUpdates>
         <name>UpdateReturnOrder</name>
         <label>UpdateReturnOrder</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -188,15 +213,32 @@
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>ErrScreen</name>
+        <label>ErrScreen</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Previous</backButtonLabel>
+        <fields>
+            <name>SameTeamMessage</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(134, 6, 6);&quot;&gt;The record is already assigned to the selected Team.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>PassToTeam</name>
         <label>PassToTeam</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>GetQueueId</targetReference>
+            <targetReference>IfTeamsAreSame</targetReference>
         </connector>
         <fields>
             <name>Please_select_a_team_to_pass_the_record_to</name>
@@ -206,12 +248,14 @@
             <dataType>String</dataType>
             <fieldText>Please select a team to pass the record to</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Reason_for_Passing</name>
             <fieldText>Reason for Passing</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -236,6 +280,7 @@
             <dataType>String</dataType>
             <fieldText>Reason for Pending Reclass</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -253,7 +298,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetReturnOrder</targetReference>

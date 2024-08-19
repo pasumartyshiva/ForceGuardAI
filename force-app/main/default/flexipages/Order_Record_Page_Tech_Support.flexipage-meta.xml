@@ -14,6 +14,45 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Case.Request_End_Of_Use</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR (2 AND 3)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>LifeVest</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>LifeVest</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Able to Dispense</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Log_End_Of_Use</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Service_Type__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>LifeVest</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Able to Dispense</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
                         </valueListItems>
                         <valueListItems>
                             <value>Case.Return_Order</value>
@@ -51,14 +90,7 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Send_Empty_Box</value>
-                            <visibilityRule>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
+                            <value>Case.Field_Facing_Note</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -80,7 +112,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>5</value>
+                    <value>10</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel</identifier>
@@ -100,7 +132,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>hideUpdateButton</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>variant</name>
@@ -118,10 +150,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Order_Id__c</fieldItem>
-                <identifier>RecordOrder_Id_cField</identifier>
+                <fieldItem>Record.CaseNumber</fieldItem>
+                <identifier>RecordCaseNumberField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -152,6 +184,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Interpreting_Physician__c</fieldItem>
                 <identifier>RecordInterpreting_Physician_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_Patient_Active__c</fieldItem>
+                <identifier>RecordIs_Patient_Active_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d1499376-dbb7-43c2-823d-7e771c4ec90a</name>
@@ -196,6 +238,26 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.IsEscalated</fieldItem>
                 <identifier>RecordIsEscalatedField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PA_Received_Date_Time__c</fieldItem>
+                <identifier>RecordPA_Received_Date_Time__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PA_Complete_Date_Time__c</fieldItem>
+                <identifier>RecordPA_Complete_Date_Time_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-4373665b-1946-4f8f-8a57-578d97a4d3e3</name>
@@ -290,25 +352,15 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.NPS_Score__c</fieldItem>
                 <identifier>RecordNPS_Score_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Other_Reason_For_Score__c</fieldItem>
-                <identifier>RecordOther_Reason_For_Score_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>LifeVest</rightValue>
+                        <rightValue>true</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -318,6 +370,69 @@
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
                     <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NPS_Score__c</fieldItem>
+                <identifier>RecordNPS_Score_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Other_Reason_For_Score__c</fieldItem>
+                <identifier>RecordOther_Reason_For_Score_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Other_Reason_For_Score__c</fieldItem>
+                <identifier>RecordOther_Reason_For_Score_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Have_a_smart_phone_with_internet_access__c</fieldItem>
                 <identifier>RecordHave_a_smart_phone_with_internet_access_cField</identifier>
@@ -336,8 +451,65 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Have_a_smart_phone_with_internet_access__c</fieldItem>
+                <identifier>RecordHave_a_smart_phone_with_internet_access_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Contact_Consent__c</fieldItem>
                 <identifier>RecordContact_Consent_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Contact_Consent__c</fieldItem>
+                <identifier>RecordContact_Consent_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_Reactivated_the_Cancelled_Order__c</fieldItem>
+                <identifier>RecordWho_Reactivated_the_Cancelled_Order_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-1fabdc2b-2af9-4e1e-926f-b3d7b3c08d87</name>
@@ -418,14 +590,60 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Reason_for_Score__c</fieldItem>
                 <identifier>RecordReason_for_Score_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Reason_for_Score__c</fieldItem>
+                <identifier>RecordReason_for_Score_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Have_wi_fi_set_up_at_your_home__c</fieldItem>
+                <identifier>RecordHave_wi_fi_set_up_at_your_home_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>NE</operator>
                         <rightValue>LifeVest</rightValue>
                     </criteria>
                 </visibilityRule>
@@ -438,14 +656,30 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Have_wi_fi_set_up_at_your_home__c</fieldItem>
-                <identifier>RecordHave_wi_fi_set_up_at_your_home_cField</identifier>
+                <identifier>RecordHave_wi_fi_set_up_at_your_home_cField2</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Service_Type__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>LifeVest</rightValue>
                     </criteria>
+                    <criteria>
+                        <leftValue>{!$Permission.CustomPermission.Asset_Recovery_Leadership_Team}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DateTime_Reactivated__c</fieldItem>
+                <identifier>RecordDateTime_Reactivated_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -1061,6 +1295,9 @@
                             <value>Request_Status__c</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Service_Type__c</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>OWNER.FIRST_NAME</value>
                         </valueListItems>
                     </valueList>
@@ -1413,7 +1650,10 @@
                             <value>Who_is_the_Inventory_for__c</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Where_should_it_be_sent__c</value>
+                            <value>TrackingNumber__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Delivery_Date_On_or_Before__c</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -1435,6 +1675,32 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Activities__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer10</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-844ac130-7f37-4dc2-8fce-222973a11f0c</name>
@@ -1552,6 +1818,70 @@
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
                 <identifier>force_relatedListSingleContainer2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Order_Queue_Timeline__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Name__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Assigned_Date_Time__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Removal_Date_Time__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Hours_in_Queue__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Order Queue Timeline</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList6</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-cc1fb8fa-7229-4efe-8cba-c386c8a53fae</name>

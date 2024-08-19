@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Recovery</fullName>
+    <booleanFilter>(1 AND 4) OR (2 AND 3)</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Reactivation_Request_Status__c</columns>
+    <columns>AC_Senior_Review_Status__c</columns>
+    <columns>Asset_Recovery_Review_Status__c</columns>
+    <columns>ReOrder_Review_Status__c</columns>
+    <columns>VA_Review_Status__c</columns>
+    <columns>Patient__c</columns>
+    <columns>Z__c</columns>
+    <columns>Order__c</columns>
+    <columns>EOU_Date__c</columns>
+    <columns>Region__c</columns>
+    <columns>Territory__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ReOrder_Review_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Second Use</value>
+    </filters>
+    <filters>
+        <field>Reactivation_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </filters>
+    <filters>
+        <field>AR_RMA_Review__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Asset_Recovery_Review_Status__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Asset Recovery</label>
+</ListView>

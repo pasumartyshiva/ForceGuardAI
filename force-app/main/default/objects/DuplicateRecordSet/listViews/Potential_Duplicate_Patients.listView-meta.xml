@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Potential_Duplicate_Patients</fullName>
+    <columns>Name</columns>
+    <columns>Id</columns>
+    <columns>RecordCount</columns>
+    <columns>CreatedDate</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>DuplicateRule</field>
+        <operation>contains</operation>
+        <value>Person Account</value>
+    </filters>
+    <label>Potential Duplicate Patients</label>
+</ListView>

@@ -1,6 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email_Action_1</name>
+        <label>Send Email Action 1</label>
+        <locationX>50</locationX>
+        <locationY>1514</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Create_Duplicate_Record_Set</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <stringValue>somesh.mahapatra@salesforce.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Duplicate Orders Identified</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>EmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>SelectedDuplicateRecords.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>Add_Id_To_Collection</name>
+        <label>Add Id To Collection</label>
+        <locationX>138</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedCaseIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_All_Selected_Rows.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_All_Selected_Rows</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Matching_Records_Exist</name>
         <label>Matching Records Exist?</label>
@@ -29,6 +89,20 @@
     <environments>Default</environments>
     <interviewLabel>Show Duplicate Medical Orders {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Show Duplicate Medical Orders</label>
+    <loops>
+        <name>Loop_All_Selected_Rows</name>
+        <label>Loop All Selected Rows</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <collectionReference>DuplicateRecords.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Id_To_Collection</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Duplicate_Primary_to_False</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -80,13 +154,6 @@
             </value>
         </filters>
         <filters>
-            <field>MO_Start_Date__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Order_Record.MO_Start_Date__c</elementReference>
-            </value>
-        </filters>
-        <filters>
             <field>AccountId</field>
             <operator>IsNull</operator>
             <value>
@@ -101,17 +168,10 @@
             </value>
         </filters>
         <filters>
-            <field>MO_Start_Date__c</field>
-            <operator>IsNull</operator>
+            <field>Sent_to_Billing__c</field>
+            <operator>EqualTo</operator>
             <value>
                 <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Id</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <elementReference>Get_Order_Record.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -139,14 +199,123 @@
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Queue</name>
+        <label>Get Queue</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_All_Selected_Rows</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>IDTF_Leadership_Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Primary_Duplicate_Record</name>
+        <label>Set Primary Duplicate Record</label>
+        <locationX>50</locationX>
+        <locationY>1190</locationY>
+        <connector>
+            <targetReference>Update_Duplicate_Case_and_Owner</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>SelectedDuplicateRecords.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Duplicate_Primary__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Duplicate_Case_and_Owner</name>
+        <label>Update Duplicate Case and Owner</label>
+        <locationX>50</locationX>
+        <locationY>1298</locationY>
+        <connector>
+            <targetReference>Generate_Record_Table_Flow_HTML</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>SelectedCaseIds</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Duplicate_Primary__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Duplicate_Of__c</field>
+            <value>
+                <elementReference>SelectedDuplicateRecords.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Duplicate_Primary_to_False</name>
+        <label>Update Duplicate Primary to False</label>
+        <locationX>50</locationX>
+        <locationY>1082</locationY>
+        <connector>
+            <targetReference>Set_Primary_Duplicate_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>SelectedCaseIds</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Duplicate_Primary__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <screens>
         <name>Duplicate_Medical_Orders</name>
         <label>Duplicate Medical Orders</label>
         <locationX>50</locationX>
         <locationY>458</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Duplicate_Medical_Orders_Selected</targetReference>
+        </connector>
         <fields>
             <name>DuplicateRecords</name>
             <dataTypeMappings>
@@ -164,7 +333,7 @@
             <inputParameters>
                 <name>selectionMode</name>
                 <value>
-                    <stringValue>NO_SELECTION</stringValue>
+                    <stringValue>MULTI_SELECT</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -188,20 +357,84 @@
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Order_Id_Clickable__c&quot;,&quot;guid&quot;:&quot;column-a5db&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Order Id&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Service_Type__c&quot;,&quot;guid&quot;:&quot;column-5bbb&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Service Type&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;MO_Start_Date__c&quot;,&quot;guid&quot;:&quot;column-7269&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;MO Start Date&quot;,&quot;type&quot;:&quot;date-local&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>maxRowSelection</name>
-                <value>
-                    <numberValue>0.0</numberValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;CaseNumber&quot;,&quot;guid&quot;:&quot;column-a5db&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Case Number&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Service_Type__c&quot;,&quot;guid&quot;:&quot;column-5bbb&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Service Type&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;MO_Start_Date__c&quot;,&quot;guid&quot;:&quot;column-7269&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;MO Start Date&quot;,&quot;type&quot;:&quot;date-local&quot;},{&quot;apiName&quot;:&quot;Duplicate_Of__c&quot;,&quot;guid&quot;:&quot;column-b32d&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Duplicate Of&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Duplicate_Primary__c&quot;,&quot;guid&quot;:&quot;column-20e0&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Duplicate Primary&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <showFooter>false</showFooter>
+        <nextOrFinishButtonLabel>Confirm Duplicate</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Duplicate_Medical_Orders_Selected</name>
+        <label>Duplicate Medical Orders Selected</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Queue</targetReference>
+        </connector>
+        <fields>
+            <name>SelectedDuplicateRecords</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>Case</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Selected Duplicate Orders</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectionMode</name>
+                <value>
+                    <stringValue>SINGLE_SELECT</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>minRowSelection</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>shouldDisplayLabel</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>DuplicateRecords.selectedRows</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;CaseNumber&quot;,&quot;guid&quot;:&quot;column-a5db&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Case Number&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Service_Type__c&quot;,&quot;guid&quot;:&quot;column-5bbb&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Service Type&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;MO_Start_Date__c&quot;,&quot;guid&quot;:&quot;column-7269&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;MO Start Date&quot;,&quot;type&quot;:&quot;date-local&quot;},{&quot;apiName&quot;:&quot;Duplicate_Of__c&quot;,&quot;guid&quot;:&quot;column-384f&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Duplicate Of&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Duplicate_Primary__c&quot;,&quot;guid&quot;:&quot;column-1c65&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Duplicate Primary&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxRowSelection</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <nextOrFinishButtonLabel>Confirm Primary</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
@@ -228,11 +461,76 @@
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Create_Duplicate_Record_Set</name>
+        <label>Create Duplicate Record Set</label>
+        <locationX>50</locationX>
+        <locationY>1622</locationY>
+        <flowName>Check_for_Duplicate_Record_Set</flowName>
+        <inputAssignments>
+            <name>CaseRecColVar</name>
+            <value>
+                <elementReference>DuplicateRecords.selectedRows</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>CaseVar</name>
+            <value>
+                <elementReference>SelectedDuplicateRecords.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Generate_Record_Table_Flow_HTML</name>
+        <label>Generate Record Table Flow HTML</label>
+        <locationX>50</locationX>
+        <locationY>1406</locationY>
+        <connector>
+            <targetReference>Send_Email_Action_1</targetReference>
+        </connector>
+        <flowName>Generate_Record_Table</flowName>
+        <inputAssignments>
+            <name>CaseCollection</name>
+            <value>
+                <elementReference>DuplicateRecords.selectedRows</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>TextDetails</assignToReference>
+            <name>CasesTableOutput</name>
+        </outputAssignments>
+    </subflows>
+    <textTemplates>
+        <name>EmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;The following Orders have been identified as potential duplicates, please review and address accordingly:&lt;/p&gt;&lt;p&gt;{!TextDetails}&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>ListOfDuplicateCase</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SelectedCaseIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TextDetails</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
 </Flow>

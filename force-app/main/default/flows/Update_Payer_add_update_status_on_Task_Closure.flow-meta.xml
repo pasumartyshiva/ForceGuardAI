@@ -5,7 +5,7 @@
         <name>SetOpenTaskCount</name>
         <label>SetOpenTaskCount</label>
         <locationX>182</locationX>
-        <locationY>431</locationY>
+        <locationY>647</locationY>
         <assignmentItems>
             <assignToReference>OpenTaskCount</assignToReference>
             <operator>AssignCount</operator>
@@ -18,10 +18,32 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Check_object_Name</name>
+        <label>Check object Name</label>
+        <locationX>380</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Payer_Add_Update_Request</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>objectName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payer_Add_Update_Request</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetOpenTasks</targetReference>
+            </connector>
+            <label>Payer Add Update Request</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>CheckOpenTaskCount</name>
         <label>CheckOpenTaskCount</label>
         <locationX>182</locationX>
-        <locationY>539</locationY>
+        <locationY>755</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>IfCountZero</name>
@@ -40,6 +62,11 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>KeyPrefix</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.WhatId},3)</expression>
+    </formulas>
     <interviewLabel>Update Payer add/update status on Task Closure {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Payer add/update status on Task Closure</label>
     <processMetadataValues>
@@ -62,10 +89,33 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <name>Get_object_name</name>
+        <label>Get object name</label>
+        <locationX>380</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_object_Name</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>KeyPrefix</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>KeyPrefix</elementReference>
+            </value>
+        </filters>
+        <object>EntityDefinition</object>
+        <outputAssignments>
+            <assignToReference>objectName</assignToReference>
+            <field>DeveloperName</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
         <name>GetOpenTasks</name>
         <label>GetOpenTasks</label>
         <locationX>182</locationX>
-        <locationY>323</locationY>
+        <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SetOpenTaskCount</targetReference>
@@ -79,17 +129,10 @@
             </value>
         </filters>
         <filters>
-            <field>Status</field>
-            <operator>NotEqualTo</operator>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
             <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>2</stringValue>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -101,7 +144,7 @@
         <name>UpdatePayerAdd_Update</name>
         <label>UpdatePayerAdd/Update</label>
         <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationY>863</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -119,17 +162,17 @@
         <object>Payer_Add_Update_Request__c</object>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetOpenTasks</targetReference>
+            <targetReference>Get_object_name</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>or</filterLogic>
         <filters>
-            <field>Type__c</field>
+            <field>IsClosed</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Payer Add Task</stringValue>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <object>Task</object>
@@ -144,6 +187,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Task</objectType>
+    </variables>
+    <variables>
+        <name>objectName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>OpenTaskCount</name>

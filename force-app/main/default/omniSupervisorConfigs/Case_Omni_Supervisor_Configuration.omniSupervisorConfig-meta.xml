@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniSupervisorConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isTimelineHidden>false</isTimelineHidden>
+    <masterLabel>Case Omni Supervisor Configuration</masterLabel>
+    <omniSupervisorConfigAction>
+        <actionName>CustomAction</actionName>
+        <actionTab>AllAgents</actionTab>
+        <customActionFlow>Change_Owner</customActionFlow>
+        <displayOrder>0</displayOrder>
+    </omniSupervisorConfigAction>
+    <omniSupervisorConfigAction>
+        <actionName>ChangeQueues</actionName>
+        <actionTab>AllAgents</actionTab>
+        <displayOrder>1</displayOrder>
+    </omniSupervisorConfigAction>
+    <omniSupervisorConfigAction>
+        <actionName>ChangeGroups</actionName>
+        <actionTab>AllAgents</actionTab>
+        <displayOrder>2</displayOrder>
+    </omniSupervisorConfigAction>
+    <omniSupervisorConfigProfile>
+        <profile>admin</profile>
+    </omniSupervisorConfigProfile>
+    <omniSupervisorConfigTab>
+        <displayOrder>0</displayOrder>
+        <tabType>Wallboard</tabType>
+    </omniSupervisorConfigTab>
+    <omniSupervisorConfigTab>
+        <displayOrder>1</displayOrder>
+        <tabType>Agents</tabType>
+    </omniSupervisorConfigTab>
+    <omniSupervisorConfigTab>
+        <displayOrder>2</displayOrder>
+        <tabType>QueuesBacklog</tabType>
+    </omniSupervisorConfigTab>
+    <omniSupervisorConfigTab>
+        <displayOrder>3</displayOrder>
+        <tabType>AssignedWork</tabType>
+    </omniSupervisorConfigTab>
+    <omniSupervisorConfigTab>
+        <displayOrder>4</displayOrder>
+        <tabType>SkillsBacklog</tabType>
+    </omniSupervisorConfigTab>
+    <skillVisibility>AllSkills</skillVisibility>
+</OmniSupervisorConfig>

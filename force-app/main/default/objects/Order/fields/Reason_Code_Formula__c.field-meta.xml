@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Code_Formula__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( TEXT(  Reason_Code__c  ) = &#39;System&#39;,&#39;10&#39;,IF( TEXT(Reason_Code__c) = &#39;Garment&#39;,&#39;20&#39;,IF( TEXT(Reason_Code__c) = &#39;Equipment&#39;,&#39;30&#39;,IF( TEXT(Reason_Code__c) = &#39;Marketing Material&#39;,&#39;40&#39;,IF( TEXT(Reason_Code__c) = &#39;Demo&#39;,&#39;50&#39;,IF( TEXT(Reason_Code__c) = &#39;PSR Kit&#39;,&#39;60&#39;,IF( TEXT(Reason_Code__c) = &#39;Support Item&#39;,&#39;70&#39;,IF( TEXT(Reason_Code__c) = &#39;Replacement Monitor&#39;,&#39;80&#39;,IF( TEXT(Reason_Code__c) = &#39;Empty Box&#39;,&#39;90&#39;,IF( TEXT(Reason_Code__c) = &#39;Other&#39;,&#39;999&#39;,&#39;&#39;))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Reason Code Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

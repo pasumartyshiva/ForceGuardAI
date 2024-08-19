@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Pending_Service_Appointments</fullName>
+    <columns>Name</columns>
+    <columns>Account</columns>
+    <columns>WorkType</columns>
+    <columns>Status</columns>
+    <columns>SchedStartTime</columns>
+    <columns>SchedEndTime</columns>
+    <filterScope>AssignedToMe</filterScope>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>Dispatched,Confirmed,On-Site</value>
+    </filters>
+    <label>My Pending Service Appointments</label>
+    <language>en_US</language>
+    <sharedTo>
+        <portalRole>PatientServiceResourceCustomerUser</portalRole>
+    </sharedTo>
+</ListView>

@@ -35,13 +35,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>AccreditationRecord.Payer_the_Verification_is_for__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>PayertheVerificationisfor.recordId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>AccreditationRecord.Plan_the_verification_is_for__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -123,7 +116,7 @@
     <formulas>
         <name>AccreditationName</name>
         <dataType>String</dataType>
-        <expression>{!Get_Order_Record.Prescribing_Physician__r.FirstName} + &apos; &apos; +  {!Get_Order_Record.Prescribing_Physician__r.MiddleName} +&apos; &apos; + {!Get_Order_Record.Prescribing_Physician__r.LastName} + &apos; -  &apos; + {!Get_Order_Record.Account.Active_Primary_Purchaser_Plan__r.Name}</expression>
+        <expression>{!Get_Order_Record.Prescribing_Physician__r.FirstName} + &#39; &#39; +  {!Get_Order_Record.Prescribing_Physician__r.MiddleName} +&#39; &#39; + {!Get_Order_Record.Prescribing_Physician__r.LastName} + &#39; -  &#39; + {!Get_Order_Record.Account.Active_Primary_Purchaser_Plan__r.Name}</expression>
     </formulas>
     <formulas>
         <name>DaysText</name>
@@ -337,7 +330,7 @@
             <name>Enrolled_in_State_Medicaid</name>
             <dataType>Boolean</dataType>
             <defaultValue>
-                <booleanValue>true</booleanValue>
+                <booleanValue>false</booleanValue>
             </defaultValue>
             <fieldText>Enrolled in State Medicaid?</fieldText>
             <fieldType>InputField</fieldType>
@@ -397,42 +390,6 @@
             <validationRule>
                 <errorMessage>&lt;p&gt;Please complete this field.&lt;/p&gt;</errorMessage>
                 <formulaExpression>!ISBLANK({!Effective_From})</formulaExpression>
-            </validationRule>
-        </fields>
-        <fields>
-            <name>PayertheVerificationisfor</name>
-            <extensionName>flowruntime:lookup</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>fieldApiName</name>
-                <value>
-                    <stringValue>Payer_the_Verification_is_for__c</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Payer the Verification is for</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>objectApiName</name>
-                <value>
-                    <stringValue>Accreditation</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>recordId</name>
-                <value>
-                    <elementReference>Get_Order_Record.Account.Active_Primary_Member_Plan__r.PayerId</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-            <validationRule>
-                <errorMessage>&lt;p&gt;Please complete this field.&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!PayertheVerificationisfor.recordId} != NULL</formulaExpression>
             </validationRule>
         </fields>
         <fields>

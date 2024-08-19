@@ -6,7 +6,7 @@
     <aura:attribute name="CaseRecord" type="Object" />
     <aura:attribute name="recordError" type="String" />
     <aura:attribute name="currentTabId" type="String"/>
-    <force:recordData aura:id="getCaseRecord" targetFields="{!v.CaseRecord}" fields="Order_Id__c,RecordType.Name" targetError="{!v.recordError}" recordUpdated="{!c.handleRecordUpdated}"/>
+    <force:recordData aura:id="getCaseRecord" targetFields="{!v.CaseRecord}" fields="CaseNumber,RecordType.Name" targetError="{!v.recordError}" recordUpdated="{!c.handleRecordUpdated}"/>
     <lightning:workspaceAPI aura:id="workspace" />
     
 </aura:component>

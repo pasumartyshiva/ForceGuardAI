@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_to_Brightree__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&#39;/flow/Send_Content_Suite_Docs_to_BT?csId=&#39;+  Id  ,
+   IF (
+      !ISBLANK(Order__r.BrightreePTKey__c),
+      IF(
+         !ISPICKVAL(Order__r.Service_Type__c, &#39;LifeVest&#39;) &amp;&amp;  CONTAINS(
+            &#39;Fax Cover Sheet;CDx ZPM Order;ChartOrder;Credit Card;Doc Packet;Eorder;Insurance Document;Medical Order;Reorder;Medical Records;Miscelleneous;Sticker Order;VA PO;EorderEHR&#39;
+         , TEXT(Category__c)) , &quot;Send to Brightree CDx&quot;,
+         IF(
+            ISPICKVAL(Order__r.Service_Type__c, &#39;LifeVest&#39;) &amp;&amp;  CONTAINS(
+            &#39;AdvancedBenefitciaryNotice;Audit;AuthRelease;ChartOrder;ConsentToAppeal;Doc Packet;Eorder;EOrderReorder;FacilityAgreement;FacilityChecklist;HospitalAgreement;InsuranceDocuments;LetterAgreement;LOMN;MedicalOrderForm;MedicalOrderFormReOrder;MedicalOrderPrior;MedicalOrderPriorReOrder;MedicalRecordRequest;MedicalRecords;PatientAgreement;PatientAgreement_ES;PaitentAssistanceProgram;PatientAwareness;Plan of Care;ProofofDelivery;RentalAgreement;StickerOrder;TitleXIX;VAPurchOrder;WearChecklist;WearChecklist_ES;EOrderEHR;CDx ZPM Order;VA Purchase Order;Insurance Document;Medical Order;Docs;Miscelleneous;&#39;
+         , TEXT(Category__c)), &quot;Send to Brightree LV&quot;, null
+         )
+      ),
+      null
+   )
+   
+, &quot;_self&quot;)</formula>
+    <label>Send to Brightree</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_VA_Order__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(Order__r.Account.Active_Primary_Member_Plan__r.Plan.PlanType) == &#39;VA&#39;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is VA Order</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

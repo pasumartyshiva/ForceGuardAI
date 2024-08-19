@@ -60,13 +60,20 @@ public class UpdateServiceResourceStatusTest {
             insert members;
         FSL.GlobalAPIS.addStatusTransition('New', 'Scheduled');
         FSL.GlobalAPIS.addStatusTransition('Scheduled', 'Dispatched');
+        FSL.GlobalAPIS.addStatusTransition('Dispatched', 'On-Site');
+        FSL.GlobalAPIS.addStatusTransition('On-Site', 'Completed');
         AssignedResource ar1 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[0].Id);
         AssignedResource ar2 = TestUtils.prepareAssignedResources(resource1.Id, observationFittingAppointments[1].Id);
         AssignedResource ar3 = TestUtils.prepareAssignedResources(resource2.Id, nonObservationFittingAppointments[0].Id);
         AssignedResource ar4 = TestUtils.prepareAssignedResources(resource2.Id, nonObservationFittingAppointments[1].Id);
         List<AssignedResource> assignedResources = new List<AssignedResource>{ar1,ar2,ar3,ar4};
             insert assignedResources;
-        
+        observationFittingAppointments[0].status = 'On-Site';
+        observationFittingAppointments[1].status = 'On-Site';
+        update observationFittingAppointments;
+        observationFittingWorkOrders[0].status = 'Completed';
+        observationFittingWorkOrders[1].status = 'Completed';
+        update observationFittingWorkOrders;
         }
     
     @istest
@@ -76,6 +83,6 @@ public class UpdateServiceResourceStatusTest {
         sc.execute(null);
         Test.stopTest();
         List<ServiceResource> resources = [Select Id, Name, Status__c  From ServiceResource Where Status__c = 'Pending' ];
-        System.assertEquals(1,resources.size(),'Status of 1 Service Resource should be changed to Pending');
+        System.assertEquals(2,resources.size(),'Status of 2 Service Resource should be changed to Pending');
     }
 }

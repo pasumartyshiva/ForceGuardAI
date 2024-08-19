@@ -1,7 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <choices>
+        <name>chABN</name>
+        <choiceText>ABN</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>ABN</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chInsuranceDocs</name>
+        <choiceText>Insurance Document</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Insurance Document</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chPatientAgreement</name>
+        <choiceText>Patient Agreement</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>PatientAgreement</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chPOA</name>
+        <choiceText>Power Of Attorney</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Power Of Attorney</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chPOD</name>
+        <choiceText>Proof Of Delivery</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Proof Of Delivery</stringValue>
+        </value>
+    </choices>
     <description>This flow allows PSR to upload images using Work Steps in the SFS Mobile App</description>
     <environments>Default</environments>
+    <formulas>
+        <name>FileUploadLabel</name>
+        <dataType>String</dataType>
+        <expression>&#39;Upload &#39; &amp; {!Document_Type}</expression>
+    </formulas>
     <interviewLabel>Upload Images from Work Steps in SFS Mobile {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Upload Images from Work Steps in SFS Mobile</label>
     <processMetadataValues>
@@ -23,6 +68,77 @@
         </value>
     </processMetadataValues>
     <processType>FieldServiceMobile</processType>
+    <recordCreates>
+        <name>Create_Mobile_File_Upload</name>
+        <label>Create Mobile File Upload</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignRecordIdToReference>MobileFileUploadId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Upload_Images</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Document_Class__c</field>
+            <value>
+                <elementReference>Document_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order__c</field>
+            <value>
+                <elementReference>WorkOrder.CaseId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Patient__c</field>
+            <value>
+                <elementReference>WorkOrder.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Type__c</field>
+            <value>
+                <elementReference>WorkOrder.Service_Type__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Work_Order__c</field>
+            <value>
+                <elementReference>WorkStep.WorkOrderId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Mobile_File_Uploads__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Work_Order</name>
+        <label>Get Work Order</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Document_Class_Selection</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>WorkStep.WorkOrderId</elementReference>
+            </value>
+        </filters>
+        <object>WorkOrder</object>
+        <outputReference>WorkOrder</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>AccountId</queriedFields>
+        <queriedFields>CaseId</queriedFields>
+        <queriedFields>Service_Type__c</queriedFields>
+    </recordLookups>
     <recordLookups>
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
@@ -30,7 +146,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Upload_Images</targetReference>
+            <targetReference>Get_Work_Order</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -47,10 +163,34 @@
         <queriedFields>WorkOrderId</queriedFields>
     </recordLookups>
     <recordUpdates>
+        <name>Update_Mobile_File_Upload</name>
+        <label>Update Mobile File Upload</label>
+        <locationX>176</locationX>
+        <locationY>782</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>MobileFileUploadId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Upload_Complete__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Mobile_File_Uploads__c</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_Work_Step</name>
         <label>Update Work Step</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>674</locationY>
+        <connector>
+            <targetReference>Update_Mobile_File_Upload</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -68,10 +208,42 @@
         <object>WorkStep</object>
     </recordUpdates>
     <screens>
+        <name>Document_Class_Selection</name>
+        <label>Document Class Selection</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Mobile_File_Upload</targetReference>
+        </connector>
+        <fields>
+            <name>Document_Class_Message</name>
+            <fieldText>&lt;p&gt;Please select the type of document being uploaded&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Document_Type</name>
+            <choiceReferences>chABN</choiceReferences>
+            <choiceReferences>chInsuranceDocs</choiceReferences>
+            <choiceReferences>chPatientAgreement</choiceReferences>
+            <choiceReferences>chPOA</choiceReferences>
+            <choiceReferences>chPOD</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Document Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Upload_Images</name>
         <label>Upload Images</label>
         <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -85,7 +257,7 @@
             <inputParameters>
                 <name>label</name>
                 <value>
-                    <stringValue>Upload Patient Paperwork</stringValue>
+                    <stringValue>Upload Paperwork</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -97,12 +269,25 @@
             <inputParameters>
                 <name>recordId</name>
                 <value>
-                    <elementReference>WorkStep.WorkOrderId</elementReference>
+                    <elementReference>MobileFileUploadId</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
+        <fields>
+            <name>Upload_Complete</name>
+            <dataType>Boolean</dataType>
+            <fieldText>Upload Complete</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Please confirm that all pages of the document have been uploaded&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Upload_Complete}</formulaExpression>
+            </validationRule>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -120,6 +305,21 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>MobileFileUploadId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>WorkOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkOrder</objectType>
     </variables>
     <variables>
         <name>WorkStep</name>

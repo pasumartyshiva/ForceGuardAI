@@ -1,40 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Copy_1_of_InvokeApex</name>
-        <label>Copy 1 of InvokeApex</label>
-        <locationX>50</locationX>
-        <locationY>890</locationY>
-        <actionName>AssignRecordsToQueueInRoundRobin</actionName>
-        <actionType>apex</actionType>
-        <flowTransactionModel>Automatic</flowTransactionModel>
-        <inputParameters>
-            <name>recordIds</name>
-            <value>
-                <elementReference>ids</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>userIds</name>
-            <value>
-                <elementReference>GetQueueMembersFromSubFlow.FinalUserList</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>AssignRecordsToQueueInRoundRobin</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>InvokeApex</name>
         <label>InvokeApex</label>
         <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationY>3446</locationY>
         <actionName>AssignRecordsToQueueInRoundRobin</actionName>
         <actionType>apex</actionType>
-        <connector>
-            <targetReference>SetuserDetails</targetReference>
-        </connector>
         <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>ObjectName</name>
+            <value>
+                <elementReference>ObjectName</elementReference>
+            </value>
+        </inputParameters>
         <inputParameters>
             <name>recordIds</name>
             <value>
@@ -44,7 +23,7 @@
         <inputParameters>
             <name>userIds</name>
             <value>
-                <elementReference>GetQueueMembersFromSubFlow.FinalUserList</elementReference>
+                <elementReference>AvailableUserIds</elementReference>
             </value>
         </inputParameters>
         <nameSegment>AssignRecordsToQueueInRoundRobin</nameSegment>
@@ -53,10 +32,33 @@
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>RemoveAvailabilityAsgmt</name>
+        <label>RemoveAvailabilityAsgmt</label>
+        <locationX>292</locationX>
+        <locationY>2138</locationY>
+        <assignmentItems>
+            <assignToReference>UnselectedUsersLoop.Available_For_Round_Robin__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SelectedRows</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>UnselectedUsersLoop</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UnselectedUsersLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>setAvailableForRR</name>
         <label>setAvailableForRR</label>
-        <locationX>534</locationX>
-        <locationY>1298</locationY>
+        <locationX>292</locationX>
+        <locationY>1622</locationY>
         <assignmentItems>
             <assignToReference>SetuserDetails.Available_For_Round_Robin__c</assignToReference>
             <operator>Assign</operator>
@@ -75,6 +77,172 @@
             <targetReference>SetuserDetails</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>SetAvailableUserIds</name>
+        <label>SetAvailableUserIds</label>
+        <locationX>534</locationX>
+        <locationY>3146</locationY>
+        <assignmentItems>
+            <assignToReference>AvailableUserIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LoopTruFinalUsers.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LoopTruFinalUsers</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetAvailableUserSize</name>
+        <label>SetAvailableUserSize</label>
+        <locationX>358</locationX>
+        <locationY>2822</locationY>
+        <assignmentItems>
+            <assignToReference>AvailableUsersSize</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Copy_1_of_Getusers</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>IfAvailUsers</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetCaseValues</name>
+        <label>SetCaseValues</label>
+        <locationX>836</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>SourceOwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetCase.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OwnerName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetCase.Owner:Group.DeveloperName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ObjectName</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IdsSize</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>ids</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CheckIfEligibleQueue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetEOURValues</name>
+        <label>SetEOURValues</label>
+        <locationX>1364</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>SourceOwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUR.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OwnerName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUR.Owner:Group.DeveloperName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ObjectName</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>EndOfUseRequest</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IdsSize</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>ids</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CheckIfEligibleQueue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetReturnOrderValues</name>
+        <label>SetReturnOrderValues</label>
+        <locationX>1100</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>SourceOwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetSelectedReturnOrders.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OwnerName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetSelectedReturnOrders.Owner:Group.DeveloperName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ObjectName</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ReturnOrder</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IdsSize</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>ids</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CheckIfEligibleQueue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetUnselectedUsers</name>
+        <label>SetUnselectedUsers</label>
+        <locationX>204</locationX>
+        <locationY>1814</locationY>
+        <assignmentItems>
+            <assignToReference>UnselectedUserRecords</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>FilterActiveUsers</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>UnselectedUserRecords</assignToReference>
+            <operator>RemoveAll</operator>
+            <value>
+                <elementReference>SelectedRows</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterUnselectedUsersToUpdate</targetReference>
+        </connector>
+    </assignments>
     <choices>
         <name>Manage_User_Availability</name>
         <choiceText>Manage User Availability</choiceText>
@@ -91,35 +259,77 @@
             <stringValue>Run Round Robin</stringValue>
         </value>
     </choices>
+    <collectionProcessors>
+        <name>FilterActiveUsers</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>FilterActiveUsers</label>
+        <locationX>732</locationX>
+        <locationY>1082</locationY>
+        <assignNextValueToReference>currentItem_FilterActiveUsers</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Getusers</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_FilterActiveUsers.Available_For_Round_Robin__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <booleanValue>true</booleanValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>IfGroupMembersPresent</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <name>FilterUnselectedUsersToUpdate</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>FilterUnselectedUsersToUpdate</label>
+        <locationX>204</locationX>
+        <locationY>1922</locationY>
+        <assignNextValueToReference>currentItem_FilterUnselectedUsersToUpdate</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>UnselectedUserRecords</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_FilterUnselectedUsersToUpdate.Available_For_Round_Robin__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <booleanValue>true</booleanValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>UnselectedUsersLoop</targetReference>
+        </connector>
+    </collectionProcessors>
     <decisions>
-        <name>checkButtonClicks</name>
-        <label>checkButtonClicks</label>
-        <locationX>446</locationX>
-        <locationY>890</locationY>
+        <name>CheckDecision</name>
+        <label>CheckDecision</label>
+        <locationX>358</locationX>
+        <locationY>1406</locationY>
         <defaultConnector>
-            <targetReference>SetuserDetails</targetReference>
+            <targetReference>Copy_1_of_Getusers</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>IfSaveAndRunRR</name>
+            <name>UpdateAvailability</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Buttons.value</leftValueReference>
+                <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Save and Run Round Robin</stringValue>
+                    <elementReference>Manage_User_Availability</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>InvokeApex</targetReference>
+                <targetReference>SetuserDetails</targetReference>
             </connector>
-            <label>IfSaveAndRunRR</label>
+            <label>UpdateAvailability</label>
         </rules>
     </decisions>
     <decisions>
         <name>CheckforRecordIds</name>
         <label>CheckforRecordIds</label>
-        <locationX>715</locationX>
+        <locationX>1562</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>Screen_2</targetReference>
@@ -136,16 +346,83 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>GetSelectedReturnOrders</targetReference>
+                <targetReference>CheckObject</targetReference>
             </connector>
             <label>IdsNotNull</label>
         </rules>
     </decisions>
     <decisions>
+        <name>CheckIfEligibleQueue</name>
+        <label>CheckIfEligibleQueue</label>
+        <locationX>1232</locationX>
+        <locationY>650</locationY>
+        <defaultConnector>
+            <targetReference>ErrScreen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfNOTCCRorPendingReclass</name>
+            <conditionLogic>(1 AND 2 AND 3) OR (4 AND (5 OR 6)) OR 7</conditionLogic>
+            <conditions>
+                <leftValueReference>OwnerName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>AR_Pending_Reclass_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>OwnerName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CCR_Team_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ReturnOrder</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Case</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>OwnerName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CDx_Asset_Recovery_Emails</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>OwnerName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LV_Asset_Recovery_Emails</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOUR</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CheckIfGroup</targetReference>
+            </connector>
+            <label>IfNOTCCRorPendingReclass</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>CheckIfGroup</name>
         <label>CheckIfGroup</label>
-        <locationX>501</locationX>
-        <locationY>350</locationY>
+        <locationX>1007</locationX>
+        <locationY>758</locationY>
         <defaultConnector>
             <targetReference>Screen_2</targetReference>
         </defaultConnector>
@@ -154,7 +431,7 @@
             <name>IfGroup</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>GetSelectedReturnOrders.OwnerId</leftValueReference>
+                <leftValueReference>SourceOwnerId</leftValueReference>
                 <operator>StartsWith</operator>
                 <rightValue>
                     <stringValue>00G</stringValue>
@@ -167,17 +444,80 @@
         </rules>
     </decisions>
     <decisions>
-        <name>CheckUserOptions</name>
-        <label>CheckUserOptions</label>
-        <locationX>248</locationX>
-        <locationY>782</locationY>
-        <defaultConnector>
-            <targetReference>checkButtonClicks</targetReference>
-        </defaultConnector>
+        <name>CheckObject</name>
+        <label>CheckObject</label>
+        <locationX>1232</locationX>
+        <locationY>242</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>IfRunRR</name>
+            <name>Case</name>
             <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Case</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetCase</targetReference>
+            </connector>
+            <label>Case</label>
+        </rules>
+        <rules>
+            <name>ReturnOrder</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ReturnOrder</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetSelectedReturnOrders</targetReference>
+            </connector>
+            <label>ReturnOrder</label>
+        </rules>
+        <rules>
+            <name>EOUR</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sourceobject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOUR</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetEOUR</targetReference>
+            </connector>
+            <label>EOUR</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IfAvailUsers</name>
+        <label>IfAvailUsers</label>
+        <locationX>358</locationX>
+        <locationY>2930</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NoUserAvail</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>Copy_1_of_Getusers</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Buttons.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Save and Run Round Robin</stringValue>
+                </rightValue>
+            </conditions>
             <conditions>
                 <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
                 <operator>EqualTo</operator>
@@ -186,27 +526,211 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Copy_1_of_InvokeApex</targetReference>
+                <targetReference>NOUsersScreen</targetReference>
             </connector>
-            <label>IfRunRR</label>
+            <label>NoUserAvail</label>
+        </rules>
+        <rules>
+            <name>NumberDoesnotMatch</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>AllowAssignment</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Buttons.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Save and Run Round Robin</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Run_Round_Robin</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AvailableUsersErrorScreen</targetReference>
+            </connector>
+            <label>NumberDoesnotMatch</label>
+        </rules>
+        <rules>
+            <name>IfUsersAvail</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>Copy_1_of_Getusers</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Buttons.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Save and Run Round Robin</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Run_Round_Robin</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>AllowAssignment</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LoopTruFinalUsers</targetReference>
+            </connector>
+            <label>IfUsersAvail</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IfGroupMembersPresent</name>
+        <label>IfGroupMembersPresent</label>
+        <locationX>732</locationX>
+        <locationY>1190</locationY>
+        <defaultConnector>
+            <targetReference>NOUsersScreen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfPresent</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Getusers</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Screen_1</targetReference>
+            </connector>
+            <label>IfPresent</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IfManageAvail</name>
+        <label>IfManageAvail</label>
+        <locationX>204</locationX>
+        <locationY>2330</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Getusers</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfManageavailability</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedRows</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateUsers</targetReference>
+            </connector>
+            <label>IfManageavail</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IfRunRoundRobin</name>
+        <label>IfRunRoundRobin</label>
+        <locationX>446</locationX>
+        <locationY>3338</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfRR</name>
+            <conditionLogic>(1 AND 2) OR 3</conditionLogic>
+            <conditions>
+                <leftValueReference>Buttons.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Save and Run Round Robin</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Manage_User_Availability</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Please_choose_an_option_to_proceed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Run_Round_Robin</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InvokeApex</targetReference>
+            </connector>
+            <label>IfRR</label>
         </rules>
     </decisions>
     <description>ZCSI-633, Assign Return Order to Queue in Round Robin</description>
     <environments>Default</environments>
+    <formulas>
+        <name>AllowAssignment</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!AvailableUsersSize} &gt; 0 &amp;&amp; {!IdsSize} &gt; 0 &amp;&amp; MOD({!IdsSize}, {!AvailableUsersSize}) == 0, true, false )</expression>
+    </formulas>
     <interviewLabel>Assign Return Order to Queue in Round Robin {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Assign Return Order to Queue in Round Robin</label>
     <loops>
+        <name>LoopTruFinalUsers</name>
+        <label>LoopTruFinalUsers</label>
+        <locationX>446</locationX>
+        <locationY>3038</locationY>
+        <collectionReference>Copy_1_of_Getusers</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>SetAvailableUserIds</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>IfRunRoundRobin</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
         <name>SetuserDetails</name>
         <label>SetuserDetails</label>
-        <locationX>446</locationX>
-        <locationY>1190</locationY>
+        <locationX>204</locationX>
+        <locationY>1514</locationY>
         <collectionReference>ManageUserAvailability.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>setAvailableForRR</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>UpdateUsers</targetReference>
+            <targetReference>SetUnselectedUsers</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>UnselectedUsersLoop</name>
+        <label>UnselectedUsersLoop</label>
+        <locationX>204</locationX>
+        <locationY>2030</locationY>
+        <collectionReference>FilterUnselectedUsersToUpdate</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>RemoveAvailabilityAsgmt</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>IfManageAvail</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -229,13 +753,90 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>GetSelectedReturnOrders</name>
-        <label>GetSelectedReturnOrders</label>
-        <locationX>501</locationX>
-        <locationY>242</locationY>
+        <name>Copy_1_of_Getusers</name>
+        <label>Copy 1 of Getusers</label>
+        <locationX>358</locationX>
+        <locationY>2714</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>CheckIfGroup</targetReference>
+            <targetReference>SetAvailableUserSize</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>GetQueueMembersFromSubFlow.FinalUserList</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Available_For_Round_Robin__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Available_For_Round_Robin__c</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetCase</name>
+        <label>GetCase</label>
+        <locationX>836</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetCaseValues</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>ids</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>OwnerId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetEOUR</name>
+        <label>GetEOUR</label>
+        <locationX>1364</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetEOURValues</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>ids</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>End_Of_Use_Request__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>OwnerId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetSelectedReturnOrders</name>
+        <label>GetSelectedReturnOrders</label>
+        <locationX>1100</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetReturnOrderValues</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -254,11 +855,11 @@
     <recordLookups>
         <name>Getusers</name>
         <label>Getusers</label>
-        <locationX>248</locationX>
-        <locationY>566</locationY>
+        <locationX>732</locationX>
+        <locationY>974</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Screen_1</targetReference>
+            <targetReference>FilterActiveUsers</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -278,21 +879,75 @@
     <recordUpdates>
         <name>UpdateUsers</name>
         <label>UpdateUsers</label>
-        <locationX>446</locationX>
-        <locationY>1490</locationY>
+        <locationX>72</locationX>
+        <locationY>2438</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Getusers</targetReference>
+        </connector>
         <inputReference>SelectedRows</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>AvailableUsersErrorScreen</name>
+        <label>AvailableUsersErrorScreen</label>
+        <locationX>50</locationX>
+        <locationY>3038</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>AvailableUserMessage</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(147, 11, 11);&quot;&gt;Only whole number multiples of available Agents are allowed for the selected records. Please adjust your selection.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>ErrScreen</name>
+        <label>ErrScreen</label>
+        <locationX>1458</locationX>
+        <locationY>758</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErrMsg</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(115, 10, 10);&quot;&gt;Round Robin is not enabled for this Queue.&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>NOUsersScreen</name>
+        <label>NOUsersScreen</label>
+        <locationX>732</locationX>
+        <locationY>3914</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NoUsersMessage</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(147, 11, 11); font-size: 18px;&quot;&gt;No Queue Members are available for Round Robin Assignment.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Screen_1</name>
         <label>Screen 1</label>
-        <locationX>248</locationX>
-        <locationY>674</locationY>
+        <locationX>358</locationX>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>CheckUserOptions</targetReference>
+            <targetReference>CheckDecision</targetReference>
         </connector>
         <fields>
             <name>Please_choose_an_option_to_proceed</name>
@@ -342,7 +997,7 @@
             <inputParameters>
                 <name>minRowSelection</name>
                 <value>
-                    <numberValue>1.0</numberValue>
+                    <numberValue>0.0</numberValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -360,7 +1015,7 @@
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-c6c3&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Full Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Available_For_Round_Robin__c&quot;,&quot;guid&quot;:&quot;column-f735&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Available For Round Robin&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-c6c3&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Full Name&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -373,6 +1028,12 @@
                 <name>maxRowSelection</name>
                 <value>
                     <numberValue>100.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectedRows</name>
+                <value>
+                    <elementReference>FilterActiveUsers</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -437,15 +1098,15 @@
                 </conditions>
             </visibilityRule>
         </fields>
-        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Save and Close</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
         <name>Screen_2</name>
         <label>Screen 2</label>
-        <locationX>715</locationX>
-        <locationY>1958</locationY>
+        <locationX>1562</locationX>
+        <locationY>4382</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -459,7 +1120,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>589</locationX>
+        <locationX>1436</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>CheckforRecordIds</targetReference>
@@ -469,8 +1130,8 @@
     <subflows>
         <name>GetQueueMembersFromSubFlow</name>
         <label>GetQueueMembersFromSubFlow</label>
-        <locationX>248</locationX>
-        <locationY>458</locationY>
+        <locationX>732</locationX>
+        <locationY>866</locationY>
         <connector>
             <targetReference>Getusers</targetReference>
         </connector>
@@ -478,11 +1139,52 @@
         <inputAssignments>
             <name>varFlowQueueId</name>
             <value>
-                <elementReference>GetSelectedReturnOrders.OwnerId</elementReference>
+                <elementReference>SourceOwnerId</elementReference>
             </value>
         </inputAssignments>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </subflows>
+    <variables>
+        <name>Assign_Return_Order_to_Queue_in_Round_Robin</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>AvailableUserIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>AvailableUsersSize</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>currentItem_FilterActiveUsers</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_FilterUnselectedUsersToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
     <variables>
         <name>currentItem_GetGroupMembers</name>
         <dataType>SObject</dataType>
@@ -500,6 +1202,14 @@
         <objectType>GroupMember</objectType>
     </variables>
     <variables>
+        <name>currentItemFromSourceCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <variables>
         <name>FinalUserList</name>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
@@ -511,6 +1221,28 @@
         <dataType>String</dataType>
         <isCollection>true</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>IdsSize</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>ObjectName</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>OwnerName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>
@@ -529,6 +1261,35 @@
     </variables>
     <variables>
         <name>SelectedRows</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <variables>
+        <name>sourceobject</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SourceOwnerId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SourceRecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>UnselectedUserRecords</name>
         <dataType>SObject</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>

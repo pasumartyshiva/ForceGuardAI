@@ -6,7 +6,12 @@
     <formulas>
         <name>QueueName</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Is_the_Patient_Ending_Use__c} == true,&#39;Team_1_Queue&#39;,&#39;CCR_Team_Queue&#39;)</expression>
+        <expression>IF({!$Record.Is_the_Patient_Ending_Use__c}, &#39;Asset_Recovery_Team_1&#39;, &#39;CCR_Team_Queue&#39;)</expression>
+    </formulas>
+    <formulas>
+        <name>ReturnOrderOwnerId</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Permission.Asset_Recovery} &amp;&amp; {!QueueName} == &#39;Asset_Recovery_Team_1&#39;, {!$User.Id}, {!Get_CCR_Queue.Id})</expression>
     </formulas>
     <interviewLabel>Assign Return Order to Queue on Create {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Assign Return Order to Queue on Create</label>
@@ -59,7 +64,7 @@
         <inputAssignments>
             <field>OwnerId</field>
             <value>
-                <elementReference>Get_CCR_Queue.Id</elementReference>
+                <elementReference>ReturnOrderOwnerId</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>

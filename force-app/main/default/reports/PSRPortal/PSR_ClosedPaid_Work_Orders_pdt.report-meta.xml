@@ -4,25 +4,24 @@
         <field>WorkOrder$Work_Order_Number__c</field>
     </columns>
     <columns>
+        <field>WorkOrder$Account.Name</field>
+    </columns>
+    <columns>
         <field>WorkOrder$Work_Type__c</field>
     </columns>
     <columns>
-        <aggregateTypes>Sum</aggregateTypes>
-        <field>WorkOrder$Fee_for_Service__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Sum</aggregateTypes>
-        <field>WorkOrder$Adjustments_Applied__c</field>
+        <field>WorkOrder$PSR_Payment_Status__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
         <field>WorkOrder$Payment_Amount__c</field>
     </columns>
     <columns>
-        <field>WorkOrder$Payment_Status__c</field>
+        <field>WorkOrder$Fee_for_Service__c</field>
     </columns>
     <columns>
-        <field>WorkOrder$Completion_Date__c</field>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>WorkOrder$Adjustments_Applied__c</field>
     </columns>
     <filter>
         <criteriaItems>
@@ -36,18 +35,18 @@
     </filter>
     <format>Summary</format>
     <groupingsDown>
-        <field>WorkOrder$Payment_Date__c</field>
+        <dateGranularity>Day</dateGranularity>
+        <field>WorkOrder$Check_Number__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>
-        <dateGranularity>Day</dateGranularity>
-        <field>WorkOrder$Check_Number__c</field>
+        <field>WorkOrder$Payment_Date__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>PSR Closed/Paid Work Orders</name>
     <params>
         <name>co</name>
-        <value>1</value>
+        <value>0</value>
     </params>
     <reportType>Work_Orders__c</reportType>
     <scope>organization</scope>

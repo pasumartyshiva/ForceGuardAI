@@ -15,6 +15,9 @@
                         <valueListItems>
                             <value>AccountHierarchy</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Account.Request_Update</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -166,6 +169,16 @@
                 <identifier>RecordContinuum_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NPPES_Primary_Taxonomy__c</fieldItem>
+                <identifier>RecordNPPES_Primary_Taxonomy__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-78268058-21ae-4adb-bf01-8bd21ed92b24</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -178,6 +191,30 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.CT_AccountStatus__c</fieldItem>
                 <identifier>RecordCT_AccountStatus_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.UserRole.DeveloperName}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Non_Sales</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CT_AccountStatus__c</fieldItem>
+                <identifier>RecordCT_AccountStatus_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!$User.UserRole.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Non_Sales</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -285,6 +322,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.CT_Territory_Code__c</fieldItem>
                 <identifier>RecordCT_Territory_Code_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NPPES_AlternateTaxonomy__c</fieldItem>
+                <identifier>RecordNPPES_AlternateTaxonomy_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-dcf88b64-0c7b-41e2-9f4e-fdd5de75c45a</name>
@@ -779,6 +826,16 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>flexcardName</name>
+                    <value>RelationshipCardRelatedPayerAddUpdateRequests</value>
+                </componentInstanceProperties>
+                <componentName>runtime_omnistudio:flexcard</componentName>
+                <identifier>runtime_omnistudio_flexcard</identifier>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>

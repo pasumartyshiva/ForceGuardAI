@@ -91,4 +91,67 @@ public without sharing class caseTriggerHelper {
         
         return externalFields;
     }
+    // Added By FJ : Start of ZCSI-408
+    public static void updateWIPBasedOnDestinationAndStatus(List<Case> newCases, Map<Id, Case> oldCaseMap){
+        Id lifeVestRecId = Schema.SObjectType.Case.getRecordTypeInfosByName().get('LifeVest CCR').getRecordTypeId();
+        for(Case newCase : newCases){
+            Case oldCase = oldCaseMap.get(newCase.Id);
+
+            Boolean isChangedStatusToCancelled = oldCase.Status != newCase.Status && newCase.Status == 'Cancelled';
+            if (isChangedStatusToCancelled) {
+                newCase.WIP_State__c = '14 Cancellation Pending';
+                continue;
+            }
+
+            if(newCase.RecordTypeId == lifeVestRecId){
+                if(newCase.Destination__c == 'Billing'){
+                    newCase.WIP_State__c='41 Confirmation Pending';
+                    continue;
+                }
+                else if(newCase.Destination__c == 'Appeals'){
+                    newCase.WIP_State__c='35 Appeals Med NEC';
+                    continue;
+                }
+                else if(newCase.Destination__c == 'KX'){
+                    newCase.WIP_State__c='30 KX Review - KX';
+                    continue;
+                }
+                else if(newCase.Destination__c == 'PAP Confirmation'){
+                    newCase.WIP_State__c='47 Pap Confirmation Pending';
+                    continue;
+                }
+            }
+
+
+            Boolean isChangedStatusFromCancelled = oldCase.Status != newCase.Status && oldCase.Status == 'Cancelled';
+            if (isChangedStatusFromCancelled) {
+                newCase.WIP_State__c = '01 Initial Intake WIP';
+                continue;
+            }
+        }
+    }
+    // End of ZCSI-408.
+    
+  /*  public static void updateCaseRecords(List<Case> newRec){
+        Set<Id> actIds= new Set<Id>();
+        List<Case> caseList=new List<Case>();
+        for(Case csRec:newRec){
+            if(csRec.)
+            if(mpRec.Name!='Payor Add Pending' && mpRec.PrimarySecondaryTertiary=='Primary'){
+                actIds.add(mpRec.MemberId);
+            }
+        }
+        if(!actIds.isEmpty()){
+            List<Case> csRes=[SELECT Id,AccountId FROM Case WHERE AccountId IN :actIds];
+            if(!csRes.isEmpty()){
+                for(Case csRec:csRes){
+                    csRec.Valid_Patient_Insurance_Name__c=true;
+                    caseList.add(csRec);
+                }
+            }
+        }
+        if(!caseList.isEmpty()){
+            update caseList;
+        }
+    }*/
 }

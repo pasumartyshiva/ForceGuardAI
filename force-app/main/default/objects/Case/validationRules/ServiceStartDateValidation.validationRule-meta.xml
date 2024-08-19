@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServiceStartDateValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( RecordType.DeveloperName == &quot;Order&quot;,
+					OR(ISCHANGED(Service_Start_Date__c), ISCHANGED(MO_Received_Date_Time__c)),  
+					MO_Received_Date_Time__c &gt; Service_Start_Date__c,
+					NOT(CONTAINS( $User.Full_Name__c , &#39;Integration&#39;))
+				)</errorConditionFormula>
+    <errorDisplayField>Service_Start_Date__c</errorDisplayField>
+    <errorMessage>Service Start Date must be after the MO Received Date/Time</errorMessage>
+</ValidationRule>

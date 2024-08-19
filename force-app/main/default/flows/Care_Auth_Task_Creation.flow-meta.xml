@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Copy_1_of_Set_CreateTask_to_True</name>
+        <label>Copy 1 of Set CreateTask to True</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_2_of_Set_CreateTask_to_True</name>
+        <label>Copy 2 of Set CreateTask to True</label>
+        <locationX>930</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_3_of_Set_CreateTask_to_True</name>
+        <label>Copy 3 of Set CreateTask to True</label>
+        <locationX>1370</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_4_of_Set_CreateTask_to_True</name>
+        <label>Copy 4 of Set CreateTask to True</label>
+        <locationX>1810</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_5_of_Set_CreateTask_to_True</name>
+        <label>Copy 5 of Set CreateTask to True</label>
+        <locationX>2250</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_CreateTask_to_True</name>
+        <label>Set CreateTask to True</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>CreateTask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Authorization</name>
+        <label>Authorization</label>
+        <locationX>402</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AABF_or_ASBF</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.LV_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth approval before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.LV_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth Sub before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>AABF or ASBF</label>
+        </rules>
+        <rules>
+            <name>Auth_After_Fit_Requirement</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.LV_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>FRS_Target_Account</targetReference>
+            </connector>
+            <label>Auth After Fit Requirement</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CEM_Authorization</name>
+        <label>CEM Authorization</label>
+        <locationX>1502</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AABF_or_AAFR_for_CEM</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.CEM_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth approval before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.CEM_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_3_of_Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>AABF or AAFR for CEM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Service_Type</name>
+        <label>Check Service Type</label>
+        <locationX>1546</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Lifevest</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Authorization</targetReference>
+            </connector>
+            <label>Lifevest</label>
+        </rules>
+        <rules>
+            <name>MCT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MCT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MCT_Authorization</targetReference>
+            </connector>
+            <label>MCT</label>
+        </rules>
+        <rules>
+            <name>CEM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CEM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CEM_Authorization</targetReference>
+            </connector>
+            <label>CEM</label>
+        </rules>
+        <rules>
+            <name>HFMS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>HFMS_Authorization</targetReference>
+            </connector>
+            <label>HFMS</label>
+        </rules>
+        <rules>
+            <name>HST</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HST</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>HST_Authorization</targetReference>
+            </connector>
+            <label>HST</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>FRS_Target_Account</name>
+        <label>FRS Target Account?</label>
+        <locationX>446</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.Plan.FRS_Target_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>HFMS_Authorization</name>
+        <label>HFMS Authorization</label>
+        <locationX>1942</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AABF_or</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.HFMS_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth approval before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.HFMS_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_4_of_Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>AABF or AAFR HFMS</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>HST_Authorization</name>
+        <label>HST Authorization</label>
+        <locationX>2382</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AABF_or_AAFR_HST</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.HST_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth approval before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.HST_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_5_of_Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>AABF or AAFR HST</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>MCT_Authorization</name>
+        <label>MCT Authorization</label>
+        <locationX>1062</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Task_Creation_Needed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AABF_or_AAFR</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.MCT_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth approval before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Primary_Active_Plan.MCT_Authorization_Requirement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Set_CreateTask_to_True</targetReference>
+            </connector>
+            <label>AABF or AAFR</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Creation_Needed</name>
+        <label>Task Creation Needed?</label>
+        <locationX>1546</locationX>
+        <locationY>1223</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Create_Task</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CreateTask</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Field_Facing_Note_Recprd_Type_Id</targetReference>
+            </connector>
+            <label>Create Task</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>InsuranceName</name>
+        <dataType>String</dataType>
+        <expression>IF(Text({!Get_Primary_Active_Plan.Plan.Bill_To_Type__c}) = &quot;Home Host&quot; || Text({!Get_Primary_Active_Plan.Plan.Bill_To_Type__c}) = &quot;TPA&quot; || Text({!Get_Primary_Active_Plan.Plan.Bill_To_Type__c}) = &quot;IPA at Risk&quot;, {!Get_Primary_Active_Plan.Bill_To__r.Name}, {!Get_Primary_Active_Plan.Plan.Name})</expression>
+    </formulas>
+    <interviewLabel>Care Auth Task Creation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Care Auth Task Creation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Care_Auth_Task</name>
+        <label>Create Care Auth Task</label>
+        <locationX>1414</locationX>
+        <locationY>1439</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>TaskComment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Field_Facing_Note_Recprd_Type_Id.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Type__c</field>
+            <value>
+                <elementReference>$Record.Order__r.Service_Type__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Initial Authorization</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Initial Authorization</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Field_Facing_Note_Recprd_Type_Id</name>
+        <label>Get Field Facing Note Recprd Type Id</label>
+        <locationX>1414</locationX>
+        <locationY>1331</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Care_Auth_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Field_Facing_Note</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Primary_Active_Plan</name>
+        <label>Get Primary Active Plan</label>
+        <locationX>1546</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>UpdateCareAuthOnOrder</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MemberId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Order__r.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PrimarySecondaryTertiary</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Primary</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>MemberPlan</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>UpdateCareAuthOnOrder</name>
+        <label>UpdateCareAuthOnOrder</label>
+        <locationX>1546</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Check_Service_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Order__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Most_Recent_Care_Auth__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <start>
+        <locationX>1420</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Primary_Active_Plan</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Service_Type__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Order__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>CarePreauth</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <textTemplates>
+        <name>TaskComment</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>AUTH SUBMISSION NOTES:
+
+INSURANCE NAME: {!InsuranceName}
+
+SUBMISSION METHOD (PHONE, FAX, OR ONLINE):
+
+LIST PORTAL / WEBSITE, FAX NUMBER, OR PHONE NUMBER &amp; SPOKE WITH HERE:
+
+UNITS SUBMITTED:	{!$Record.Number_of_Units__c} {!$Record.Unit_of_Time_used__c}
+
+DATE SPAN REQUESTED:	{!$Record.Start_Date_of_Authorization__c} - {!$Record.End_Date_of_Authorization__c}
+
+LOA NEEDED? (yes or no):	{!Get_Primary_Active_Plan.LOA_Required__c}
+
+WAS DOC PACKET ATTACHED TO PM AND LABELED? (yes or no):
+
+ACTION NEEDED FOR NEXT FOLLOW UP:
+
+AUTH REFERENCE NUMBER:	{!$Record.Authorization_Reference_Number__c}
+
+CALL REFERENCE NUMBER:</text>
+    </textTemplates>
+    <variables>
+        <name>CreateTask</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>NewTaskRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+</Flow>

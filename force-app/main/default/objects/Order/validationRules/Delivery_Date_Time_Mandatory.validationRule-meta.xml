@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delivery_Date_Time_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(!(ISBLANK(Delivery_Date_On_or_Before__c)),
+            ISPICKVAL(Delivery_Time__c,&#39;&#39;),ISPICKVAL( Status ,&#39;Activated&#39;))</errorConditionFormula>
+    <errorDisplayField>Delivery_Time__c</errorDisplayField>
+    <errorMessage>When Deliver Date is Entered, Delivery Time is Mandatory.</errorMessage>
+</ValidationRule>

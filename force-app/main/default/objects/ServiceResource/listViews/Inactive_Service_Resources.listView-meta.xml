@@ -2,16 +2,31 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Inactive_Service_Resources</fullName>
     <columns>Name</columns>
+    <columns>Vendor_ID__c</columns>
+    <columns>PSR_Coordinator__c</columns>
     <columns>Phone_Number__c</columns>
-    <columns>ResourceType</columns>
-    <columns>IsActive</columns>
+    <columns>Email__c</columns>
+    <columns>Location</columns>
+    <columns>Start_Date__c</columns>
+    <columns>Deactivation_Date__c</columns>
+    <columns>Deactivation_Reason__c</columns>
     <columns>LastModifiedBy</columns>
     <columns>LastModifiedDate</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>IsActive</field>
+        <field>Status__c</field>
         <operation>equals</operation>
-        <value>0</value>
+        <value>Inactive</value>
+    </filters>
+    <filters>
+        <field>ResourceType</field>
+        <operation>equals</operation>
+        <value>T</value>
+    </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
     </filters>
     <label>Inactive Service Resources</label>
 </ListView>

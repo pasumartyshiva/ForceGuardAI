@@ -6,7 +6,7 @@
     <formulas>
         <name>NoteForDMEDeduction</name>
         <dataType>String</dataType>
-        <expression>&apos;Year &apos;  &amp; TEXT(YEAR({!$Flow.CurrentDate}))&amp;  &apos; DME Fee Deduction&apos;</expression>
+        <expression>&#39;Year &#39;  &amp; TEXT(YEAR({!$Flow.CurrentDate}))&amp;  &#39; DME Fee Deduction&#39;</expression>
     </formulas>
     <interviewLabel>Create DME {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create DME Fee Deduction Service Adjustment</label>
@@ -119,6 +119,7 @@
         <connector>
             <targetReference>Get_Record_Type</targetReference>
         </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Credential_Name__c</field>
@@ -127,8 +128,15 @@
                 <stringValue>DME</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Issued_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <object>Credential__c</object>
-        <recordTriggerType>Create</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>

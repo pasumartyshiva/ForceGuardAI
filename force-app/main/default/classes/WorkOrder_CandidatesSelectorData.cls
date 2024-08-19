@@ -17,6 +17,9 @@ public class WorkOrder_CandidatesSelectorData {
     @AuraEnabled public Integer MonthlyFittingCount {get;set;}
     @AuraEnabled public String PrimaryLanguage {get;set;}
     @AuraEnabled public String SecondaryLanguages {get;set;}
+    @AuraEnabled public String HasMonitor {get;set;}
+    @AuraEnabled public Integer AgeOfOldestMonitor {get;set;}
+    
    
 
 }

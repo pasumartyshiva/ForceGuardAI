@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Where_is_this_Product__c</fullName>
+    <externalId>false</externalId>
+    <formula>If(Asset.Id!=&quot;&quot; &amp;&amp; TEXT(Status)=&quot;Consumed&quot;,&quot;With a Patient&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; TEXT(ProductItem.Location.LocationType)=&quot;PSR&quot; &amp;&amp; TEXT(Status)=&quot;Available&quot;, &quot;With a PSR&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; TEXT(ProductItem.Location.LocationType)=&quot;PSR&quot; &amp;&amp; TEXT(Status)=&quot;Consumed&quot;, &quot;With a PSR for RMA&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; TEXT(ProductItem.Location.LocationType)=&quot;UPS Store&quot; &amp;&amp; TEXT(Status)=&quot;Available&quot;, &quot;At a USP Depot&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; TEXT(ProductItem.Location.LocationType)=&quot;CVS Access Point&quot; &amp;&amp; TEXT(Status)=&quot;Available&quot;, &quot;At a CVS Access Point&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; TEXT(ProductItem.Location.LocationType)=&quot;Field Sales&quot; &amp;&amp; TEXT(Status)=&quot;Available&quot;, &quot;With Field Sales&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; ProductItem.Id =&quot;&quot; &amp;&amp; TEXT(Status)=&quot;Available&quot;, &quot;At ZOLL&quot;,
+If(Asset.Id =&quot;&quot; &amp;&amp; ProductItem.Id!=&quot;&quot; &amp;&amp; TEXT(Status)=&quot;Sent&quot;, &quot;Shipped&quot;,
+&quot;Unknown&quot;))))))))</formula>
+    <label>Where is this Product?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

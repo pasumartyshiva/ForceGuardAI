@@ -7,7 +7,13 @@
     <columns>File_Extension__c</columns>
     <columns>Order__c</columns>
     <columns>Patient__c</columns>
+    <columns>CREATED_DATE</columns>
     <filterScope>Queue</filterScope>
+    <filters>
+        <field>Processed__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
     <label>Quality Audit Queue</label>
     <queue>Quality_Audit_Queue</queue>
     <sharedTo>

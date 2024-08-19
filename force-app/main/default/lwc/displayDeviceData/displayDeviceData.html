@@ -1,0 +1,85 @@
+<template>
+    <lightning-accordion onsectiontoggle={handleSectionToggle}>
+        <!-- Iterate over assets array and create accordion sections -->
+        <template for:each={assets} for:item="asset">
+            <lightning-accordion-section  key={asset.Id} data-target-id={asset.SerialNumber} name={asset.SerialNumber} label={asset.Name}>
+                <template if:false={loaded}>
+                    <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                </template>
+                <template if:true={response}>
+                    <template if:true={isCDx}>
+                        <strong>Serial Number: </strong>{selectedSerialNumber}</br></br>
+                        <strong>First Download Date: </strong>{response.patientInfo.firstDownloadDate}</br></br>
+                        <strong>Last Download Date: </strong>{response.patientInfo.lastDownloadDate}</br></br>
+                    </template>
+                    <template if:false={isCDx}>
+                    <div class="slds-grid slds-wrap">
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                
+                            <strong>Patient First Name: </strong>{response.patientInfo.patientFirstName}</br></br>
+                            <strong>Patient Last Name: </strong>{response.patientInfo.patientLastName}</br></br>
+                            <strong>First Download Date: </strong>{response.patientInfo.firstDownloadDate}</br></br>
+                            <strong>Last Download Date: </strong>{response.patientInfo.lastDownloadDate}</br></br>
+                            <strong>Serial Number: </strong>{selectedSerialNumber}</br></br>
+                            <p class={vfRateMatch}> <strong>VF Rate Threshold: </strong>{response.monitorInfo.vfRateThresh}</p></br>
+                            <p class={vtRateMatch}> <strong>VT Rate Threshold: </strong>{response.monitorInfo.vtRateThresh}</p></br>
+                            <strong>VF Response Time: </strong>{response.monitorInfo.vfResponseTime}</br></br>
+                            <strong>Trend Metrics: </strong>{response.patientInfo.trendMetrics}</br></br>
+                            <strong>Response Time Ext: </strong>{response.patientInfo.responseTimeExt}</br></br>
+                            <strong>Pre-confirmation (AArD): </strong>{response.patientInfo.preconfirmation}</br></br>
+                            
+
+
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                       <p class={energy1Match}> <strong>Pulse1 Energy: </strong>{response.monitorInfo.pulse1Energy}</p></br>
+                       <p class={energy2Match}> <strong>Pulse2 Energy: </strong>{response.monitorInfo.pulse2Energy}</p></br>
+                       <p class={energy3Match}> <strong>Pulse3 Energy: </strong>{response.monitorInfo.pulse3Energy}</p></br>
+                       <p class={energy4Match}> <strong>Pulse4 Energy: </strong>{response.monitorInfo.pulse4Energy}</p></br>
+                       <p class={energy5Match}> <strong>Pulse5 Energy: </strong>{response.monitorInfo.pulse5Energy}</p></br>
+                       <strong>Lead Preference: </strong>{response.patientInfo.leadPreference}</br></br>
+                       <strong>VT Response Time: </strong>{response.monitorInfo.vtResponseTime}</br></br>
+                       <strong>Center Code: </strong>{response.monitorInfo.centerCode}</br></br>
+                       <strong>Sleep Time Start: </strong>{response.monitorInfo.sleepTimeStart}</br></br>
+                       <strong>Sleep Time End: </strong>{response.monitorInfo.sleepTimeEnd}</br></br>
+                </div>
+                </div>
+                <div if:true={response.monitorInfo.healthSurveyEnabled} class="slds-box slds-m-top_medium">
+                    <h3 class="slds-section-title--divider slds-m-bottom_medium">Health Survey Setup</h3>
+                    
+                    <!-- Health Survey Fields -->
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Number of Iterations: </strong>{response.monitorInfo.healthSurveyPrescribedIterations}</br></br>
+                            <strong>Iterations: </strong>{response.monitorInfo.healthSurveySchedule}</br></br>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Questions: </strong>{response.monitorInfo.healthSurveyQuestionsEnabled}</br></br>
+                        </div>
+                    </div>
+                </div>
+                <div if:true={response.monitorInfo.walktestEnabled} class="slds-box slds-m-top_medium">
+                    <h3 class="slds-section-title--divider slds-m-bottom_medium">Walk Test Setup</h3>
+                    
+                    <!-- Walk Test SetUp Fields -->
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Number of Iterations: </strong>{response.monitorInfo.walkTestPrescribedIterations}</br></br>
+                            <strong>Schedule Walk Test: </strong>{response.monitorInfo.walkTestSchedule}</br></br>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <strong>Shortness of breath level: </strong>{response.monitorInfo.healthSurveyQuestionsEnabled}</br></br>
+                            <strong>Fatigue level: </strong>{response.monitorInfo.walkTestFatigueThreshold}</br></br>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+            <template if:false={response}>
+                <p>No Data Found</p>
+            </template>
+            </lightning-accordion-section>
+        </template>
+    </lightning-accordion>
+</template>

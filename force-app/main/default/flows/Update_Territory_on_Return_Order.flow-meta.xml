@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Update Territory on Return Order {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Territory on Return Order</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>UpdateReturnOrder</name>
+        <label>UpdateReturnOrder</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Order_Territory_Hierarchy__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Case.Facility__r.CT_Territory__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Order_Territory_Hierarchy__c</field>
+            <value>
+                <elementReference>$Record.Case.Facility__r.CT_Territory__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>UpdateReturnOrder</targetReference>
+        </connector>
+        <filterFormula>({!$Record.CaseId} != null &amp;&amp; ISNEW()) || ISCHANGED({!$Record.CaseId})</filterFormula>
+        <object>ReturnOrder</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

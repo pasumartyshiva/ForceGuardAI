@@ -1,0 +1,147 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <omnistudio-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </omnistudio-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <omnistudio-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></omnistudio-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ERequired%20Checks%20for%20'Send%20to%20Billing'%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.SendToBilling","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.SendToBilling","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><omnistudio-flex-icon data-style-id="state0element1block_element0_child"   card={card}  record={record}  icon-type="Salesforce SVG"  icon-name="action:close"  size="medium"  extraclass="slds-icon_container slds-icon-action-close slds-icon_container--circle"  variant="inverse"  imgsrc=""  theme="slds"  ></omnistudio-flex-icon>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-size_11-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20font-family:%20sans-serif;%22%3EThis%20Order%20has%20already%20been%20sent%20to%20billing%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.ServiceType","operator":"==","value":"LifeVest","type":"custom","hasMergeField":false},{"id":"state-new-condition-4","field":"Order.ServiceType","operator":"==","value":"undefined","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.ServiceType","operator":"==","value":"LifeVest","type":"custom","hasMergeField":false},{"id":"state-new-condition-4","field":"Order.ServiceType","operator":"==","value":"undefined","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><omnistudio-flex-icon data-style-id="state0element2block_element0_child"   card={card}  record={record}  icon-type="Salesforce SVG"  icon-name="action:close"  size="medium"  extraclass="slds-icon_container slds-icon-action-close slds-icon_container--circle"  variant="inverse"  imgsrc=""  theme="slds"  ></omnistudio-flex-icon>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_11-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20font-family:%20sans-serif;%22%3EBilling%20is%20applicable%20for%20only%20CDx%20Orders%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element3" class="slds-col  slds-text-align_right  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state0element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3_child flexActionElement" 
+        data-action-element-class="state0element3_child" data-action-key="state0element3" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="refreshaction"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div>
+      </omnistudio-flex-card-state><omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><c-cf-required-checksfor-billing2 data-style-id="state1element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record.Order}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-required-checksfor-billing2>
+    </div><div data-style-id="state1element1" class="slds-col  slds-text-align_right  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state1element1_child"  tracking-obj={_childCardTrackingObj}  class= "state1element1_child flexActionElement" 
+        data-action-element-class="state1element1_child" data-action-key="state1element1" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="action1"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div>
+      </omnistudio-flex-card-state><omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="2" data-rindex={rindex} class="cf-vlocity-state-2 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state2element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state2element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ERequired%20Checks%20for%20'Send%20to%20Billing'%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element1" class="slds-col  slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state2element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2012pt;%20color:%20#169179;%22%3E%3Cstrong%3EAll%20Checks%20for%20'Send%20to%20Billing'%20are%20completed.%20Please%20click%20on%20the%20button%20to%20proceed.%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element2" class="slds-col   slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <omnistudio-block data-style-id="state2element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state2element2block_element0" class="slds-col  slds-p-top_small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state2element2block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "state2element2block_element0_child flexActionElement" 
+        data-action-element-class="state2element2block_element0_child" data-action-key="state2element2block_element0" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="block1action0"   state-obj={record}  card={card}  record={record}  label="Send to Billing"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1717605512918","type":"Flyout","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","channelName":"close_modal","layoutType":"lightning","osName":"Order/SendToBilling/English","flyoutLwc":"order-send-to-billing-english","hasExtraParams":true,"flyoutParams":{"ContextId":"{Order.CaseId}","ServiceType":"{Order.ServiceType}","Rri":"{Order.RRI}","DeniedReason":"{Order.DeniedReason}","CareAuthOutcome":"{Order.CareAuthOutcome}","Department":"{Order.Department}","Wip":"{Order.Wip}"}},"key":"1717427069363-0pbntlsbr","label":"BillingOS","draggable":true,"isOpen":true,"actionIndex":0,"reRenderFlyout":true}]'  hide-action-icon="true"  display-as-button="true"  button-variant="brand"  flyout-details='\{"openFlyoutIn":"Modal"}'  flyout-channel="close_modal"  re-render-flyout="true"  styles='\{"label":{"textAlign":"center"}}'  theme="slds"  ><div slot="modalflyout" class="block1action0action0 " ><omnistudio-custom-lwc-wrapper element-name="c-order-send-to-billing-english" property='\{"prefill":"{\"omniscriptEmbeddedSource\":\"flyout\",\"ContextId\":\"{Order.CaseId}\",\"ServiceType\":\"{Order.ServiceType}\",\"Rri\":\"{Order.RRI}\",\"DeniedReason\":\"{Order.DeniedReason}\",\"CareAuthOutcome\":\"{Order.CareAuthOutcome}\",\"Department\":\"{Order.Department}\",\"Wip\":\"{Order.Wip}\"}"}' records={records} record-id={recordId} record={record}  card={card}  action={modalAction.block1action0action0} >
+     <c-order-send-to-billing-english   layout='lightning'    ></c-order-send-to-billing-english>
+    </omnistudio-custom-lwc-wrapper></div></omnistudio-flex-action>
+      </div><div data-style-id="state2element2block_element1" class="slds-col   slds-size_7-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state2element2block_element1_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element2block_element2" class="slds-col  slds-text-align_right slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state2element2block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state2element2block_element2_child flexActionElement" 
+        data-action-element-class="state2element2block_element2_child" data-action-key="state2element2block_element2" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="block1action2"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <omnistudio-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ERequired%20Checks%20for%20'Send%20to%20Billing'%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.SendToBilling","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.SendToBilling","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><omnistudio-flex-icon data-style-id="state0element1block_element0_child"   card={card}  record={record}  icon-type="Salesforce SVG"  icon-name="action:close"  size="medium"  extraclass="slds-icon_container slds-icon-action-close slds-icon_container--circle"  variant="inverse"  imgsrc=""  theme="slds"  ></omnistudio-flex-icon>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-size_11-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20font-family:%20sans-serif;%22%3EThis%20Order%20has%20already%20been%20sent%20to%20billing%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.ServiceType","operator":"==","value":"LifeVest","type":"custom","hasMergeField":false},{"id":"state-new-condition-4","field":"Order.ServiceType","operator":"==","value":"undefined","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-45","field":"Order.ServiceType","operator":"==","value":"LifeVest","type":"custom","hasMergeField":false},{"id":"state-new-condition-4","field":"Order.ServiceType","operator":"==","value":"undefined","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><omnistudio-flex-icon data-style-id="state0element2block_element0_child"   card={card}  record={record}  icon-type="Salesforce SVG"  icon-name="action:close"  size="medium"  extraclass="slds-icon_container slds-icon-action-close slds-icon_container--circle"  variant="inverse"  imgsrc=""  theme="slds"  ></omnistudio-flex-icon>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_11-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20font-family:%20sans-serif;%22%3EBilling%20is%20applicable%20for%20only%20CDx%20Orders%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element3" class="slds-col  slds-text-align_right  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state0element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3_child flexActionElement" 
+        data-action-element-class="state0element3_child" data-action-key="state0element3" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="refreshaction"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div>
+      </omnistudio-flex-card-state><omnistudio-flex-card-state  record={record} data-statue="false"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><c-cf-required-checksfor-billing2 data-style-id="state1element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record.Order}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-required-checksfor-billing2>
+    </div><div data-style-id="state1element1" class="slds-col  slds-text-align_right  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state1element1_child"  tracking-obj={_childCardTrackingObj}  class= "state1element1_child flexActionElement" 
+        data-action-element-class="state1element1_child" data-action-key="state1element1" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="action1"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div>
+      </omnistudio-flex-card-state><omnistudio-flex-card-state  record={record} data-statue="false"  data-index="2" data-rindex={rindex} class="cf-vlocity-state-2 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state2element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state2element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ERequired%20Checks%20for%20'Send%20to%20Billing'%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element1" class="slds-col  slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state2element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2012pt;%20color:%20#169179;%22%3E%3Cstrong%3EAll%20Checks%20for%20'Send%20to%20Billing'%20are%20completed.%20Please%20click%20on%20the%20button%20to%20proceed.%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element2" class="slds-col   slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <omnistudio-block data-style-id="state2element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state2element2block_element0" class="slds-col  slds-p-top_small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state2element2block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "state2element2block_element0_child flexActionElement" 
+        data-action-element-class="state2element2block_element0_child" data-action-key="state2element2block_element0" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="block1action0"   state-obj={record}  card={card}  record={record}  label="Send to Billing"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1717605512918","type":"Flyout","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","channelName":"close_modal","layoutType":"lightning","osName":"Order/SendToBilling/English","flyoutLwc":"order-send-to-billing-english","hasExtraParams":true,"flyoutParams":{"ContextId":"{Order.CaseId}","ServiceType":"{Order.ServiceType}","Rri":"{Order.RRI}","DeniedReason":"{Order.DeniedReason}","CareAuthOutcome":"{Order.CareAuthOutcome}","Department":"{Order.Department}","Wip":"{Order.Wip}"}},"key":"1717427069363-0pbntlsbr","label":"BillingOS","draggable":true,"isOpen":true,"actionIndex":0,"reRenderFlyout":true}]'  hide-action-icon="true"  display-as-button="true"  button-variant="brand"  flyout-details='\{"openFlyoutIn":"Modal"}'  flyout-channel="close_modal"  re-render-flyout="true"  styles='\{"label":{"textAlign":"center"}}'  theme="slds"  ><div slot="modalflyout" class="block1action0action0 " ><omnistudio-custom-lwc-wrapper element-name="c-order-send-to-billing-english" property='\{"prefill":"{\"omniscriptEmbeddedSource\":\"flyout\",\"ContextId\":\"{Order.CaseId}\",\"ServiceType\":\"{Order.ServiceType}\",\"Rri\":\"{Order.RRI}\",\"DeniedReason\":\"{Order.DeniedReason}\",\"CareAuthOutcome\":\"{Order.CareAuthOutcome}\",\"Department\":\"{Order.Department}\",\"Wip\":\"{Order.Wip}\"}"}' records={records} record-id={recordId} record={record}  card={card}  action={modalAction.block1action0action0} >
+     <c-order-send-to-billing-english   layout='lightning'    ></c-order-send-to-billing-english>
+    </omnistudio-custom-lwc-wrapper></div></omnistudio-flex-action>
+      </div><div data-style-id="state2element2block_element1" class="slds-col   slds-size_7-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state2element2block_element1_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state2element2block_element2" class="slds-col  slds-text-align_right slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-flex-action data-style-id="state2element2block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state2element2block_element2_child flexActionElement" 
+        data-action-element-class="state2element2block_element2_child" data-action-key="state2element2block_element2" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="block1action2"   state-obj={record}  card={card}  record={record}  label="Refresh"  icon-name="utility:refresh"  action-list='\[{"stateAction":{"id":"flex-action-1717408291291","type":"cardAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"},"key":"1717408276138-t3n88jksu","label":"Refresh","draggable":true,"isOpen":true,"actionIndex":0,"isTrackingDisabled":true}]'  flyout-details='\{}'  icon-size="x-small"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <omnistudio-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </omnistudio-action>
+  
+            <omnistudio-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </omnistudio-action>
+            </div>
+          </template>

@@ -4,13 +4,12 @@
     <aura:attribute name="CandidatesListed" type="WorkOrder_CandidatesSelectorData[]"/>
     <aura:attribute name="CandidatesSelected" type="WorkOrder_CandidatesSelectorData[]"/>
     <aura:attribute name="SchedulingPolicyNames" type="String[]"/>
-    <aura:attribute name="ResourcePreference" type="String" default="None"/>
+    <aura:attribute name="EligibleForDispatch" type="boolean" default="false"/>
     <aura:attribute name="columns" type="List"/>
     <aura:attribute name="SelectedResourceIds" type="String[]"/>
     <aura:attribute name="CandidatesExist" type="boolean" default="false"/>
     <aura:attribute name="Spinner" type="boolean" default="true"/>
-    <aura:attribute name="ResourcesSelected" type="boolean" default="false"/>
-    
+    <aura:attribute name="ResourcesSelected" type="boolean" default="false"/>    
     <aura:attribute name="SingleResourcesSelected" type="boolean" default="false"/>
     <aura:attribute name="nextButtonLabel" type="String" default="Next"/>
     
@@ -64,7 +63,7 @@
                             </div>  
                         </lightning:buttonGroup>
                         </aura:if> 
-                        <aura:if isTrue="{!v.SingleResourcesSelected}">
+                        <aura:if isTrue="{!and(v.SingleResourcesSelected, v.EligibleForDispatch)}"> 
                            <lightning:buttonGroup>  
                             <div class="slds-col slds-align-bottom slds-size-3-of-8">
                                 <lightning:button label="Schedule to Selected Resource" variant="brand" onclick="{!c.handleScheduleButtonClick}" />

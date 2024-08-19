@@ -4,6 +4,7 @@
     <description>Email template for sending welcome email to PSRs</description>
     <encodingKey>ISO-8859-1</encodingKey>
     <name>Welcome Email for PSRs</name>
+    <pageDevName>Welcome_Email_for_PSRs</pageDevName>
     <relatedEntityType>ServiceResource</relatedEntityType>
     <style>none</style>
     <subject>Welcome to ZOLL!</subject>
@@ -11,13 +12,25 @@
 
 Getting Started:
 
-To get started, please download the Salesforce Field Service app from the Apple or Android store, and refer to the welcome email that was sent earlier for setting your password (please check your SPAM/JUNK folder).
+To get started, please download the Salesforce Field Serviceapp from the Apple or Android store, and refer to the welcome email that was sent earlier for setting your password (please check your SPAM/JUNK folder).
 
-For accessing Salesforce Field Service app, select the following link on your mobile device and use &#39;Open Link&#39; option, or copy and paste the link in a browser which will direct you to the login screen of the app:
+Login to the app:
 
-com.salesforce.fieldservice://v1/login/ZOLL/zollmedicallifevest--salesqa.sandbox.my.site.com/PSRPortal 
+iOS Users:
 
-Your Account Coordinator (AC) is (AC Name) and your Territory Manager (TM) is (TM Name). Please message (AC Name) on by email and provide your availability so you can get scheduled to observe 2 patient fittings with another PSR. If you have any questions, please do not hesitate to call your AC at 412-968-3333 ext. 16541 or email at (AC Email Address).
+Select the following link on your mobile device and use &#39;Open Link&#39; option, or copy and paste the link in a browser which will direct you to the login screen of the app:
+
+com.salesforce.fieldservice://v1/login/ZOLL/zollmedicallifevest--salesqa.sandbox.my.site.com/PSRPortal
+
+Android Users: 
+
+Open the app, click on the 3 dots on the top right corner and select &#39;Change Server&#39;. Add Connection with the following details and navigate back to the login screen:
+
+Name: ZOLL
+
+URL: https://zollmedicallifevest--salesqa.sandbox.my.site.com/PSRPortal &lt; https://zollmedicallifevest--uat.sandbox.my.site.com/PSRPortal &gt; 
+
+Your Account Coordinator (AC) is {{{ServiceResource.Account_Coordinator__c}}} and your Territory Manager (TM) is {{{ServiceResource.Territory_Manager__c}}}. Please message {{{ServiceResource.Account_Coordinator__c}}} by email and provide your availability so you can get scheduled to observe 2 patient fittings with another PSR. If you have any questions, please do not hesitate to call your AC at 412-968-3333 ext. 16541 or email at {{{ServiceResource.Account_Coordinator_Email__c}}}.
 
 DME TRAINING INFORMATION:
 
@@ -43,15 +56,13 @@ Once logged in, all courses that need to be completed will be listed on your hom
 
 If you continue to have issues with DME please reach out to your AC directly.
 
-Salesforce Website LOGIN INFORMATION:
+PSR PORTAL LOGIN INFORMATION:
 
-LifeVest Network (LVN) is where you will be able to track your work order history, access documents that you may need (i.e. blank patient agreement, inventory transfer form, etc.), and review PSR Information Bulletins (PIBs) from ZOLL. These documents can be located by clicking on &quot;PSR Materials&quot; and found under one of the three folders. It is your responsibility to review all PIB folders and be familiar with the information before you perform your first assignment. These communication pieces will remain posted on LVN for you to view at any time. We will alert you to any time sensitive postings via email and qliqSOFT.
+Salesforce PSR Portal is where you will be able to track your work order history, access documents that you may need (i.e. blank patient agreement, inventory transfer form, etc.), and review PSR Information Bulletins (PIBs) from ZOLL. These documents can be located under Knowledge section of the portal. It is your responsibility to review all PIB folders and be familiar with the information before you perform your first assignment. These communication pieces will remain posted on PSR Portal for you to view at any time. We will alert you to any time sensitive postings via email.
 
-To login, go to http://lifevest.zoll.com and click on the green box on the top right-hand side of the screen that says “LifeVest Network Login”. This will take you to the login screen. Type in your username &amp; password that are provided below:
+To login, go tohttps://zollmedicallifevest--salesqa.sandbox.my.site.com/PSRPortal &lt; https://zollmedicallifevest--uat.sandbox.my.site.com/PSRPortal &gt; and type in your username &amp; password that you set in the first step. 
 
-You will receive an automated email with a temporary password, please check your SPAM/JUNK folder.
-
-You will be asked to change your password the first time you log in. If you ever forget your password, please call customer support at 1-800-543-3267 and someone can reset it for you.
+If you ever forget your password, please call customer support at 1-800-543-3267 and someone can reset it for you.
 
 Needed Paperwork: 
 

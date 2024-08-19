@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Send_Push_Notification</name>
         <label>Send Push Notification</label>
-        <locationX>765</locationX>
-        <locationY>2264</locationY>
+        <locationX>666</locationX>
+        <locationY>2822</locationY>
         <actionName>customNotificationAction</actionName>
         <actionType>customNotificationAction</actionType>
         <connector>
@@ -53,8 +53,8 @@
     <actionCalls>
         <name>Show_Toast</name>
         <label>Show Toast</label>
-        <locationX>677</locationX>
-        <locationY>2672</locationY>
+        <locationX>578</locationX>
+        <locationY>3230</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -78,8 +78,8 @@
     <assignments>
         <name>Assign_Existing_SA_Id</name>
         <label>Assign Existing SA Id</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentId</assignToReference>
             <operator>Assign</operator>
@@ -94,8 +94,8 @@
     <assignments>
         <name>Assign_Existing_SA_Id_2</name>
         <label>Assign Existing SA Id</label>
-        <locationX>1106</locationX>
-        <locationY>566</locationY>
+        <locationX>1150</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentId</assignToReference>
             <operator>Assign</operator>
@@ -108,10 +108,42 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_New_Due_Date_on_Service_Appointment</name>
+        <label>Assign New Due Date on Service Appointment</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Service_Appointment_One.DueDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>UpdatedDueDateOnSA</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Service_Appointment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Due_Date_on_Service_Appointment_Many</name>
+        <label>Assign New Due Date on Service Appointment</label>
+        <locationX>1018</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Open_Service_Appointment.DueDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>UpdatedDueDateOnSA</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Service_Appointment_Many</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_New_SA_Id</name>
         <label>Assign New SA Id</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationX>490</locationX>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentId</assignToReference>
             <operator>Assign</operator>
@@ -126,8 +158,8 @@
     <assignments>
         <name>Assign_Recipient_IDs</name>
         <label>Assign Recipient IDs</label>
-        <locationX>765</locationX>
-        <locationY>2048</locationY>
+        <locationX>666</locationX>
+        <locationY>2606</locationY>
         <assignmentItems>
             <assignToReference>RecipientIDs</assignToReference>
             <operator>Add</operator>
@@ -163,8 +195,8 @@
     <assignments>
         <name>Assign_Service_Resource_Conversation_Collection</name>
         <label>Assign Service Resource Conversation Collection</label>
-        <locationX>765</locationX>
-        <locationY>1532</locationY>
+        <locationX>666</locationX>
+        <locationY>1682</locationY>
         <assignmentItems>
             <assignToReference>ServiceResourceConversationCollection</assignToReference>
             <operator>Add</operator>
@@ -179,8 +211,8 @@
     <assignments>
         <name>Assign_Service_Resource_Conversation_Variables</name>
         <label>Assign Service Resource Conversation Variables</label>
-        <locationX>765</locationX>
-        <locationY>1424</locationY>
+        <locationX>666</locationX>
+        <locationY>1574</locationY>
         <assignmentItems>
             <assignToReference>ServiceResourceConversation.Service_Resource__c</assignToReference>
             <operator>Assign</operator>
@@ -206,7 +238,7 @@
             <assignToReference>ServiceResourceConversation.Status__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Sent</stringValue>
+                <stringValue>Awaiting Response</stringValue>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -223,8 +255,8 @@
     <assignments>
         <name>Assign_to_Share_Collection</name>
         <label>Assign to Share Collection</label>
-        <locationX>765</locationX>
-        <locationY>2156</locationY>
+        <locationX>666</locationX>
+        <locationY>2714</locationY>
         <assignmentItems>
             <assignToReference>SRConversationShareCollection</assignToReference>
             <operator>Add</operator>
@@ -239,20 +271,114 @@
     <assignments>
         <name>Empty_Recipient_ID</name>
         <label>Empty Recipient ID</label>
-        <locationX>765</locationX>
-        <locationY>2372</locationY>
+        <locationX>666</locationX>
+        <locationY>2930</locationY>
         <assignmentItems>
             <assignToReference>RecipientIDs</assignToReference>
             <operator>RemoveAll</operator>
+            <value>
+                <elementReference>RecipientIDs</elementReference>
+            </value>
         </assignmentItems>
         <connector>
             <targetReference>Loop_Through_Created_SR_Conversations</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Set_Modified_time</name>
+        <label>Set Modified time</label>
+        <locationX>446</locationX>
+        <locationY>2090</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Work_Order.LastModifiedDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Work_Order</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Follow_Up_WorkType</name>
+        <label>Check Follow-Up WorkType</label>
+        <locationX>578</locationX>
+        <locationY>1982</locationY>
+        <defaultConnector>
+            <targetReference>Update_Work_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Follow_Up</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Follow-Up</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Modified_time</targetReference>
+            </connector>
+            <label>Follow-Up</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_SA_Due_Date_Many</name>
+        <label>Check SA Due Date</label>
+        <locationX>1150</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Existing_SA_Id_2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Future Due Date</defaultConnectorLabel>
+        <rules>
+            <name>Past_Due_Date_Many</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Open_Service_Appointment.DueDate</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDateTime</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_New_Due_Date_on_Service_Appointment_Many</targetReference>
+            </connector>
+            <label>Past Due Date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_SA_Due_Date_One</name>
+        <label>Check SA Due Date</label>
+        <locationX>182</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Existing_SA_Id</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Future Due Date</defaultConnectorLabel>
+        <rules>
+            <name>Past_Due_Date_One</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Service_Appointment_One.DueDate</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDateTime</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_New_Due_Date_on_Service_Appointment</targetReference>
+            </connector>
+            <label>Past Due Date</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Check_ServiceAppointment_Count</name>
         <label>Check ServiceAppointment Count</label>
-        <locationX>677</locationX>
+        <locationX>578</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Get_Open_Service_Appointment</targetReference>
@@ -269,6 +395,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>Create_Service_Appointment</targetReference>
             </connector>
             <label>No ServiceAppointments Present</label>
@@ -292,7 +419,7 @@
     <decisions>
         <name>Check_Status</name>
         <label>Check Status</label>
-        <locationX>578</locationX>
+        <locationX>468</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>InProgress_Completed_Screen</targetReference>
@@ -316,7 +443,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Existing_SA_Id</targetReference>
+                <targetReference>Check_SA_Due_Date_One</targetReference>
             </connector>
             <label>New</label>
         </rules>
@@ -338,7 +465,6 @@
                 </rightValue>
             </conditions>
             <connector>
-                <isGoTo>true</isGoTo>
                 <targetReference>Create_Service_Appointment</targetReference>
             </connector>
             <label>Cancelled or Cannot Complete</label>
@@ -347,7 +473,7 @@
     <decisions>
         <name>In_Progress_Completed_Appointments_Found</name>
         <label>In Progress/Completed Appointments Found</label>
-        <locationX>1502</locationX>
+        <locationX>1590</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -374,7 +500,7 @@
     <decisions>
         <name>Open_Service_Appointment_Found</name>
         <label>Open Service Appointment Found</label>
-        <locationX>1304</locationX>
+        <locationX>1370</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Get_In_Progress_Completed_Service_Appointments</targetReference>
@@ -391,12 +517,18 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Existing_SA_Id_2</targetReference>
+                <targetReference>Check_SA_Due_Date_Many</targetReference>
             </connector>
             <label>Found</label>
         </rules>
     </decisions>
+    <description>This screen flow allows users to get eligible PSRs for a work order, and broadcast work request</description>
     <environments>Default</environments>
+    <formulas>
+        <name>BroadcastDueDate</name>
+        <dataType>DateTime</dataType>
+        <expression>IF(ISBLANK({!Get_Work_Order.Anticipated_Discharge_Date__c}), {!Get_Work_Order.Due_Date__c}, {!Get_Work_Order.Anticipated_Discharge_Date__c})</expression>
+    </formulas>
     <formulas>
         <name>EarliestStartTime</name>
         <dataType>DateTime</dataType>
@@ -407,17 +539,31 @@
 )</expression>
     </formulas>
     <formulas>
+        <name>NewDueDate</name>
+        <dataType>DateTime</dataType>
+        <expression>IF(
+{!Get_Work_Order.Due_Date__c} &gt; {!$Flow.CurrentDateTime}, 
+{!Get_Work_Order.Due_Date__c}, 
+{!$Flow.CurrentDateTime} + 3
+)</expression>
+    </formulas>
+    <formulas>
         <name>selectedResourcesFound</name>
         <dataType>Boolean</dataType>
         <expression>NOT(ISBLANK({!GetEligibleResources.SelectedResourceIds}))</expression>
+    </formulas>
+    <formulas>
+        <name>UpdatedDueDateOnSA</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Flow.CurrentDateTime} + 3</expression>
     </formulas>
     <interviewLabel>Get Eligible Service Resources from Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Get Eligible Service Resources from Work Order</label>
     <loops>
         <name>Loop_Through_Created_SR_Conversations</name>
         <label>Loop Through Created SR Conversations</label>
-        <locationX>677</locationX>
-        <locationY>1940</locationY>
+        <locationX>578</locationX>
+        <locationY>2498</locationY>
         <collectionReference>ServiceResourceConversationCollection</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -430,8 +576,8 @@
     <loops>
         <name>Loop_Through_Selected_SRs</name>
         <label>Loop Through Selected SRs</label>
-        <locationX>677</locationX>
-        <locationY>1316</locationY>
+        <locationX>578</locationX>
+        <locationY>1466</locationY>
         <collectionReference>GetEligibleResources.SelectedResourceIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -463,8 +609,8 @@
     <recordCreates>
         <name>Create_Service_Appointment</name>
         <label>Create Service Appointment</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationX>490</locationX>
+        <locationY>566</locationY>
         <connector>
             <targetReference>Assign_New_SA_Id</targetReference>
         </connector>
@@ -495,7 +641,7 @@
         <inputAssignments>
             <field>DueDate</field>
             <value>
-                <elementReference>Get_Work_Order.Requires_Fit_By__c</elementReference>
+                <elementReference>NewDueDate</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -558,8 +704,8 @@
     <recordCreates>
         <name>Create_SR_Conversation_Share_Records</name>
         <label>Create SR Conversation Share Records</label>
-        <locationX>677</locationX>
-        <locationY>2564</locationY>
+        <locationX>578</locationX>
+        <locationY>3122</locationY>
         <connector>
             <targetReference>Show_Toast</targetReference>
         </connector>
@@ -568,18 +714,18 @@
     <recordCreates>
         <name>Create_SR_Conversations</name>
         <label>Create SR Conversations</label>
-        <locationX>677</locationX>
-        <locationY>1724</locationY>
+        <locationX>578</locationX>
+        <locationY>1874</locationY>
         <connector>
-            <targetReference>Get_Custom_Notification_Type</targetReference>
+            <targetReference>Check_Follow_Up_WorkType</targetReference>
         </connector>
         <inputReference>ServiceResourceConversationCollection</inputReference>
     </recordCreates>
     <recordLookups>
         <name>Get_Custom_Notification_Type</name>
         <label>Get Custom Notification Type</label>
-        <locationX>677</locationX>
-        <locationY>1832</locationY>
+        <locationX>578</locationX>
+        <locationY>2390</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Through_Created_SR_Conversations</targetReference>
@@ -599,7 +745,7 @@
     <recordLookups>
         <name>Get_In_Progress_Completed_Service_Appointments</name>
         <label>Get In Progress / Completed Service Appointments</label>
-        <locationX>1502</locationX>
+        <locationX>1590</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -648,7 +794,7 @@
     <recordLookups>
         <name>Get_Open_Service_Appointment</name>
         <label>Get Open Service Appointment</label>
-        <locationX>1304</locationX>
+        <locationX>1370</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -685,7 +831,7 @@
     <recordLookups>
         <name>Get_Service_Appointment_One</name>
         <label>Get Service Appointment</label>
-        <locationX>578</locationX>
+        <locationX>468</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -706,7 +852,7 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>677</locationX>
+        <locationX>578</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -724,18 +870,82 @@
         <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_Service_Appointment</name>
+        <label>Update Service Appointment</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <connector>
+            <targetReference>Assign_Existing_SA_Id</targetReference>
+        </connector>
+        <inputReference>Get_Service_Appointment_One</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Service_Appointment_Many</name>
+        <label>Update Service Appointment</label>
+        <locationX>1018</locationX>
+        <locationY>782</locationY>
+        <connector>
+            <targetReference>Assign_Existing_SA_Id_2</targetReference>
+        </connector>
+        <inputReference>Get_Open_Service_Appointment</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order</name>
+        <label>Update Work Order</label>
+        <locationX>578</locationX>
+        <locationY>2282</locationY>
+        <connector>
+            <targetReference>Get_Custom_Notification_Type</targetReference>
+        </connector>
+        <inputReference>Get_Work_Order</inputReference>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Get_Eligible_Candidates_Screen</name>
         <label>Get Eligible Candidates Screen</label>
-        <locationX>677</locationX>
-        <locationY>1100</locationY>
+        <locationX>578</locationX>
+        <locationY>1250</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Work_Broadcast_Screen</targetReference>
         </connector>
+        <fields>
+            <name>DispensingDecisionPending</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(244, 2, 2); font-size: 14px;&quot;&gt;Dispensing Decision Pending&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Eligible_for_Dispatch__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Case.Dispensing_Decision__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DispensingDenied</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(247, 2, 2);&quot;&gt;Dispensing Denied&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Case.Dispensing_Decision__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Dispensing Denied</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <fields>
             <name>GetEligibleResources</name>
             <extensionName>c:WorkOrder_CandidatesSelector</extensionName>
@@ -758,6 +968,12 @@
                     <elementReference>SelectedResourceIds</elementReference>
                 </value>
             </inputParameters>
+            <inputParameters>
+                <name>EligibleForDispatch</name>
+                <value>
+                    <elementReference>Get_Work_Order.Eligible_for_Dispatch__c</elementReference>
+                </value>
+            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -768,7 +984,7 @@
     <screens>
         <name>InProgress_Completed_Screen</name>
         <label>InProgress / Completed Screen</label>
-        <locationX>842</locationX>
+        <locationX>754</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -784,11 +1000,12 @@
     <screens>
         <name>Work_Broadcast_Screen</name>
         <label>Work Broadcast Screen</label>
-        <locationX>677</locationX>
-        <locationY>1208</locationY>
-        <allowBack>false</allowBack>
+        <locationX>578</locationX>
+        <locationY>1358</locationY>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <backButtonLabel>Back</backButtonLabel>
         <connector>
             <targetReference>Loop_Through_Selected_SRs</targetReference>
         </connector>
@@ -804,6 +1021,7 @@
             </defaultValue>
             <fieldText>Broadcast Message:</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Send Message</nextOrFinishButtonLabel>
@@ -811,7 +1029,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>551</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Order</targetReference>
@@ -826,7 +1044,7 @@
     <textTemplates>
         <name>WorkBroadcastTemplate</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>New {!Get_Work_Order.WorkType.Name} Work Order at {!Get_Work_Order.Fitting_Address__City__s} is due by {!Get_Work_Order.Requires_Fit_By__c}. Please confirm your availability by replying to this message.</text>
+        <text>New {!Get_Work_Order.WorkType.Name} Work Order in {!Get_Work_Order.Fitting_Address__City__s}, {!Get_Work_Order.Fitting_Address__StateCode__s}, {!Get_Work_Order.Fitting_Address__PostalCode__s} is due by {!BroadcastDueDate}. Please confirm your availability by replying to this message.</text>
     </textTemplates>
     <variables>
         <name>RecipientIDs</name>

@@ -1,11 +1,142 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>SetActionPlanRecords</name>
+        <label>SetActionPlanRecords</label>
+        <locationX>798</locationX>
+        <locationY>1055</locationY>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecord.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActionPlanName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecord.ActionPlanTemplateVersionId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>APTMappingLoop.Action_Plan_Template__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecord.TargetId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecord.StartDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Today</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecord.ActionPlanType</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Industries</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionPlacRecordCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ActionPlacRecord</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>APTMappingLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetCEMAuthReq</name>
+        <label>SetCEMAuthReq</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Primary_Insurance.CEM_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAPTMapping</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetHFMSAuthReq</name>
+        <label>SetHFMSAuthReq</label>
+        <locationX>1106</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Primary_Insurance.HFMS_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAPTMapping</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetHSTAuthReq</name>
+        <label>SetHSTAuthReq</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Primary_Insurance.HST_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAPTMapping</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetLVAuthReq</name>
+        <label>SetLVAuthReq</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Primary_Insurance.LV_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAPTMapping</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetMCTAuthReq</name>
+        <label>SetMCTAuthReq</label>
+        <locationX>842</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Primary_Insurance.MCT_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAPTMapping</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Action_Plans_Exist</name>
         <label>Action Plans Exist?</label>
-        <locationX>204</locationX>
-        <locationY>755</locationY>
+        <locationX>864</locationX>
+        <locationY>1463</locationY>
         <defaultConnector>
             <targetReference>Create_Action_Plan</targetReference>
         </defaultConnector>
@@ -27,10 +158,92 @@
         </rules>
     </decisions>
     <decisions>
+        <name>CheckForServiceType</name>
+        <label>CheckForServiceType</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>LV</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetLVAuthReq</targetReference>
+            </connector>
+            <label>LV</label>
+        </rules>
+        <rules>
+            <name>CEM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CEM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetCEMAuthReq</targetReference>
+            </connector>
+            <label>CEM</label>
+        </rules>
+        <rules>
+            <name>HST</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HST</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetHSTAuthReq</targetReference>
+            </connector>
+            <label>HST</label>
+        </rules>
+        <rules>
+            <name>MCT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MCT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetMCTAuthReq</targetReference>
+            </connector>
+            <label>MCT</label>
+        </rules>
+        <rules>
+            <name>HFMS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetHFMSAuthReq</targetReference>
+            </connector>
+            <label>HFMS</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Is_this_a_new_order</name>
         <label>Is this a new order</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationX>710</locationX>
+        <locationY>1247</locationY>
         <defaultConnector>
             <targetReference>Get_Existing_Action_Plans</targetReference>
         </defaultConnector>
@@ -54,7 +267,7 @@
     <decisions>
         <name>Primary_Insurance_and_Plan_Template_Id_Exist</name>
         <label>Primary Insurance and Plan Template Id Exist?</label>
-        <locationX>281</locationX>
+        <locationX>1172</locationX>
         <locationY>431</locationY>
         <defaultConnectorLabel>No</defaultConnectorLabel>
         <rules>
@@ -67,15 +280,8 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>Get_Patient_Primary_Insurance.Plan.Authorization_Action_Plan_Template__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
             <connector>
-                <targetReference>Is_this_a_new_order</targetReference>
+                <targetReference>CheckForServiceType</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -84,7 +290,7 @@
     <formulas>
         <name>ActionPlanName</name>
         <dataType>String</dataType>
-        <expression>{!Get_Patient_Primary_Insurance.Plan.Authorization_Action_Plan_Template__r.Name} + &quot;  - &quot; + TEXT(MONTH(today()))+&quot;/&quot; +TEXT(DAY(today()))+&quot;/&quot; +TEXT(YEAR(today()))</expression>
+        <expression>{!APTMappingLoop.Action_Plan_Template__r.Name} + &quot;  - &quot; + TEXT(MONTH(today()))+&quot;/&quot; +TEXT(DAY(today()))+&quot;/&quot; +TEXT(YEAR(today()))</expression>
     </formulas>
     <formulas>
         <name>isNew</name>
@@ -98,6 +304,20 @@
     </formulas>
     <interviewLabel>Stamp Verification Tasks on Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Stamp Verification Tasks on Order</label>
+    <loops>
+        <name>APTMappingLoop</name>
+        <label>APTMappingLoop</label>
+        <locationX>710</locationX>
+        <locationY>947</locationY>
+        <collectionReference>GetAPTMapping</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>SetActionPlanRecords</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Is_this_a_new_order</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -120,46 +340,15 @@
     <recordCreates>
         <name>Create_Action_Plan</name>
         <label>Create Action Plan</label>
-        <locationX>50</locationX>
-        <locationY>1139</locationY>
-        <inputAssignments>
-            <field>ActionPlanTemplateVersionId</field>
-            <value>
-                <elementReference>Get_Patient_Primary_Insurance.Plan.Authorization_Action_Plan_Template__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ActionPlanType</field>
-            <value>
-                <stringValue>Industries</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Name</field>
-            <value>
-                <elementReference>ActionPlanName</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>StartDate</field>
-            <value>
-                <elementReference>Today</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>TargetId</field>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>ActionPlan</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <locationX>710</locationX>
+        <locationY>1847</locationY>
+        <inputReference>ActionPlacRecordCollection</inputReference>
     </recordCreates>
     <recordDeletes>
         <name>Delete_Existing_Action_Plans</name>
         <label>Delete Existing Action Plans</label>
-        <locationX>72</locationX>
-        <locationY>863</locationY>
+        <locationX>732</locationX>
+        <locationY>1571</locationY>
         <connector>
             <targetReference>Create_Action_Plan</targetReference>
         </connector>
@@ -168,8 +357,8 @@
     <recordLookups>
         <name>Get_Existing_Action_Plans</name>
         <label>Get Existing Action Plans</label>
-        <locationX>204</locationX>
-        <locationY>647</locationY>
+        <locationX>864</locationX>
+        <locationY>1355</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Action_Plans_Exist</targetReference>
@@ -189,7 +378,7 @@
     <recordLookups>
         <name>Get_Patient_Primary_Insurance</name>
         <label>Get Patient Primary Insurance</label>
-        <locationX>281</locationX>
+        <locationX>1172</locationX>
         <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -221,20 +410,78 @@
         <object>MemberPlan</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>GetAPTMapping</name>
+        <label>GetAPTMapping</label>
+        <locationX>710</locationX>
+        <locationY>839</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>APTMappingLoop</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Authorization_Requirement__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>AuthReq</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Action_Plan_Template__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Action_Plan_Template_Mapping__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>155</locationX>
+        <locationX>1046</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Patient_Primary_Insurance</targetReference>
         </connector>
-        <filterFormula>{!$Record.RecordType.DeveloperName} = &quot;Order&quot; &amp;&amp; !ISBLANK({!$Record.AccountId}) &amp;&amp;(ISNEW() || ISCHANGED({!$Record.AccountId}))</filterFormula>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &quot;Order&quot; &amp;&amp; !ISBLANK({!$Record.AccountId}) &amp;&amp; !ISBLANK(TEXT({!$Record.Service_Type__c})) &amp;&amp;(ISNEW() || ISCHANGED({!$Record.AccountId}) || ISCHANGED({!$Record.Service_Type__c}))</filterFormula>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
     <variables>
+        <name>ActionPlacRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ActionPlan</objectType>
+    </variables>
+    <variables>
+        <name>ActionPlacRecordCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ActionPlan</objectType>
+    </variables>
+    <variables>
         <name>actionPlanTemplateId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ActionPlanTempVerIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>AuthReq</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

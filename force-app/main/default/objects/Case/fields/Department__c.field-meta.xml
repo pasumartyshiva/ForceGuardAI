@@ -12,11 +12,21 @@
         <controllingField>Service_Type__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
-            <sorted>false</sorted>
+            <sorted>true</sorted>
+            <value>
+                <fullName>HFMS</fullName>
+                <default>false</default>
+                <label>HFMS</label>
+            </value>
             <value>
                 <fullName>HPA-Non-Conforming</fullName>
                 <default>false</default>
                 <label>HPA-Non-Conforming</label>
+            </value>
+            <value>
+                <fullName>HST - No Fee Schedule</fullName>
+                <default>false</default>
+                <label>HST - No Fee Schedule</label>
             </value>
             <value>
                 <fullName>Initial</fullName>
@@ -24,24 +34,9 @@
                 <label>Initial</label>
             </value>
             <value>
-                <fullName>ReAuth</fullName>
-                <default>false</default>
-                <label>ReAuth</label>
-            </value>
-            <value>
-                <fullName>Zero Revenue</fullName>
-                <default>false</default>
-                <label>Zero Revenue</label>
-            </value>
-            <value>
                 <fullName>Not Covered</fullName>
                 <default>false</default>
                 <label>Not Covered</label>
-            </value>
-            <value>
-                <fullName>Referral Not Received</fullName>
-                <default>false</default>
-                <label>Referral Not Received</label>
             </value>
             <value>
                 <fullName>Out Of Network</fullName>
@@ -49,14 +44,19 @@
                 <label>Out Of Network</label>
             </value>
             <value>
-                <fullName>HFMS</fullName>
+                <fullName>ReAuth</fullName>
                 <default>false</default>
-                <label>HFMS</label>
+                <label>ReAuth</label>
             </value>
             <value>
-                <fullName>HST - No Fee Schedule</fullName>
+                <fullName>Referral Not Received</fullName>
                 <default>false</default>
-                <label>HST - No Fee Schedule</label>
+                <label>Referral Not Received</label>
+            </value>
+            <value>
+                <fullName>Zero Revenue</fullName>
+                <default>false</default>
+                <label>Zero Revenue</label>
             </value>
         </valueSetDefinition>
         <valueSettings>
@@ -65,6 +65,10 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
             <valueName>Initial</valueName>
         </valueSettings>
         <valueSettings>
@@ -87,14 +91,14 @@
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Referral Not Received</valueName>
+            <valueName>Out Of Network</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Out Of Network</valueName>
+            <valueName>Referral Not Received</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HFMS</controllingFieldValue>

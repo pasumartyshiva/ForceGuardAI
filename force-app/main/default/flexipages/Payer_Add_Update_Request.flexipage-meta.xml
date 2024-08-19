@@ -10,6 +10,16 @@
                             <value>Global.NewTask</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Payer_Add_Update_Request__c.Send_to_Brightree</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.BPI}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>FeedItem.TextPost</value>
                         </valueListItems>
                         <valueListItems>
@@ -100,73 +110,6 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.OwnerId</fieldItem>
-                <identifier>RecordOwnerIdField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Name</fieldItem>
-                <identifier>RecordNameField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Patient__c</fieldItem>
-                <identifier>RecordPatient_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Cancellation_Reason__c</fieldItem>
-                <identifier>RecordCancelation_Reason_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Status__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Cancelled</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Requester_First_Name_Last_Name__c</fieldItem>
-                <identifier>RecordRequester_First_Name_Last_Name_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Requester_Dept__c</fieldItem>
-                <identifier>RecordRequester_Dept_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
                     <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Add_or_Update__c</fieldItem>
@@ -179,15 +122,82 @@
                     <name>uiBehavior</name>
                     <value>required</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Contracted_Items__c</fieldItem>
-                <identifier>RecordContracted_Items_cField</identifier>
+                <fieldItem>Record.Name</fieldItem>
+                <identifier>RecordNameField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Patient__c</fieldItem>
+                <identifier>RecordPatient_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancellation_Reason__c</fieldItem>
+                <identifier>RecordCancelation_Reason_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Cancelled</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_Add_Created_From__c</fieldItem>
+                <identifier>RecordPayer_Add_Created_From_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Contracted_Items__c</fieldItem>
+                <identifier>RecordContracted_Items_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -199,10 +209,16 @@
                 <fieldItem>Record.LifeVest_Contracted_Amount__c</fieldItem>
                 <identifier>RecordLifeVest_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>LifeVest</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -216,10 +232,16 @@
                 <fieldItem>Record.MCT_Contracted_Amount__c</fieldItem>
                 <identifier>RecordMCT_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>MCT</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -233,10 +255,16 @@
                 <fieldItem>Record.HFMS_Contracted_Amount__c</fieldItem>
                 <identifier>RecordHFMS_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>HFMSNH</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -250,10 +278,16 @@
                 <fieldItem>Record.HFMS_Hookup_Contracted_Amount__c</fieldItem>
                 <identifier>RecordHFMS_Hookup_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>HFMS Hookup</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -266,6 +300,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Parent_Company_Affiliate__c</fieldItem>
                 <identifier>RecordParent_Company_Affiliate_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -296,6 +337,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Payer_Website__c</fieldItem>
                 <identifier>RecordPayer_Website_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -305,12 +353,69 @@
                     <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Pricing_for_Item_s__c</fieldItem>
-                <identifier>RecordPricing_for_Item_s_cField</identifier>
+                <identifier>RecordPricing_for_Item_s_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Contract_Status__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Contracted</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Leadership_Approved_By__c</fieldItem>
+                <identifier>RecordLeadership_Approved_By_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Leadership_Approval_Date__c</fieldItem>
+                <identifier>RecordLeadership_Approval_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Plan__c</fieldItem>
+                <identifier>RecordPlan_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -321,8 +426,95 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Additional_Notes_Details__c</fieldItem>
-                <identifier>RecordAdditional_Notes_Details_cField</identifier>
+                <fieldItem>Record.Contract_Status_Update__c</fieldItem>
+                <identifier>RecordContract_Status_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_Record_Update__c</fieldItem>
+                <identifier>RecordPayer_Record_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_PRC_Update__c</fieldItem>
+                <identifier>RecordAuthorization_PRC_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Intake_PRC_Update__c</fieldItem>
+                <identifier>RecordIntake_PRC_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.BT_Insurance_ID__c</fieldItem>
+                <identifier>RecordBT_Insurance_ID_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requester_First_Name_Last_Name__c</fieldItem>
+                <identifier>RecordRequester_First_Name_Last_Name_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requester_Dept__c</fieldItem>
+                <identifier>RecordRequester_Dept_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Payer_Account__c</fieldItem>
+                <identifier>RecordPayer_Account_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.BT_IDTF_Payer_Id__c</fieldItem>
+                <identifier>RecordBT_IDTF_Payer_Id_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-2ec7bf73-908e-4df2-88ae-5bfb84206529</name>
@@ -335,8 +527,25 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Status__c</fieldItem>
                 <identifier>RecordStatus_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -347,26 +556,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Stalled__c</fieldItem>
                 <identifier>RecordStalled_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Requester_Email__c</fieldItem>
-                <identifier>RecordRequester_Email_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Created_Date__c</fieldItem>
-                <identifier>RecordCreated_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -377,6 +573,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Effective_Date_of_Payer_Add__c</fieldItem>
                 <identifier>RecordEffective_Date_of_Payer_Add_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -393,17 +596,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Contract_Status__c</fieldItem>
                 <identifier>RecordContract_Status_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -414,6 +610,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Dispensing_Caution_List_DCL__c</fieldItem>
                 <identifier>RecordDispensing_Caution_List_DCL_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -425,10 +628,16 @@
                 <fieldItem>Record.CEM_Contracted_Amount__c</fieldItem>
                 <identifier>RecordCEM_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>CEMNH</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -442,10 +651,16 @@
                 <fieldItem>Record.HST_Global_Contracted_Amount__c</fieldItem>
                 <identifier>RecordHST_Global_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>HST Global</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -459,10 +674,16 @@
                 <fieldItem>Record.HST_TC_Contracted_Amount__c</fieldItem>
                 <identifier>RecordHST_TC_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>HST TC</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -476,10 +697,16 @@
                 <fieldItem>Record.CEM_Hookup_Contracted_Amount__c</fieldItem>
                 <identifier>RecordCEM_Hookup_Contracted_Amount_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Contracted_Items_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>CEM Hookup</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -491,14 +718,7 @@
                     <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Line_of_Business__c</fieldItem>
-                <identifier>RecordLine_of_Business_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <identifier>RecordLine_of_Business_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -509,6 +729,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Fax__c</fieldItem>
                 <identifier>RecordFax_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -519,6 +746,76 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Electronic_Payer_ID__c</fieldItem>
                 <identifier>RecordElectronic_Payer_ID_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Req_d__c</fieldItem>
+                <identifier>RecordAuthorization_Req_d_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Effective_Date__c</fieldItem>
+                <identifier>RecordEffective_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Pricing_Update__c</fieldItem>
+                <identifier>RecordPricing_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Billing_Guide_Update__c</fieldItem>
+                <identifier>RecordBilling_Guide_Update_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ReOrder_PRC_Update__c</fieldItem>
+                <identifier>RecordReOrder_PRC_Update_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -529,6 +826,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Billing_Requirements__c</fieldItem>
                 <identifier>RecordBilling_Requirements_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -539,23 +843,60 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Payer_Contact_Info__c</fieldItem>
                 <identifier>RecordPayer_Contact_Info_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Authorization_Req_d__c</fieldItem>
-                <identifier>RecordAuthorization_Req_d_cField</identifier>
+                <fieldItem>Record.Proof_Submitting_Documentation__c</fieldItem>
+                <identifier>RecordProof_Submitting_Documentation_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!$Permission.CustomPermission.Contract_and_Credentialing}</leftValue>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>true</rightValue>
+                        <rightValue>Update</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Requester_Email__c</fieldItem>
+                <identifier>RecordRequester_Email_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CreatedById</fieldItem>
+                <identifier>RecordCreatedByIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Additional_Notes_Details__c</fieldItem>
+                <identifier>RecordAdditional_Notes_Details_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-7f1f7eb0-e814-4cdf-82cf-1bd0bf219edc</name>
@@ -594,6 +935,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Contract_Effective_Date__c</fieldItem>
                 <identifier>RecordContract_Effective_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -604,6 +952,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Auth_Form_Req_d__c</fieldItem>
                 <identifier>RecordAuth_Form_Req_d_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -614,6 +969,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Retro_Auth_Allowed__c</fieldItem>
                 <identifier>RecordRetro_Auth_Allowed_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -625,10 +987,16 @@
                 <fieldItem>Record.Rental_Cap__c</fieldItem>
                 <identifier>RecordRental_Cap_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Request_Type_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>LV Brightree</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -642,10 +1010,16 @@
                 <fieldItem>Record.Locations_Credentialed__c</fieldItem>
                 <identifier>RecordLocations_Credentialed_cField</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.Request_Type_Condition_Check__c}</leftValue>
                         <operator>CONTAINS</operator>
                         <rightValue>IDTF Brightree</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -658,6 +1032,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.PCP_Referral_Notes__c</fieldItem>
                 <identifier>RecordPCP_Referral_Notes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -668,16 +1049,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Intake_Auth_Notes__c</fieldItem>
                 <identifier>RecordIntake_Auth_Notes_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Dispensing_Notes__c</fieldItem>
-                <identifier>RecordDispensing_Notes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -688,6 +1066,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Additional_Notes__c</fieldItem>
                 <identifier>RecordAdditional_Notes_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-a8df4459-d2a3-4c35-9111-efd576482653</name>
@@ -702,6 +1087,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Contract_Expiration_Date__c</fieldItem>
                 <identifier>RecordContract_Expiration_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -712,6 +1104,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Timely_Filing__c</fieldItem>
                 <identifier>RecordTimely_Filing_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -722,6 +1121,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Claim_Doc_Reqs__c</fieldItem>
                 <identifier>RecordClaim_Doc_Reqs_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -732,6 +1138,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Payer_Provider_Link__c</fieldItem>
                 <identifier>RecordPayer_Provider_Link_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -742,6 +1155,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Coverage_Criteria_Summary__c</fieldItem>
                 <identifier>RecordCoverage_Criteria_Summary_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -752,6 +1172,30 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Billing_Collections_Notes__c</fieldItem>
                 <identifier>RecordBilling_Collections_Notes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Dispensing_Notes__c</fieldItem>
+                <identifier>RecordDispensing_Notes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Add</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-44a61857-bb6b-458c-832f-94ad34d75768</name>
@@ -1038,6 +1482,58 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Update_From__c</fieldItem>
+                <identifier>RecordUpdate_From_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Update_To__c</fieldItem>
+                <identifier>RecordUpdate_To_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-731048bb-5247-46eb-8f6b-d4cb17298466</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-731048bb-5247-46eb-8f6b-d4cb17298466</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-453872d0-55d6-4e15-875b-9fd6b813f108</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
@@ -1098,6 +1594,24 @@
                 </visibilityRule>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-453872d0-55d6-4e15-875b-9fd6b813f108</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Update</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection3</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-ff451bdf-47fb-4368-80ea-2c283e86ac86</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1106,9 +1620,89 @@
             <componentInstance>
                 <componentName>runtime_industries_actionplan:listCard</componentName>
                 <identifier>runtime_industries_actionplan_listCard</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Payer_Add_Update_Request__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>AttachedContentDocuments</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Payer_Add_Update_Request__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Histories</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Add_or_Update__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Update</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <name>Facet-e0dc868f-c387-447f-b2f3-a6c30194ba4c</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>showLegacyActivityComposer</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <identifier>runtime_sales_activities_activityPanel2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-1929d51d-2ab6-49a2-92b1-1257c413d516</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1148,6 +1742,20 @@
                 <identifier>flexipage_tab</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-1929d51d-2ab6-49a2-92b1-1257c413d516</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Standard.Tab.activity</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-6875ab05-2ef4-4674-bece-b4fd5ef1a851</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1169,11 +1777,19 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>showLegacyActivityComposer</name>
-                    <value>false</value>
+                    <name>flowArguments</name>
+                    <value>[{&quot;label&quot;:&quot;recordId&quot;,&quot;dataType&quot;:&quot;String&quot;,&quot;supportsRecordId&quot;:true,&quot;value&quot;:&quot;{!Record.Id}&quot;}]</value>
                 </componentInstanceProperties>
-                <componentName>runtime_sales_activities:activityPanel</componentName>
-                <identifier>runtime_sales_activities_activityPanel</identifier>
+                <componentInstanceProperties>
+                    <name>flowLayout</name>
+                    <value>oneColumn</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>flowName</name>
+                    <value>Tasks_breakout_for_Payer_Add_Update_records</value>
+                </componentInstanceProperties>
+                <componentName>flowruntime:interview</componentName>
+                <identifier>flowruntime_interview</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>

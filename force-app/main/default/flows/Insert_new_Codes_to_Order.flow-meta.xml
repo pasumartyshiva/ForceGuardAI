@@ -5,7 +5,7 @@
         <name>NewHealthConditionRecord</name>
         <label>NewHealthConditionRecord</label>
         <locationX>930</locationX>
-        <locationY>2498</locationY>
+        <locationY>2606</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecord.Order__c</assignToReference>
             <operator>Assign</operator>
@@ -34,6 +34,20 @@
                 <elementReference>PrimaryDiagnosisCodeFormula</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewHCRecord.Diagnosis_Sequence__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NextSeqNum</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>StartingSeqNum</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NextSeqNum</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>SetNewHealthConditionRecordList</targetReference>
         </connector>
@@ -42,7 +56,7 @@
         <name>NewPMPRecord</name>
         <label>NewPMPRecord</label>
         <locationX>578</locationX>
-        <locationY>2498</locationY>
+        <locationY>2606</locationY>
         <assignmentItems>
             <assignToReference>NewPMP.Code_Set__c</assignToReference>
             <operator>Assign</operator>
@@ -110,6 +124,13 @@
                 <elementReference>ExistingCodeSetLoop.Code_Set__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LastSequenceNum</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ExistingCodeSetLoop.Diagnosis_Sequence__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>ExistingCodeSetLoop</targetReference>
         </connector>
@@ -134,7 +155,7 @@
         <name>SetNewHealthConditionRecordList</name>
         <label>SetNewHealthConditionRecordList</label>
         <locationX>930</locationX>
-        <locationY>2606</locationY>
+        <locationY>2714</locationY>
         <assignmentItems>
             <assignToReference>NewHCRecordList</assignToReference>
             <operator>Add</operator>
@@ -150,7 +171,7 @@
         <name>SetNewPMPRecordList</name>
         <label>SetNewPMPRecordList</label>
         <locationX>578</locationX>
-        <locationY>2606</locationY>
+        <locationY>2714</locationY>
         <assignmentItems>
             <assignToReference>NewPMPRecords</assignToReference>
             <operator>Add</operator>
@@ -166,7 +187,7 @@
         <name>SetPrimaryValues</name>
         <label>SetPrimaryValues</label>
         <locationX>754</locationX>
-        <locationY>1706</locationY>
+        <locationY>1814</locationY>
         <assignmentItems>
             <assignToReference>SelectedPrimaryCodeSetList</assignToReference>
             <operator>Add</operator>
@@ -176,6 +197,22 @@
         </assignmentItems>
         <connector>
             <targetReference>NewCodeLoop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetSequenceNumber</name>
+        <label>SetSequenceNumber</label>
+        <locationX>666</locationX>
+        <locationY>1166</locationY>
+        <assignmentItems>
+            <assignToReference>StartingSeqNum</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>StartingSeqNumFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetAvailableCodeSets</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -191,7 +228,7 @@
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterByProduct</label>
         <locationX>666</locationX>
-        <locationY>1274</locationY>
+        <locationY>1382</locationY>
         <assignNextValueToReference>currentItem_FilterByProduct</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
         <collectionReference>GetAvailableCodeSets</collectionReference>
@@ -236,7 +273,7 @@
         <name>CheckCodeTypeForSave</name>
         <label>CheckCodeTypeForSave</label>
         <locationX>666</locationX>
-        <locationY>2282</locationY>
+        <locationY>2390</locationY>
         <defaultConnector>
             <targetReference>NewHealthConditionLoop</targetReference>
         </defaultConnector>
@@ -261,7 +298,7 @@
         <name>CheckForPrimaryCode</name>
         <label>CheckForPrimaryCode</label>
         <locationX>886</locationX>
-        <locationY>1598</locationY>
+        <locationY>1706</locationY>
         <defaultConnector>
             <targetReference>NewCodeLoop</targetReference>
         </defaultConnector>
@@ -286,7 +323,7 @@
         <name>CheckforPrimaryCodeList</name>
         <label>CheckforPrimaryCodeList</label>
         <locationX>666</locationX>
-        <locationY>1982</locationY>
+        <locationY>2090</locationY>
         <defaultConnector>
             <targetReference>CheckCodeTypeForSave</targetReference>
         </defaultConnector>
@@ -354,6 +391,12 @@
         <expression>IF({!CodeButtons.fire}, &quot;Diagnosis&quot;, &quot;Procedure&quot;)</expression>
     </formulas>
     <formulas>
+        <name>NextSeqNum</name>
+        <dataType>Number</dataType>
+        <expression>{!StartingSeqNum} + 1</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
         <name>PrimaryDiagnosisCodeFormula</name>
         <dataType>Boolean</dataType>
         <expression>IF({!PrimaryCodeSelection.firstSelectedRow.Id} != NULL &amp;&amp; {!NewHealthConditionLoop.Id} == {!PrimaryCodeSelection.firstSelectedRow.Id}, TRUE, FALSE)</expression>
@@ -362,6 +405,12 @@
         <name>PrimaryProcedureCodeFormula</name>
         <dataType>Boolean</dataType>
         <expression>IF({!PrimaryCodeSelection.firstSelectedRow.Id} != NULL &amp;&amp; {!NewProcedureCodeLoop.Id} == {!PrimaryCodeSelection.firstSelectedRow.Id}, TRUE, FALSE)</expression>
+    </formulas>
+    <formulas>
+        <name>StartingSeqNumFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!LastSequenceNum}), 0, {!LastSequenceNum})</expression>
+        <scale>0</scale>
     </formulas>
     <interviewLabel>Insert new Codes to Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Add New Codes to the Order</label>
@@ -376,7 +425,7 @@
             <targetReference>SetExistingCodeSetIds</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>GetAvailableCodeSets</targetReference>
+            <targetReference>SetSequenceNumber</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -390,14 +439,14 @@
             <targetReference>SetExistingProcedureCodeIds</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>GetAvailableCodeSets</targetReference>
+            <targetReference>SetSequenceNumber</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
         <name>NewCodeLoop</name>
         <label>NewCodeLoop</label>
         <locationX>666</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -411,7 +460,7 @@
         <name>NewHealthConditionLoop</name>
         <label>NewHealthConditionLoop</label>
         <locationX>842</locationX>
-        <locationY>2390</locationY>
+        <locationY>2498</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -425,7 +474,7 @@
         <name>NewProcedureCodeLoop</name>
         <label>NewProcedureCodeLoop</label>
         <locationX>490</locationX>
-        <locationY>2390</locationY>
+        <locationY>2498</locationY>
         <collectionReference>NewCodeSets.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -458,21 +507,21 @@
         <name>CreateHelathConditionRecords</name>
         <label>CreateHelathConditionRecords</label>
         <locationX>842</locationX>
-        <locationY>2798</locationY>
+        <locationY>2906</locationY>
         <inputReference>NewHCRecordList</inputReference>
     </recordCreates>
     <recordCreates>
         <name>CreateNewPMPRecords</name>
         <label>CreateNewPMPRecords</label>
         <locationX>490</locationX>
-        <locationY>2798</locationY>
+        <locationY>2906</locationY>
         <inputReference>NewPMPRecords</inputReference>
     </recordCreates>
     <recordLookups>
         <name>GetAvailableCodeSets</name>
         <label>GetAvailableCodeSets</label>
         <locationX>666</locationX>
-        <locationY>1166</locationY>
+        <locationY>1274</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>FilterByProduct</targetReference>
@@ -540,6 +589,9 @@
         <object>HealthCondition</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Code_Set__c</queriedFields>
+        <queriedFields>Diagnosis_Sequence__c</queriedFields>
+        <sortField>Diagnosis_Sequence__c</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -756,7 +808,7 @@
         <name>Primary_Code_Selection</name>
         <label>Primary Code Selection</label>
         <locationX>534</locationX>
-        <locationY>2090</locationY>
+        <locationY>2198</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -825,7 +877,7 @@
         <name>Select_New_Code</name>
         <label>Select New Code</label>
         <locationX>666</locationX>
-        <locationY>1382</locationY>
+        <locationY>1490</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -928,6 +980,14 @@
         <isOutput>true</isOutput>
     </variables>
     <variables>
+        <name>LastSequenceNum</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
         <name>NewHCRecord</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
@@ -973,5 +1033,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>CodeSet</objectType>
+    </variables>
+    <variables>
+        <name>StartingSeqNum</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
     </variables>
 </Flow>

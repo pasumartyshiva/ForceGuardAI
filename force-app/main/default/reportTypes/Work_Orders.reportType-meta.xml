@@ -564,12 +564,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <displayNameOverride>Patient Account Name</displayNameOverride>
-            <field>Account.TextName</field>
-            <table>WorkOrder</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Work_Order_Number__c</field>
             <table>WorkOrder</table>
         </columns>
@@ -620,7 +614,7 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Center_Code__c</field>
+            <field>Center_Code_Old__c</field>
             <table>WorkOrder</table>
         </columns>
         <columns>
@@ -666,6 +660,12 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>RecordType</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Patient Name</displayNameOverride>
+            <field>Account.Name</field>
             <table>WorkOrder</table>
         </columns>
         <masterLabel>Work Orders</masterLabel>

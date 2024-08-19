@@ -3,8 +3,10 @@
     <fullName>Actual_Close_Date_is_Required</fullName>
     <active>true</active>
     <description>ZR-64 Actual Close Date is required to be populated when Opportunity is Closed</description>
-    <errorConditionFormula>(ISBLANK(CT_ActualCloseDate__c) &amp;&amp; RecordType.Name ==&#39;Dx&#39; &amp;&amp; (ISPICKVAL(StageName, &#39;Closed Lost&#39;) || ISPICKVAL(StageName, &#39;Active Ordering Account/Goal Achieved&#39;))) || (ISBLANK( CT_ActualCloseDate__c) &amp;&amp; RecordType.Name ==&#39;LifeVest&#39; &amp;&amp;
-(ISPICKVAL(StageName, &#39;Closed Lost&#39;)|| ISPICKVAL(StageName,&#39;Goal Achieved&#39;)))</errorConditionFormula>
+    <errorConditionFormula>AND(
+    IsClosed = true,
+    ISBLANK( CT_ActualCloseDate__c )
+)</errorConditionFormula>
     <errorDisplayField>CT_ActualCloseDate__c</errorDisplayField>
     <errorMessage>Please make sure Actual Close Date is populated</errorMessage>
 </ValidationRule>

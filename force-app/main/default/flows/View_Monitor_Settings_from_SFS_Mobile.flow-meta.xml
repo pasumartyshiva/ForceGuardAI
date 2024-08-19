@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>This flow allows PSRs to view Monitor Settings on the Work Order in the SFS Mobile app</description>
+    <dynamicChoiceSets>
+        <name>chActualGarmentSize</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Actual_Garment_Size__c</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>chBodyType</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Body_Types__c</picklistField>
+        <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <interviewLabel>View Monitor Settings from SFS Mobile {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>View Monitor Settings from SFS Mobile</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>FieldServiceMobile</processType>
+    <recordLookups>
+        <name>Get_Work_Order</name>
+        <label>Get Work Order</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Monitor_Settings</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>WorkStep.WorkOrderId</elementReference>
+            </value>
+        </filters>
+        <object>WorkOrder</object>
+        <outputReference>WorkOrder</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>VF_Heart_Rate_BPM__c</queriedFields>
+        <queriedFields>VT_Heart_Rate_BPM__c</queriedFields>
+        <queriedFields>Energy1_Joules__c</queriedFields>
+        <queriedFields>Energy2_Joules__c</queriedFields>
+        <queriedFields>Energy3_Joules__c</queriedFields>
+        <queriedFields>Energy4_Joules__c</queriedFields>
+        <queriedFields>Energy5_Joules__c</queriedFields>
+        <queriedFields>Lead_Preference__c</queriedFields>
+        <queriedFields>Trend_Metrics__c</queriedFields>
+        <queriedFields>VF_Response_Time__c</queriedFields>
+        <queriedFields>VT_Response_Time__c</queriedFields>
+        <queriedFields>Pre_Confirmation_AArD__c</queriedFields>
+        <queriedFields>Sleep_Time_Start__c</queriedFields>
+        <queriedFields>Sleep_Time_End__c</queriedFields>
+        <queriedFields>Response_Time_Ext__c</queriedFields>
+        <queriedFields>Iterations__c</queriedFields>
+        <queriedFields>Indefinite_Iterations_Health_Survey__c</queriedFields>
+        <queriedFields>Number_of_Iterations_Health_Survey__c</queriedFields>
+        <queriedFields>Health_Survey_Setup_Questions__c</queriedFields>
+        <queriedFields>Schedule_Walk_Test__c</queriedFields>
+        <queriedFields>Indefinite_Iterations_Walk_Test__c</queriedFields>
+        <queriedFields>Number_of_Iterations_Walk_Test__c</queriedFields>
+        <queriedFields>Whats_your_fatigue_level__c</queriedFields>
+        <queriedFields>Whats_your_shortness_of_breath_level__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Step</name>
+        <label>Get Work Step</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Work_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <object>WorkStep</object>
+        <outputReference>WorkStep</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>WorkOrderId</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Work_Step</name>
+        <label>Update Work Step</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkStep</object>
+    </recordUpdates>
+    <screens>
+        <name>Monitor_Settings</name>
+        <label>Monitor Settings</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Update_Work_Step</targetReference>
+        </connector>
+        <fields>
+            <name>Prescribed_Device_Settings</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(47, 68, 176);&quot;&gt;Prescribed Device Settings&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;VF Heart Rate (BPM): {!WorkOrder.VF_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;VT Heart Rate (BPM): {!WorkOrder.VT_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Energy1 (Joules): {!WorkOrder.Energy1_Joules__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Energy2 (Joules): {!WorkOrder.Energy2_Joules__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Energy3 (Joules): {!WorkOrder.Energy3_Joules__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Energy4 (Joules):{!WorkOrder.Energy4_Joules__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Energy5 (Joules): {!WorkOrder.Energy5_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Additional_Monitor_Settings</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(47, 68, 176);&quot;&gt;Additional Monitor Settings&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Lead Preference: {!WorkOrder.Lead_Preference__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Trend Metrics: {!WorkOrder.Trend_Metrics__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;VF Response Time: {!WorkOrder.VF_Response_Time__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;VT Response Time: {!WorkOrder.VT_Response_Time__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Pre-Confirmation (AArD): {!WorkOrder.Pre_Confirmation_AArD__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Sleep Time Start: {!WorkOrder.Sleep_Time_Start__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Sleep Time End: {!WorkOrder.Sleep_Time_End__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;﻿Response Time Ext: {!WorkOrder.Response_Time_Ext__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Health_Survey</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(47, 68, 176);&quot;&gt;Health Survey Setup&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Iterations: {!WorkOrder.Iterations__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Indefinite Iterations: {!WorkOrder.Indefinite_Iterations_Health_Survey__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Number of Iterations: {!WorkOrder.Number_of_Iterations_Health_Survey__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Health Survey Setup Questions:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;{!WorkOrder.Health_Survey_Setup_Questions__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Walk_Test_Setup</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(47, 68, 176);&quot;&gt;Walk Test Setup&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Schedule Walk Test: {!WorkOrder.Schedule_Walk_Test__c}&lt;/p&gt;&lt;p&gt;Indefinite Iterations: {!WorkOrder.Indefinite_Iterations_Walk_Test__c}&lt;/p&gt;&lt;p&gt;Number of Iterations: {!WorkOrder.Number_of_Iterations_Walk_Test__c}&lt;/p&gt;&lt;p&gt;Question 1: What’s your shortness of breath level?: {!WorkOrder.Whats_your_shortness_of_breath_level__c}&lt;/p&gt;&lt;p&gt;Question 2: What’s your fatigue level?: {!WorkOrder.Whats_your_fatigue_level__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Work_Step</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>WorkOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>WorkStep</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WorkStep</objectType>
+    </variables>
+</Flow>

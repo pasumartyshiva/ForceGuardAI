@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AtleastOneCheckboxNeededForApproval</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Status__c, &quot;Approved&quot;) &amp;&amp; (NOT(Signature_Date_Checkbox__c || NPI__c || DPC__c || Prescriber_Signature__c) || NOT(Valid_PA_Confirmed__c) || NOT(Acute_MI__c || Cardiac_Arrest__c || DCM_EF_35__c || Dilated_LV_Documented__c || Documentation_of_Other__c || Documented_Familial_Inherited_Condition__c || Documented_HCM_ICD_Infection__c || Documented_Malfunction__c || Documented_Resuscitation__c || Documented_Shock_Resuscitation__c || Documented_Shock_VF__c || Documented_Shock__c || Documented_Sustained_VT__c || Documented_VF__c || HCM__c || ICD_Infection__c || ICD_Malfunction__c || ICD_Turned_Off_for_Radiation__c || MI_EF_35__c || NICM_EF_35__c || NICM_Documented__c || Old_MI__c || Other__c || Sustained_VT__c || V_Fib__c) || (ISPICKVAL(Order__r.Account.Active_Primary_Purchaser_Plan__r.PlanType, &quot;Medicaid&quot;) &amp;&amp; NOT(Confirmed_F2F_Exp_Date_in_SF__c)))</errorConditionFormula>
+    <errorMessage>At least one checkbox from each section should be checked for Approved Status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email template for sending remote training email confirmation and details to Candidates</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Candidate Remote Training Confirmation</name>
+    <pageDevName>Candidate_Remote_Training_Confirmation</pageDevName>
+    <relatedEntityType>Training__c</relatedEntityType>
+    <style>none</style>
+    <subject>Candidate Remote Training Confirmation</subject>
+    <textOnly>Good Morning, Team! 
+
+I’m looking forward to seeing all of you tomorrow at our PSR training! 
+
+The link and access code for our training is below: 
+
+Topic: New PSR Training {{{Training__c.Training_Date__c}}}
+
+Time: &lt;&lt;Oct 6, 2022 09:00 AM Eastern Time (US and Canada)&gt;&gt; 
+
+Join from PC, Mac, Linux, iOS or Android:https://zoll.zoom.us/j/83246495133 pwd=dzJqWVJUdUxYYVpNd2ltYTVveHkxQT09 
+
+Meeting ID: 832 4649 5133 
+
+Password: 446289 
+
+Please log into the Zoom meeting space no later than 8:45 AM so the trainer can begin right at 9 AM. The training class will run from 9 AM to 4 PM EST,and Training materials and demo equipment will be delivered to your home prior to the course. *Your demo equipment will contain a return label to have the equipment sent back to ZOLL. You will be required to take the equipment to a location to ship via UPS directly upon completion of the class on 10/6- If you are unable to do so, please let me know so that we can make alternate arrangement (schedule pickup for Monday)
+
+Please feel free to dress comfortably. Please note, your attendance is needed for the full time in order to be trained and contracted with ZOLL. As the PSR is a contracted non-hire position, we do not reimburse for any training or expenses incurred with the training, but you may claim all of the expenses as tax deductions. 
+
+Thank you, and I’ll see you all soon! 
+
+{{{Sender.Full_Name__c}}}
+
+My pronouns:
+
+{{{Sender.Title}}}
+
+{{{Sender.Email}}}
+
+ZOLL LifeVest 
+
+121 Gamma Drive 
+
+Pittsburgh, PA 15238 
+
+1-800-543-3267 X {{{Sender.Extension}}}
+
+www.zoll.com</textOnly>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

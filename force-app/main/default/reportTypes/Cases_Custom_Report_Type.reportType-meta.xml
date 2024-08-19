@@ -43,11 +43,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>BrightreePTKey__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Id</field>
             <table>Case</table>
         </columns>
@@ -148,11 +143,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Days_Until_Auth_Expiration__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Decision_Date__c</field>
             <table>Case</table>
         </columns>
@@ -179,31 +169,6 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>End_of_Use_Date__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Energy1_Joules__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Energy2_Joules__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Energy3_Joules__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Energy4_Joules__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Energy5_Joules__c</field>
             <table>Case</table>
         </columns>
         <columns>
@@ -343,11 +308,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Other_Relation__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>PAP_Percentage_Approved__c</field>
             <table>Case</table>
         </columns>
@@ -358,17 +318,7 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Patient_Address__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Patient_DOB__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Patient_Phone__c</field>
             <table>Case</table>
         </columns>
         <columns>
@@ -378,17 +328,7 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>Patient_Primary_Insurance_ID__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>Possible_Reorder__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Prescribers_NPI__c</field>
             <table>Case</table>
         </columns>
         <columns>
@@ -554,16 +494,6 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>VF_Heart_Rate_BPM__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>VT_Heart_Rate_BPM__c</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
             <field>WIP_State__c</field>
             <table>Case</table>
         </columns>
@@ -594,11 +524,6 @@
             <checkedByDefault>false</checkedByDefault>
             <displayNameOverride>Phone 1</displayNameOverride>
             <field>Account.PersonContact.MobilePhone</field>
-            <table>Case</table>
-        </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field>Show_Button__c</field>
             <table>Case</table>
         </columns>
         <columns>
@@ -663,6 +588,11 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>ZNumber__c</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Miss_Reason_Same_Day__c</field>
             <table>Case</table>
         </columns>
@@ -714,11 +644,17 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>Letter_Type__c</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Account.SNumber__c</field>
             <table>Case</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>ZNumber</displayNameOverride>
             <field>Account.ZNumber__c</field>
             <table>Case</table>
         </columns>
@@ -730,6 +666,35 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Able_to_Dispense_Allowed__c</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Street Address</displayNameOverride>
+            <field>Account.ShippingStreet</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>City</displayNameOverride>
+            <field>Account.ShippingCity</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>State</displayNameOverride>
+            <field>Account.ShippingState</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Postal Code</displayNameOverride>
+            <field>Account.ShippingPostalCode</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>MO_Received_Date__c</field>
             <table>Case</table>
         </columns>
         <masterLabel>Cases</masterLabel>

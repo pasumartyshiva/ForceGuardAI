@@ -5,7 +5,7 @@
         <name>SetEncounterDate</name>
         <label>SetEncounterDate</label>
         <locationX>50</locationX>
-        <locationY>1739</locationY>
+        <locationY>2339</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.Date_of_Signed_Face_To_Face_Encounter__c</assignToReference>
             <operator>Assign</operator>
@@ -28,7 +28,7 @@
         <name>SetExpDate</name>
         <label>SetExpDate</label>
         <locationX>50</locationX>
-        <locationY>2339</locationY>
+        <locationY>2939</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.MO_Expiration_Date__c</assignToReference>
             <operator>Assign</operator>
@@ -51,7 +51,7 @@
         <name>SetLON</name>
         <label>SetLON</label>
         <locationX>50</locationX>
-        <locationY>1439</locationY>
+        <locationY>2039</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.Estimated_Length_Of_Need__c</assignToReference>
             <operator>Assign</operator>
@@ -81,7 +81,7 @@
         <name>SetOrderDate</name>
         <label>SetOrderDate</label>
         <locationX>50</locationX>
-        <locationY>1139</locationY>
+        <locationY>1739</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.MO_Start_Date__c</assignToReference>
             <operator>Assign</operator>
@@ -104,7 +104,7 @@
         <name>SetOrderId</name>
         <label>SetOrderId</label>
         <locationX>182</locationX>
-        <locationY>923</locationY>
+        <locationY>1523</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.Id</assignToReference>
             <operator>Assign</operator>
@@ -120,7 +120,7 @@
         <name>SetSignDate</name>
         <label>SetSignDate</label>
         <locationX>50</locationX>
-        <locationY>2039</locationY>
+        <locationY>2639</locationY>
         <assignmentItems>
             <assignToReference>OrderToUpdate.Date_the_Doctor_Signed__c</assignToReference>
             <operator>Assign</operator>
@@ -140,10 +140,42 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Changed_Owner_of_Queue</name>
+        <label>Changed Owner of Queue</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>PatientNameCorrectionCheck</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>YesChangedOwnerofQueue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isChangedOwner</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Clinical_Summary__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Clinical_Summary_Owner</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>EncounterDateCorrectionCheck</name>
         <label>EncounterDateCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>1631</locationY>
+        <locationY>2231</locationY>
         <defaultConnector>
             <targetReference>SignDateCorrectionCheck</targetReference>
         </defaultConnector>
@@ -175,7 +207,7 @@
         <name>ExpDateCorrectionCheck</name>
         <label>ExpDateCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>2231</locationY>
+        <locationY>2831</locationY>
         <defaultConnector>
             <targetReference>UpdateOrderCheck</targetReference>
         </defaultConnector>
@@ -207,7 +239,7 @@
         <name>LONCorrectionCheck</name>
         <label>LONCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>1331</locationY>
+        <locationY>1931</locationY>
         <defaultConnector>
             <targetReference>EncounterDateCorrectionCheck</targetReference>
         </defaultConnector>
@@ -246,7 +278,7 @@
         <name>OrderDateCorrectionCheck</name>
         <label>OrderDateCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>1031</locationY>
+        <locationY>1631</locationY>
         <defaultConnector>
             <targetReference>LONCorrectionCheck</targetReference>
         </defaultConnector>
@@ -280,7 +312,7 @@
         <locationX>182</locationX>
         <locationY>323</locationY>
         <defaultConnector>
-            <targetReference>PatientNameCorrectionCheck</targetReference>
+            <targetReference>Changed_Owner_of_Queue</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -303,6 +335,7 @@
             <connector>
                 <targetReference>UpdateStatusInProgress</targetReference>
             </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
             <label>RecordMovedOutOfQueue</label>
         </rules>
     </decisions>
@@ -310,9 +343,9 @@
         <name>PatientNameCorrectionCheck</name>
         <label>PatientNameCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>623</locationY>
+        <locationY>923</locationY>
         <defaultConnector>
-            <targetReference>SetOrderId</targetReference>
+            <targetReference>PhysicianNameCorrectionCheck</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -339,10 +372,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>PhysicianNameCorrectionCheck</name>
+        <label>PhysicianNameCorrectionCheck</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>SetOrderId</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CorrectPhysicianName</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Prescribing_Physician_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Needs Correction</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePhysicianName</targetReference>
+            </connector>
+            <label>CorrectPhysicianName</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>SignDateCorrectionCheck</name>
         <label>SignDateCorrectionCheck</label>
         <locationX>182</locationX>
-        <locationY>1931</locationY>
+        <locationY>2531</locationY>
         <defaultConnector>
             <targetReference>ExpDateCorrectionCheck</targetReference>
         </defaultConnector>
@@ -374,7 +432,7 @@
         <name>UpdateOrderCheck</name>
         <label>UpdateOrderCheck</label>
         <locationX>182</locationX>
-        <locationY>2531</locationY>
+        <locationY>3131</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>UpdateOrderRecord</name>
@@ -393,6 +451,11 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>isChangedOwner</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.OwnerId} != {!$Record__Prior.OwnerId}</expression>
+    </formulas>
     <formulas>
         <name>KXNameFormula</name>
         <dataType>String</dataType>
@@ -420,12 +483,28 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>UpdateAccountName</name>
-        <label>UpdateAccountName</label>
+        <name>Update_Clinical_Summary_Owner</name>
+        <label>Update Clinical Summary Owner</label>
         <locationX>50</locationX>
         <locationY>731</locationY>
         <connector>
-            <targetReference>SetOrderId</targetReference>
+            <targetReference>PatientNameCorrectionCheck</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Clinical_Summary__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateAccountName</name>
+        <label>UpdateAccountName</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>PhysicianNameCorrectionCheck</targetReference>
         </connector>
         <filterLogic>1 AND (2 OR 3 OR 4 OR 5 OR 6)</filterLogic>
         <filters>
@@ -503,12 +582,36 @@
         <object>Account</object>
     </recordUpdates>
     <recordUpdates>
+        <name>UpdatePhysicianName</name>
+        <label>UpdatePhysicianName</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>SetOrderId</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Order__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Prescribing_Physician__c</field>
+            <value>
+                <elementReference>$Record.Prescribing_Physician__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>UpdateStatusInProgress</name>
         <label>UpdateStatusInProgress</label>
         <locationX>50</locationX>
         <locationY>431</locationY>
         <connector>
-            <targetReference>PatientNameCorrectionCheck</targetReference>
+            <targetReference>Changed_Owner_of_Queue</targetReference>
         </connector>
         <inputAssignments>
             <field>Status__c</field>
@@ -522,7 +625,7 @@
         <name>UpdateTheOrder</name>
         <label>UpdateTheOrder</label>
         <locationX>50</locationX>
-        <locationY>2639</locationY>
+        <locationY>3239</locationY>
         <inputReference>OrderToUpdate</inputReference>
     </recordUpdates>
     <start>
@@ -531,7 +634,15 @@
         <connector>
             <targetReference>OwnerUpdateCheck</targetReference>
         </connector>
-        <filterFormula>ISCHANGED({!$Record.OwnerId}) || (NOT(ISBLANK({!$Record.Order__r.AccountId})) &amp;&amp; ISPICKVAL({!$Record.Patient_Name_Check__c}, &apos;Needs Correction&apos;)) || (NOT(ISBLANK({!$Record.Order__c})) &amp;&amp; (ISPICKVAL({!$Record.Order_Date_Check__c}, &apos;Needs Correction&apos;) || ISPICKVAL({!$Record.Signature_Date_Check__c}, &apos;Needs Correction&apos;) || ISPICKVAL({!$Record.Encounter_Date_Check__c}, &apos;Needs Correction&apos;) || ISPICKVAL({!$Record.LON_Check__c}, &apos;Needs Correction&apos;) || ISPICKVAL({!$Record.Expiration_Date_Check__c}, &apos;Needs Correction&apos;)))</filterFormula>
+        <filterFormula>ISCHANGED({!$Record.OwnerId}) || 
+ISCHANGED({!$Record.Prescribing_Physician__c}) || 
+ISCHANGED({!$Record.Prescribing_Physician_Name__c}) || 
+(NOT(ISBLANK({!$Record.Order__r.AccountId})) &amp;&amp; ISPICKVAL({!$Record.Patient_Name_Check__c}, &#39;Needs Correction&#39;)) || 
+(NOT(ISBLANK({!$Record.Order__c})) &amp;&amp; (ISPICKVAL({!$Record.Order_Date_Check__c}, &#39;Needs Correction&#39;) || 
+ISPICKVAL({!$Record.Signature_Date_Check__c}, &#39;Needs Correction&#39;) || 
+ISPICKVAL({!$Record.Encounter_Date_Check__c}, &#39;Needs Correction&#39;) || 
+ISPICKVAL({!$Record.LON_Check__c}, &#39;Needs Correction&#39;) || 
+ISPICKVAL({!$Record.Expiration_Date_Check__c}, &#39;Needs Correction&#39;)))</filterFormula>
         <object>KX_Review__c</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

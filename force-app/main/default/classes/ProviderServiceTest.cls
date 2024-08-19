@@ -25,7 +25,8 @@ private class ProviderServiceTest {
         // Create a test case related to the provider
         Case testCase = new Case(
             Subject = 'Test Case',
-            ContactId = testProvider.Id
+            ContactId = testProvider.Id,
+            Service_Type__c = 'LifeVest'
         );
         insert testCase;
 

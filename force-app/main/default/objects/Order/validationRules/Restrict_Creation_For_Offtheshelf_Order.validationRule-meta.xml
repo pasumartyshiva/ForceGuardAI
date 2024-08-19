@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Creation_For_Offtheshelf_Order</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; Order__r.Off_the_Shelf__c</errorConditionFormula>
+    <errorMessage>Sales Order can not be created for a Off the Shelf Order.</errorMessage>
+</ValidationRule>

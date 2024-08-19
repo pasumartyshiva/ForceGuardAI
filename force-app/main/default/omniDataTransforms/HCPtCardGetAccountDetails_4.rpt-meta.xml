@@ -12,26 +12,10 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>LIMIT</filterOperator>
-        <filterValue>1</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom6670</globalKey>
-        <inputObjectName>ContactPointAddress</inputObjectName>
-        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Address</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
         <filterOperator>=</filterOperator>
-        <filterValue>AccountId</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom949</globalKey>
-        <inputFieldName>MemberId</inputFieldName>
+        <filterValue>&quot;Active&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom8725</globalKey>
+        <inputFieldName>Status</inputFieldName>
         <inputObjectName>MemberPlan</inputObjectName>
         <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
@@ -46,9 +30,74 @@
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
         <filterOperator>=</filterOperator>
-        <filterValue>&quot;Tertiary&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom2034</globalKey>
-        <inputFieldName>PrimarySecondaryTertiary</inputFieldName>
+        <filterValue>AccountId</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom1297</globalKey>
+        <inputFieldName>ParentId</inputFieldName>
+        <inputObjectName>ContactPointAddress</inputObjectName>
+        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Address</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>&lt;&gt;</filterOperator>
+        <filterValue>&quot;true&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom8796</globalKey>
+        <inputFieldName>IsClosed</inputFieldName>
+        <inputObjectName>Case</inputObjectName>
+        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>OpenOrder</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom2504</globalKey>
+        <inputFieldName>Account:IsActive</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>IsActive</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>&quot;Active&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom9088</globalKey>
+        <inputFieldName>Status</inputFieldName>
+        <inputObjectName>MemberPlan</inputObjectName>
+        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>AccountId</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom2805</globalKey>
+        <inputFieldName>MemberId</inputFieldName>
         <inputObjectName>MemberPlan</inputObjectName>
         <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
@@ -62,16 +111,15 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>&quot;Active&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom953</globalKey>
-        <inputFieldName>Status</inputFieldName>
-        <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
+        <filterOperator>LIMIT</filterOperator>
+        <filterValue>1</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom6670</globalKey>
+        <inputObjectName>ContactPointAddress</inputObjectName>
+        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>TertiaryInsurance</outputFieldName>
+        <outputFieldName>Address</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -109,6 +157,23 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>AccountId</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom8635</globalKey>
+        <inputFieldName>AccountId</inputFieldName>
+        <inputObjectName>Case</inputObjectName>
+        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>OpenOrder</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
         <formulaConverted>| var:Address:Street &quot;,/\/\/&quot; var:Address:City CONCAT</formulaConverted>
         <formulaExpression>CONCAT(Address:Street, &quot;, &quot;, Address:City)</formulaExpression>
         <formulaResultPath>Address:HomeAddress</formulaResultPath>
@@ -126,42 +191,9 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>HCPtCardGetAccountDetailsCustom4822</globalKey>
-        <inputFieldName>SecondaryInsurance:Name</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>SecondaryInsurance</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>&quot;true&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom4763</globalKey>
-        <inputFieldName>IsDefault</inputFieldName>
-        <inputObjectName>ContactPointAddress</inputObjectName>
-        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Address</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>AccountId</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom2805</globalKey>
-        <inputFieldName>MemberId</inputFieldName>
+        <filterOperator>LIMIT</filterOperator>
+        <filterValue>1</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom1554</globalKey>
         <inputObjectName>MemberPlan</inputObjectName>
         <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
@@ -175,16 +207,46 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom1198</globalKey>
+        <inputFieldName>Address:HomeAddress</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>HomeAddress</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom5553</globalKey>
+        <inputFieldName>TertiaryInsurance:Name</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>TertiaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
         <filterOperator>=</filterOperator>
         <filterValue>&quot;Active&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom9088</globalKey>
+        <globalKey>HCPtCardGetAccountDetailsCustom953</globalKey>
         <inputFieldName>Status</inputFieldName>
         <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputFieldName>TertiaryInsurance</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -210,82 +272,15 @@
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
         <filterOperator>=</filterOperator>
-        <filterValue>&quot;Secondary&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom3696</globalKey>
+        <filterValue>&quot;Tertiary&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom2034</globalKey>
         <inputFieldName>PrimarySecondaryTertiary</inputFieldName>
         <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>SecondaryInsurance</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>LIMIT</filterOperator>
-        <filterValue>1</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom5444</globalKey>
-        <inputObjectName>Case</inputObjectName>
-        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>OpenOrder</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>AccountId</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom1297</globalKey>
-        <inputFieldName>ParentId</inputFieldName>
-        <inputObjectName>ContactPointAddress</inputObjectName>
-        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Address</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:OpenOrder:Id &quot;true&quot; &quot;false&quot; IF</formulaConverted>
-        <formulaExpression>IF(OpenOrder:Id, &quot;true&quot;, &quot;false&quot;)</formulaExpression>
-        <formulaResultPath>OpenOrder:OrderOpen</formulaResultPath>
-        <formulaSequence>3.0</formulaSequence>
-        <globalKey>HCPtCardGetAccountDetailsCustom2295</globalKey>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Formula</outputFieldName>
-        <outputObjectName>Formula</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>&quot;Active&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom8725</globalKey>
-        <inputFieldName>Status</inputFieldName>
-        <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>PrimaryInsurance</outputFieldName>
+        <outputFieldName>TertiaryInsurance</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -310,6 +305,71 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
+        <filterOperator>LIMIT</filterOperator>
+        <filterValue>1</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom7240</globalKey>
+        <inputObjectName>MemberPlan</inputObjectName>
+        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <formulaConverted>| var:OpenOrder:Id &quot;true&quot; &quot;false&quot; IF</formulaConverted>
+        <formulaExpression>IF(OpenOrder:Id, &quot;true&quot;, &quot;false&quot;)</formulaExpression>
+        <formulaResultPath>OpenOrder:OrderOpen</formulaResultPath>
+        <formulaSequence>3.0</formulaSequence>
+        <globalKey>HCPtCardGetAccountDetailsCustom2295</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Formula</outputFieldName>
+        <outputObjectName>Formula</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom1942</globalKey>
+        <inputFieldName>PrimaryInsurance:Id</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>PrimaryInsuranceId</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>&quot;Primary&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom5203</globalKey>
+        <inputFieldName>PrimarySecondaryTertiary</inputFieldName>
+        <inputObjectName>MemberPlan</inputObjectName>
+        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>PrimaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
         <globalKey>HCPtCardGetAccountDetailsCustom1807</globalKey>
         <inputFieldName>PrimaryInsurance:Name</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
@@ -325,61 +385,16 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>HCPtCardGetAccountDetailsCustom9184</globalKey>
-        <inputFieldName>OpenOrder:OrderOpen</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>CurrentOpenOrder</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem15</globalKey>
-        <inputFieldName>Account:PersonHomePhone</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldName>HomePhone</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>&lt;&gt;</filterOperator>
-        <filterValue>&quot;true&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom8796</globalKey>
-        <inputFieldName>IsClosed</inputFieldName>
-        <inputObjectName>Case</inputObjectName>
-        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>OpenOrder</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>LIMIT</filterOperator>
-        <filterValue>1</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom1554</globalKey>
+        <filterOperator>=</filterOperator>
+        <filterValue>AccountId</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom949</globalKey>
+        <inputFieldName>MemberId</inputFieldName>
         <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>5.0</inputObjectQuerySequence>
+        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>TertiaryInsurance</outputFieldName>
+        <outputFieldName>PrimaryInsurance</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -416,23 +431,6 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>AccountId</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom8635</globalKey>
-        <inputFieldName>AccountId</inputFieldName>
-        <inputObjectName>Case</inputObjectName>
-        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>OpenOrder</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
         <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem5</globalKey>
         <inputFieldName>Account:HealthCloudGA__PreferredName__pc</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
@@ -448,15 +446,13 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>LIMIT</filterOperator>
-        <filterValue>1</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom7240</globalKey>
-        <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem15</globalKey>
+        <inputFieldName>Account:PersonHomePhone</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>HomePhone</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -479,6 +475,22 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
+        <filterOperator>LIMIT</filterOperator>
+        <filterValue>1</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom5444</globalKey>
+        <inputObjectName>Case</inputObjectName>
+        <inputObjectQuerySequence>6.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>OpenOrder</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
         <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem18</globalKey>
         <inputFieldName>Account:PersonAge</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
@@ -494,48 +506,17 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>HCPtCardGetAccountDetailsCustom5553</globalKey>
-        <inputFieldName>TertiaryInsurance:Name</inputFieldName>
+        <formulaConverted>| var:Account:PersonBirthdate AGE</formulaConverted>
+        <formulaExpression>AGE(Account:PersonBirthdate)</formulaExpression>
+        <formulaResultPath>Account:PersonAge</formulaResultPath>
+        <formulaSequence>1.0</formulaSequence>
+        <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem2</globalKey>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>TertiaryInsurance</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>LIMIT</filterOperator>
-        <filterValue>1</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom9663</globalKey>
-        <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>PrimaryInsurance</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>&quot;Primary&quot;</filterValue>
-        <globalKey>HCPtCardGetAccountDetailsCustom5203</globalKey>
-        <inputFieldName>PrimarySecondaryTertiary</inputFieldName>
-        <inputObjectName>MemberPlan</inputObjectName>
-        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>PrimaryInsurance</outputFieldName>
-        <outputObjectName>json</outputObjectName>
+        <outputFieldName>Formula</outputFieldName>
+        <outputObjectName>Formula</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
     </omniDataTransformItem>
@@ -550,21 +531,6 @@
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
         <outputFieldName>BirthDate</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>HCPtCardGetAccountDetailsCustom1198</globalKey>
-        <inputFieldName>Address:HomeAddress</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>HCPtCardGetAccountDetails</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>HomeAddress</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -589,23 +555,131 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Account:PersonBirthdate AGE</formulaConverted>
-        <formulaExpression>AGE(Account:PersonBirthdate)</formulaExpression>
-        <formulaResultPath>Account:PersonAge</formulaResultPath>
-        <formulaSequence>1.0</formulaSequence>
-        <globalKey>HCPtCardGetAccountDetailsCustom0jI1Q000000CeaCUASItem2</globalKey>
+        <globalKey>HCPtCardGetAccountDetailsCustom9834</globalKey>
+        <inputFieldName>TertiaryInsurance:Id</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>TertiaryInsuranceId</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom3803</globalKey>
+        <inputFieldName>SecondaryInsurance:Id</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>SecondaryInsuranceId</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom4822</globalKey>
+        <inputFieldName>SecondaryInsurance:Name</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom4816</globalKey>
+        <inputFieldName>Address:Id</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>HomeAddressId</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>HCPtCardGetAccountDetailsCustom9184</globalKey>
+        <inputFieldName>OpenOrder:OrderOpen</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>CurrentOpenOrder</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>&quot;Secondary&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom3696</globalKey>
+        <inputFieldName>PrimarySecondaryTertiary</inputFieldName>
+        <inputObjectName>MemberPlan</inputObjectName>
+        <inputObjectQuerySequence>4.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
         <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Formula</outputFieldName>
-        <outputObjectName>Formula</outputObjectName>
+        <outputFieldName>SecondaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <filterValue>&quot;true&quot;</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom4763</globalKey>
+        <inputFieldName>IsDefault</inputFieldName>
+        <inputObjectName>ContactPointAddress</inputObjectName>
+        <inputObjectQuerySequence>2.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Address</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>LIMIT</filterOperator>
+        <filterValue>1</filterValue>
+        <globalKey>HCPtCardGetAccountDetailsCustom9663</globalKey>
+        <inputObjectName>MemberPlan</inputObjectName>
+        <inputObjectQuerySequence>3.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>HCPtCardGetAccountDetails</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>PrimaryInsurance</outputFieldName>
+        <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
     </omniDataTransformItem>
     <outputType>JSON</outputType>
     <previewJsonData>{
-  &quot;AccountId&quot; : &quot;0016w00000ndTYVAA2&quot;
+  &quot;AccountId&quot; : &quot;0016w00000p1a0RAAQ&quot;
 }</previewJsonData>
     <processSuperBulk>false</processSuperBulk>
     <responseCacheTtlMinutes>0.0</responseCacheTtlMinutes>

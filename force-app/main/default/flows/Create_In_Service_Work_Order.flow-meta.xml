@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirect_to_In_Service_Work_Order</name>
         <label>Redirect to In-Service Work Order</label>
-        <locationX>182</locationX>
-        <locationY>1514</locationY>
+        <locationX>50</locationX>
+        <locationY>1214</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Show_Success_Toast_In_Service</name>
         <label>Show Success Toast - In-Service</label>
-        <locationX>182</locationX>
-        <locationY>1406</locationY>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -49,8 +49,8 @@
     <assignments>
         <name>New_In_Service_Work_Order</name>
         <label>New In-Service Work Order</label>
-        <locationX>182</locationX>
-        <locationY>1082</locationY>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>NewInServiceWorkOrder.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -90,14 +90,7 @@
             <assignToReference>NewInServiceWorkOrder.Facility_Name__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>FacilityName</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.Facility__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Facility.recordId</elementReference>
+                <elementReference>Facility_Name</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -136,31 +129,31 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.Street</assignToReference>
+            <assignToReference>NewInServiceWorkOrder.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WOAddress.street</elementReference>
+                <elementReference>WOAddress1.street</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.State</assignToReference>
+            <assignToReference>NewInServiceWorkOrder.Fitting_Address__StateCode__s</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WOAddress.province</elementReference>
+                <elementReference>WOAddress1.provinceCode</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.Country</assignToReference>
+            <assignToReference>NewInServiceWorkOrder.Fitting_Address__CountryCode__s</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WOAddress.country</elementReference>
+                <elementReference>WOAddress1.countryCode</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewInServiceWorkOrder.PostalCode</assignToReference>
+            <assignToReference>NewInServiceWorkOrder.Fitting_Address__PostalCode__s</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>WOAddress.postalCode</elementReference>
+                <elementReference>WOAddress1.postalCode</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -174,7 +167,21 @@
             <assignToReference>NewInServiceWorkOrder.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>ServiceTerritory.recordId</elementReference>
+                <elementReference>Get_Service_Territory.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewInServiceWorkOrder.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewInServiceWorkOrder.Fitting_Address__City__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress1.city</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -182,34 +189,9 @@
         </connector>
     </assignments>
     <decisions>
-        <name>Check_if_Facility_Added</name>
-        <label>Check if Facility Added</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
-        <defaultConnector>
-            <targetReference>WO_Address</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Facility Not Added</defaultConnectorLabel>
-        <rules>
-            <name>Facility_Added</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Facility.recordId</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Get_Facility_Account</targetReference>
-            </connector>
-            <label>Facility Added</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
-        <locationX>600</locationX>
+        <locationX>446</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>No_Permission_Screen</targetReference>
@@ -247,11 +229,6 @@
 {!NewInServiceWorkOrder.Due_Date__c} - 3
 )</expression>
     </formulas>
-    <formulas>
-        <name>WorkOrderSubject</name>
-        <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Get_Facility_Account.Name}), &apos;New In-Service Work Order&apos;, &apos;New In-Service Work Order in &apos;+ {!Get_Facility_Account.Name})</expression>
-    </formulas>
     <interviewLabel>Create In-Service Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create In-Service Work Order</label>
     <processMetadataValues>
@@ -276,25 +253,24 @@
     <recordCreates>
         <name>Create_In_Service_Service_Appointment</name>
         <label>Create In-Service Service Appointment</label>
-        <locationX>182</locationX>
-        <locationY>1298</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Show_Success_Toast_In_Service</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Fault_Screen</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>City</field>
             <value>
-                <elementReference>WOAddress.city</elementReference>
+                <elementReference>WOAddress1.city</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Country</field>
             <value>
-                <elementReference>WOAddress.country</elementReference>
+                <elementReference>WOAddress1.country</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -307,6 +283,18 @@
             <field>DueDate</field>
             <value>
                 <elementReference>Due_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Duration</field>
+            <value>
+                <elementReference>Get_In_Service_Worktype.EstimatedDuration</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DurationType</field>
+            <value>
+                <stringValue>Hours</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -324,13 +312,19 @@
         <inputAssignments>
             <field>PostalCode</field>
             <value>
-                <elementReference>WOAddress.postalCode</elementReference>
+                <elementReference>WOAddress1.postalCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ServiceTerritoryId</field>
+            <value>
+                <elementReference>NewInServiceWorkOrder.ServiceTerritoryId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>StateCode</field>
             <value>
-                <elementReference>WOAddress.province</elementReference>
+                <elementReference>WOAddress1.province</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -342,7 +336,7 @@
         <inputAssignments>
             <field>Street</field>
             <value>
-                <elementReference>WOAddress.street</elementReference>
+                <elementReference>WOAddress1.street</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -357,42 +351,22 @@
     <recordCreates>
         <name>Create_In_Service_WO</name>
         <label>Create In-Service WO</label>
-        <locationX>182</locationX>
-        <locationY>1190</locationY>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
         <connector>
             <targetReference>Create_In_Service_Service_Appointment</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Fault_Screen</targetReference>
         </faultConnector>
         <inputReference>NewInServiceWorkOrder</inputReference>
     </recordCreates>
     <recordLookups>
-        <name>Get_Facility_Account</name>
-        <label>Get Facility Account</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_Service_Territory</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Facility.recordId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Account</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Get_In_Service_Record_Type</name>
         <label>Get In-Service Record Type</label>
-        <locationX>182</locationX>
-        <locationY>974</locationY>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>New_In_Service_Work_Order</targetReference>
@@ -419,8 +393,8 @@
     <recordLookups>
         <name>Get_In_Service_Worktype</name>
         <label>Get In-Service Worktype</label>
-        <locationX>182</locationX>
-        <locationY>866</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_In_Service_Record_Type</targetReference>
@@ -441,12 +415,12 @@
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
         <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>WO_Address</targetReference>
+            <targetReference>Get_In_Service_Worktype</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>FSL__TerritoryLevel__c</field>
             <operator>EqualTo</operator>
@@ -455,29 +429,43 @@
             </value>
         </filters>
         <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Facility_Account.CT_Territory__r.Name</elementReference>
-            </value>
-        </filters>
-        <filters>
             <field>Service_Territory_Code__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Facility_Account.CT_Territory__r.CT_Territory_Code__c</elementReference>
+                <elementReference>Get_Zip_Code_Lookup.Territory_Hierarchy__r.CT_Territory_Code__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ServiceTerritory</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Zip_Code_Lookup</name>
+        <label>Get Zip Code Lookup</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Service_Territory</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Zip_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>WOAddress1.postalCode</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZIP_Code__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>754</locationX>
-        <locationY>1298</locationY>
+        <locationX>314</locationX>
+        <locationY>1106</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -492,13 +480,13 @@
     <screens>
         <name>In_Service_Work_Order_details</name>
         <label>In-Service Work Order details</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Check_if_Facility_Added</targetReference>
+            <targetReference>Get_Zip_Code_Lookup</targetReference>
         </connector>
         <fields>
             <name>Facility_Patient_Information</name>
@@ -507,14 +495,6 @@
             <fields>
                 <name>Facility_Patient_Information_Column1</name>
                 <fieldType>Region</fieldType>
-                <fields>
-                    <name>Contact_Name</name>
-                    <dataType>String</dataType>
-                    <fieldText>Contact Name</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                </fields>
                 <fields>
                     <name>PatientAccount</name>
                     <extensionName>flowruntime:lookup</extensionName>
@@ -528,7 +508,7 @@
                     <inputParameters>
                         <name>label</name>
                         <value>
-                            <stringValue>Patient Account</stringValue>
+                            <stringValue>Patient</stringValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -540,6 +520,14 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <fields>
+                    <name>Contact_Name</name>
+                    <dataType>String</dataType>
+                    <fieldText>Contact Name</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -553,6 +541,14 @@
                 <name>Facility_Patient_Information_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
+                    <name>Facility_Name</name>
+                    <dataType>String</dataType>
+                    <fieldText>Facility Name</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <fields>
                     <name>Phone</name>
                     <extensionName>flowruntime:phone</extensionName>
                     <fieldType>ComponentInstance</fieldType>
@@ -560,32 +556,6 @@
                         <name>label</name>
                         <value>
                             <stringValue>Contact Phone</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <storeOutputAutomatically>true</storeOutputAutomatically>
-                </fields>
-                <fields>
-                    <name>Facility</name>
-                    <extensionName>flowruntime:lookup</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldApiName</name>
-                        <value>
-                            <stringValue>Facility__c</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>label</name>
-                        <value>
-                            <stringValue>Facility</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>objectApiName</name>
-                        <value>
-                            <stringValue>WorkOrder</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -623,9 +593,8 @@
                 </fields>
                 <fields>
                     <name>Notes_Special_Instructions</name>
-                    <dataType>String</dataType>
-                    <fieldText>Notes/Special Instructions</fieldText>
-                    <fieldType>InputField</fieldType>
+                    <fieldText>Notes / Special Instructions</fieldText>
+                    <fieldType>LargeTextArea</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                 </fields>
@@ -640,134 +609,36 @@
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>No_Permission_Screen</name>
-        <label>No Permission Screen</label>
-        <locationX>1018</locationX>
-        <locationY>242</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
         <fields>
-            <name>NoPermissionText</name>
-            <fieldText>&lt;p&gt;You do not have the required permissions to create an In-Service Work Order&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>WO_Address</name>
-        <label>In-Service Work Order Address</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Get_In_Service_Worktype</targetReference>
-        </connector>
-        <fields>
-            <name>Address</name>
-            <fieldText>Address</fieldText>
+            <name>Service_Address</name>
+            <fieldText>Service Address</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Address_Column1</name>
+                <name>Service_Address_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>FacilityName</name>
-                    <dataType>String</dataType>
-                    <defaultValue>
-                        <elementReference>Get_Facility_Account.Name</elementReference>
-                    </defaultValue>
-                    <fieldText>Facility Name</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                </fields>
-                <fields>
-                    <name>ServiceTerritory</name>
-                    <extensionName>flowruntime:lookup</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldApiName</name>
-                        <value>
-                            <stringValue>ServiceTerritoryId</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>label</name>
-                        <value>
-                            <stringValue>Service Territory</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>objectApiName</name>
-                        <value>
-                            <stringValue>WorkOrder</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>Get_Service_Territory.Id</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>false</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <storeOutputAutomatically>true</storeOutputAutomatically>
-                </fields>
-                <fields>
-                    <name>WOAddress</name>
+                    <name>WOAddress1</name>
                     <extensionName>flowruntime:address</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
-                        <name>city</name>
+                        <name>required</name>
                         <value>
-                            <elementReference>Get_Facility_Account.ShippingCity</elementReference>
+                            <booleanValue>true</booleanValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
-                        <name>country</name>
+                        <name>showAddressLookup</name>
                         <value>
-                            <elementReference>Get_Facility_Account.ShippingCountry</elementReference>
+                            <booleanValue>true</booleanValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
-                        <name>postalCode</name>
+                        <name>addressLookupLabel</name>
                         <value>
-                            <elementReference>Get_Facility_Account.ShippingPostalCode</elementReference>
+                            <stringValue>Search Address</stringValue>
                         </value>
                     </inputParameters>
-                    <inputParameters>
-                        <name>province</name>
-                        <value>
-                            <elementReference>Get_Facility_Account.ShippingState</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>street</name>
-                        <value>
-                            <elementReference>Get_Facility_Account.ShippingStreet</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>addressLabel</name>
-                        <value>
-                            <stringValue>Service Address</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
@@ -786,14 +657,36 @@
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>No_Permission_Screen</name>
+        <label>No Permission Screen</label>
+        <locationX>842</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NoPermissionText</name>
+            <fieldText>&lt;p&gt;You do not have the required permissions to create an In-Service Work Order&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>474</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_User_Permission</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>WorkOrderSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>New In-Service Work Order in {!Facility_Name}</text>
+    </textTemplates>
     <variables>
         <name>NewInServiceWorkOrder</name>
         <dataType>SObject</dataType>

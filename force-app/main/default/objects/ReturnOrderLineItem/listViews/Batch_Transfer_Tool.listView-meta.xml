@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Batch_Transfer_Tool</fullName>
+    <columns>Name</columns>
+    <columns>Account_Number__c</columns>
+    <columns>ReturnOrder</columns>
+    <columns>Serial__c</columns>
+    <columns>Asset_Status_Code__c</columns>
+    <columns>RMA__c</columns>
+    <columns>ProductItem</columns>
+    <columns>Product2</columns>
+    <columns>Asset</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CreatedDate</field>
+        <operation>greaterOrEqual</operation>
+        <value>LAST_YEAR</value>
+    </filters>
+    <filters>
+        <field>Asset_Status_Code__c</field>
+        <operation>notEqual</operation>
+        <value>Unresolved Inventory-0118 (Value: 0118)</value>
+    </filters>
+    <filters>
+        <field>CreatedDate</field>
+        <operation>lessOrEqual</operation>
+        <value>3/2/2024 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Inventory_Category__c</field>
+        <operation>equals</operation>
+        <value>10A0989-A01 - WCD 4000 BATTERY PACK</value>
+    </filters>
+    <label>Batch Transfer Tool</label>
+    <sharedTo>
+        <group>Asset_Recovery_Public_Group</group>
+    </sharedTo>
+</ListView>

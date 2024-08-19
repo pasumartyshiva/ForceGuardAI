@@ -3,7 +3,16 @@ public class ContentDocumentLinkHelperTest {
     
     @testsetup
     public static void testDataSetUp(){
+        Account acc = new Account(
+            RecordTypeId = CT_RecordTypeHelper.getRTByDevName('Account', 'Patient'),
+            LastName = 'TestName',
+            PersonMailingCity = 'New York',
+            PersonMailingState = 'NY'
+        );
+        insert acc;
+
         Case ccr= TestUtils.prepareCCR();
+        ccr.AccountId = acc.Id;
         insert ccr;
     }
     

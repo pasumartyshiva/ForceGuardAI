@@ -3,8 +3,8 @@
     <actionCalls>
         <name>ChatterPostOnTask</name>
         <label>ChatterPostOnTask</label>
-        <locationX>314</locationX>
-        <locationY>1490</locationY>
+        <locationX>578</locationX>
+        <locationY>2330</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <connector>
@@ -31,13 +31,13 @@
     <assignments>
         <name>Copy_1_of_Assign_Prefit_EOU_Variables</name>
         <label>Copy 1 of Assign Prefit EOU Variables</label>
-        <locationX>226</locationX>
-        <locationY>1058</locationY>
+        <locationX>182</locationX>
+        <locationY>1166</locationY>
         <assignmentItems>
             <assignToReference>Get_Case_Order.End_Of_Use_Category__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>End_Of_Use_Category</elementReference>
+                <elementReference>FinalCategory</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -51,7 +51,7 @@
             <assignToReference>Get_Case_Order.End_of_Use_Date__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>EndOfUseDateFinal</elementReference>
+                <elementReference>MoReceivedDate</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -62,19 +62,107 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Update_Case</targetReference>
+            <targetReference>EOURCheck</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Copy_1_of_Assign_Prefit_EOU_Variables</name>
+        <label>Copy 1 of Copy 1 of Assign Prefit EOU Variables</label>
+        <locationX>446</locationX>
+        <locationY>1166</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FinalCategory</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.Specific_End_Of_Use_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>EOUReasonFinal</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_of_Use_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>End_of_Use_Date</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Case_Order.End_of_Use_Log_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>EOURCheck</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>SetCaseId</name>
         <label>SetCaseId</label>
-        <locationX>50</locationX>
+        <locationX>138</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>recordId</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>GetAssetCaseId.Case__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Case_Order</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetCaseIdFromEOU</name>
+        <label>SetCaseIdFromEOU</label>
+        <locationX>666</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>SourceObjRecId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>recordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUCaseId.Order__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SourceObject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>EOUR</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>DefaultEOUReason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUCaseId.Reason_For_End_Of_Use__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>DefaultCategory</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUCaseId.End_Of_Use_Category__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>DefaultEOUDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetEOUCaseId.End_Of_Use_Date__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -103,6 +191,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Benefits</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Cancelled_Refused</name>
+        <choiceText>Cancellation/Refusal</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cancellation/Refusal</stringValue>
         </value>
     </choices>
     <choices>
@@ -210,6 +306,14 @@
         </value>
     </choices>
     <choices>
+        <name>End_of_Use</name>
+        <choiceText>End of Use</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>End of Use</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>Equipment_Returned_Unspecified_Post_Setup</name>
         <choiceText>Equipment Returned Unspecified Post-Setup</choiceText>
         <dataType>String</dataType>
@@ -247,6 +351,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>MO Not Dispensable</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No</name>
+        <choiceText>No</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No</stringValue>
         </value>
     </choices>
     <choices>
@@ -561,10 +673,47 @@
             <stringValue>VA Patient Engagement Initiative</stringValue>
         </value>
     </choices>
+    <choices>
+        <name>Yes</name>
+        <choiceText>Yes</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Yes</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>CheckForEOURObject</name>
+        <label>CheckForEOURObject</label>
+        <locationX>314</locationX>
+        <locationY>2714</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CreateRO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SourceObject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOUR</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CreateReturnOrderCheck</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CreateReturnOrder</targetReference>
+            </connector>
+            <label>CreateRO</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>CheckForOrderId</name>
         <label>CheckForOrderId</label>
-        <locationX>182</locationX>
+        <locationX>270</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>NoOrderMessageScreen</targetReference>
@@ -589,8 +738,11 @@
     <decisions>
         <name>CheckObjectType</name>
         <label>CheckObjectType</label>
-        <locationX>226</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>GetEOUCaseId</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>CaseObject</name>
@@ -623,7 +775,96 @@
             <label>AssetObject</label>
         </rules>
     </decisions>
-    <description>Updating reasons ZCSI- 632</description>
+    <decisions>
+        <name>EOURCheck</name>
+        <label>EOURCheck</label>
+        <locationX>314</locationX>
+        <locationY>1358</locationY>
+        <defaultConnector>
+            <targetReference>Update_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>EOURUpdate</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SourceObject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOUR</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetEOUCaseId.Request_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetEOUCaseId.Request_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateEOUR</targetReference>
+            </connector>
+            <label>EOURUpdate</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Task_Owner_a_Queue</name>
+        <label>Is Task Owner a Queue?</label>
+        <locationX>490</locationX>
+        <locationY>2222</locationY>
+        <defaultConnector>
+            <targetReference>ChatterPostOnTask</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>IndividualUser</defaultConnectorLabel>
+        <rules>
+            <name>QueueOwner</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>For_Each_Open_Task.Owner:User.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>For_Each_Open_Task</targetReference>
+            </connector>
+            <label>QueueOwner</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Set_the_Date</name>
+        <label>Set the Date</label>
+        <locationX>314</locationX>
+        <locationY>1058</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Copy_1_of_Assign_Prefit_EOU_Variables</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>End Of Use Date</defaultConnectorLabel>
+        <rules>
+            <name>MO_Received_date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FinalCategory</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Cancelled_Refused</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Assign_Prefit_EOU_Variables</targetReference>
+            </connector>
+            <label>MO Received date</label>
+        </rules>
+    </decisions>
+    <description>Updating reasons ZCSI- 899, 947</description>
     <dynamicChoiceSets>
         <name>CategoryPickValSet</name>
         <dataType>Picklist</dataType>
@@ -636,34 +877,54 @@
     <formulas>
         <name>CategDefaultVal</name>
         <dataType>String</dataType>
-        <expression>IF({!IsPrefitEOU} == true,&quot;Prefit EOU&quot;,&quot;Post fit EOU&quot;)</expression>
+        <expression>IF(ISBLANK({!DefaultCategory}), IF({!IsPrefitEOU} == true, &quot;Cancellation/Refusal&quot;, &quot;End of Use&quot;), {!DefaultCategory})</expression>
     </formulas>
     <formulas>
         <name>EndOfUseDateFinal</name>
         <dataType>Date</dataType>
-        <expression>IF({!End_Of_Use_Category} ==&quot;Prefit EOU&quot;, DATEVALUE({!Get_Case_Order.MO_Received_Date_Time__c}), {!End_of_Use_Date})</expression>
+        <expression>IF({!FinalCategory}==&quot;Cancellation/Refusal&quot;, DATEVALUE({!Get_Case_Order.MO_Received_Date_Time__c}), {!End_of_Use_Date})</expression>
     </formulas>
     <formulas>
         <name>EOUReasonFinal</name>
         <dataType>String</dataType>
-        <expression>IF(ISPICKVAL({!Get_Case_Order.Service_Type__c},&quot;LifeVest&quot;),IF({!End_Of_Use_Category}==&quot;Prefit EOU&quot;,{!EndOfUseReasonLVPrefit},{!EndOfUseReasonLVPostfit}),IF({!End_Of_Use_Category}==&quot;Prefit EOU&quot;,{!EndOfUseReasonCDxPrefit},{!EndOfUseReasonCDxPostFit}))</expression>
+        <expression>IF(ISPICKVAL({!Get_Case_Order.Service_Type__c},&quot;LifeVest&quot;),IF({!FinalCategory}==&quot;Cancellation/Refusal&quot;,{!EndOfUseReasonLVPrefit},{!EndOfUseReasonLVPostfit}),IF({!FinalCategory}==&quot;Cancellation/Refusal&quot;,{!EndOfUseReasonCDxPrefit},{!EndOfUseReasonCDxPostFit}))</expression>
+    </formulas>
+    <formulas>
+        <name>FinalCategory</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Permission.Asset_Recovery} &amp;&amp; ISPICKVAL({!Get_Case_Order.Service_Type__c}, &#39;LifeVest&#39;), {!End_Of_Use_Category_AS}, IF(!ISPICKVAL({!Get_Case_Order.Dispensing_Decision__c},&quot;Able to Dispense&quot;) &amp;&amp; TEXT({!Get_Case_Order.Service_Type__c})&lt;&gt;&#39;LifeVest&#39;,{!End_Of_Use_Category_cdx},{!End_Of_Use_Category}))</expression>
+    </formulas>
+    <formulas>
+        <name>IsAssetRecoveryUser</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!$Permission.Asset_Recovery}, true, false)</expression>
     </formulas>
     <formulas>
         <name>IsPrefitEOU</name>
         <dataType>Boolean</dataType>
         <expression>ISPICKVAL({!Get_Case_Order.Status}, &quot;New&quot;) || ISPICKVAL({!Get_Case_Order.Status}, &quot;Dispensing&quot;) || ISPICKVAL({!Get_Case_Order.Status}, &quot;Authorization Discrepancy&quot;) || ISPICKVAL({!Get_Case_Order.Status}, &quot;Device Delivery&quot;)</expression>
     </formulas>
+    <formulas>
+        <name>MoReceivedDate</name>
+        <dataType>Date</dataType>
+        <expression>{!Get_Case_Order.MO_Received_Date_Time__c}</expression>
+    </formulas>
+    <formulas>
+        <name>RefinedFaultMsg</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!$Flow.FaultMessage}, &#39;FIELD_CUSTOM_VALIDATION_EXCEPTION&#39;), MID({!$Flow.FaultMessage}, FIND(&#39;FIELD_CUSTOM_VALIDATION_EXCEPTION: &#39;, {!$Flow.FaultMessage}) + LEN(&#39;FIELD_CUSTOM_VALIDATION_EXCEPTION: &#39;), FIND(&#39;. You can look up ExceptionCode&#39;, {!$Flow.FaultMessage}) - FIND(&#39;FIELD_CUSTOM_VALIDATION_EXCEPTION: &#39;, {!$Flow.FaultMessage}) - LEN(&#39;FIELD_CUSTOM_VALIDATION_EXCEPTION: &#39;)), IF(CONTAINS({!$Flow.FaultMessage}, &#39;REQUIRED_FIELD_MISSING&#39;), MID({!$Flow.FaultMessage}, FIND(&#39;REQUIRED_FIELD_MISSING: &#39;, {!$Flow.FaultMessage}) + LEN(&#39;REQUIRED_FIELD_MISSING: &#39;), FIND(&#39;. You can look up ExceptionCode&#39;, {!$Flow.FaultMessage}) - FIND(&#39;REQUIRED_FIELD_MISSING: &#39;, {!$Flow.FaultMessage}) - LEN(&#39;REQUIRED_FIELD_MISSING: &#39;)), {!$Flow.FaultMessage}))</expression>
+    </formulas>
     <interviewLabel>Log End Of Use {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Log End Of Use</label>
     <loops>
         <name>For_Each_Open_Task</name>
         <label>For Each Open Task</label>
-        <locationX>226</locationX>
-        <locationY>1382</locationY>
+        <locationX>314</locationX>
+        <locationY>2114</locationY>
         <collectionReference>Get_Tasks</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>ChatterPostOnTask</targetReference>
+            <targetReference>Is_Task_Owner_a_Queue</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Update_Assets</targetReference>
@@ -691,7 +952,7 @@
     <recordLookups>
         <name>Get_Case_Order</name>
         <label>Get Case(Order)</label>
-        <locationX>226</locationX>
+        <locationX>314</locationX>
         <locationY>842</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -715,13 +976,15 @@
         <queriedFields>Service_Type__c</queriedFields>
         <queriedFields>Status</queriedFields>
         <queriedFields>AccountId</queriedFields>
+        <queriedFields>Dispensing_Decision__c</queriedFields>
+        <queriedFields>IsClosed</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Get_Tasks</name>
         <label>Get Tasks</label>
-        <locationX>226</locationX>
-        <locationY>1274</locationY>
+        <locationX>314</locationX>
+        <locationY>2006</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>For_Each_Open_Task</targetReference>
@@ -748,7 +1011,7 @@
     <recordLookups>
         <name>GetAssetCaseId</name>
         <label>GetAssetCaseId</label>
-        <locationX>182</locationX>
+        <locationX>270</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -773,11 +1036,42 @@
         <object>Asset</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>GetEOUCaseId</name>
+        <label>GetEOUCaseId</label>
+        <locationX>666</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetCaseIdFromEOU</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Order__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>End_Of_Use_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Update_Assets</name>
         <label>Update Assets</label>
-        <locationX>226</locationX>
-        <locationY>1682</locationY>
+        <locationX>314</locationX>
+        <locationY>2606</locationY>
+        <connector>
+            <targetReference>CheckForEOURObject</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
@@ -804,25 +1098,109 @@
     <recordUpdates>
         <name>Update_Case</name>
         <label>Update Case</label>
-        <locationX>226</locationX>
-        <locationY>1166</locationY>
+        <locationX>314</locationX>
+        <locationY>1898</locationY>
         <connector>
             <targetReference>Get_Tasks</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>CaseFaultMsgScreen</targetReference>
+        </faultConnector>
         <inputReference>Get_Case_Order</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateEOUR</name>
+        <label>UpdateEOUR</label>
+        <locationX>50</locationX>
+        <locationY>1466</locationY>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>EOURCaseFaultMsgScreen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>SourceObjRecId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Request_Status__c</field>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <object>End_Of_Use_Request__c</object>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>CaseFaultMsgScreen</name>
+        <label>CaseFaultMsgScreen</label>
+        <locationX>930</locationX>
+        <locationY>2006</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Back</backButtonLabel>
+        <fields>
+            <name>CaseErrorMsg</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(167, 19, 19);&quot;&gt;{!RefinedFaultMsg}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Copy_1_of_Log_End_of_Use</name>
         <label>Copy 1 of Log End of Use</label>
-        <locationX>226</locationX>
+        <locationX>314</locationX>
         <locationY>950</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Copy_1_of_Assign_Prefit_EOU_Variables</targetReference>
+            <targetReference>Set_the_Date</targetReference>
         </connector>
+        <fields>
+            <name>End_Of_Use_Category_cdx</name>
+            <choiceReferences>Cancelled_Refused</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>Cancelled_Refused</defaultSelectedChoiceReference>
+            <fieldText>End Of Use Category</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isDisabled>
+                <booleanValue>true</booleanValue>
+            </isDisabled>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Case_Order.Service_Type__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Case_Order.Dispensing_Decision__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>Able to Dispense</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>IsAssetRecoveryUser</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <fields>
             <name>End_Of_Use_Category</name>
             <choiceReferences>CategoryPickValSet</choiceReferences>
@@ -833,20 +1211,80 @@
             <fieldText>End Of Use Category</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>(1 AND 2) OR 3</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Case_Order.Dispensing_Decision__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Able to Dispense</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Case_Order.Service_Type__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>IsAssetRecoveryUser</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <fields>
-            <name>End_of_Use_Date</name>
-            <dataType>Date</dataType>
-            <fieldText>End of Use Date</fieldText>
-            <fieldType>InputField</fieldType>
+            <name>End_Of_Use_Category_AS</name>
+            <choiceReferences>End_of_Use</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>End_of_Use</defaultSelectedChoiceReference>
+            <fieldText>End Of Use Category</fieldText>
+            <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
+                    <leftValueReference>Get_Case_Order.Service_Type__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>IsAssetRecoveryUser</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>End_of_Use_Date</name>
+            <dataType>Date</dataType>
+            <defaultValue>
+                <elementReference>DefaultEOUDate</elementReference>
+            </defaultValue>
+            <fieldText>End of Use Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
                     <leftValueReference>End_Of_Use_Category</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
-                        <stringValue>Post fit EOU</stringValue>
+                        <stringValue>End of Use</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category_AS</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>End of Use</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -866,16 +1304,19 @@
             <choiceReferences>Equipment_Returned_Unspecified_Pre_Setup</choiceReferences>
             <choiceReferences>Unknown_Other_Pre_Setup</choiceReferences>
             <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>DefaultEOUReason</elementReference>
+            </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
             <visibilityRule>
-                <conditionLogic>and</conditionLogic>
+                <conditionLogic>(1 OR 3) AND 2</conditionLogic>
                 <conditions>
                     <leftValueReference>End_Of_Use_Category</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
-                        <stringValue>Prefit EOU</stringValue>
+                        <stringValue>Cancellation/Refusal</stringValue>
                     </rightValue>
                 </conditions>
                 <conditions>
@@ -883,6 +1324,13 @@
                     <operator>NotEqualTo</operator>
                     <rightValue>
                         <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category_cdx</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Cancellation/Refusal</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -900,6 +1348,9 @@
             <choiceReferences>Equipment_Returned_Unspecified_Post_Setup</choiceReferences>
             <choiceReferences>Unknown_Other_Post_Setup</choiceReferences>
             <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>DefaultEOUReason</elementReference>
+            </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
@@ -916,7 +1367,7 @@
                     <leftValueReference>End_Of_Use_Category</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
-                        <stringValue>Post fit EOU</stringValue>
+                        <stringValue>End of Use</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -943,6 +1394,9 @@
             <choiceReferences>Uncovered</choiceReferences>
             <choiceReferences>Outstanding_Equipment_Balance</choiceReferences>
             <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>DefaultEOUReason</elementReference>
+            </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
@@ -952,7 +1406,7 @@
                     <leftValueReference>End_Of_Use_Category</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
-                        <stringValue>Prefit EOU</stringValue>
+                        <stringValue>Cancellation/Refusal</stringValue>
                     </rightValue>
                 </conditions>
                 <conditions>
@@ -987,11 +1441,14 @@
             <choiceReferences>VA_Patient_Engagement_Initiative</choiceReferences>
             <choiceReferences>Non_ZOLL_WCD</choiceReferences>
             <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>DefaultEOUReason</elementReference>
+            </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
             <visibilityRule>
-                <conditionLogic>and</conditionLogic>
+                <conditionLogic>1 AND (2 OR 3)</conditionLogic>
                 <conditions>
                     <leftValueReference>Get_Case_Order.Service_Type__c</leftValueReference>
                     <operator>EqualTo</operator>
@@ -1003,7 +1460,34 @@
                     <leftValueReference>End_Of_Use_Category</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
-                        <stringValue>Post fit EOU</stringValue>
+                        <stringValue>End of Use</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>End_Of_Use_Category_AS</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>End of Use</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>CreateReturnOrderCheck</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>No</defaultSelectedChoiceReference>
+            <fieldText>Do you want to create Return Order for this Order?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>false</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>SourceObject</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>EOUR</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -1013,9 +1497,27 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>EOURCaseFaultMsgScreen</name>
+        <label>EOURFaultMsgScreen</label>
+        <locationX>314</locationX>
+        <locationY>1574</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Back</backButtonLabel>
+        <fields>
+            <name>EOURErrorMsg</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(202, 25, 25);&quot;&gt;{!RefinedFaultMsg}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>NoOrderMessageScreen</name>
         <label>NoOrderMessageScreen</label>
-        <locationX>314</locationX>
+        <locationX>402</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1031,13 +1533,27 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>100</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>CheckObjectType</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>CreateReturnOrder</name>
+        <label>CreateReturnOrder</label>
+        <locationX>182</locationX>
+        <locationY>2822</locationY>
+        <flowName>Create_Return_Order_from_EOU_Flow</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
     <textTemplates>
         <name>ChatterMessage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -1058,6 +1574,27 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>ContentNote</objectType>
+    </variables>
+    <variables>
+        <name>DefaultCategory</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DefaultEOUDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DefaultEOUReason</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>EndOfUseCategoryValue</name>
@@ -1095,6 +1632,20 @@
         <name>SetOfTaskId</name>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SourceObject</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SourceObjRecId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>

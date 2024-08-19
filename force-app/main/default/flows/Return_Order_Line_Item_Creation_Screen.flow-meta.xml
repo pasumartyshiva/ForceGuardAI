@@ -21,12 +21,19 @@
         <name>SetNewValues</name>
         <label>SetNewValues</label>
         <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>NewReturnOrderLineItem.RMA_Type__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>RMAValueFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewReturnOrderLineItem.CCR__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetReturnOrder.CCR__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -85,17 +92,38 @@
         <name>CreateROLI</name>
         <label>CreateROLI</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <faultConnector>
             <targetReference>Error_Message_Screen</targetReference>
         </faultConnector>
         <inputReference>NewReturnOrderLineItem</inputReference>
     </recordCreates>
+    <recordLookups>
+        <name>GetReturnOrder</name>
+        <label>GetReturnOrder</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetNewValues</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ReturnOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <screens>
         <name>Error_Message_Screen</name>
         <label>Error Message Screen</label>
         <locationX>440</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -118,7 +146,7 @@
         <allowPause>false</allowPause>
         <backButtonLabel>Back</backButtonLabel>
         <connector>
-            <targetReference>SetNewValues</targetReference>
+            <targetReference>GetReturnOrder</targetReference>
         </connector>
         <fields>
             <name>Information</name>
@@ -184,6 +212,12 @@
                     <fieldType>ObjectProvided</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <objectFieldReference>NewReturnOrderLineItem.Status__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
                     <objectFieldReference>NewReturnOrderLineItem.RMA__c</objectFieldReference>
                 </fields>
                 <fields>
@@ -209,6 +243,7 @@
                     <dataType>String</dataType>
                     <fieldText>RMA Type</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Take__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(BEGINS(OwnerId, &#39;005&#39;) ,&#39;&#39;,HYPERLINK(&#39;/flow/Reassign_Record_To_Owner?inputId=&#39; &amp; Id &amp;&#39;&amp;retURL=/&#39; &amp; Id , &#39;Take&#39;, &#39;_top&#39;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Take</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

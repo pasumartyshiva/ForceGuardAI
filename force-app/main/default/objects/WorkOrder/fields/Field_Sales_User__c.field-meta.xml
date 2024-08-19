@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_Sales_User__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <label>Field Sales User</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <filterItems>
+            <field>User.UserRole.DeveloperName</field>
+            <operation>equals</operation>
+            <value>CT_Territory_Manager</value>
+        </filterItems>
+        <filterItems>
+            <field>User.UserRole.DeveloperName</field>
+            <operation>equals</operation>
+            <value>CT_ATM</value>
+        </filterItems>
+        <filterItems>
+            <field>User.UserRole.DeveloperName</field>
+            <operation>equals</operation>
+            <value>CT_CoPA</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Work_Orders</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

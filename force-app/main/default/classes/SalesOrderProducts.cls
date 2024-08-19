@@ -38,7 +38,7 @@ public without sharing class SalesOrderProducts {
             }
         }
         
-        String pbeQuery = 'Select Id, Pricebook2Id, Product2Id, Product2.Region_Code__c, Product2.Name, Product2.ProductCode, Product2.Description, Product2.Family, Product2.AC__c, Product2.AAC__c, Product2.AR__c, Product2.TS__c from PricebookEntry where Product2.IsActive = TRUE AND Product2Id NOT IN :existingSalesOrderProductsIdSet AND Product2.Family = :orderType AND Pricebook2Id = ';
+        String pbeQuery = 'Select Id, Pricebook2Id, Product2Id, Product2.Region_Code__c, Product2.Name, Product2.ProductCode, Product2.Description, Product2.Family, Product2.AC__c, Product2.AAC__c, Product2.AR__c, Product2.TS__c, Product2.Product_Category__c  from PricebookEntry where Product2.IsActive = TRUE AND Product2Id NOT IN :existingSalesOrderProductsIdSet AND Product2.Family = :orderType AND Pricebook2Id = ';
         if(salesOrderRec.Pricebook2Id != null){
             String salesOrderPB = salesOrderRec.Pricebook2Id;
             pbeQuery = pbeQuery + ':salesOrderPB order by Product2.Name';
@@ -66,6 +66,7 @@ public without sharing class SalesOrderProducts {
                     productRec.ProductCode = pbe.Product2.ProductCode;
                     productRec.Description = pbe.Product2.Description;
                     productRec.Family = pbe.Product2.Family;
+                    productRec.Product_Category__c = pbe.Product2.Product_Category__c;
                     productList.add(productRec);
                     pbeList.add(pbe);
                     if(pbe.Product2.AC__c){

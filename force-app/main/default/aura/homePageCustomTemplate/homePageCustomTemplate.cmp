@@ -1,0 +1,16 @@
+<aura:component implements="lightning:homeTemplate" description="Two regions are of equal width">
+    <aura:attribute name="left" type="Aura.Component[]" />
+    <aura:attribute name="right" type="Aura.Component[]" />
+
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem size="6" padding="around-small">
+                {!v.left}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="6" padding="around-small">
+                {!v.right}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+    
+</aura:component>

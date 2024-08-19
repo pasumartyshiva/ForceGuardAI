@@ -492,7 +492,7 @@
             <stringValue>VA Patient Engagement Initiative</stringValue>
         </value>
     </choices>
-    <description>ZCSI-632 CDx EOU reasons &amp; NPS Capture</description>
+    <description>This flow is no more in use, please refer to &#39;Log End Of Use&#39; Flow</description>
     <dynamicChoiceSets>
         <name>EOUCategoryPickVal</name>
         <dataType>Picklist</dataType>
@@ -710,6 +710,7 @@
             </defaultValue>
             <fieldText>End of Use Date</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -721,6 +722,7 @@
             </defaultValue>
             <fieldText>End Of Use Category</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <fields>
@@ -743,6 +745,7 @@
             </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -780,6 +783,7 @@
             </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -826,6 +830,7 @@
             </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -873,6 +878,7 @@
             </defaultValue>
             <fieldText>Reason For End Of Use</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -903,7 +909,7 @@
             <targetReference>Get_EOU</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <textTemplates>
         <name>ChatterMessage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

@@ -11,6 +11,8 @@
     <columns>Due_Date__c</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
+    <columns>Jeopardy_Image__c</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>WorkType</field>
@@ -20,7 +22,7 @@
     <filters>
         <field>Status</field>
         <operation>notEqual</operation>
-        <value>Closed,Canceled</value>
+        <value>Closed,Canceled,Cancelled</value>
     </filters>
     <filters>
         <field>Territory_Lookup__c</field>
@@ -33,4 +35,7 @@
         <value>WorkOrder.SNF_POD</value>
     </filters>
     <label>Active SNF/PODs</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

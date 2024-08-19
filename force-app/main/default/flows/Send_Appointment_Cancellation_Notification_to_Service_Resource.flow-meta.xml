@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Send_Cancellation_Notification</name>
         <label>Send Cancellation Notification</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationX>182</locationX>
+        <locationY>1055</locationY>
         <actionName>customNotificationAction</actionName>
         <actionType>customNotificationAction</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -29,7 +29,7 @@
         <inputParameters>
             <name>body</name>
             <value>
-                <elementReference>NotificationBody</elementReference>
+                <elementReference>NotificationBodyVariable</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -43,10 +43,42 @@
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>Assign_Notification_Body</name>
+        <label>Assign Notification Body</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>NotificationBodyVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NotificationBodyWithNote</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Custom_Notification_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Notification_Body_No_Note</name>
+        <label>Assign Notification Body</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>NotificationBodyVariable</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NotificationBody</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Custom_Notification_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Recipient</name>
         <label>Assign Recipient</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
         <assignmentItems>
             <assignToReference>RecepientIDs</assignToReference>
             <operator>Add</operator>
@@ -59,9 +91,41 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Assess_Work_Order_Cancellation_Note</name>
+        <label>Assess Work Order Cancellation Note</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Notification_Body_No_Note</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Note</defaultConnectorLabel>
+        <rules>
+            <name>Has_Cancellation_Note</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Work_Order.Cancellation_Notes__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Work_Order</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Notification_Body</targetReference>
+            </connector>
+            <label>Has Cancellation Note</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_if_Notification_needs_to_be_sent</name>
         <label>Check if Notification needs to be sent</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>No Notification Needed</defaultConnectorLabel>
         <rules>
@@ -96,7 +160,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Custom_Notification_Type</targetReference>
+                <targetReference>Get_Work_Order</targetReference>
             </connector>
             <label>Notification Needs to be Sent</label>
         </rules>
@@ -127,8 +191,8 @@
     <recordLookups>
         <name>Get_Custom_Notification_Type</name>
         <label>Get Custom Notification Type</label>
-        <locationX>50</locationX>
-        <locationY>431</locationY>
+        <locationX>182</locationX>
+        <locationY>839</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_Recipient</targetReference>
@@ -145,8 +209,29 @@
         <object>CustomNotificationType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Order</name>
+        <label>Get Work Order</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Work_Order_Cancellation_Note</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentRecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>56</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Check_if_Notification_needs_to_be_sent</targetReference>
@@ -177,10 +262,22 @@
         <text>#{!$Record.AppointmentNumber} scheduled for {!$Record__Prior.SchedStartTime} has been cancelled and removed from your schedule</text>
     </textTemplates>
     <textTemplates>
+        <name>NotificationBodyWithNote</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>#{!$Record.AppointmentNumber} scheduled for {!$Record__Prior.SchedStartTime} has been cancelled and removed from your schedule. Cancellation Note: {!Get_Work_Order.Cancellation_Notes__c}</text>
+    </textTemplates>
+    <textTemplates>
         <name>NotificationTitle</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>Cancellation Notification</text>
     </textTemplates>
+    <variables>
+        <name>NotificationBodyVariable</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>RecepientIDs</name>
         <dataType>String</dataType>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email template for sending in-person training date confirmation to Candidates</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Candidate In-person Training Confirm Date</name>
+    <pageDevName>Candidate_In_person_Training_Confirm_Date</pageDevName>
+    <relatedEntityType>Training__c</relatedEntityType>
+    <style>none</style>
+    <subject>Candidate In-person Training Confirm Date</subject>
+    <textOnly>Hello PSR Candidates,
+
+It looks like {{{Training__c.Training_Date__c}}} works for the majority of the group. Please mark your calendars and I will send you more details in the coming weeks. Let me know if you are unable to make accommodations with your schedule to attend.
+
+Thank you,
+
+{{{Sender.Full_Name__c}}}
+
+My pronouns: &lt; https://pronouns.org/ &gt; 
+
+{{{Sender.Title}}}
+
+{{{Sender.Email}}}
+
+ZOLL LifeVest 
+
+121 Gamma Drive 
+
+Pittsburgh, PA 15238 
+
+1-800-543-3267 X {{{Sender.Extension}}}
+
+www.zoll.com</textOnly>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

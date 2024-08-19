@@ -6,29 +6,30 @@
     <columns>WHAT_NAME</columns>
     <columns>DUE_DATE</columns>
     <columns>STATUS</columns>
-    <columns>UPDATEDBY_USER.ALIAS</columns>
-    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>Service_Type__c</columns>
+    <columns>Patient__c</columns>
+    <columns>Purchaser_Plan__c</columns>
+    <columns>Order__c</columns>
+    <columns>Facility__c</columns>
     <columns>Activity_Owner__c</columns>
     <columns>Type__c</columns>
     <columns>My_Manager__c</columns>
     <columns>Completed_Date__c</columns>
-    <columns>CREATED_DATE</columns>
-    <columns>LAST_UPDATE</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>Activity_Owner__c</field>
+        <field>CORE.USERS.FULL_NAME</field>
         <operation>contains</operation>
-        <value>giles</value>
+        <value>sampson</value>
     </filters>
     <filters>
-        <field>DUE_DATE</field>
-        <operation>greaterThan</operation>
-        <value>12/3/2023 12:00 AM</value>
+        <field>Completed_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>9/10/2023</value>
     </filters>
     <label>Specific Person</label>
     <sharedTo>
         <group>Control_Center</group>
-        <group>MPA</group>
         <group>Sales_Ops</group>
     </sharedTo>
 </ListView>

@@ -11,16 +11,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>CandidateId</filterValue>
-        <globalKey>getCandidate3440802548944417</globalKey>
-        <inputFieldName>Id</inputFieldName>
-        <inputObjectName>Candidate__c</inputObjectName>
-        <inputObjectQuerySequence>1.0</inputObjectQuerySequence>
+        <globalKey>getCandidate39771497685047685</globalKey>
+        <inputFieldName>Candidate:Requested_Training_Date__c</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getCandidate</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Candidate</outputFieldName>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
+        <outputFieldName>CandidateRequestedTrainingDate</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -58,14 +56,16 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getCandidate39771497685047685</globalKey>
-        <inputFieldName>Candidate:Requested_Training_Date__c</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <filterOperator>=</filterOperator>
+        <filterValue>CandidateId</filterValue>
+        <globalKey>getCandidate3440802548944417</globalKey>
+        <inputFieldName>Id</inputFieldName>
+        <inputObjectName>Candidate__c</inputObjectName>
+        <inputObjectQuerySequence>1.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getCandidate</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>CandidateRequestedTrainingDate</outputFieldName>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Candidate</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>

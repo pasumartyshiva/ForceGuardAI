@@ -4,6 +4,7 @@
     <active>true</active>
     <description>NPI Number cannot be modified after record creation</description>
     <errorConditionFormula>AND(
+NOT(RecordType.Name = &quot;PSR&quot;),
 ISCHANGED( NPI__c ),
 NOT(ISNEW()))</errorConditionFormula>
     <errorDisplayField>NPI__c</errorDisplayField>

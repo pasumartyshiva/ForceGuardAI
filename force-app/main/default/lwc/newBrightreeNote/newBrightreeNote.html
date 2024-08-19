@@ -1,0 +1,49 @@
+<template>
+    <lightning-quick-action-panel header="New Brightree Note">
+        <lightning-spinner if:true={loading}></lightning-spinner>
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="6">
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-combobox name="Type" label="Type" options={typeOptions} onchange={handleTaskChange}></lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </lightning-layout-item>
+            <lightning-layout-item size="6">
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-input type="date" name="ActivityDate" label="Due Date" value={task.ActivityDate} onchange={handleTaskChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-input type="date" name="Completed_Date__c" label="Completed Date" onchange={handleTaskChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-input type="text" name="Task_Closed_By__c" label="Task Closed By" onchange={handleTaskChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-input type="text" name="BrightreeNoteKey__c" label="BrightreeNoteKey" onchange={handleTaskChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="horizontal-small">
+                        <lightning-combobox name="Assigned_To__c" label="Type" options={assignedToOptions} onchange={handleTaskChange}></lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </lightning-layout-item>
+            <lightning-layout-item size="12">
+                <lightning-textarea name="brightreeComments" label="Brightree Comments" onchange={handleChange} required></lightning-textarea>
+            </lightning-layout-item>
+        </lightning-layout>
+        <div slot="footer">
+            <lightning-button
+                variant="neutral"
+                label="Cancel"
+                onclick={handleCancel}
+            ></lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Save"
+                class="slds-m-left_x-small"
+                onclick={handleSave}
+            ></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

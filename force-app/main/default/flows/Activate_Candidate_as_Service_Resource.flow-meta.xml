@@ -4,7 +4,7 @@
         <name>Redirect_to_Service_Resource</name>
         <label>Redirect to Service Resource</label>
         <locationX>314</locationX>
-        <locationY>2402</locationY>
+        <locationY>2942</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -23,7 +23,7 @@
         <name>Assign_Candidate_Status_to_Contracted</name>
         <label>Assign Candidate Status to Contracted</label>
         <locationX>314</locationX>
-        <locationY>2078</locationY>
+        <locationY>2618</locationY>
         <assignmentItems>
             <assignToReference>Get_Candidate.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -46,7 +46,7 @@
         <description>Check if lookup field Service_Resource__c is populated. If yes, Candidate has already been contracted</description>
         <name>Check_if_Candidate_is_already_contracted</name>
         <label>Check if Candidate is already contracted</label>
-        <locationX>1007</locationX>
+        <locationX>1502</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Check_if_Training_is_associated</targetReference>
@@ -71,7 +71,7 @@
     <decisions>
         <name>Check_if_Service_Territory_is_missing</name>
         <label>Check if Service Territory is missing</label>
-        <locationX>1238</locationX>
+        <locationX>1898</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Territory_Missing_Screen</targetReference>
@@ -81,7 +81,7 @@
             <name>Service_Territory_Present</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Candidate.Territory__c</leftValueReference>
+                <leftValueReference>Get_Candidate.Service_Territory__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -96,7 +96,7 @@
     <decisions>
         <name>Check_if_Training_is_associated</name>
         <label>Check if Training is associated</label>
-        <locationX>1964</locationX>
+        <locationX>2954</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>No_Training_Screen</targetReference>
@@ -147,7 +147,7 @@
             <label>Training Record Missing Date</label>
         </rules>
     </decisions>
-    <description>This flow created a Service Resource record and its related record when a Candidate has been contracted by ZOLL</description>
+    <description>This flow creates a Service Resource record and its related records when a Candidate has been contracted by ZOLL</description>
     <environments>Default</environments>
     <formulas>
         <name>AliasFormula</name>
@@ -157,7 +157,7 @@
     <formulas>
         <name>UserNameVariable</name>
         <dataType>String</dataType>
-        <expression>{!Get_Candidate.Email__c}&amp;&#39;.ZOLLQA&#39;</expression>
+        <expression>{!Get_Candidate.Email__c}&amp;&#39;.ZOLLDEV&#39;</expression>
     </formulas>
     <interviewLabel>Activate Candidate as Service Resource {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Activate Candidate as Service Resource</label>
@@ -187,7 +187,7 @@
         <locationX>314</locationX>
         <locationY>1970</locationY>
         <connector>
-            <targetReference>Assign_Candidate_Status_to_Contracted</targetReference>
+            <targetReference>Create_Credential_DL</targetReference>
         </connector>
         <faultConnector>
             <isGoTo>true</isGoTo>
@@ -226,7 +226,7 @@
         <inputAssignments>
             <field>ServiceTerritoryId</field>
             <value>
-                <elementReference>Get_Candidate.Territory__c</elementReference>
+                <elementReference>Get_Candidate.Service_Territory__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -330,6 +330,141 @@
             </value>
         </inputAssignments>
         <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Credential_Auto_Insurance</name>
+        <label>Create Credential - Auto Insurance</label>
+        <locationX>314</locationX>
+        <locationY>2294</locationY>
+        <connector>
+            <targetReference>Create_Credential_HepB_Vax</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Credential_Name__c</field>
+            <value>
+                <stringValue>Auto Insurance</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Resource__c</field>
+            <value>
+                <elementReference>Create_Service_Resource</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credential__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Credential_DL</name>
+        <label>Create Credential - DL</label>
+        <locationX>314</locationX>
+        <locationY>2078</locationY>
+        <connector>
+            <targetReference>Create_Credential_TB</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Credential_Name__c</field>
+            <value>
+                <stringValue>Driver’s License</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Resource__c</field>
+            <value>
+                <elementReference>Create_Service_Resource</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credential__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Credential_DME</name>
+        <label>Create Credential - DME</label>
+        <locationX>314</locationX>
+        <locationY>2510</locationY>
+        <connector>
+            <targetReference>Assign_Candidate_Status_to_Contracted</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Credential_Name__c</field>
+            <value>
+                <stringValue>DME</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Resource__c</field>
+            <value>
+                <elementReference>Create_Service_Resource</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credential__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Credential_HepB_Vax</name>
+        <label>Create Credential - HepB Vax</label>
+        <locationX>314</locationX>
+        <locationY>2402</locationY>
+        <connector>
+            <targetReference>Create_Credential_DME</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Credential_Name__c</field>
+            <value>
+                <stringValue>Hepatitis B Vaccine</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Resource__c</field>
+            <value>
+                <elementReference>Create_Service_Resource</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credential__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Credential_TB</name>
+        <label>Create Credential - TB</label>
+        <locationX>314</locationX>
+        <locationY>2186</locationY>
+        <connector>
+            <targetReference>Create_Credential_Auto_Insurance</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Credential_Name__c</field>
+            <value>
+                <stringValue>TB Test</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Resource__c</field>
+            <value>
+                <elementReference>Create_Service_Resource</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credential__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
@@ -492,6 +627,12 @@
                 <stringValue>In Training</stringValue>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Territory__c</field>
+            <value>
+                <elementReference>Get_Candidate.Territory__c</elementReference>
+            </value>
+        </inputAssignments>
         <object>ServiceResource</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -512,6 +653,18 @@
             <field>Alias</field>
             <value>
                 <elementReference>AliasFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommunityNickname</field>
+            <value>
+                <elementReference>Get_Candidate.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CompanyName</field>
+            <value>
+                <stringValue>PSR</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -616,7 +769,7 @@
         <description>Gets the candidate record</description>
         <name>Get_Candidate</name>
         <label>Get Candidate</label>
-        <locationX>1007</locationX>
+        <locationX>1502</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -695,6 +848,13 @@
                 <stringValue>PSR</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contact</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>RecordType</object>
         <queriedFields>Id</queriedFields>
@@ -706,7 +866,7 @@
         <name>Update_Candidate_Status</name>
         <label>Update Candidate Status</label>
         <locationX>314</locationX>
-        <locationY>2186</locationY>
+        <locationY>2726</locationY>
         <connector>
             <targetReference>Candidate_Updated_Screen</targetReference>
         </connector>
@@ -737,7 +897,7 @@
         <name>Candidate_Updated_Screen</name>
         <label>Candidate Updated Screen</label>
         <locationX>314</locationX>
-        <locationY>2294</locationY>
+        <locationY>2834</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -776,7 +936,7 @@
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
         <locationX>578</locationX>
-        <locationY>2294</locationY>
+        <locationY>2834</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -791,7 +951,7 @@
     </screens>
     <screens>
         <name>Flow_Info_Screen</name>
-        <label>Flow_Info_Screen</label>
+        <label>Flow Info Screen</label>
         <locationX>314</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
@@ -816,6 +976,7 @@
                     <dataType>String</dataType>
                     <fieldText>SSN #</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -834,6 +995,7 @@
                     <dataType>Date</dataType>
                     <fieldText>Date of Birth</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -853,7 +1015,7 @@
     <screens>
         <name>No_Training_Screen</name>
         <label>No Training Screen</label>
-        <locationX>2690</locationX>
+        <locationX>4010</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -878,7 +1040,7 @@
             <targetReference>Create_Service_Resource</targetReference>
         </connector>
         <fields>
-            <name>Copy_1_of_User_Creation</name>
+            <name>User_Permission_Assigned</name>
             <fieldText>&lt;p&gt;&lt;strong&gt;Step 3: &lt;/strong&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;User Permissions Assignment&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Relevant Permissions have been assigned to the Service Resource User record successfully. Please click Next to continue.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
@@ -887,7 +1049,7 @@
     </screens>
     <screens>
         <name>SR_Created_Screen</name>
-        <label>SR_Created Screen</label>
+        <label>SR Created Screen</label>
         <locationX>314</locationX>
         <locationY>1862</locationY>
         <allowBack>false</allowBack>
@@ -907,7 +1069,7 @@
     <screens>
         <name>Territory_Missing_Screen</name>
         <label>Territory Missing Screen</label>
-        <locationX>2162</locationX>
+        <locationX>3482</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -923,7 +1085,7 @@
     <screens>
         <name>Training_Date_Missing_Screen</name>
         <label>Training Date Missing Screen</label>
-        <locationX>2426</locationX>
+        <locationX>3746</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -956,7 +1118,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>881</locationX>
+        <locationX>1376</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Candidate</targetReference>

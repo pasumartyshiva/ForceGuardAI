@@ -35,7 +35,7 @@
     <formulas>
         <name>NameOfTheAsset</name>
         <dataType>String</dataType>
-        <expression>{!Get_Product_Consumed.Product_Name__c} &amp;  &apos; &apos; &amp; {!Get_Product_Consumed_State.SerializedProduct.SerialNumber}</expression>
+        <expression>{!Get_Product_Consumed.Product_Name__c} &amp;  &#39; &#39; &amp; {!Get_Product_Consumed_State.SerializedProduct.SerialNumber}</expression>
     </formulas>
     <interviewLabel>Create Asset from {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Asset from Serialized Product Consumption</label>
@@ -179,10 +179,34 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Update_Records_2</name>
+        <label>Update Records 2</label>
+        <locationX>242</locationX>
+        <locationY>816</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Product_Consumed.WorkOrderId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AssetId</field>
+            <value>
+                <elementReference>Create_Asset</elementReference>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_Serialized_Product</name>
         <label>Update Serialized Product</label>
         <locationX>242</locationX>
         <locationY>708</locationY>
+        <connector>
+            <targetReference>Update_Records_2</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>

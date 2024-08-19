@@ -1,10 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <assignments>
-        <name>Assign_Variables</name>
+        <name>Assign_Variables_1</name>
         <label>Assign Variables</label>
         <locationX>50</locationX>
-        <locationY>1082</locationY>
+        <locationY>1106</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Signature_By_Mark__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Yes</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Apt_WitnessAddress__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Apt</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Address__City__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>City</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Address__StateCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>State</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Address__PostalCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Zip_Code</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Address__Street__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Street_Address</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Relationship_to_Patient__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Relationship_to_the_Patient</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Unable_to_Sign_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Reason_that_the_Patient_is_unable_to_sign</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Witness_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.ServiceReportTemplateId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ServiceReportTemplate.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Data_Input_Screen_2</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Variables_1b</name>
+        <label>Assign Variables</label>
+        <locationX>314</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Signature_By_Mark__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>No</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Data_Input_Screen_2</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Variables_2</name>
+        <label>Assign Variables</label>
+        <locationX>182</locationX>
+        <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderLineItem.Patients_Full_Printed_Name__c</assignToReference>
             <operator>Assign</operator>
@@ -40,6 +135,20 @@
                 <elementReference>Is_the_Patient_or_a_Legal_Representative_Signing</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderLineItem.Last_Name_of_Legal_Representative__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Last_Name_of_Legal_Representative</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkStep.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>In Progress</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Update_WOLI</targetReference>
         </connector>
@@ -47,7 +156,7 @@
     <assignments>
         <name>Assign_WorkOrderLineItemId</name>
         <label>Assign WorkOrderLineItemId</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderLineItemId</assignToReference>
@@ -61,11 +170,27 @@
         </connector>
     </assignments>
     <choices>
+        <name>Child</name>
+        <choiceText>Child</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Child</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chLegalRep</name>
         <choiceText>Legal Representative</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Legal Representative</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chNo</name>
+        <choiceText>No</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No</stringValue>
         </value>
     </choices>
     <choices>
@@ -76,10 +201,58 @@
             <stringValue>Patient</stringValue>
         </value>
     </choices>
+    <choices>
+        <name>chYes</name>
+        <choiceText>Yes</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Yes</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Friend</name>
+        <choiceText>Friend</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Friend</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Other</name>
+        <choiceText>Other</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Other</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Parent</name>
+        <choiceText>Parent</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Parent</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Sibling</name>
+        <choiceText>Sibling</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Sibling</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Spouse</name>
+        <choiceText>Spouse</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Spouse</stringValue>
+        </value>
+    </choices>
     <decisions>
         <name>Check_if_WOLI_Found</name>
         <label>Check if WOLI Found</label>
-        <locationX>226</locationX>
+        <locationX>380</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>WOLINotFound_Screen</targetReference>
@@ -104,10 +277,10 @@
     <decisions>
         <name>Patient_or_Legal_Rep</name>
         <label>Patient or Legal Rep ?</label>
-        <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationX>182</locationX>
+        <locationY>1406</locationY>
         <defaultConnector>
-            <targetReference>Data_Input_Screen_2</targetReference>
+            <targetReference>Data_Input_Screen_3</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Legal Rep</defaultConnectorLabel>
         <rules>
@@ -121,12 +294,46 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Variables</targetReference>
+                <targetReference>Assign_Variables_2</targetReference>
             </connector>
             <label>Patient</label>
         </rules>
     </decisions>
-    <description>This flow collects data for Patient Acknowledgement form and generates a Service Report PDF to be signed by the Patient / Legal Rep</description>
+    <decisions>
+        <name>Signature_By_Mark_Decision</name>
+        <label>Signature By Mark Decision</label>
+        <locationX>182</locationX>
+        <locationY>782</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Variables_1b</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Signing By Mark</defaultConnectorLabel>
+        <rules>
+            <name>Signing_By_Mark</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Sign_By_Mark</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Data_Input_Screen_1a</targetReference>
+            </connector>
+            <label>Signing By Mark</label>
+        </rules>
+    </decisions>
+    <description>This flow collects data for Patient Acknowledgement form and generates a Service Report PDF to be signed by the Patient / Legal Rep / Witness</description>
+    <dynamicChoiceSets>
+        <name>chStateCode</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>StateCode</picklistField>
+        <picklistObject>WorkOrderLineItem</picklistObject>
+        <sortOrder>Asc</sortOrder>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <interviewLabel>Complete Patient Acknowledgement from SFS Mobile {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Complete Patient Acknowledgement from SFS Mobile</label>
@@ -150,9 +357,30 @@
     </processMetadataValues>
     <processType>FieldServiceMobile</processType>
     <recordLookups>
+        <name>Get_Service_Report_Template</name>
+        <label>Get Service Report Template</label>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Variables_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient Acknowledgement with Witness Signature</stringValue>
+            </value>
+        </filters>
+        <object>ServiceReportLayout</object>
+        <outputReference>ServiceReportTemplate</outputReference>
+        <queriedFields>Id</queriedFields>
+    </recordLookups>
+    <recordLookups>
         <name>Get_WOLI</name>
         <label>Get WOLI</label>
-        <locationX>226</locationX>
+        <locationX>380</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -181,11 +409,21 @@
         <queriedFields>Name_of_Legal_Representative__c</queriedFields>
         <queriedFields>Relationship_of_Legal_Rep_to_Patient__c</queriedFields>
         <queriedFields>Patient_or_Legal_Representative__c</queriedFields>
+        <queriedFields>Signature_By_Mark__c</queriedFields>
+        <queriedFields>Apt_WitnessAddress__c</queriedFields>
+        <queriedFields>Witness_Address__City__s</queriedFields>
+        <queriedFields>Witness_Address__PostalCode__s</queriedFields>
+        <queriedFields>Witness_Address__StateCode__s</queriedFields>
+        <queriedFields>Witness_Address__Street__s</queriedFields>
+        <queriedFields>Witness_Name__c</queriedFields>
+        <queriedFields>Witness_Relationship_to_Patient__c</queriedFields>
+        <queriedFields>Unable_to_Sign_Reason__c</queriedFields>
+        <queriedFields>Status</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>226</locationX>
+        <locationX>380</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -206,7 +444,7 @@
     <recordLookups>
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
-        <locationX>226</locationX>
+        <locationX>380</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -230,46 +468,166 @@
     <recordUpdates>
         <name>Update_WOLI</name>
         <label>Update WOLI</label>
-        <locationX>50</locationX>
-        <locationY>1190</locationY>
+        <locationX>182</locationX>
+        <locationY>1814</locationY>
         <connector>
-            <targetReference>Submit_Screen3</targetReference>
+            <targetReference>Update_Work_Step</targetReference>
         </connector>
         <inputReference>WorkOrderLineItem</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Step</name>
+        <label>Update Work Step</label>
+        <locationX>182</locationX>
+        <locationY>1922</locationY>
+        <connector>
+            <targetReference>Submit_Screen4</targetReference>
+        </connector>
+        <inputReference>WorkStep</inputReference>
     </recordUpdates>
     <screens>
         <name>Data_Input_Screen_1</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Signature_By_Mark_Decision</targetReference>
+        </connector>
+        <fields>
+            <name>Header1</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&lt;u&gt;Signature By Mark&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Sign_By_Mark</name>
+            <choiceReferences>chYes</choiceReferences>
+            <choiceReferences>chNo</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Signature_By_Mark__c</elementReference>
+            </defaultValue>
+            <fieldText>Will the Patient be signing the documents by mark?</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Data_Input_Screen_1a</name>
+        <label>PATIENT ACKNOWLEDGEMENT</label>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Patient_or_Legal_Rep</targetReference>
+            <targetReference>Get_Service_Report_Template</targetReference>
         </connector>
         <fields>
-            <name>Patients_Full_Printed_Name</name>
+            <name>Header_1a</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&lt;u&gt;Signature By Mark: Witness Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Name</name>
             <dataType>String</dataType>
-            <fieldText>Patient&#39;s Full Printed Name</fieldText>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Witness_Name__c</elementReference>
+            </defaultValue>
+            <fieldText>Name</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Patients_Date_of_Birth</name>
-            <dataType>Date</dataType>
-            <fieldText>Patient&#39;s Date of Birth</fieldText>
+            <name>Street_Address</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Witness_Address__Street__s</elementReference>
+            </defaultValue>
+            <fieldText>Street Address</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Is_the_Patient_or_a_Legal_Representative_Signing</name>
-            <choiceReferences>chPatient</choiceReferences>
-            <choiceReferences>chLegalRep</choiceReferences>
+            <name>Apt</name>
             <dataType>String</dataType>
-            <fieldText>Is the Patient or a Legal Representative Signing?</fieldText>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Apt_WitnessAddress__c</elementReference>
+            </defaultValue>
+            <fieldText>Apt #</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>City</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Witness_Address__City__s</elementReference>
+            </defaultValue>
+            <fieldText>City</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>State</name>
+            <choiceReferences>chStateCode</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>State</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Zip_Code</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Witness_Address__PostalCode__s</elementReference>
+            </defaultValue>
+            <fieldText>Zip Code</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Relationship_to_the_Patient</name>
+            <choiceReferences>Child</choiceReferences>
+            <choiceReferences>Parent</choiceReferences>
+            <choiceReferences>Friend</choiceReferences>
+            <choiceReferences>Sibling</choiceReferences>
+            <choiceReferences>Spouse</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Witness_Relationship_to_Patient__c</elementReference>
+            </defaultValue>
+            <fieldText>Relationship to the Patient</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Reason_that_the_Patient_is_unable_to_sign</name>
+            <defaultValue>
+                <stringValue>{!WorkOrderLineItem.Unable_to_Sign_Reason__c}</stringValue>
+            </defaultValue>
+            <fieldText>Reason that the Patient is unable to sign</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Sign_By_Mark_Text</name>
+            <fieldText>&lt;p&gt; &lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -277,37 +635,121 @@
     <screens>
         <name>Data_Input_Screen_2</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>138</locationX>
-        <locationY>890</locationY>
+        <locationX>182</locationX>
+        <locationY>1298</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Assign_Variables</targetReference>
+            <targetReference>Patient_or_Legal_Rep</targetReference>
         </connector>
         <fields>
-            <name>Name_of_Legal_Representative</name>
+            <name>Header2</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&lt;u&gt;Patient Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Patients_Full_Printed_Name</name>
             <dataType>String</dataType>
-            <fieldText>Name of Legal Representative</fieldText>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Patients_Full_Printed_Name__c</elementReference>
+            </defaultValue>
+            <fieldText>Patient&#39;s Full Printed Name</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
-            <name>Relationship_of_Legal_Representative_to_Patient</name>
-            <dataType>String</dataType>
-            <fieldText>Relationship of Legal Representative to Patient</fieldText>
+            <name>Patients_Date_of_Birth</name>
+            <dataType>Date</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Patients_Date_Of_Birth__c</elementReference>
+            </defaultValue>
+            <fieldText>Patient&#39;s Date of Birth</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Is_the_Patient_or_a_Legal_Representative_Signing</name>
+            <choiceReferences>chPatient</choiceReferences>
+            <choiceReferences>chLegalRep</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Patient_or_Legal_Representative__c</elementReference>
+            </defaultValue>
+            <fieldText>Is the Patient or a Legal Representative Signing?</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Submit_Screen3</name>
+        <name>Data_Input_Screen_3</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>50</locationX>
-        <locationY>1298</locationY>
-        <allowBack>false</allowBack>
+        <locationX>270</locationX>
+        <locationY>1514</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Variables_2</targetReference>
+        </connector>
+        <fields>
+            <name>Header3</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&lt;u&gt;Legal Representative Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Name_of_Legal_Representative</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Name_of_Legal_Representative__c</elementReference>
+            </defaultValue>
+            <fieldText>First Name of Legal Representative</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Last_Name_of_Legal_Representative</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Last_Name_of_Legal_Representative__c</elementReference>
+            </defaultValue>
+            <fieldText>Last Name of Legal Representative</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Relationship_of_Legal_Representative_to_Patient</name>
+            <choiceReferences>Child</choiceReferences>
+            <choiceReferences>Friend</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <choiceReferences>Parent</choiceReferences>
+            <choiceReferences>Sibling</choiceReferences>
+            <choiceReferences>Spouse</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>WorkOrderLineItem.Relationship_of_Legal_Rep_to_Patient__c</elementReference>
+            </defaultValue>
+            <fieldText>Relationship of Legal Representative to Patient</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Submit_Screen4</name>
+        <label>PATIENT ACKNOWLEDGEMENT</label>
+        <locationX>182</locationX>
+        <locationY>2030</locationY>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
@@ -315,13 +757,13 @@
             <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Click to generate the &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Patient Acknowledgement &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;form for preview and signature:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;{!PatientAcknowledgement_DeepLink} &lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <showFooter>false</showFooter>
+        <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
         <name>WOLINotFound_Screen</name>
         <label>PATIENT ACKNOWLEDGEMENT</label>
-        <locationX>402</locationX>
+        <locationX>578</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -335,7 +777,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>100</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Step</targetReference>

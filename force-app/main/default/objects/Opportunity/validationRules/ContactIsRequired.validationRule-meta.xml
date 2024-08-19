@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContactIsRequired</fullName>
+    <active>true</active>
+    <errorConditionFormula>RecordType.Name = &quot;Contract&quot; &amp;&amp; (ISNEW() ||  ISCHANGED( StageName ) ) &amp;&amp; (Text(StageName) !=&quot;Initial Outreach&quot; &amp;&amp; Text(StageName) !=&quot;Credentialing in Process&quot; &amp;&amp; Text(StageName) != &quot;Rate Negotiation&quot; &amp;&amp;  !IsClosed  ) &amp;&amp;  ISBLANK( HealthCloudGA__ReferringPractitioner__c )</errorConditionFormula>
+    <errorDisplayField>HealthCloudGA__ReferringPractitioner__c</errorDisplayField>
+    <errorMessage>Please make sure Contact is populated.</errorMessage>
+</ValidationRule>

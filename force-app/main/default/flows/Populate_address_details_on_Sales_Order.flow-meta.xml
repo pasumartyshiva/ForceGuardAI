@@ -2,9 +2,53 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Set_Address</name>
+        <label>Set Address</label>
+        <locationX>842</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>FinalCity</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Address.City</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinalCountry</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Address.Country</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinalPostalCode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Address.PostalCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinalState</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Address.State</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinalStreet</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Address.Street</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UpdateAccount</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetDepotAddress</name>
         <label>SetDepotAddress</label>
-        <locationX>842</locationX>
+        <locationX>578</locationX>
         <locationY>827</locationY>
         <assignmentItems>
             <assignToReference>FinalCity</assignToReference>
@@ -48,7 +92,7 @@
     <assignments>
         <name>SetDepotId</name>
         <label>SetDepotId</label>
-        <locationX>842</locationX>
+        <locationX>578</locationX>
         <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>DepotId</assignToReference>
@@ -113,66 +157,15 @@
         </connector>
     </assignments>
     <assignments>
-        <name>SetPSRAddress</name>
-        <label>SetPSRAddress</label>
-        <locationX>578</locationX>
-        <locationY>611</locationY>
-        <assignmentItems>
-            <assignToReference>FinalCity</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.MailingCity</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalStreet</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.MailingStreet</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalState</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.MailingState</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalPostalCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.MailingPostalCode</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalCountry</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.MailingCountry</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>OrderAccountId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_to_send_inventory_to__r.AccountId</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>UpdateAccount</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>SetSelfDepotId</name>
-        <label>SetSelfDepotId</label>
-        <locationX>1106</locationX>
+        <name>SetPSRLocationId</name>
+        <label>SetPSRLocationId</label>
+        <locationX>314</locationX>
         <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>DepotId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Depot_Inventory_Is_For__c</elementReference>
+                <elementReference>$Record.PSR_to_send_inventory_to_Location__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -180,61 +173,10 @@
             <targetReference>GetDepotAddress</targetReference>
         </connector>
     </assignments>
-    <assignments>
-        <name>SetSelfPSRAddress</name>
-        <label>SetSelfPSRAddress</label>
-        <locationX>314</locationX>
-        <locationY>611</locationY>
-        <assignmentItems>
-            <assignToReference>FinalCity</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.MailingCity</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalStreet</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.MailingStreet</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalState</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.MailingState</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalPostalCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.MailingPostalCode</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>FinalCountry</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.MailingCountry</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>OrderAccountId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Record.PSR_Inventory_Is_For__r.AccountId</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>UpdateAccount</targetReference>
-        </connector>
-    </assignments>
     <decisions>
         <name>CheckForWhereToSend</name>
         <label>CheckForWhereToSend</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>503</locationY>
         <defaultConnector>
             <targetReference>UpdateAccount</targetReference>
@@ -243,13 +185,6 @@
         <rules>
             <name>SentToPatient</name>
             <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Self</stringValue>
-                </rightValue>
-            </conditions>
             <conditions>
                 <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -270,15 +205,8 @@
             <label>SentToPatient</label>
         </rules>
         <rules>
-            <name>SentToSelfPSR</name>
+            <name>SentToPSR</name>
             <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Self</stringValue>
-                </rightValue>
-            </conditions>
             <conditions>
                 <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -287,44 +215,22 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.PSR_Inventory_Is_For__c</leftValueReference>
+                <leftValueReference>$Record.PSR_to_send_inventory_to_Location__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>SetSelfPSRAddress</targetReference>
-            </connector>
-            <label>SentToSelfPSR</label>
-        </rules>
-        <rules>
-            <name>SentToPSR</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>PSR</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.PSR_to_send_inventory_to__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>SetPSRAddress</targetReference>
+                <targetReference>SetPSRLocationId</targetReference>
             </connector>
             <label>SentToPSR</label>
         </rules>
         <rules>
             <name>SentToDepot</name>
-            <conditionLogic>(1 AND 2) OR (3 AND 4 AND 5)</conditionLogic>
+            <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
+                <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Depot</stringValue>
@@ -337,60 +243,32 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Self</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Depot</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Depot_Inventory_Is_For__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>SetDepotId</targetReference>
             </connector>
             <label>SentToDepot</label>
         </rules>
         <rules>
-            <name>SentToSelfDepot</name>
+            <name>Field_Sales</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Where_should_it_be_sent__c</leftValueReference>
+                <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Self</stringValue>
+                    <stringValue>Field Sales</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.Depot_Inventory_Is_For__c</leftValueReference>
+                <leftValueReference>$Record.Ship_To_Information__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>$Record.Who_is_the_Inventory_for__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Depot</stringValue>
-                </rightValue>
-            </conditions>
             <connector>
-                <targetReference>SetSelfDepotId</targetReference>
+                <targetReference>Get_Address</targetReference>
             </connector>
-            <label>SentToSelfDepot</label>
+            <label>Field Sales</label>
         </rules>
     </decisions>
     <environments>Default</environments>
@@ -415,6 +293,27 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Address</name>
+        <label>Get Address</label>
+        <locationX>842</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Address</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Ship_To_Information__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Address</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>GetContactPointAddress</name>
         <label>GetContactPointAddress</label>
@@ -441,12 +340,14 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ContactPointAddress</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>GetDepotAddress</name>
         <label>GetDepotAddress</label>
-        <locationX>842</locationX>
+        <locationX>578</locationX>
         <locationY>719</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -462,14 +363,14 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Address</object>
-        <sortField>LastModifiedDate</sortField>
+        <sortField>CreatedDate</sortField>
         <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>GetStandardPriceBookId</name>
         <label>GetStandardPriceBookId</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>395</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -490,7 +391,7 @@
     <recordLookups>
         <name>GetUserDepartment</name>
         <label>GetUserDepartment</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>1235</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -511,7 +412,7 @@
     <recordLookups>
         <name>GetZollAccountId</name>
         <label>GetZollAccountId</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -534,19 +435,12 @@
     <recordUpdates>
         <name>UpdateAccount</name>
         <label>UpdateAccount</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>1019</locationY>
         <connector>
             <targetReference>UpdateAddressFromPatient</targetReference>
         </connector>
         <filterLogic>or</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <elementReference>OrderAccountId</elementReference>
-            </value>
-        </filters>
         <filters>
             <field>AccountId</field>
             <operator>IsNull</operator>
@@ -565,7 +459,7 @@
     <recordUpdates>
         <name>UpdateAddressFromPatient</name>
         <label>UpdateAddressFromPatient</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>1127</locationY>
         <connector>
             <targetReference>GetUserDepartment</targetReference>
@@ -613,7 +507,7 @@
     <recordUpdates>
         <name>UpdateDepartmentOnSalesOrder</name>
         <label>UpdateDepartmentOnSalesOrder</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>1343</locationY>
         <connector>
             <targetReference>UpdatePriceBookId</targetReference>
@@ -637,7 +531,7 @@
     <recordUpdates>
         <name>UpdatePriceBookId</name>
         <label>UpdatePriceBookId</label>
-        <locationX>710</locationX>
+        <locationX>578</locationX>
         <locationY>1451</locationY>
         <filterLogic>and</filterLogic>
         <filters>
@@ -656,12 +550,12 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>584</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetZollAccountId</targetReference>
         </connector>
-        <filterFormula>(ISNEW() || ISCHANGED({!$Record.Where_should_it_be_sent__c}) || ISCHANGED({!$Record.Who_is_the_Inventory_for__c}) || ISCHANGED({!$Record.Patient_Inventory_Is_For__c}) || ISCHANGED({!$Record.PSR_Inventory_Is_For__c}) || ISCHANGED({!$Record.PSR_to_send_inventory_to__c}) || ISCHANGED({!$Record.Depot_Inventory_Is_For__c}) || ISCHANGED({!$Record.Depot_to_send_inventory_to__c}) || ISCHANGED({!$Record.Shipping_Address_Override__c}))</filterFormula>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.Who_is_the_Inventory_for__c}) || ISCHANGED({!$Record.Patient_Inventory_Is_For__c}) ||  ISCHANGED({!$Record.PSR_to_send_inventory_to_Location__c}) || ISCHANGED({!$Record.Depot_to_send_inventory_to__c}) || ISCHANGED({!$Record.Ship_To_Information__c}) || ISCHANGED({!$Record.Shipping_Address_Override__c}))</filterFormula>
         <object>Order</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

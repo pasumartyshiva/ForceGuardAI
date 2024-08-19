@@ -11,6 +11,9 @@
         <scale>2</scale>
     </aggregates>
     <columns>
+        <field>WorkOrder$Name</field>
+    </columns>
+    <columns>
         <field>WorkOrder$Work_Type__c</field>
     </columns>
     <columns>
@@ -59,16 +62,9 @@
     <columns>
         <field>WorkOrder.Service_Adjustments__r$Deduction_Type__c</field>
     </columns>
-    <filter>
-        <criteriaItems>
-            <column>WorkOrder$Assigned_Resource__c</column>
-            <columnToColumn>false</columnToColumn>
-            <isUnlocked>true</isUnlocked>
-            <operator>notEqual</operator>
-            <value></value>
-        </criteriaItems>
-        <language>en_US</language>
-    </filter>
+    <columns>
+        <field>WorkOrder.Service_Adjustments__r$CreatedBy</field>
+    </columns>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
@@ -82,10 +78,10 @@
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>WorkOrder$Name</field>
+        <field>WorkOrder.Service_Adjustments__r$Paid_With_WO__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Work Order with Adjustments - Final</name>
+    <name>Work Order with Adjustments</name>
     <params>
         <name>co</name>
         <value>1</value>

@@ -14,11 +14,20 @@
     <columns>Subject</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>In_Jeopardy__c</field>
         <operation>equals</operation>
         <value>1</value>
     </filters>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
     <label>In Jeopardy Work Orders</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

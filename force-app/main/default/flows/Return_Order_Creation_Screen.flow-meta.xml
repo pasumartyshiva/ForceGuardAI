@@ -1,10 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>Navigate_to_Return_Order</name>
+        <label>Navigate to Return Order</label>
+        <locationX>644</locationX>
+        <locationY>2054</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>NewReturnOrderRecord.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>Assign_ROLI_fields</name>
+        <label>Assign ROLI fields</label>
+        <locationX>666</locationX>
+        <locationY>1322</locationY>
+        <assignmentItems>
+            <assignToReference>NewROLIRecord.ReturnOrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NewReturnOrderRecord.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewROLIRecord.AssetId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AssetsLoop.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewROLIRecord.Product2Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AssetsLoop.Product2Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewROLIRecord.QuantityReturned</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AssetQuantityFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewROLIList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>NewROLIRecord</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AssetsLoop</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>AssignDefaultValues</name>
         <label>AssignDefaultValues</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>NewReturnOrderRecord.Start_Date__c</assignToReference>
@@ -20,7 +82,7 @@
     <assignments>
         <name>SetNewValues</name>
         <label>SetNewValues</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>NewReturnOrderRecord.CaseId</assignToReference>
@@ -37,13 +99,6 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewReturnOrderRecord.OwnerId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>GetQueueId.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>NewReturnOrderRecord.Status</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -57,15 +112,167 @@
                 <elementReference>CCRFormula</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewReturnOrderRecord.Return_Order_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ReturnOrderCategory</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewReturnOrderRecord.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OwnerId</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>CreateNewReturnOrder</targetReference>
         </connector>
     </assignments>
+    <choices>
+        <name>CCRIncorrectAddress</name>
+        <choiceText>CCR - Shipped to Incorrect Address</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Shipped to Incorrect Address</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRLoanerEquipment</name>
+        <choiceText>CCR - Loaner Equipment</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Loaner Equipment</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRLostEquipment</name>
+        <choiceText>CCR - Lost Equipment</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Lost Equipment</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRPatientReturn</name>
+        <choiceText>CCR - Patient Return</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Patient Return</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRPatientShipped</name>
+        <choiceText>CCR - Patient Shipped</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Patient Shipped</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRPSRReturn</name>
+        <choiceText>CCR - PSR Return</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - PSR Return</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>CCRShippedEquipment</name>
+        <choiceText>CCR - Shipped Equipment</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CCR - Shipped Equipment</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Check_for_Error</name>
+        <label>Check for Error</label>
+        <locationX>182</locationX>
+        <locationY>1106</locationY>
+        <defaultConnector>
+            <targetReference>Check_for_Is_Patient_Ending_Use</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Error_occured</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ErrorOutput</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ErrorScreen</targetReference>
+            </connector>
+            <label>Error occured</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_for_Is_Patient_Ending_Use</name>
+        <label>Check for Is Patient Ending Use</label>
+        <locationX>380</locationX>
+        <locationY>1946</locationY>
+        <defaultConnector>
+            <targetReference>Navigate_to_Return_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RequestEOU</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewReturnOrderRecord.Is_the_Patient_Ending_Use__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsARUser</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Navigate_to_Request_End_of_Use_Flow</targetReference>
+            </connector>
+            <label>RequestEOU</label>
+        </rules>
+        <rules>
+            <name>LogELogEOUOU</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewReturnOrderRecord.Is_the_Patient_Ending_Use__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsARUser</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LogEOU</targetReference>
+            </connector>
+            <label>LogEOU</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>CheckForRecordType</name>
         <label>CheckForRecordType</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>890</locationY>
+        <defaultConnector>
+            <targetReference>Get_Assets</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Order</name>
@@ -83,19 +290,62 @@
             <label>Order</label>
         </rules>
     </decisions>
+    <dynamicChoiceSets>
+        <name>ReturnOrderCategoryPicklist</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Return_Order_Category__c</picklistField>
+        <picklistObject>ReturnOrder</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>AssetQuantityFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISNULL({!AssetsLoop.Quantity}), 1, {!AssetsLoop.Quantity})</expression>
+        <scale>0</scale>
+    </formulas>
     <formulas>
         <name>CCRFormula</name>
         <dataType>String</dataType>
         <expression>IF({!GetOrderDetails.RecordTypeName__c} = &#39;CDx CCR&#39; || {!GetOrderDetails.RecordTypeName__c} = &#39;LifeVest CCR&#39;, {!recordId}, null)</expression>
     </formulas>
     <formulas>
+        <name>IsARUser</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Permission.Asset_Recovery}</expression>
+    </formulas>
+    <formulas>
         <name>OrderFormula</name>
         <dataType>String</dataType>
         <expression>IF({!GetOrderDetails.RecordTypeName__c} = &#39;Order&#39;, {!recordId}, null)</expression>
     </formulas>
+    <formulas>
+        <name>OwnerId</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Permission.Asset_Recovery}, {!$User.Id}, {!Get_Team_Queue.Id})</expression>
+    </formulas>
+    <formulas>
+        <name>ReturnOrderCategory</name>
+        <dataType>String</dataType>
+        <expression>IF({!GetOrderDetails.RecordTypeName__c} =&quot;Order&quot;,{!Return_Order_Category_Picklist},{!Return_Order_Category})</expression>
+    </formulas>
     <interviewLabel>Return Order Creation Screen {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Return Order Creation Screen</label>
+    <loops>
+        <name>AssetsLoop</name>
+        <label>AssetsLoop</label>
+        <locationX>578</locationX>
+        <locationY>1214</locationY>
+        <collectionReference>DisplayAssets.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_ROLI_fields</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_ROLI_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -116,9 +366,22 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordCreates>
+        <name>Create_ROLI_Records</name>
+        <label>Create ROLI Records</label>
+        <locationX>578</locationX>
+        <locationY>1514</locationY>
+        <connector>
+            <targetReference>Check_for_Is_Patient_Ending_Use</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputReference>NewROLIList</inputReference>
+    </recordCreates>
+    <recordCreates>
         <name>CreateNewReturnOrder</name>
         <label>CreateNewReturnOrder</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>782</locationY>
         <connector>
             <targetReference>CheckForRecordType</targetReference>
@@ -126,9 +389,72 @@
         <inputReference>NewReturnOrderRecord</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>Get_Assets</name>
+        <label>Get Assets</label>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assets_Selection_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetOrderDetails.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SerialNumber</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Asset</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Team_Queue</name>
+        <label>Get Team Queue</label>
+        <locationX>380</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SetNewValues</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Asset_Recovery_Team_1</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>GetOrderDetails</name>
         <label>GetOrderDetails</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -145,8 +471,7 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Case</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Order_Id__c</queriedFields>
-        <queriedFields>Order_Id_Clickable__c</queriedFields>
+        <queriedFields>CaseNumber</queriedFields>
         <queriedFields>AccountId</queriedFields>
         <queriedFields>RecordTypeName__c</queriedFields>
         <queriedFields>CCR_Number__c</queriedFields>
@@ -156,7 +481,7 @@
     <recordLookups>
         <name>GetPatientDetails</name>
         <label>GetPatientDetails</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -176,46 +501,118 @@
         <queriedFields>Name</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>GetQueueId</name>
-        <label>GetQueueId</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Assets_Selection_Screen</name>
+        <label>Assets Selection Screen</label>
+        <locationX>578</locationX>
+        <locationY>1106</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
         <connector>
-            <targetReference>SetNewValues</targetReference>
+            <targetReference>AssetsLoop</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Team_1_Queue</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Type</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Queue</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Group</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <runInMode>DefaultMode</runInMode>
+        <fields>
+            <name>DisplayAssets</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>Asset</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Select Assets for Return Order Line Items</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectionMode</name>
+                <value>
+                    <stringValue>MULTI_SELECT</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>minRowSelection</name>
+                <value>
+                    <numberValue>0.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>Get_Assets</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>shouldDisplayLabel</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>isShowSearchBar</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-96cd&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Asset Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SerialNumber&quot;,&quot;guid&quot;:&quot;column-cc56&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Serial Number&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;IsSerialized__c&quot;,&quot;guid&quot;:&quot;column-7b2f&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Serialized&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>ErrorScreen</name>
+        <label>ErrorScreen</label>
+        <locationX>50</locationX>
+        <locationY>1214</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>ErrotScreen</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 18px;&quot;&gt;{!ErrorOutput}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Fault_Screen</name>
+        <label>Fault Screen</label>
+        <locationX>842</locationX>
+        <locationY>1622</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>DisplayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 18px;&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <screens>
         <name>New_Return_Order_Screen</name>
         <label>New Return Order Screen</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Back</backButtonLabel>
         <connector>
-            <targetReference>GetQueueId</targetReference>
+            <targetReference>Get_Team_Queue</targetReference>
         </connector>
         <fields>
             <name>Return_Order_Details</name>
@@ -237,7 +634,7 @@
                     <inputParameters>
                         <name>value</name>
                         <value>
-                            <elementReference>GetOrderDetails.Order_Id__c</elementReference>
+                            <elementReference>GetOrderDetails.CaseNumber</elementReference>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -304,10 +701,48 @@
                     </visibilityRule>
                 </fields>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
+                    <name>Return_Order_Category_Picklist</name>
+                    <choiceReferences>ReturnOrderCategoryPicklist</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Return Order Category</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>GetOrderDetails.RecordTypeName__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Order</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Return_Order_Category</name>
+                    <choiceReferences>CCRLoanerEquipment</choiceReferences>
+                    <choiceReferences>CCRLostEquipment</choiceReferences>
+                    <choiceReferences>CCRPatientReturn</choiceReferences>
+                    <choiceReferences>CCRPatientShipped</choiceReferences>
+                    <choiceReferences>CCRPSRReturn</choiceReferences>
+                    <choiceReferences>CCRShippedEquipment</choiceReferences>
+                    <choiceReferences>CCRIncorrectAddress</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Return Order Category</fieldText>
+                    <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <objectFieldReference>NewReturnOrderRecord.Return_Order_Category__c</objectFieldReference>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>GetOrderDetails.RecordTypeName__c</leftValueReference>
+                            <operator>Contains</operator>
+                            <rightValue>
+                                <stringValue>CCR</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
                     <fieldType>ObjectProvided</fieldType>
@@ -358,6 +793,12 @@
                     <isRequired>false</isRequired>
                     <objectFieldReference>NewReturnOrderRecord.Start_Date__c</objectFieldReference>
                 </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>NewReturnOrderRecord.Is_the_Patient_Ending_Use__c</objectFieldReference>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -374,7 +815,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetOrderDetails</targetReference>
@@ -384,8 +825,11 @@
     <subflows>
         <name>CreateReturnOrderLineItems</name>
         <label>CreateReturnOrderLineItems</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>998</locationY>
+        <connector>
+            <targetReference>Check_for_Error</targetReference>
+        </connector>
         <flowName>Return_Order_Line_Item_Creation</flowName>
         <inputAssignments>
             <name>OrderId</name>
@@ -394,12 +838,55 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <name>PatientId</name>
+            <value>
+                <elementReference>GetOrderDetails.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <name>ReturnOrderId</name>
             <value>
                 <elementReference>NewReturnOrderRecord.Id</elementReference>
             </value>
         </inputAssignments>
+        <outputAssignments>
+            <assignToReference>ErrorOutput</assignToReference>
+            <name>ErrorText</name>
+        </outputAssignments>
     </subflows>
+    <subflows>
+        <name>LogEOU</name>
+        <label>LogEOU</label>
+        <locationX>380</locationX>
+        <locationY>2054</locationY>
+        <flowName>Log_End_Of_Use</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Navigate_to_Request_End_of_Use_Flow</name>
+        <label>Navigate to Request End of Use Flow</label>
+        <locationX>116</locationX>
+        <locationY>2054</locationY>
+        <flowName>Request_End_Of_Use_flow</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>ErrorOutput</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>NewReturnOrderRecord</name>
         <dataType>SObject</dataType>
@@ -407,6 +894,22 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>ReturnOrder</objectType>
+    </variables>
+    <variables>
+        <name>NewROLIList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ReturnOrderLineItem</objectType>
+    </variables>
+    <variables>
+        <name>NewROLIRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ReturnOrderLineItem</objectType>
     </variables>
     <variables>
         <name>recordId</name>

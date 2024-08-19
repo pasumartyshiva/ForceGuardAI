@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>60.0</apiVersion>
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Assign_Address_Validation_Required_Patient_Sales_Order</name>
+        <label>Assign Address Validation Required Patient Sales Order</label>
+        <locationX>578</locationX>
+        <locationY>3143</locationY>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.IsAddressValidationRequired__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Patient_Record</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Assign_Fields_To_Sales_Order_on_Different_Add</name>
         <label>Assign Fields To Sales Order on Different Add</label>
         <locationX>710</locationX>
-        <locationY>1487</locationY>
+        <locationY>2003</locationY>
         <assignmentItems>
             <assignToReference>SalesOrderForPatient.Status</assignToReference>
             <operator>Assign</operator>
@@ -14,7 +30,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SalesOrderForPatient.AccountId</assignToReference>
+            <assignToReference>SalesOrderForPatient.Patient_Inventory_Is_For__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>$Record.Account.Id</elementReference>
@@ -83,6 +99,27 @@
                 <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Case.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Delivery_Date_On_or_Before__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Delivery_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>12:00</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Sales_Order_For_Patient</targetReference>
         </connector>
@@ -91,7 +128,7 @@
         <name>Assign_Fields_To_Sales_Order_on_Same_As_Above_Address</name>
         <label>Assign Fields To Sales Order on Same As Above Address</label>
         <locationX>446</locationX>
-        <locationY>1487</locationY>
+        <locationY>2003</locationY>
         <assignmentItems>
             <assignToReference>SalesOrderForPatient.Status</assignToReference>
             <operator>Assign</operator>
@@ -100,7 +137,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SalesOrderForPatient.AccountId</assignToReference>
+            <assignToReference>SalesOrderForPatient.Patient_Inventory_Is_For__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>$Record.Account.Id</elementReference>
@@ -169,6 +206,27 @@
                 <stringValue>Patient</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Case.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Delivery_Date_On_or_Before__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SalesOrderForPatient.Delivery_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>12:00</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Sales_Order_For_Patient</targetReference>
         </connector>
@@ -177,7 +235,7 @@
         <name>Assignment_4</name>
         <label>Add all the Quantity From Product Consumed</label>
         <locationX>1018</locationX>
-        <locationY>863</locationY>
+        <locationY>1379</locationY>
         <assignmentItems>
             <assignToReference>GarmentCount</assignToReference>
             <operator>Add</operator>
@@ -189,11 +247,123 @@
             <targetReference>Loop_all_Product_Consumed</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Assignment_DOB</name>
+        <label>Assignment DOB</label>
+        <locationX>446</locationX>
+        <locationY>4475</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.PersonBirthdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Patients_Date_Of_Birth__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_Mobile_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_Email</name>
+        <label>Assignment  Email</label>
+        <locationX>446</locationX>
+        <locationY>5075</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.PersonEmail</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Email__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_SSN</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_First_Name</name>
+        <label>Assignment First Name</label>
+        <locationX>446</locationX>
+        <locationY>3575</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.FirstName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Patients_First_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_Last_Name_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_Home_Phone</name>
+        <label>Assignment Home Phone</label>
+        <locationX>446</locationX>
+        <locationY>4175</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.PersonHomePhone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Home_Phone_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_Birthdate_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_Last_Name</name>
+        <label>Assignment Last Name</label>
+        <locationX>446</locationX>
+        <locationY>3875</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.LastName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Patients_Last_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_Home_Phone_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_Mobile</name>
+        <label>Assignment Mobile</label>
+        <locationX>446</locationX>
+        <locationY>4775</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.PersonMobilePhone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Mobile_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Patient_Email_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_SSN</name>
+        <label>Assignment  SSN</label>
+        <locationX>446</locationX>
+        <locationY>5375</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Patient_Record.SSN__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Patient_Agreement_WOLI.Social_Security_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Patient_Record</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Check_Completed_WOLI_Present</name>
         <label>Check Completed WOLI Present</label>
         <locationX>1238</locationX>
-        <locationY>539</locationY>
+        <locationY>1055</locationY>
         <defaultConnectorLabel>WOLI Not Present</defaultConnectorLabel>
         <rules>
             <name>WOLI_Present</name>
@@ -212,10 +382,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Existing_PA_Received_Task</name>
+        <label>Check Existing PA Received Task</label>
+        <locationX>1238</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Get_Patient_Agreement_Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Present</defaultConnectorLabel>
+        <rules>
+            <name>Not_present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_PA_Received_Task.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Confirmation_Department_Queue</targetReference>
+            </connector>
+            <label>Not present</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Garment_Consumed</name>
         <label>Check Garment Consumed</label>
         <locationX>930</locationX>
-        <locationY>1163</locationY>
+        <locationY>1679</locationY>
         <defaultConnectorLabel>Garment Not Consumed</defaultConnectorLabel>
         <rules>
             <name>Garment_Consumed</name>
@@ -237,7 +432,7 @@
         <name>Check_Garment_Count</name>
         <label>Check Garment Count</label>
         <locationX>578</locationX>
-        <locationY>3035</locationY>
+        <locationY>6191</locationY>
         <defaultConnector>
             <targetReference>Create_Order_Product_2_Garments_For_PSR</targetReference>
         </defaultConnector>
@@ -259,17 +454,39 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Patient_Birthdate_Blank</name>
+        <label>Check Patient Birthdate Blank</label>
+        <locationX>578</locationX>
+        <locationY>4367</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_Mobile_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>Birthdate_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.PersonBirthdate</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_DOB</targetReference>
+            </connector>
+            <label>Birthdate Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Patient_Details</name>
         <label>Check Patient Details</label>
         <locationX>578</locationX>
-        <locationY>2627</locationY>
+        <locationY>5783</locationY>
         <defaultConnector>
             <targetReference>Check_Garment_Count</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Matching</defaultConnectorLabel>
         <rules>
             <name>Not_Matching</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>(1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11) AND 12</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Patient_Agreement_WOLI.Patients_First_Name__c</leftValueReference>
                 <operator>NotEqualTo</operator>
@@ -309,41 +526,194 @@
                 <leftValueReference>Get_Patient_Agreement_WOLI.City</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.Account.PersonMailingCity</elementReference>
+                    <elementReference>Get_Contact_Point_Shipping_Default_Address.City</elementReference>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Patient_Agreement_WOLI.StateCode</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.Account.PersonMailingStateCode</elementReference>
+                    <elementReference>Get_Contact_Point_Shipping_Default_Address.StateCode</elementReference>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Patient_Agreement_WOLI.PostalCode</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.Account.PersonMailingPostalCode</elementReference>
+                    <elementReference>Get_Contact_Point_Shipping_Default_Address.PostalCode</elementReference>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Get_Patient_Agreement_WOLI.Street</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.Account.PersonMailingStreet</elementReference>
+                    <elementReference>Get_Contact_Point_Shipping_Default_Address.Street</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Patient_Agreement_WOLI.Social_Security_Number__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Account.SSN__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Patient_Agreement_WOLI.Email__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Account.PersonEmail</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Existing_DE_R_Task.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Group_Id</targetReference>
+                <targetReference>Get_DE_R_Group_Id</targetReference>
             </connector>
             <label>Not Matching</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_Email_Blank</name>
+        <label>Check Patient Email Blank</label>
+        <locationX>578</locationX>
+        <locationY>4967</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_SSN</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>Email_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.PersonEmail</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_Email</targetReference>
+            </connector>
+            <label>Email Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_First_Name_Blank</name>
+        <label>Check Patient First Name Blank</label>
+        <locationX>578</locationX>
+        <locationY>3467</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_Last_Name_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>First_Name_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.FirstName</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_First_Name</targetReference>
+            </connector>
+            <label>First Name Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_Home_Phone_Blank</name>
+        <label>Check Patient Home Phone Blank</label>
+        <locationX>578</locationX>
+        <locationY>4067</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_Birthdate_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>Home_Phone_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.PersonHomePhone</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_Home_Phone</targetReference>
+            </connector>
+            <label>Home Phone Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_Last_Name_Blank</name>
+        <label>Check Patient Last Name Blank</label>
+        <locationX>578</locationX>
+        <locationY>3767</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_Home_Phone_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>Last_Name_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.LastName</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_Last_Name</targetReference>
+            </connector>
+            <label>Last Name Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_Mobile_Blank</name>
+        <label>Check Patient Mobile Blank</label>
+        <locationX>578</locationX>
+        <locationY>4667</locationY>
+        <defaultConnector>
+            <targetReference>Check_Patient_Email_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>Mobile_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.PersonMobilePhone</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_Mobile</targetReference>
+            </connector>
+            <label>Mobile Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_SSN</name>
+        <label>Check Patient SSN</label>
+        <locationX>578</locationX>
+        <locationY>5267</locationY>
+        <defaultConnector>
+            <targetReference>Update_Patient_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Blank</defaultConnectorLabel>
+        <rules>
+            <name>SSN_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.SSN__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_SSN</targetReference>
+            </connector>
+            <label>SSN Blank</label>
         </rules>
     </decisions>
     <decisions>
         <name>Check_the_Address</name>
         <label>Check the Address</label>
         <locationX>578</locationX>
-        <locationY>1379</locationY>
+        <locationY>1895</locationY>
         <defaultConnector>
             <targetReference>Assign_Fields_To_Sales_Order_on_Different_Add</targetReference>
         </defaultConnector>
@@ -368,7 +738,7 @@
         <name>Check_the_Type_and_Language</name>
         <label>Check the Type and Language</label>
         <locationX>578</locationX>
-        <locationY>1787</locationY>
+        <locationY>2303</locationY>
         <defaultConnector>
             <targetReference>Get_Price_Book_Entry_for_Welcome_Kit</targetReference>
         </defaultConnector>
@@ -462,14 +832,40 @@
             <label>Spanish 2.3</label>
         </rules>
     </decisions>
+    <description>This flow is triggered when WorkOrder status changed to &#39;Patient Agreement Processing&#39; and performs many automations including creating Brightree Note(Task), creating Mobile File Upload record once all PA files are generated, creating Sales Order for PSR and Patient and creating DE&amp;R Task if there are discrepancies in Patient data captured by PSR</description>
     <environments>Default</environments>
+    <formulas>
+        <name>BTTaskDueDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 7</expression>
+    </formulas>
+    <formulas>
+        <name>MismatchedFields</name>
+        <dataType>String</dataType>
+        <expression>{!SOURL} &amp; &#39; Following PA values differ from existing Patient data: &#39; &amp; if ({!Get_Patient_Agreement_WOLI.Patients_First_Name__c}!={!$Record.Account.FirstName}, &#39;Patient First Name,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.Patients_Last_Name__c}!={!$Record.Account.LastName},&#39;Patient Last Name,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.Home_Phone_Number__c}!={!$Record.Account.PersonHomePhone},&#39;Home Phone,&#39;,&#39;&#39;)&amp;
+if({!Get_Patient_Agreement_WOLI.Mobile_Number__c}!={!$Record.Account.PersonMobilePhone},&#39;Mobile Number,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.Patients_Date_Of_Birth__c}!={!$Record.Account.PersonBirthdate},&#39;Birth Date,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.Street}!={!$Record.Account.ShippingStreet},&#39;Shipping Street,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.City}!={!$Record.Account.ShippingCity},&#39;Shipping City,&#39;,&#39;&#39;) &amp;
+if(TEXT({!Get_Patient_Agreement_WOLI.StateCode})!=TEXT({!$Record.Account.ShippingStateCode}),&#39;Shipping State,&#39;,&#39;&#39;) &amp;
+if({!Get_Patient_Agreement_WOLI.PostalCode}!={!$Record.Account.ShippingPostalCode},&#39;Shipping Postal Code&#39;,&#39;&#39;)&amp;
+if({!Get_Patient_Agreement_WOLI.Social_Security_Number__c}!={!$Record.Account.SSN__c},&#39;SSN&#39;,&#39;&#39;)&amp;
+if({!Get_Patient_Agreement_WOLI.Email__c}!={!$Record.Account.PersonEmail},&#39;Shipping Postal Code&#39;,&#39;&#39;)</expression>
+    </formulas>
+    <formulas>
+        <name>SOURL</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &#39;/services&#39;, {!$Api.Partner_Server_URL_340}))&amp;{!SalesOrderForPatient.Id}</expression>
+    </formulas>
     <interviewLabel>Patient Agreement Processing {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Patient Agreement Processing</label>
     <loops>
         <name>Loop_all_Product_Consumed</name>
         <label>Loop all Product Consumed</label>
         <locationX>930</locationX>
-        <locationY>755</locationY>
+        <locationY>1271</locationY>
         <collectionReference>Get_Product_Consumed</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -502,7 +898,10 @@
         <name>Create_Order_Product_2_Garments_For_PSR</name>
         <label>Create Order Product 2 Garments For PSR</label>
         <locationX>710</locationX>
-        <locationY>3143</locationY>
+        <locationY>6299</locationY>
+        <connector>
+            <targetReference>Update_Status_to_Activated_For_PSR_Sales_Order</targetReference>
+        </connector>
         <inputAssignments>
             <field>OrderId</field>
             <value>
@@ -540,7 +939,7 @@
         <name>Create_Order_Product_Garment</name>
         <label>Create Order Product Garment</label>
         <locationX>446</locationX>
-        <locationY>3143</locationY>
+        <locationY>6299</locationY>
         <connector>
             <targetReference>Create_Order_Product_Garment_for_PSR</targetReference>
         </connector>
@@ -581,7 +980,10 @@
         <name>Create_Order_Product_Garment_for_PSR</name>
         <label>Create Order Product Garment for PSR</label>
         <locationX>446</locationX>
-        <locationY>3251</locationY>
+        <locationY>6407</locationY>
+        <connector>
+            <targetReference>Update_Sales_Order_For_Patient</targetReference>
+        </connector>
         <inputAssignments>
             <field>OrderId</field>
             <value>
@@ -619,7 +1021,7 @@
         <name>Create_Order_Product_Welcome_Kit</name>
         <label>Create Order Product Welcome Kit</label>
         <locationX>578</locationX>
-        <locationY>2195</locationY>
+        <locationY>2711</locationY>
         <connector>
             <targetReference>Get_Service_territory_Member</targetReference>
         </connector>
@@ -657,10 +1059,51 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>Create_PA_Received_Task</name>
+        <label>Create PA Received Task</label>
+        <locationX>1106</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Get_Patient_Agreement_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>BTTaskDueDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Confirmation_Department_Queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>PA Document Received - Review Needed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>PA Document Received - Review Needed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.CaseId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Sales_Order_For_Patient</name>
         <label>Create Sales Order For Patient</label>
         <locationX>578</locationX>
-        <locationY>1679</locationY>
+        <locationY>2195</locationY>
         <connector>
             <targetReference>Check_the_Type_and_Language</targetReference>
         </connector>
@@ -670,15 +1113,33 @@
         <name>Create_Sales_Order_for_PSR</name>
         <label>Create Sales Order for PSR</label>
         <locationX>578</locationX>
-        <locationY>2411</locationY>
+        <locationY>2927</locationY>
         <assignRecordIdToReference>SalesOrderForPSRID</assignRecordIdToReference>
         <connector>
             <targetReference>Get_Price_Book_Entry_For_Garment</targetReference>
         </connector>
         <inputAssignments>
+            <field>Delivery_Date_On_or_Before__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Delivery_Time__c</field>
+            <value>
+                <stringValue>12:00</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>EffectiveDate</field>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order__c</field>
+            <value>
+                <elementReference>$Record.Case.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -730,7 +1191,7 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Where_should_it_be_sent__c</field>
+            <field>Who_is_the_Inventory_for__c</field>
             <value>
                 <stringValue>PSR</stringValue>
             </value>
@@ -741,20 +1202,20 @@
         <name>Create_Task_For_Patient_Details_Mismatch</name>
         <label>Create Task For Patient Details Mismatch</label>
         <locationX>446</locationX>
-        <locationY>2843</locationY>
+        <locationY>5999</locationY>
         <connector>
             <targetReference>Check_Garment_Count</targetReference>
         </connector>
         <inputAssignments>
             <field>Description</field>
             <value>
-                <stringValue>PA values differ from existing Patient data</stringValue>
+                <elementReference>MismatchedFields</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
-                <elementReference>Get_Group_Id.Id</elementReference>
+                <elementReference>Get_DE_R_Group_Id.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -773,10 +1234,178 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
+        <name>Get_Confirmation_Department_Queue</name>
+        <label>Get Confirmation Department Queue</label>
+        <locationX>1106</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_PA_Received_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Confirmation_Department_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Contact_Point_Shipping_Default_Address</name>
+        <label>Get Contact Point Shipping Default Address</label>
+        <locationX>578</locationX>
+        <locationY>3359</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Patient_First_Name_Blank</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Patient_Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AddressType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Shipping</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsDefault</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ContactPointAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_DE_R_Group_Id</name>
+        <label>Get DE&amp;R Group Id</label>
+        <locationX>446</locationX>
+        <locationY>5891</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Task_For_Patient_Details_Mismatch</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>DE_R_Team</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Existing_DE_R_Task</name>
+        <label>Get Existing DE&amp;R Task</label>
+        <locationX>578</locationX>
+        <locationY>5675</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Patient_Details</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND( 3 OR 4)</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Validate Patient Details</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Validate Patient Details and Address Invalid</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Existing_PA_Received_Task</name>
+        <label>Get Existing PA Received Task</label>
+        <locationX>1238</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Existing_PA_Received_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CaseId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>PA Document Received - Review Needed</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_First_Product_Consumed</name>
         <label>Get First Product Consumed</label>
         <locationX>930</locationX>
-        <locationY>1055</locationY>
+        <locationY>1571</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Garment_Consumed</targetReference>
@@ -808,31 +1437,10 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Group_Id</name>
-        <label>Get Group Id</label>
-        <locationX>446</locationX>
-        <locationY>2735</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Create_Task_For_Patient_Details_Mismatch</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>DE_R_Team</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Group</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Get_Patient_Agreement_Record_Type</name>
         <label>Get Patient Agreement Record Type</label>
         <locationX>1238</locationX>
-        <locationY>323</locationY>
+        <locationY>839</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Patient_Agreement_WOLI</targetReference>
@@ -860,7 +1468,7 @@
         <name>Get_Patient_Agreement_WOLI</name>
         <label>Get Patient Agreement WOLI</label>
         <locationX>1238</locationX>
-        <locationY>431</locationY>
+        <locationY>947</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Completed_WOLI_Present</targetReference>
@@ -892,13 +1500,34 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Patient_Record</name>
+        <label>Get Patient Record</label>
+        <locationX>578</locationX>
+        <locationY>3251</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Contact_Point_Shipping_Default_Address</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Price_Book_Entry_For_Garment</name>
         <label>Get Price Book Entry For Garment</label>
         <locationX>578</locationX>
-        <locationY>2519</locationY>
+        <locationY>3035</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Patient_Details</targetReference>
+            <targetReference>Assign_Address_Validation_Required_Patient_Sales_Order</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -916,7 +1545,7 @@
         <name>Get_Price_Book_Entry_for_Welcome_Kit</name>
         <label>Get Price Book Entry for Welcome Kit</label>
         <locationX>578</locationX>
-        <locationY>2087</locationY>
+        <locationY>2603</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Order_Product_Welcome_Kit</targetReference>
@@ -937,7 +1566,7 @@
         <name>Get_Product_2_1_English</name>
         <label>Get Product 2.1 English</label>
         <locationX>50</locationX>
-        <locationY>1895</locationY>
+        <locationY>2411</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Price_Book_Entry_for_Welcome_Kit</targetReference>
@@ -958,7 +1587,7 @@
         <name>Get_Product_2_1_Spanish</name>
         <label>Get Product 2.1 Spanish</label>
         <locationX>578</locationX>
-        <locationY>1895</locationY>
+        <locationY>2411</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Price_Book_Entry_for_Welcome_Kit</targetReference>
@@ -979,7 +1608,7 @@
         <name>Get_Product_2_3_English</name>
         <label>Get Product 2.3 English</label>
         <locationX>314</locationX>
-        <locationY>1895</locationY>
+        <locationY>2411</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Price_Book_Entry_for_Welcome_Kit</targetReference>
@@ -1000,7 +1629,7 @@
         <name>Get_Product_2_3_Spanish</name>
         <label>Get Product 2.3 Spanish</label>
         <locationX>842</locationX>
-        <locationY>1895</locationY>
+        <locationY>2411</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Price_Book_Entry_for_Welcome_Kit</targetReference>
@@ -1021,7 +1650,7 @@
         <name>Get_Product_Consumed</name>
         <label>Get Product Consumed</label>
         <locationX>930</locationX>
-        <locationY>647</locationY>
+        <locationY>1163</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_all_Product_Consumed</targetReference>
@@ -1056,7 +1685,7 @@
         <name>Get_Service_territory_Member</name>
         <label>Get Service territory Member</label>
         <locationX>578</locationX>
-        <locationY>2303</locationY>
+        <locationY>2819</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Sales_Order_for_PSR</targetReference>
@@ -1084,7 +1713,7 @@
         <name>Get_The_Consumed_Garment_Product</name>
         <label>Get The Consumed Garment Product</label>
         <locationX>578</locationX>
-        <locationY>1271</locationY>
+        <locationY>1787</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_the_Address</targetReference>
@@ -1101,11 +1730,79 @@
         <object>Product2</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_Patient_Record</name>
+        <label>Update Patient Record</label>
+        <locationX>578</locationX>
+        <locationY>5567</locationY>
+        <connector>
+            <targetReference>Get_Existing_DE_R_Task</targetReference>
+        </connector>
+        <inputReference>Get_Patient_Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Sales_Order_For_Patient</name>
+        <label>Update Sales Order For Patient</label>
+        <locationX>446</locationX>
+        <locationY>6515</locationY>
+        <connector>
+            <targetReference>Update_Status_to_Activated_For_PSR_Sales_Order_with_1_Garment</targetReference>
+        </connector>
+        <inputReference>SalesOrderForPatient</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Status_to_Activated_For_PSR_Sales_Order</name>
+        <label>Update Status to Activated For PSR Sales Order</label>
+        <locationX>710</locationX>
+        <locationY>6407</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>SalesOrderForPSRID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Activated</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Order</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Status_to_Activated_For_PSR_Sales_Order_with_1_Garment</name>
+        <label>Update Status to Activated For PSR Sales Order with 1 Garment</label>
+        <locationX>446</locationX>
+        <locationY>6623</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>SalesOrderForPSRID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Shipping_Address_Validated__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Activated</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Order</object>
+    </recordUpdates>
     <start>
         <locationX>1112</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_Patient_Agreement_Record_Type</targetReference>
+            <targetReference>Get_Existing_PA_Received_Task</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
@@ -1121,6 +1818,11 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>TaskDescription</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&#39;&lt;a href=&quot;{!SOURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Sales Order&lt;/a&gt; Following PA values differ from existing Patient data: &#39; &amp;amp; if ({!Get_Patient_Agreement_WOLI.Patients_First_Name__c}!={!$Record.Account.FirstName}, &#39;Patient First Name,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Patients_Last_Name__c}!={!$Record.Account.LastName},&#39;Patient Last Name,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Home_Phone_Number__c}!={!$Record.Account.PersonHomePhone},&#39;Home Phone,&#39;,&#39;&#39;)&amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Mobile_Number__c}!={!$Record.Account.PersonMobilePhone},&#39;Mobile Number,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Patients_Date_Of_Birth__c}!={!$Record.Account.PersonBirthdate},&#39;Birth Date,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Street}!={!$Record.Account.ShippingStreet},&#39;Shipping Street,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.City}!={!$Record.Account.ShippingCity},&#39;Shipping City,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if(TEXT({!Get_Patient_Agreement_WOLI.StateCode})!=TEXT({!$Record.Account.ShippingStateCode}),&#39;Shipping State,&#39;,&#39;&#39;) &amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.PostalCode}!={!$Record.Account.ShippingPostalCode},&#39;Shipping Postal Code&#39;,&#39;&#39;)&amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Social_Security_Number__c}!={!$Record.Account.SSN__c},&#39;SSN&#39;,&#39;&#39;)&amp;amp;&lt;/p&gt;&lt;p&gt;if({!Get_Patient_Agreement_WOLI.Email__c}!={!$Record.Account.PersonEmail},&#39;Shipping Postal Code&#39;,&#39;&#39;)&lt;/p&gt;</text>
+    </textTemplates>
     <variables>
         <name>GarmentCount</name>
         <dataType>Number</dataType>

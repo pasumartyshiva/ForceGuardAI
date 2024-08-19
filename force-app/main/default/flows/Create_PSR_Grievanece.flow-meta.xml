@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>PostChatter</name>
+        <label>PostChatter</label>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>ChatterMessage</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
         <name>Assign_Grievance_Fields</name>
@@ -27,6 +51,20 @@
                 <elementReference>Get_Grievance_Queue_Id.Id</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GrievanceRecord.Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DescriptionInput</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GrievanceRecord.Primary_Nature_of_Grievance__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Primary_Nature_of_Grievance2</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Grievance</targetReference>
         </connector>
@@ -47,7 +85,7 @@
             <assignToReference>GrievanceRecord.CCR__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>CCR.recordId</elementReference>
+                <elementReference>recordId</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -55,6 +93,27 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>Get_Grievance_Queue_Id.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GrievanceRecord.Service_Resource__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ServiceResourceLookup.recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GrievanceRecord.Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Description</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GrievanceRecord.Primary_Nature_of_Grievance__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Primary_Nature_of_Grievance</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -87,6 +146,14 @@
         </rules>
     </decisions>
     <description>This screen flow allows Tech Support users to log a Grievance record against a PSR, to be reviewed and actioned by PSR Coordinators</description>
+    <dynamicChoiceSets>
+        <name>PrimaryNatureOfGrievance</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Primary_Nature_of_Grievance__c</picklistField>
+        <picklistObject>Grievance__c</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <interviewLabel>Create PSR Grievanece {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Grievance</label>
@@ -114,6 +181,9 @@
         <label>Create Grievance</label>
         <locationX>182</locationX>
         <locationY>866</locationY>
+        <connector>
+            <targetReference>PostChatter</targetReference>
+        </connector>
         <inputReference>GrievanceRecord</inputReference>
     </recordCreates>
     <recordLookups>
@@ -204,31 +274,19 @@
                 <name>CCR_Grievance_Input_Screen_Section1_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>GrievanceRecord.Service_Resource__c</objectFieldReference>
-                </fields>
-                <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>GrievanceRecord.Work_Order__c</objectFieldReference>
-                </fields>
-                <fields>
-                    <name>CCR</name>
+                    <name>ServiceResourceLookup</name>
                     <extensionName>flowruntime:lookup</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
                         <name>fieldApiName</name>
                         <value>
-                            <stringValue>CCR__c</stringValue>
+                            <stringValue>Service_Resource__c</stringValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
                         <name>label</name>
                         <value>
-                            <stringValue>CCR</stringValue>
+                            <stringValue>Service Resource</stringValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -238,9 +296,41 @@
                         </value>
                     </inputParameters>
                     <inputParameters>
-                        <name>recordId</name>
+                        <name>required</name>
                         <value>
-                            <elementReference>recordId</elementReference>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>GrievanceRecord.Work_Order__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <name>CCRNumber</name>
+                    <extensionName>flowruntime:url</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>readonly</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>value</name>
+                        <value>
+                            <elementReference>Get_CCR.CCR_Number__c</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>CCR</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -282,10 +372,10 @@
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Description_Old__c</objectFieldReference>
+            <name>Description</name>
+            <fieldText>Description</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>CCR_Grievance_Input_Screen_Section2</name>
@@ -294,10 +384,12 @@
                 <name>CCR_Grievance_Input_Screen_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>GrievanceRecord.Primary_Nature_of_Grievance__c</objectFieldReference>
+                    <name>Primary_Nature_of_Grievance</name>
+                    <choiceReferences>PrimaryNatureOfGrievance</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Primary Nature of Grievance</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -376,6 +468,12 @@
                             <elementReference>recordId</elementReference>
                         </value>
                     </inputParameters>
+                    <inputParameters>
+                        <name>required</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -427,10 +525,10 @@
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
-            <fieldType>ObjectProvided</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <objectFieldReference>GrievanceRecord.Description_Old__c</objectFieldReference>
+            <name>DescriptionInput</name>
+            <fieldText>Description</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>PSR_Grievance_Input_Screen_Section2</name>
@@ -439,10 +537,12 @@
                 <name>PSR_Grievance_Input_Screen_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <fieldType>ObjectProvided</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
-                    <objectFieldReference>GrievanceRecord.Primary_Nature_of_Grievance__c</objectFieldReference>
+                    <name>Primary_Nature_of_Grievance2</name>
+                    <choiceReferences>PrimaryNatureOfGrievance</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Primary Nature of Grievance</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -484,6 +584,11 @@
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>ChatterMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>PSR Grievance logged {!$Flow.CurrentDateTime}</text>
+    </textTemplates>
     <variables>
         <name>GrievanceRecord</name>
         <dataType>SObject</dataType>

@@ -19,6 +19,65 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Device_Download_Data__c.Add_Product_Consumed</value>
+                            <visibilityRule>
+                                <booleanFilter>(1 OR 2) AND (3 OR 4)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.AC}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Work_Order__r.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Dispatched</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Work_Order__r.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>In Progress</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Device_Download_Data__c.Baseline_Review_Completed</value>
+                            <visibilityRule>
+                                <booleanFilter>(1 OR 2) AND (3 OR 4) AND 5</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Work_Order__r.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Dispatched</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Work_Order__r.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>In Progress</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.AC}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Tech_Support}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Work_Order__r.WorkType.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Fitting</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>collapsed</name>
@@ -50,88 +109,42 @@
     <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
-                <fieldItem>Record.Work_Order__r.Fitting_Completed_Date_Time__c</fieldItem>
-                <identifier>RecordWork_Order_rFitting_Completed_Date_Time_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-375e3efd-7542-4586-8dd3-bc103a1df893</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldItem>Record.Work_Order__r.Status</fieldItem>
-                <identifier>RecordWork_Order_rStatusField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-f7d13d11-37d4-4728-9cd7-4737c76f8f17</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-375e3efd-7542-4586-8dd3-bc103a1df893</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column3</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-f7d13d11-37d4-4728-9cd7-4737c76f8f17</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column4</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-05ce0d87-faba-454e-86bd-d8ba69effec3</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
                 <fieldItem>Record.Work_Order__r.Account.Name</fieldItem>
                 <identifier>RecordWork_Order_rAccountNameField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Territory_Name__c</fieldItem>
-                <identifier>RecordTerritory_Name_cField3</identifier>
+                <fieldItem>Record.Work_Order__r.Territory__c</fieldItem>
+                <identifier>RecordWork_Order_rTerritory_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Work_Order__r.CaseId</fieldItem>
+                <identifier>RecordWork_Order_rCaseIdField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Work_Order__c</fieldItem>
                 <identifier>RecordWork_Order_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Work_Order__r.Center_Code__c</fieldItem>
+                <identifier>RecordWork_Order_rCenter_Code_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-00c9b368-f660-4ce4-8354-5391718baa29</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Patient_Number__c</fieldItem>
-                <identifier>RecordPatient_Number_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldItem>Record.Work_Order__r.Patient_Z_Number__c</fieldItem>
@@ -142,6 +155,18 @@
             <fieldInstance>
                 <fieldItem>Record.Work_Order__r.Patient_DOB__c</fieldItem>
                 <identifier>RecordWork_Order_rPatient_DOB_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Work_Order__r.Case.Service_Start_Date__c</fieldItem>
+                <identifier>RecordWork_Order_rCaseService_Start_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Work_Order__r.Fitting_Completed_Date_Time__c</fieldItem>
+                <identifier>RecordWork_Order_rFitting_Completed_Date_Time_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-3ea2871f-c5ee-4bb8-ac84-4edcb72b09ca</name>
@@ -226,24 +251,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-05ce0d87-faba-454e-86bd-d8ba69effec3</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Fit Completion</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection2</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
                     <value>Facet-e5461e15-46ce-4c2d-af8c-0164e6683862</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -252,7 +259,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Patient Information</value>
+                    <value>Patient &amp; MO Information</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
@@ -399,6 +406,32 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Device_Download_Data__c.Work_Order__c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>ProductsConsumed</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>columns</name>
                     <value>Facet-0ea852bd-06b1-4462-8d34-bb1077c85969</value>
                 </componentInstanceProperties>
@@ -448,6 +481,102 @@
         </itemInstances>
         <name>leftcol</name>
         <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>flowArguments</name>
+                    <value>[{&quot;label&quot;:&quot;recordId&quot;,&quot;dataType&quot;:&quot;String&quot;,&quot;supportsRecordId&quot;:true,&quot;value&quot;:&quot;{!Record.Id}&quot;}]</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>flowLayout</name>
+                    <value>oneColumn</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>flowName</name>
+                    <value>Device_Portal_and_5100_Operator_PIN_TOTP_links</value>
+                </componentInstanceProperties>
+                <componentName>flowruntime:interview</componentName>
+                <identifier>flowruntime_interview2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-1bdc1ad9-b0e5-48cc-80e6-0c95358af376</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>active</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-1bdc1ad9-b0e5-48cc-80e6-0c95358af376</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Links</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-d1d1f52b-701d-4ff1-8a2b-5f71923d2b44</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Event_ID__c</fieldItem>
+                <identifier>RecordDownload_ID_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-998ad342-d419-4ae6-9015-8041b82166e5</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Territory_Name__c</fieldItem>
+                <identifier>RecordTerritory_Name_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8e056319-02a8-4b26-809c-b98675cf15e9</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-998ad342-d419-4ae6-9015-8041b82166e5</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-8e056319-02a8-4b26-809c-b98675cf15e9</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-3c2b83b8-ec34-4d95-92a0-4760ceae1155</name>
+        <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
@@ -533,47 +662,23 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Center_Code__c</fieldItem>
-                <identifier>RecordCenter_Code_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-6d5aa073-6027-493b-a28a-ea8d533c0d7b</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <name>Facet-fb6a77c2-2538-43b6-bc71-912ad1092b5c</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-6d5aa073-6027-493b-a28a-ea8d533c0d7b</value>
+                    <name>columns</name>
+                    <value>Facet-3c2b83b8-ec34-4d95-92a0-4760ceae1155</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
                 <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-fb6a77c2-2538-43b6-bc71-912ad1092b5c</value>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column2</identifier>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Information</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-e097e9a9-0c3e-40fe-9790-204b720bac50</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
@@ -590,24 +695,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection7</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-e097e9a9-0c3e-40fe-9790-204b720bac50</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Center Code</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -654,6 +741,16 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-d1d1f52b-701d-4ff1-8a2b-5f71923d2b44</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>flexipage_tabset3</identifier>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>

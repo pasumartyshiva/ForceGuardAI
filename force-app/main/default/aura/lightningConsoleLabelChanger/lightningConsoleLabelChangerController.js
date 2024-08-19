@@ -36,7 +36,7 @@
         if(cmp.get("v.CaseRecord.RecordType.Name") == 'Order'){
             workspaceAPI.setTabLabel({
                 tabId: cmp.get("v.currentTabId"),
-                label: cmp.get("v.CaseRecord.Order_Id__c") + " | Order"
+                label: cmp.get("v.CaseRecord.CaseNumber") + " | Order"
             });
         }
     }

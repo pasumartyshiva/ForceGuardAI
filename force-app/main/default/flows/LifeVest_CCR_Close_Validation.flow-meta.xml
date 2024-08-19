@@ -4,7 +4,7 @@
     <assignments>
         <name>Assign_Critical_Problem_Code</name>
         <label>Assign Critical Problem Code</label>
-        <locationX>677</locationX>
+        <locationX>891</locationX>
         <locationY>503</locationY>
         <assignmentItems>
             <assignToReference>CriticalProblemCodeCount</assignToReference>
@@ -21,7 +21,7 @@
         <name>Filter_Problem_Codes</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filter Problem Codes</label>
-        <locationX>677</locationX>
+        <locationX>891</locationX>
         <locationY>395</locationY>
         <assignNextValueToReference>currentItem_Filter_Problem_Codes</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -41,7 +41,7 @@
     <customErrors>
         <name>CriticalProblemCodeError</name>
         <label>CriticalProblemCodeError</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>827</locationY>
         <customErrorMessages>
             <errorMessage>Please add at least 1 critical Problem Code</errorMessage>
@@ -60,34 +60,33 @@
         </customErrorMessages>
     </customErrors>
     <customErrors>
-        <name>ERDateErroe</name>
-        <label>ERDateErroe</label>
-        <locationX>50</locationX>
-        <locationY>935</locationY>
-        <connector>
-            <targetReference>Check</targetReference>
-        </connector>
-        <customErrorMessages>
-            <errorMessage>Complete this field.</errorMessage>
-            <fieldSelection>ER_Date_Time_End__c</fieldSelection>
-            <isFieldError>true</isFieldError>
-        </customErrorMessages>
-    </customErrors>
-    <customErrors>
         <name>ProblemCodeError</name>
         <label>ProblemCodeError</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>827</locationY>
         <customErrorMessages>
             <errorMessage>Please add at least 1 Problem Code.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
+    <customErrors>
+        <name>Same_Day_Error</name>
+        <label>Same Day Error</label>
+        <locationX>314</locationX>
+        <locationY>1343</locationY>
+        <customErrorMessages>
+            <errorMessage>Please complete miss reason related fields.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <decisions>
         <name>Check</name>
         <label>Check ER Category</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>1127</locationY>
+        <defaultConnector>
+            <targetReference>Check_Miss_Reason_Same_Day</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>ER_Category_is_Blank</name>
@@ -108,7 +107,7 @@
     <decisions>
         <name>Check_Critical_Problem_Codes</name>
         <label>Check Critical Problem Codes</label>
-        <locationX>380</locationX>
+        <locationX>545</locationX>
         <locationY>719</locationY>
         <defaultConnector>
             <targetReference>CriticalProblemCodeError</targetReference>
@@ -133,7 +132,7 @@
     <decisions>
         <name>Check_ER_Date_Time</name>
         <label>Check ER Date/Time</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>827</locationY>
         <defaultConnector>
             <targetReference>Check</targetReference>
@@ -150,15 +149,58 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>ERDateErroe</targetReference>
+                <targetReference>Update_ER_Date_time_End</targetReference>
             </connector>
             <label>ER Date is Blank</label>
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Miss_Reason_Same_Day</name>
+        <label>Check Miss Reason Same Day</label>
+        <locationX>446</locationX>
+        <locationY>1235</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Null</name>
+            <conditionLogic>(1 AND 3) OR (2 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Miss_Reason_Same_Day__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Miss_Reason_24_hour__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>DifferentDay</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>HoursCritical</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>24.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Same_Day_Error</targetReference>
+            </connector>
+            <label>Null</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Problem_Codes</name>
         <label>Check Problem Codes</label>
-        <locationX>974</locationX>
+        <locationX>1238</locationX>
         <locationY>719</locationY>
         <defaultConnector>
             <targetReference>ProblemCodeError</targetReference>
@@ -180,7 +222,7 @@
     <decisions>
         <name>CheckCCRUrgency</name>
         <label>CheckCCRUrgency</label>
-        <locationX>677</locationX>
+        <locationX>891</locationX>
         <locationY>611</locationY>
         <defaultConnector>
             <targetReference>Check_Problem_Codes</targetReference>
@@ -203,6 +245,17 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>DifferentDay</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(TODAY() &gt; DATEVALUE({!$Record.ER_Date_Time_Start__c}),true,false)</expression>
+    </formulas>
+    <formulas>
+        <name>HoursCritical</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ER_Date_Time_End__c}),(NOW() -{!$Record.ER_Date_Time_Start__c})*24,({!$Record.ER_Date_Time_End__c}-{!$Record.ER_Date_Time_Start__c})*24)</expression>
+        <scale>2</scale>
+    </formulas>
     <interviewLabel>LifeVest CCR Close Validation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>LifeVest CCR Close Validation</label>
     <processMetadataValues>
@@ -227,7 +280,7 @@
     <recordLookups>
         <name>Get_Problem_Codes</name>
         <label>Get Problem Codes</label>
-        <locationX>677</locationX>
+        <locationX>891</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -245,8 +298,24 @@
         <object>Problem_Code__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_ER_Date_time_End</name>
+        <label>Update ER Date time End</label>
+        <locationX>116</locationX>
+        <locationY>935</locationY>
+        <connector>
+            <targetReference>Check</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ER_Date_Time_End__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
-        <locationX>551</locationX>
+        <locationX>765</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Problem_Codes</targetReference>

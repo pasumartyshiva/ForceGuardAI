@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>DHC_P_Network_ID_Numeric_Restriction</fullName>
-    <active>true</active>
-    <errorConditionFormula>!ISBLANK( dhcsf__dhcsf_DHC_Parent_Network_ID__c ) &amp;&amp; NOT(REGEX(dhcsf__dhcsf_DHC_Parent_Network_ID__c , &quot;^\\d+$&quot;))</errorConditionFormula>
-    <errorDisplayField>dhcsf__dhcsf_DHC_Parent_Network_ID__c</errorDisplayField>
-    <errorMessage>This field only support Numbers. Please enter only Number as a input for this field.</errorMessage>
-</ValidationRule>

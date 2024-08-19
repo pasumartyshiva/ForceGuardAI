@@ -70,7 +70,7 @@
         <connector>
             <targetReference>Get_Quality_Audit_Queue_id</targetReference>
         </connector>
-        <filterFormula>UPPER({!$Record.Category__c}) = &quot;QUALITY AUDIT DOCUMENT&quot; &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Category__c}))</filterFormula>
+        <filterFormula>TEXT({!$Record.Category__c}) = &quot;Quality Audit Document&quot; &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Category__c}))</filterFormula>
         <object>Content_Suite_Documents__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

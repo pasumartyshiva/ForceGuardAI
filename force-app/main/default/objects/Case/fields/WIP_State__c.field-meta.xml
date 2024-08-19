@@ -12,11 +12,31 @@
         <controllingField>Service_Type__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
-            <sorted>false</sorted>
+            <sorted>true</sorted>
+            <value>
+                <fullName>01 EOU Report pending</fullName>
+                <default>false</default>
+                <label>01 EOU Report pending</label>
+            </value>
             <value>
                 <fullName>01 Initial Intake</fullName>
                 <default>false</default>
                 <label>01 Initial Intake</label>
+            </value>
+            <value>
+                <fullName>02 Fit Credit Pending</fullName>
+                <default>false</default>
+                <label>02 Fit Credit Pending</label>
+            </value>
+            <value>
+                <fullName>02 PAR Pending</fullName>
+                <default>false</default>
+                <label>02 PAR Pending</label>
+            </value>
+            <value>
+                <fullName>10 Appeals</fullName>
+                <default>false</default>
+                <label>10 Appeals</label>
             </value>
             <value>
                 <fullName>10 Pending Medicaid</fullName>
@@ -29,9 +49,34 @@
                 <label>12 HPA Review</label>
             </value>
             <value>
+                <fullName>14 Cancellation Pending</fullName>
+                <default>false</default>
+                <label>14 Cancellation Pending</label>
+            </value>
+            <value>
+                <fullName>15 Pending Baseline Report</fullName>
+                <default>false</default>
+                <label>15 Pending Baseline Report</label>
+            </value>
+            <value>
+                <fullName>15 Pending PAR</fullName>
+                <default>false</default>
+                <label>15 Pending PAR</label>
+            </value>
+            <value>
+                <fullName>25 Senior Review</fullName>
+                <default>false</default>
+                <label>25 Senior Review</label>
+            </value>
+            <value>
                 <fullName>30 KX Review - KX</fullName>
                 <default>false</default>
                 <label>30 KX Review - KX</label>
+            </value>
+            <value>
+                <fullName>35 Appeals Med NEC</fullName>
+                <default>false</default>
+                <label>35 Appeals Med NEC</label>
             </value>
             <value>
                 <fullName>41 Confirmation Pending</fullName>
@@ -44,6 +89,11 @@
                 <label>47 Pap Confirmation Pending</label>
             </value>
             <value>
+                <fullName>Appeals (HFMS Denials)</fullName>
+                <default>false</default>
+                <label>Appeals (HFMS Denials)</label>
+            </value>
+            <value>
                 <fullName>EOU Report Pending (MCT/CEM/HST)</fullName>
                 <default>false</default>
                 <label>EOU Report Pending (MCT/CEM/HST)</label>
@@ -53,15 +103,14 @@
                 <default>false</default>
                 <label>Pending Baseline (HFMS)</label>
             </value>
-            <value>
-                <fullName>Appeals (HFMS Denials)</fullName>
-                <default>false</default>
-                <label>Appeals (HFMS Denials)</label>
-            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>01 Initial Intake</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>02 Fit Credit Pending</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -73,15 +122,67 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>14 Cancellation Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>15 Pending PAR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>25 Senior Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>30 KX Review - KX</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>35 Appeals Med NEC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
             <valueName>41 Confirmation Pending</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>47 Pap Confirmation Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>01 EOU Report pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>02 PAR Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>10 Appeals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>15 Pending Baseline Report</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Appeals (HFMS Denials)</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
@@ -96,13 +197,6 @@
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
             <valueName>Pending Baseline (HFMS)</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>MCT</controllingFieldValue>
-            <controllingFieldValue>CEM</controllingFieldValue>
-            <controllingFieldValue>HFMS</controllingFieldValue>
-            <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Appeals (HFMS Denials)</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

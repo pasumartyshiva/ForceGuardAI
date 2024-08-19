@@ -47,8 +47,8 @@ public class WorkOrder_CandidatesSelectorController {
                                                     FROM ServiceTerritoryMember 
                                                     WHERE ServiceResourceId IN :srIds AND TerritoryType = 'P'];
         Map<ID,ServiceTerritoryMember> stmMap = new map<Id, ServiceTerritoryMember>();
-        List<ServiceResource> srList = [SELECT Id, Name, Email__c, Phone_Number__c, Weekly_Activity_Count__c, Monthly_Fitting_Count__c, Primary_Language__c, Secondary_Languages__c
-                                         		FROM ServiceResource WHERE Id IN :srIds];
+        List<ServiceResource> srList = [SELECT Id, Name, Email__c, Phone_Number__c, Weekly_Activity_Count__c, Monthly_Fitting_Count__c, Primary_Language__c, Secondary_Languages__c,Has_Monitor__c,
+                                         	Age_of_Oldest_Monitor__c FROM ServiceResource WHERE Id IN :srIds];
         Map<ID,ServiceResource> srMap = new map<Id, ServiceResource>(srList);
         
         for (ServiceTerritoryMember stm : stmList) {
@@ -76,7 +76,17 @@ public class WorkOrder_CandidatesSelectorController {
                 candidate.MonthlyFittingCount = integer.valueOf(srMap.get(srId).Monthly_Fitting_Count__c);
                 candidate.PrimaryLanguage = srMap.get(srId).Primary_Language__c;
                 candidate.SecondaryLanguages = srMap.get(srId).Secondary_Languages__c;
+               if(srMap.get(srId).Has_Monitor__c)
+               {
+                   candidate.HasMonitor='Yes';
+               }
+                else
+                {
+                    candidate.HasMonitor='No';
+                }
+                candidate.AgeOfOldestMonitor=integer.valueOf(srMap.get(srId).Age_of_Oldest_Monitor__c);
                 candidate.ResourceLink       = '/' + srId;
+                
             }
             candidate.Grade = results.ResourceIDToScheduleData.get(srId).SchedulingOptions[0].Grade.IntValue();
             candidate.Start = results.ResourceIDToScheduleData.get(srId).SchedulingOptions[0].Interval.Start;

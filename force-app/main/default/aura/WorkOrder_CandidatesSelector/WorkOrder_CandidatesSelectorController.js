@@ -25,7 +25,10 @@
             {label: 'Secondary Languages', fieldName: 'SecondaryLanguages', type: 'String', wrapText: true},
             {label: 'Distance (miles)', fieldName: 'Distance', type: 'Decimal', initialWidth: 150},
             {label: 'Weekly Activity Count', fieldName: 'WeeklyActivityCount', type: 'Decimal'},
-            {label: 'Monthly Fitting Count', fieldName: 'MonthlyFittingCount', type: 'Integer'}
+            {label: 'Has Monitor', fieldName: 'HasMonitor', type: 'String'},
+            {label: 'Age of Oldest Monitor', fieldName: 'AgeOfOldestMonitor', type: 'Decimal'},
+            
+            // {label: 'Monthly Fitting Count', fieldName: 'MonthlyFittingCount', type: 'Integer'}
         ]);
         helper.getSchedulingPoliciesName(component);
         helper.loadAllCandidates(component);

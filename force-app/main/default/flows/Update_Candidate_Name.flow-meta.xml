@@ -1,14 +1,214 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>Assign_Candidate_Territories</name>
+        <label>Assign Candidate Territories</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code.Territory_Hierarchy__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Service_Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code.Service_Territory__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>New_Record_or_Name_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Address_Validated_Flag</name>
+        <label>Update Address Validated Flag</label>
+        <locationX>50</locationX>
+        <locationY>1103</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Address_Validated__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_Candidate_Name</name>
+        <label>Update Candidate Name</label>
+        <locationX>50</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CandidateName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Address_Updated</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Address_Updated</name>
+        <label>Address Updated</label>
+        <locationX>182</locationX>
+        <locationY>995</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AddressUpdated</name>
+            <conditionLogic>(1 OR 2 OR 3 OR 4 OR 5) AND 6 AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Address__City__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__Street__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__StateCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__CountryCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__PostalCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address_Validated__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address_Validated__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Address_Validated_Flag</targetReference>
+            </connector>
+            <label>Address Updated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>New_Record_or_Name_Changed</name>
+        <label>New Record or Name Changed</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <defaultConnector>
+            <targetReference>Address_Updated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NewRecordOrNameChange</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.First_Name__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Last_Name__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Candidate_Name</targetReference>
+            </connector>
+            <label>New Record or Name Change</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>New_Record_Zip_Changed</name>
+        <label>New Record or ZipCode Changed</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>New_Record_or_Name_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NewRecordOrZipCodeChanged</name>
+            <conditionLogic>(1 AND 2) OR 3</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__PostalCode__s</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Address__PostalCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Zip_Code</targetReference>
+            </connector>
+            <label>New Record or Zip Code Changed</label>
+        </rules>
+    </decisions>
+    <description>This flow auto populates fields on Candidate record on creation and update</description>
     <environments>Default</environments>
     <formulas>
         <name>CandidateName</name>
         <dataType>String</dataType>
-        <expression>{!$Record.First_Name__c}  + &apos; &apos; + {!$Record.Last_Name__c}</expression>
+        <expression>{!$Record.First_Name__c}  + &#39; &#39; + {!$Record.Last_Name__c}</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
     </formulas>
     <interviewLabel>Update Candidate Name {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Update Candidate Name</label>
+    <label>Update Candidate Fields</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -28,48 +228,43 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordUpdates>
-        <name>Update_Candidate_Record</name>
-        <label>Update Candidate Record</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
-        <filterLogic>or</filterLogic>
-        <filters>
-            <field>First_Name__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <elementReference>$Record__Prior.First_Name__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Last_Name__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <elementReference>$Record__Prior.Last_Name__c</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Name</field>
-            <value>
-                <elementReference>CandidateName</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <start>
+    <recordLookups>
+        <name>Get_Zip_Code</name>
+        <label>Get Zip Code</label>
         <locationX>50</locationX>
-        <locationY>0</locationY>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Update_Candidate_Record</targetReference>
+            <targetReference>Assign_Candidate_Territories</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>First_Name__c</field>
-            <operator>IsNull</operator>
+            <field>Zip_Code__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <booleanValue>false</booleanValue>
+                <elementReference>$Record.Address__PostalCode__s</elementReference>
             </value>
         </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZIP_Code__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>New_Record_Zip_Changed</targetReference>
+        </connector>
+        <filterFormula>OR(
+ISNEW(),
+ISCHANGED({!$Record.First_Name__c}),
+ISCHANGED({!$Record.Last_Name__c}),
+ISCHANGED({!$Record.Address__Street__s}),
+ISCHANGED({!$Record.Address__City__s}),
+ISCHANGED({!$Record.Address__StateCode__s}),
+ISCHANGED({!$Record.Address__PostalCode__s}),
+ISCHANGED({!$Record.Address__CountryCode__s})
+)</filterFormula>
         <object>Candidate__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

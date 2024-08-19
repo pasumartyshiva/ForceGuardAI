@@ -70,6 +70,18 @@
                 <elementReference>$Record.Id</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Specific_Reason_For_Denial_New_Value__c</field>
+            <value>
+                <elementReference>$Record.SpecificReasonforDenial__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Specific_Reason_For_Denial_Original_Val__c</field>
+            <value>
+                <elementReference>$Record__Prior.SpecificReasonforDenial__c</elementReference>
+            </value>
+        </inputAssignments>
         <object>Dispensing_Decision_History__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -96,6 +108,13 @@
         </filters>
         <filters>
             <field>Management_Approval_Notes__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SpecificReasonforDenial__c</field>
             <operator>IsChanged</operator>
             <value>
                 <booleanValue>true</booleanValue>

@@ -34,6 +34,12 @@
         <locationX>176</locationX>
         <locationY>287</locationY>
         <inputAssignments>
+            <field>Closed_By__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Closed_Date__c</field>
             <value>
                 <elementReference>Today</elementReference>
@@ -47,7 +53,7 @@
         <connector>
             <targetReference>Update_Return_Order</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>Status</field>
             <operator>IsChanged</operator>
@@ -59,7 +65,14 @@
             <field>Status</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Closed</stringValue>
+                <stringValue>Complete &amp; Returned</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
             </value>
         </filters>
         <object>ReturnOrder</object>

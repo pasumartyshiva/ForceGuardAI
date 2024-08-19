@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Assign_EOU_Category_Null</name>
+        <label>Assign EOU Category Null</label>
+        <locationX>138</locationX>
+        <locationY>1247</locationY>
+        <assignmentItems>
+            <assignToReference>updateOrder.End_Of_Use_Category__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Order_EOU_Log_Date</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_EOU_Log_Date_Null</name>
+        <label>Assign EOU Log Date Null</label>
+        <locationX>138</locationX>
+        <locationY>1547</locationY>
+        <assignmentItems>
+            <assignToReference>updateOrder.End_of_Use_Log_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Order</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_EOU_Null</name>
+        <label>Assign EOU Null</label>
+        <locationX>138</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>updateOrder.End_of_Use_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Order_EOU_Category</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Order_Details</name>
+        <label>Assign Order Details</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <assignmentItems>
+            <assignToReference>updateOrder.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Order__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>updateOrder.Reactivation__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Order_EOU</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Order_EOU</name>
+        <label>Check Order EOU</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <defaultConnector>
+            <targetReference>Assign_EOU_Null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Order_EOU_is_Null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order__r.End_of_Use_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Order_EOU_Category</targetReference>
+            </connector>
+            <label>Order EOU is Null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Order_EOU_Category</name>
+        <label>Check Order EOU Category</label>
+        <locationX>50</locationX>
+        <locationY>1139</locationY>
+        <defaultConnector>
+            <targetReference>Assign_EOU_Category_Null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Order_EOU_Category_is_Null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order__r.End_Of_Use_Category__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Order_EOU_Log_Date</targetReference>
+            </connector>
+            <label>Order EOU Category is Null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Order_EOU_Log_Date</name>
+        <label>Check Order EOU Log Date</label>
+        <locationX>50</locationX>
+        <locationY>1439</locationY>
+        <defaultConnector>
+            <targetReference>Assign_EOU_Log_Date_Null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Order_EOU_Log_Date_is_Null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Order__r.End_of_Use_Log_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Order</targetReference>
+            </connector>
+            <label>Order EOU Log Date is Null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Reactivation_Request_Status</name>
+        <label>Check Reactivation Request Status</label>
+        <locationX>226</locationX>
+        <locationY>623</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Reactivation_Request_Status_is_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Reactivation_Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Order_Details</targetReference>
+            </connector>
+            <label>Reactivation Request Status is Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_ReOrder_Review_Status</name>
+        <label>Check ReOrder Review Status</label>
+        <locationX>226</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_Reactivation_Request_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ReOrder_Review_Status_is_Second_Use</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ReOrder_Review_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Second Use</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Patient__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Patient</targetReference>
+            </connector>
+            <label>ReOrder Review Status is Second Use</label>
+        </rules>
+    </decisions>
+    <description>This will be triggered when update made on Reactivation Request</description>
+    <environments>Default</environments>
+    <interviewLabel>Update Order and Patient {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Order and Patient</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Order</name>
+        <label>Update Order</label>
+        <locationX>50</locationX>
+        <locationY>1739</locationY>
+        <inputReference>updateOrder</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Patient</name>
+        <label>Update Patient</label>
+        <locationX>94</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Check_Reactivation_Request_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Patient__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Potential_Second_Use__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>100</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_ReOrder_Review_Status</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND(ISNEW(), OR(ISPICKVAL({!$Record.ReOrder_Review_Status__c}, &#39;Second Use&#39;), ISPICKVAL({!$Record.Reactivation_Request_Status__c}, &#39;Approved&#39;))),
+OR(AND(ISCHANGED({!$Record.ReOrder_Review_Status__c}), ISPICKVAL({!$Record.ReOrder_Review_Status__c}, &#39;Second Use&#39;)),
+AND(ISCHANGED({!$Record.Reactivation_Request_Status__c}), ISPICKVAL({!$Record.Reactivation_Request_Status__c}, &#39;Approved&#39;)
+))
+)</filterFormula>
+        <object>Reactivation_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ReactivationRecordTypeId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>updateOrder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+</Flow>

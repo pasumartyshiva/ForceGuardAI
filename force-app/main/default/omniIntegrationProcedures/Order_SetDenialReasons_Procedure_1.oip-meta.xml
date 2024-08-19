@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniIntegrationProcedure xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customJavaScript>{
+    &quot;HasOnlyMemberId&quot;: false,
+    &quot;ISHPAFacilityValidated&quot;: false,
+    &quot;IsPAPApplicationAttached&quot;: false,
+    &quot;IsBlankInsuranceDocument&quot;: true,
+    &quot;IsValidDiagnosisSMA&quot;: false,
+    &quot;IsPAFCSD&quot;: false,
+    &quot;IsHSTPassed&quot;: false,
+    &quot;HasPrimaryDiagnosisCodeId&quot;: false,
+    &quot;FCPCheck&quot;: true,
+    &quot;IsFormAttached&quot;: false,
+    &quot;FCPCriteria&quot;: &quot;test&quot;,
+    &quot;FCPAllowed&quot;: false,
+    &quot;PFR&quot;: false,
+    &quot;IsPAFSigned&quot;: false,
+    &quot;IsCTPSigned&quot;: false,
+    &quot;PAFCTASubmitted&quot;: false,
+    &quot;PAFCTADenied&quot;: false,
+    &quot;MPFRSTargetAccount&quot;: false,
+    &quot;PPFRSTargetAccount&quot;: false,
+    &quot;VerificationOfDeposit&quot;: false,
+    &quot;CharityCareApplication&quot;: false,
+    &quot;DonationLetter&quot;: false,
+    &quot;AuthCheck&quot;: false,
+    &quot;CSTCheck&quot;: true,
+    &quot;CompleteCopy&quot;: false,
+    &quot;AbleToDispense&quot;: false,
+    &quot;PrePopulatedCopy&quot;: false,
+    &quot;PercentageApproved&quot;: false,
+    &quot;FitPayment&quot;: false,
+    &quot;DownPayment&quot;: false,
+    &quot;MedicaidPending&quot;: false,
+    &quot;PAPApplicationAttached&quot;: false,
+    &quot;CriteriaOnFile&quot;: true,
+    &quot;QualifiedProvider&quot;: false,
+    &quot;AppropriateMO&quot;: true,
+    &quot;ValidDiagnosisSMA&quot;: false,
+    &quot;PECOSEnrolled&quot;: true,
+    &quot;DPC&quot;: false,
+    &quot;MCDEnrolled&quot;: false,
+    &quot;F2F&quot;: false,
+    &quot;HPAValidation&quot;: false,
+    &quot;FacilityValidationMPA&quot;: false,
+    &quot;SendToFRS&quot;: false,
+    &quot;MCTClinical&quot;: false,
+    &quot;HSTClinical&quot;: false,
+    &quot;HFMSClinical&quot;: false,
+    &quot;BillableMO&quot;: true,
+    &quot;AuthDecision&quot;: true,
+    &quot;AuthSubmission&quot;: true,
+    &quot;ValidDiagnosis&quot;: true,
+    &quot;BenefitVerificationCheck&quot;: true,
+    &quot;IsHPACSD&quot;: false,
+    &quot;IsAuthDecision&quot;: true,
+    &quot;IsAuthSubmission&quot;: true,
+    &quot;VerificationStatus&quot;: &quot;Unknown&quot;,
+    &quot;AbleToMakeDecision&quot;: true,
+    &quot;IsAppropriateMO&quot;: true,
+    &quot;IsMCDEnrolled&quot;: false,
+    &quot;CDL&quot;: [
+        {
+            &quot;FileDocClass&quot;: &quot;Blank Insurance Document&quot;
+        }
+    ],
+    &quot;Name&quot;: &quot;test&quot;,
+    &quot;IsBillableMO&quot;: false,
+    &quot;AuthOverride&quot;: &quot;PAF/CTA&quot;,
+    &quot;IsPAPPerApproved&quot;: false,
+    &quot;IsDPC&quot;: false,
+    &quot;CareAuth&quot;: [
+        {
+            &quot;Outcome&quot;: &quot;Submitted&quot;
+        },
+        {
+            &quot;Outcome&quot;: &quot;Approved&quot;
+        }
+    ],
+    &quot;ReviewCount&quot;: 0,
+    &quot;OrderPhysician&quot;: &quot;0036w00000RPp9oAAD&quot;,
+    &quot;IsPECOSEnrolled&quot;: true,
+    &quot;Status&quot;: &quot;Active&quot;,
+    &quot;OrderServiceType&quot;: &quot;LifeVest&quot;,
+    &quot;OrderOwner&quot;: &quot;VA Order Processing Queue&quot;,
+    &quot;Tier&quot;: &quot;Primary&quot;,
+    &quot;ATDAllowed&quot;: false,
+    &quot;IsF2F&quot;: false,
+    &quot;AuthorizationRequirement&quot;: &quot;Auth approval before fit&quot;,
+    &quot;IsFRSUser&quot;: false,
+    &quot;IsCriteriaOnFile&quot;: true,
+    &quot;ExistingDenialReasons&quot;: &quot;No insurance info rcvd;e-Order Auto-Denial: Awaiting Docs&quot;,
+    &quot;FCPInitialCheck&quot;: false,
+    &quot;DiagnosisCodeList&quot;: [
+        {
+            &quot;IsPrimary&quot;: false,
+            &quot;Id&quot;: &quot;0j46w0000004CL3AAM&quot;
+        },
+        {
+            &quot;IsPrimary&quot;: false,
+            &quot;Id&quot;: &quot;0j46w0000004CdPAAU&quot;
+        }
+    ],
+    &quot;IsVerificationInCurrentMonth&quot;: true,
+    &quot;PatientQualifiesMP&quot;: false,
+    &quot;IsHFMSPassed&quot;: false,
+    &quot;IsMCTPassed&quot;: false,
+    &quot;InitialAuthReq&quot;: &quot;Yes&quot;,
+    &quot;DepositReceived&quot;: false,
+    &quot;IsDispensableMO&quot;: true,
+    &quot;IsEpworthRecorded&quot;: false,
+    &quot;MemberPlanId&quot;: &quot;0Sq6w000000CdRGCA0&quot;,
+    &quot;PayerId&quot;: &quot;0016w00000oEOyGAAW&quot;,
+    &quot;IsHPAValidated&quot;: false,
+    &quot;PlanId&quot;: &quot;0Sb6w0000008OfOCAU&quot;,
+    &quot;OrderPatientId&quot;: &quot;0016w00000ndDPdAAM&quot;,
+    &quot;PlanPECOSRequired&quot;: true,
+    &quot;CaseId&quot;: &quot;5006w000006jsS7AAI&quot;,
+    &quot;CoverageSheetType&quot;: &quot;Commercial&quot;,
+    &quot;FacilityId&quot;: &quot;0016w00000neGu1AAE&quot;,
+    &quot;IsCharityCareApplication&quot;: false,
+    &quot;ExistingDispensingDecision&quot;: &quot;Dispensing Denied&quot;,
+    &quot;VerificationDateTime&quot;: &quot;2024-06-08T19:00:00.000Z&quot;,
+    &quot;IsDownPayment&quot;: false,
+    &quot;MOReq&quot;: &quot;Dispensable MO&quot;,
+    &quot;Pending&quot;: false,
+    &quot;IsDonationLetter&quot;: false
+}</customJavaScript>
+    <elementTypeComponentMapping>{&quot;ElementTypeToHTMLTemplateList&quot;:[]}</elementTypeComponentMapping>
+    <isActive>false</isActive>
+    <isIntegrationProcedure>true</isIntegrationProcedure>
+    <isMetadataCacheDisabled>false</isMetadataCacheDisabled>
+    <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+    <isTestProcedure>false</isTestProcedure>
+    <isWebCompEnabled>false</isWebCompEnabled>
+    <language>Procedure</language>
+    <name>OrderSetDenialReasons</name>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>NoInsuranceInfoRcvd</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;No insurance info rcvd\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;No insurance info rcvd\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial1</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%BenefitVerificationCheck% &amp;&amp; (NOT(%IsVerificationInCurrentMonth%) || (%VerificationStatus% != \&quot;Active - Verified\&quot; &amp;&amp; %VerificationStatus% != \&quot;Active - Assumed\&quot;)))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>2.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>PFRDocReq</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Patient Acceptance of Financial Responsibility Required\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Patient Acceptance of Financial Responsibility Required\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial10</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%PFR% &amp;&amp; %BIDCount% &lt; 1)&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>11.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>AABFNoSMA</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%PAFCTADenied% &amp;&amp; %BIDCount% &lt; 2) || (%PAFCTASubmitted% &amp;&amp; (NOT(%IsCTPSigned%) || NOT(%IsPAFSigned%)))&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Auth App. Before Fit - No SMA Allowed\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Auth App. Before Fit - No SMA Allowed\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>2.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>AuthSubDenial</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;%AuthSubmission% &amp;&amp; NOT(%IsAuthDecision%)&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Auth Submission Before Fit Required\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Auth Submission Before Fit Required\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial11</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>12.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>PendingPatientDeposit</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Pending Patient Deposit\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Pending Patient Deposit\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial12</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%VerificationOfDeposit% &amp;&amp; NOT(%DepositReceived%)) || (%FitPayment% &amp;&amp; NOT(%IsDownPayment%) &amp;&amp; %OrderServiceType% == \&quot;LifeVest\&quot;)&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>13.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>NoCoverage</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;No Coverage\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;No Coverage\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial13</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%FitPayment% &amp;&amp; NOT(%IsDownPayment%) &amp;&amp; %OrderServiceType% != \&quot;LifeVest\&quot;)&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>14.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>LVDispOrderNotRcvd</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;%OrderServiceType% == \&quot;LifeVest\&quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Dispensable Order Not Received\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Dispensable Order Not Received\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial2</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%BillableMO% &amp;&amp; NOT(%IsBillableMO%) &amp;&amp; %OrderServiceType% == \&quot;LifeVest\&quot;) || (%AppropriateMO% &amp;&amp; NOT(%IsAppropriateMO%)) || (%DPC% &amp;&amp; NOT(%IsDPC%)) || (%F2F% &amp;&amp; NOT(%IsF2F%)) || (%PECOSEnrolled% &amp;&amp; NOT(%IsPECOSEnrolled%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>3.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>CDxInvalidMO</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;%OrderServiceType% != \&quot;LifeVest\&quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Invalid MO\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Invalid MO\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial3</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%BillableMO% &amp;&amp; NOT(%IsBillableMO%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>4.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>NotMeetPayerCriteria</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Does not Meet Payer Criteria\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Does not Meet Payer Criteria\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial4</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%OrderServiceType% == \&quot;MCT\&quot; &amp;&amp; NOT(%IsMCTPassed%)) || (%OrderServiceType% == \&quot;HST\&quot; &amp;&amp; NOT(%IsHSTPassed%)) || (%OrderServiceType% == \&quot;HFMS\&quot; &amp;&amp; NOT(%IsHFMSPassed%)) || (%ValidDiagnosisSMA% &amp;&amp; NOT(%IsValidDiagnosisSMA%)) || (%ValidDiagnosis% &amp;&amp; NOT(%HasPrimaryDiagnosisCodeId%)) || (%CriteriaOnFile% &amp;&amp; NOT(%IsCriteriaOnFile%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>5.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>InvalidHPAReceived</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Invalid HPA Received\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Invalid HPA Received\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial5</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%HPAValidation% &amp;&amp; NOT(%IsHPAValidated%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>6.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>MCDPrescriberNotEnr</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Medicaid Prescriber Not Enrolled\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Medicaid Prescriber Not Enrolled\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial6</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%MCDEnrolled% &amp;&amp; NOT(%IsMCDEnrolled%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>7.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>FormsRequired</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Forms Required\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Forms Required\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial7</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%CompleteCopy% &amp;&amp; NOT(%IsFormAttached%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>8.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>PendingPAPReview</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Pending PAP Review\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Pending PAP Review\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial8</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%MedicaidPending% &amp;&amp; NOT(%PatientQualifiesMP%)) || (%PercentageApproved% &amp;&amp; NOT(%IsPAPPerApproved%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>9.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <childElements>
+            <isActive>true</isActive>
+            <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+            <level>1.0</level>
+            <name>CharityCareDocInvalid</name>
+            <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+            <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;ExistingDenialReasons&quot; : &quot;=IF(INCLUDES(%ExistingDenialReasons%, \&quot;Charity Care Documents Invalid\&quot;), %ExistingDenialReasons%, CONCAT(%ExistingDenialReasons%, \&quot;;Charity Care Documents Invalid\&quot;))&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;ExistingDenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues2&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+            <sequenceNumber>1.0</sequenceNumber>
+            <type>Set Values</type>
+        </childElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>Denial9</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;(%CharityCareApplication% &amp;&amp; NOT(%IsCharityCareApplication%)) || (%DonationLetter% &amp;&amp; NOT(%IsDonationLetter%))&quot;,
+  &quot;isIfElseBlock&quot; : false,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ConditionalBlock1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>10.0</sequenceNumber>
+        <type>Conditional Block</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>DenialResponse</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;useFormulas&quot; : true,
+  &quot;additionalOutput&quot; : {
+    &quot;DenialReasons&quot; : &quot;%ExistingDenialReasons%&quot;
+  },
+  &quot;returnOnlyAdditionalOutput&quot; : true,
+  &quot;returnFullDataJSON&quot; : false,
+  &quot;responseFormat&quot; : &quot;JSON&quot;,
+  &quot;responseJSONPath&quot; : &quot;&quot;,
+  &quot;responseJSONNode&quot; : &quot;&quot;,
+  &quot;sendJSONPath&quot; : &quot;&quot;,
+  &quot;sendJSONNode&quot; : &quot;&quot;,
+  &quot;responseDefaultData&quot; : { },
+  &quot;vlcResponseHeaders&quot; : { },
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;ResponseAction1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>15.0</sequenceNumber>
+        <type>Response Action</type>
+    </omniProcessElements>
+    <omniProcessElements>
+        <isActive>true</isActive>
+        <isOmniScriptEmbeddable>false</isOmniScriptEmbeddable>
+        <level>0.0</level>
+        <name>SetDefaultDenialReason</name>
+        <omniProcessVersionNumber>0.0</omniProcessVersionNumber>
+        <propertySetConfig>{
+  &quot;executionConditionalFormula&quot; : &quot;&quot;,
+  &quot;failureConditionalFormula&quot; : &quot;&quot;,
+  &quot;failOnStepError&quot; : true,
+  &quot;elementValueMap&quot; : {
+    &quot;DenialReasons&quot; : &quot;%ExistingDenialReasons%&quot;
+  },
+  &quot;responseJSONPath&quot; : &quot;DenialReasons&quot;,
+  &quot;responseJSONNode&quot; : &quot;DenialReasons&quot;,
+  &quot;chainOnStep&quot; : false,
+  &quot;actionMessage&quot; : &quot;&quot;,
+  &quot;show&quot; : null,
+  &quot;label&quot; : &quot;SetValues1&quot;,
+  &quot;disOnTplt&quot; : false
+}</propertySetConfig>
+        <sequenceNumber>1.0</sequenceNumber>
+        <type>Set Values</type>
+    </omniProcessElements>
+    <omniProcessKey>Order_SetDenialReasons</omniProcessKey>
+    <omniProcessType>Integration Procedure</omniProcessType>
+    <propertySetConfig>{
+  &quot;linkToExternalObject&quot; : &quot;&quot;,
+  &quot;trackingCustomData&quot; : { },
+  &quot;includeAllActionsInResponse&quot; : false,
+  &quot;columnsPropertyMap&quot; : [ ],
+  &quot;relationshipFieldsMap&quot; : [ ],
+  &quot;labelSingular&quot; : &quot;&quot;,
+  &quot;labelPlural&quot; : &quot;&quot;,
+  &quot;description&quot; : &quot;&quot;,
+  &quot;nameColumn&quot; : &quot;&quot;,
+  &quot;rollbackOnError&quot; : false,
+  &quot;chainableQueriesLimit&quot; : 50,
+  &quot;chainableDMLStatementsLimit&quot; : null,
+  &quot;chainableCpuLimit&quot; : 2000,
+  &quot;chainableHeapSizeLimit&quot; : null,
+  &quot;chainableDMLRowsLimit&quot; : null,
+  &quot;chainableQueryRowsLimit&quot; : null,
+  &quot;chainableSoslQueriesLimit&quot; : null,
+  &quot;chainableActualTimeLimit&quot; : null,
+  &quot;additionalChainableResponse&quot; : { },
+  &quot;queueableChainableQueriesLimit&quot; : 120,
+  &quot;queueableChainableCpuLimit&quot; : 40000,
+  &quot;queueableChainableHeapSizeLimit&quot; : 6,
+  &quot;ttlMinutes&quot; : 5,
+  &quot;mockResponseMap&quot; : { }
+}</propertySetConfig>
+    <subType>SetDenialReasons</subType>
+    <type>Order</type>
+    <uniqueName>Order_SetDenialReasons_Procedure_1</uniqueName>
+    <versionNumber>1.0</versionNumber>
+    <webComponentKey>83d5784b-0ca2-d6a3-f484-3718ce74ba28</webComponentKey>
+</OmniIntegrationProcedure>

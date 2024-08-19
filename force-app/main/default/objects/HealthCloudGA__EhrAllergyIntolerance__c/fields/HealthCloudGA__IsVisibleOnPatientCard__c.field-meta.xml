@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HealthCloudGA__IsVisibleOnPatientCard__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Returns true if value of Status Code field is NOT equal to &#39; Resolved &#39;, else returns false.</description>
+    <externalId>false</externalId>
+    <formula>IF(  UPPER(HealthCloudGA__StatusLabel__c)   &lt;&gt; &#39;RESOLVED&#39; , true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Returns true if value of Status Label field is NOT equal to &#39; Resolved &#39;, else returns false.</inlineHelpText>
+    <label>IsVisibleOnPatientCard</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

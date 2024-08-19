@@ -4,7 +4,7 @@
     <externalId>false</externalId>
     <label>Escalation Sub Status</label>
     <required>false</required>
-    <trackFeedHistory>false</trackFeedHistory>
+    <trackFeedHistory>true</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
@@ -28,18 +28,70 @@
                 <default>false</default>
                 <label>Invalid Escalation</label>
             </value>
+            <value>
+                <fullName>Does Not Meet Escalation Criteria</fullName>
+                <default>false</default>
+                <label>Does Not Meet Escalation Criteria</label>
+            </value>
+            <value>
+                <fullName>PAP Account</fullName>
+                <default>false</default>
+                <label>PAP Account</label>
+            </value>
+            <value>
+                <fullName>Duplicate Request</fullName>
+                <default>false</default>
+                <label>Duplicate Request</label>
+            </value>
+            <value>
+                <fullName>Order Already Dispensed</fullName>
+                <default>false</default>
+                <label>Order Already Dispensed</label>
+            </value>
+            <value>
+                <fullName>Not a Valid Error</fullName>
+                <default>false</default>
+                <label>Not a Valid Error</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
-            <controllingFieldValue>Resolved</controllingFieldValue>
-            <valueName>Able To Dispense</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>Resolved</controllingFieldValue>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
             <valueName>Dispensing Denied</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
             <valueName>Invalid Escalation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
+            <valueName>Does Not Meet Escalation Criteria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
+            <valueName>PAP Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
+            <valueName>Duplicate Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
+            <valueName>Order Already Dispensed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied Escalation Request</controllingFieldValue>
+            <controllingFieldValue>Sales Leadership Denied</controllingFieldValue>
+            <valueName>Not a Valid Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved for Escalation</controllingFieldValue>
+            <valueName>Able To Dispense</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

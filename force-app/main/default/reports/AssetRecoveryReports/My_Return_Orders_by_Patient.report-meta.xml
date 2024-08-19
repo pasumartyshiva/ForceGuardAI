@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ReturnOrder.ReturnOrderLineItems$Name</field>
+    </columns>
+    <columns>
+        <field>ReturnOrder.ReturnOrderLineItems$Asset.Name</field>
+    </columns>
+    <columns>
+        <field>ReturnOrder.ReturnOrderLineItems$RMA__c</field>
+    </columns>
+    <columns>
+        <field>ReturnOrder.ReturnOrderLineItems$Status__c</field>
+    </columns>
+    <columns>
+        <field>ReturnOrder$Follow_Up_Date__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>ReturnOrder$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>In Progress,New</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ReturnOrder$Account.Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ReturnOrder$Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>My Return Orders by Patient</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Return_Orders_and_Line_Items__c</reportType>
+    <scope>user</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ReturnOrder$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

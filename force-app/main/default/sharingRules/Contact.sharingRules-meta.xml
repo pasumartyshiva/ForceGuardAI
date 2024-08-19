@@ -14,4 +14,18 @@
         </criteriaItems>
         <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
     </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Read_Write_Access_to_NAMA_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Read/Write Access to NAMA Group</label>
+        <sharedTo>
+            <group>NAMA</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>NAMA Contact</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
 </SharingRules>

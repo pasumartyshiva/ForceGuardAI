@@ -4,15 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <externalId>false</externalId>
     <label>Plan the verification is for</label>
-    <lookupFilter>
-        <active>true</active>
-        <filterItems>
-            <field>PurchaserPlan.Payer.Id</field>
-            <operation>equals</operation>
-            <valueField>$Source.Payer_the_Verification_is_for__c</valueField>
-        </filterItems>
-        <isOptional>false</isOptional>
-    </lookupFilter>
     <referenceTo>PurchaserPlan</referenceTo>
     <relationshipLabel>Accreditations</relationshipLabel>
     <relationshipName>Accreditations</relationshipName>

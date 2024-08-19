@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <environments>Default</environments>
+    <formulas>
+        <name>NextReviewDate</name>
+        <dataType>String</dataType>
+        <expression>IF(Text({!$Record.Policy_Review_Cadence__c}) =&quot;Annual&quot;, Text({!$Record.Policy_Review_Date__c}), 
+IF(Text({!$Record.Policy_Review_Cadence__c}) =&quot;Twice a Year&quot;, {!ReviewDatePlus6}, 
+Text({!$Record.Next_Review_Date__c})))</expression>
+    </formulas>
+    <formulas>
+        <name>ReviewDatePlus6</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Policy_Review_Date__c}, 
+&quot;January&quot;,&quot;July&quot;, 
+&quot;February&quot;,&quot;August&quot;,
+&quot;March&quot;,&quot;September&quot;,
+&quot;April&quot;,&quot;October&quot;,
+&quot;May&quot;,&quot;November&quot;,
+&quot;June&quot;,&quot;December&quot;,
+&quot;July&quot;,&quot;January&quot;,
+&quot;August&quot;,&quot;February&quot;,
+&quot;September&quot;,&quot;March&quot;,
+&quot;October&quot;,&quot;April&quot;,
+&quot;November&quot;,&quot;May&quot;,
+&quot;December&quot;,&quot;June&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Update Next Review Date on Policy {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Next Review Date on Policy</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Next_Review_Date</name>
+        <label>Update Next Review Date</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Next_Review_Date__c</field>
+            <value>
+                <elementReference>NextReviewDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Next_Review_Date</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || (ISCHANGED({!$Record.Policy_Review_Cadence__c}) || ISCHANGED({!$Record.Policy_Review_Date__c}))</filterFormula>
+        <object>Policy_Management__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

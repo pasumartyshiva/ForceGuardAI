@@ -36,6 +36,11 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                 
                 this.setDefinition(data);
  this.registerEvents();
+                this.setAttribute(
+                  "class", (this.getAttribute("class") ? this.getAttribute("class") : "") +
+                  " card-0ko6w00000000CqAAI"
+                );
+                this.loadCustomStylesheetAttachement("00P6w00000P7EAFEA3");
                 
                 
               }

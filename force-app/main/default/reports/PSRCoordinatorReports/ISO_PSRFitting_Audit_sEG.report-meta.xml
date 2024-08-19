@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case.WorkOrders$Assigned_Resource__c</field>
+    </columns>
+    <columns>
+        <field>Case.WorkOrders$Patient_Z_Number__c</field>
+    </columns>
+    <columns>
+        <field>Case.WorkOrders$Account</field>
+    </columns>
+    <columns>
+        <field>Case$MO_Received_Date_Time__c</field>
+    </columns>
+    <columns>
+        <field>Case.WorkOrders.ServiceAppointments$SchedStartTime</field>
+    </columns>
+    <columns>
+        <field>Case.WorkOrders$Completion_Date__c</field>
+    </columns>
+    <columns>
+        <field>Case$End_of_Use_Date__c</field>
+    </columns>
+    <format>Tabular</format>
+    <name>ISO PSR/Fitting Audit</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Case_With_WO_With_SA_With_AR__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case.WorkOrders$Completion_Date__c</dateColumn>
+        <interval>INTERVAL_PREVFY</interval>
+    </timeFrameFilter>
+</Report>

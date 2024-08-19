@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Monitor_Downloads_without_Service_Start</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Territory_Name__c</columns>
+    <columns>Asset__c</columns>
+    <columns>Work_Order__c</columns>
+    <columns>Service_Start_Date__c</columns>
+    <columns>Center_Code__c</columns>
+    <columns>Monitor_Serial__c</columns>
+    <columns>Last_Download_Date_Time__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Service_Start_Date__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Monitor Downloads without SLA Start Date</label>
+</ListView>

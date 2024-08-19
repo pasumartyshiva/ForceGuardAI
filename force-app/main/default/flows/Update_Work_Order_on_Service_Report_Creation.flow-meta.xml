@@ -5,7 +5,7 @@
         <name>Assign_New_Record_Variables</name>
         <label>Assign New Record Variables</label>
         <locationX>182</locationX>
-        <locationY>1463</locationY>
+        <locationY>1355</locationY>
         <assignmentItems>
             <assignToReference>NewContentDocumentLink.ContentDocumentId</assignToReference>
             <operator>Assign</operator>
@@ -28,7 +28,7 @@
         <name>Assign_Work_Step_Status</name>
         <label>Assign Work Step Status</label>
         <locationX>50</locationX>
-        <locationY>2003</locationY>
+        <locationY>1895</locationY>
         <assignmentItems>
             <assignToReference>Get_Work_Step.Status</assignToReference>
             <operator>Assign</operator>
@@ -44,7 +44,7 @@
         <name>Set_Variable_IsSigned</name>
         <label>Set Variable IsSigned</label>
         <locationX>50</locationX>
-        <locationY>839</locationY>
+        <locationY>731</locationY>
         <assignmentItems>
             <assignToReference>IsSigned</assignToReference>
             <operator>Assign</operator>
@@ -60,7 +60,7 @@
         <name>Update_Document_Name</name>
         <label>Update Document Name</label>
         <locationX>182</locationX>
-        <locationY>1247</locationY>
+        <locationY>1139</locationY>
         <assignmentItems>
             <assignToReference>Get_Content_Document.Title</assignToReference>
             <operator>Assign</operator>
@@ -99,7 +99,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Work_Order_Status</targetReference>
+                <targetReference>Is_Report_Digitally_Signed</targetReference>
             </connector>
             <label>Patient Agreement</label>
         </rules>
@@ -108,7 +108,7 @@
         <name>Check_Work_Step</name>
         <label>Check Work Step</label>
         <locationX>182</locationX>
-        <locationY>1895</locationY>
+        <locationY>1787</locationY>
         <defaultConnectorLabel>Work Step Not Found</defaultConnectorLabel>
         <rules>
             <name>Work_Step_Found</name>
@@ -130,7 +130,7 @@
         <name>Is_Report_Digitally_Signed</name>
         <label>Is Report Digitally Signed?</label>
         <locationX>182</locationX>
-        <locationY>731</locationY>
+        <locationY>623</locationY>
         <defaultConnector>
             <targetReference>Get_Files</targetReference>
         </defaultConnector>
@@ -183,7 +183,7 @@
         <name>Create_Files_on_WorkOrder</name>
         <label>Create Files on WorkOrder</label>
         <locationX>182</locationX>
-        <locationY>1571</locationY>
+        <locationY>1463</locationY>
         <connector>
             <targetReference>Update_WOLI</targetReference>
         </connector>
@@ -193,7 +193,7 @@
         <name>Get_Content_Document</name>
         <label>Get Content Document</label>
         <locationX>182</locationX>
-        <locationY>1139</locationY>
+        <locationY>1031</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Update_Document_Name</targetReference>
@@ -214,7 +214,7 @@
         <name>Get_Files</name>
         <label>Get Files</label>
         <locationX>182</locationX>
-        <locationY>1031</locationY>
+        <locationY>923</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Content_Document</targetReference>
@@ -256,7 +256,7 @@
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
         <locationX>182</locationX>
-        <locationY>1787</locationY>
+        <locationY>1679</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Work_Step</targetReference>
@@ -284,7 +284,7 @@
         <name>Update_WOLI</name>
         <label>Update WOLI</label>
         <locationX>182</locationX>
-        <locationY>1679</locationY>
+        <locationY>1571</locationY>
         <connector>
             <targetReference>Get_Work_Step</targetReference>
         </connector>
@@ -311,41 +311,17 @@
         <object>WorkOrderLineItem</object>
     </recordUpdates>
     <recordUpdates>
-        <name>Update_Work_Order_Status</name>
-        <label>Update Work Order Status</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
-        <connector>
-            <targetReference>Is_Report_Digitally_Signed</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Work_Order_Line_Item.WorkOrderId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Patient Agreement Received</stringValue>
-            </value>
-        </inputAssignments>
-        <object>WorkOrder</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>Update_Work_Step</name>
         <label>Update Work Step</label>
         <locationX>50</locationX>
-        <locationY>2111</locationY>
+        <locationY>2003</locationY>
         <inputReference>Get_Work_Step</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>UpdateContentDocument</name>
         <label>Update Content Document</label>
         <locationX>182</locationX>
-        <locationY>1355</locationY>
+        <locationY>1247</locationY>
         <connector>
             <targetReference>Assign_New_Record_Variables</targetReference>
         </connector>
@@ -369,7 +345,7 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>IsSigned</name>
         <dataType>Boolean</dataType>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MPASignedWithHPARequired</fullName>
+    <active>true</active>
+    <description>Do not allow Specific_Denial_Reason to HPA Required - No SMA Allowed if MPA Signed is checked in Hospital Facility</description>
+    <errorConditionFormula>And(Includes(SpecificReasonforDenial__c,&#39;HPA Required - No SMA Allowed&#39;), Facility__r.MPA_Signed__c ==true ,Text(Facility__r.Firm_Type__c) ==&#39;Hospital&#39;)</errorConditionFormula>
+    <errorMessage>Hospital does not require an HPA as they have an MPA signed.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,39 @@
+<apex:page id="FATC" title="Field Audit Trail Cockpit" standardStylesheets="false" controller="rcfatp.FATC_Controller" showHeader="true" sideBar="false">
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <apex:slds />
+        <!-- <apex:stylesheet value="{!URLFOR($Resource.drp_deps,'/drp_deps/tippy.css')}" /> -->
+        <apex:stylesheet value="{!URLFOR($Resource.rcfatp__drp_deps, '/drp_deps/FATC/dist/style.css')}" />
+        <!-- <apex:includeScript value="{!URLFOR($Resource.drp_deps,'/drp_deps/tippy.min.js')}" /> -->
+        <apex:includeScript value="{!URLFOR($Resource.rcfatp__drp_deps,'/drp_deps/promisePolyfill.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.rcfatp__drp_deps,'/drp_deps/endsWithPolyfill.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.rcfatp__drp_deps,'/drp_deps/objectAssignPolyfill.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.rcfatp__drp_deps,'/drp_deps/svg4everybody.min.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.rcfatp__drp_deps,'/drp_deps/schwartzianTransformSortBy.js')}" />
+        <apex:includeScript value="../../soap/ajax/42.0/connection.js" />
+        <script>
+            svg4everybody()
+            var dataFromSF = {
+                RevCultLogo: '{!URLFOR($Resource.drp_deps, "/drp_deps/FATC/dist/RevCultLogo.png")}',
+                sessionId: '{!$Api.Session_ID}',
+                theme: '{!$User.UITheme}',
+                userId: '{!$User.Id}',
+                info: '{!URLFOR($Asset.SLDS, "/assets/icons/utility-sprite/svg/symbols.svg#info")}',
+                edit: '{!URLFOR($Asset.SLDS, "/assets/icons/utility-sprite/svg/symbols.svg#edit")}',
+                switch: '{!URLFOR($Asset.SLDS, "/assets/icons/utility-sprite/svg/symbols.svg#switch")}',
+                arrowUp: '{!URLFOR($Asset.SLDS, "/assets/icons/utility-sprite/svg/symbols.svg#arrowup")}',
+                arrowDown: '{!URLFOR($Asset.SLDS, "/assets/icons/utility-sprite/svg/symbols.svg#arrowdown")}',
+                getHistoryTableNames: {!$RemoteAction.FATC_Controller.getHistoryTableNames},
+                isFatEnabled: {!$RemoteAction.FATC_Controller.isFatEnabled},
+                getBaseUrl: {!$RemoteAction.FATC_Controller.getBaseUrl},
+                checkMetadataApi: {!$RemoteAction.FATC_Controller.checkMetadataApi}
+            }
+        </script>
+    </head>
+    <body class="slds-scope">
+        <div id="app"></div>
+        <script src="{!URLFOR($Resource.drp_deps, '/drp_deps/FATC/dist/build.js')}"></script>
+    </body>
+</apex:page>

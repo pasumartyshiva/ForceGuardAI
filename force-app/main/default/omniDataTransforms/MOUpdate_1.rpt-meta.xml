@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniDataTransform xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <assignmentRulesUsed>false</assignmentRulesUsed>
+    <deletedOnSuccess>false</deletedOnSuccess>
+    <errorIgnored>false</errorIgnored>
+    <expectedInputJson>{
+  &quot;objectList&quot; : {
+    &quot;ContextId&quot; : &quot;0WO6w000001NFFkGAO&quot;,
+    &quot;omniscriptId&quot; : &quot;0jN6w000000CavbEAC&quot;,
+    &quot;language&quot; : &quot;English&quot;,
+    &quot;type&quot; : &quot;Case&quot;,
+    &quot;runMode&quot; : &quot;preview&quot;,
+    &quot;sId&quot; : &quot;0jN6w000000CavbEAC&quot;,
+    &quot;theme&quot; : &quot;lightning&quot;,
+    &quot;subType&quot; : &quot;MOUpdate&quot;,
+    &quot;timeStamp&quot; : &quot;2024-04-19T14:22:47.878Z&quot;,
+    &quot;userProfile&quot; : &quot;System Administrator&quot;,
+    &quot;userTimeZoneName&quot; : &quot;America/New_York&quot;,
+    &quot;userTimeZone&quot; : &quot;-240&quot;,
+    &quot;userCurrencyCode&quot; : &quot;USD&quot;,
+    &quot;userName&quot; : &quot;somesh.mahapatra@zolldev.com&quot;,
+    &quot;userId&quot; : &quot;0056w000003OWnVAAW&quot;,
+    &quot;omniProcessId&quot; : &quot;0jN6w000000CavbEAC&quot;,
+    &quot;localTimeZoneName&quot; : &quot;Asia/Calcutta&quot;,
+    &quot;WOID&quot; : &quot;0WO6w000001NFFkGAO&quot;,
+    &quot;MissingDeviceSettings&quot; : false,
+    &quot;Facility&quot; : &quot;0016w00000pByFyAAK&quot;,
+    &quot;CaseStatus&quot; : &quot;Dispensing&quot;,
+    &quot;DispensingDecision&quot; : &quot;Able to Dispense&quot;,
+    &quot;FacilityId&quot; : &quot;0016w00000oFLZhAAO&quot;,
+    &quot;Case&quot; : &quot;5006w000005IfotAAC&quot;,
+    &quot;PrescriberId&quot; : &quot;0036w00000RuVawAAF&quot;,
+    &quot;FittingPostalCode&quot; : &quot;78717-3813&quot;,
+    &quot;FittingCity&quot; : &quot;AUSTIN&quot;,
+    &quot;FittingStreet&quot; : &quot;15904 DOUBLE EAGLE DR&quot;,
+    &quot;Status&quot; : &quot;New&quot;,
+    &quot;MOUpdate&quot; : {
+      &quot;Account&quot; : &quot;0016w00000ndDRPAA2&quot;,
+      &quot;Contact&quot; : &quot;0036w00000Ru96uAAB&quot;,
+      &quot;VFHeartRate&quot; : &quot;240&quot;,
+      &quot;VTHeartRate&quot; : &quot;240&quot;,
+      &quot;Prescriber&quot; : &quot;0036w00000Ru96uAAB&quot;,
+      &quot;FacilityName&quot; : &quot;0016w00000ndDRPAA2&quot;,
+      &quot;CenterCode&quot; : &quot;09890&quot;,
+      &quot;Energy1&quot; : &quot;125&quot;,
+      &quot;Energy2&quot; : &quot;125&quot;,
+      &quot;Energy3&quot; : &quot;125&quot;,
+      &quot;Energy4&quot; : &quot;125&quot;,
+      &quot;Energy5&quot; : &quot;125&quot;
+    },
+    &quot;contextId&quot; : &quot;0WO6w000001NFFkGAO&quot;
+  },
+  &quot;bundleName&quot; : &quot;MOUpdate&quot;,
+  &quot;omniScriptId&quot; : &quot;0jN6w000000CavbEAC&quot;,
+  &quot;elementName&quot; : &quot;DataRaptorPostAction1&quot;
+}</expectedInputJson>
+    <fieldLevelSecurityEnabled>false</fieldLevelSecurityEnabled>
+    <inputType>JSON</inputType>
+    <name>MOUpdate</name>
+    <nullInputsIncludedInOutput>false</nullInputsIncludedInOutput>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom8925</globalKey>
+        <inputFieldName>MOUpdate:VFHeartRate</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>VF_Heart_Rate_BPM__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom7564</globalKey>
+        <inputFieldName>MOUpdate:CenterCode</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Center_Code__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>true</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <globalKey>MOUpdateCustom5067</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <migrationValue>FAKEMAPPING</migrationValue>
+        <name>MOUpdate</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>WorkOrder</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <formulaConverted>| var:${MOUpdate:FicilityId var:MOUpdate:FacilityName} != true &#39;&#39; IF</formulaConverted>
+        <formulaExpression>IF(${MOUpdate:FicilityId!=MOUpdate:FacilityName},true,&#39;&#39;)</formulaExpression>
+        <formulaResultPath>FacilityName</formulaResultPath>
+        <formulaSequence>1.0</formulaSequence>
+        <globalKey>MOUpdateCustom7859</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Formula</outputFieldName>
+        <outputObjectName>Formula</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom3711</globalKey>
+        <inputFieldName>MOUpdate:VTHeartRate</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>VT_Heart_Rate_BPM__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom5508</globalKey>
+        <inputFieldName>MOUpdate:Energy2</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Energy2_Joules__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom9072</globalKey>
+        <inputFieldName>MOUpdate:Energy4</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Energy4_Joules__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom9385</globalKey>
+        <inputFieldName>MOUpdate:Energy3</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Energy3_Joules__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom812</globalKey>
+        <inputFieldName>MOUpdate:Account</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Facility__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom6640</globalKey>
+        <inputFieldName>MOUpdate:Energy1</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Energy1_Joules__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>true</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <globalKey>MOUpdateCustom3029</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <migrationValue>FAKEMAPPING</migrationValue>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom6937</globalKey>
+        <inputFieldName>MOUpdate:Contact</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Prescribing_Physician__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <globalKey>MOUpdateCustom6758</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedFieldName>CaseId</linkedFieldName>
+        <linkedObjectSequence>1.0</linkedObjectSequence>
+        <migrationValue>FAKEMAPPING</migrationValue>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom4594</globalKey>
+        <inputFieldName>ContextId</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>WorkOrder</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>MOUpdateCustom4790</globalKey>
+        <inputFieldName>MOUpdate:Energy5</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>MOUpdate</name>
+        <outputCreationSequence>2.0</outputCreationSequence>
+        <outputFieldName>Energy5_Joules__c</outputFieldName>
+        <outputObjectName>Case</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <outputType>SObject</outputType>
+    <previewJsonData>{
+  &quot;MOUpdate&quot; : {
+    &quot;VTHeartRate&quot; : &quot;200&quot;,
+    &quot;Energy1&quot; : &quot;100&quot;,
+    &quot;Energy3&quot; : &quot;100&quot;,
+    &quot;Energy5&quot; : &quot;100&quot;,
+    &quot;Energy2&quot; : &quot;100&quot;,
+    &quot;VFHeartRate&quot; : &quot;200&quot;,
+    &quot;Energy4&quot; : &quot;100&quot;,
+    &quot;FacilityId&quot; : &quot;hjk&quot;,
+    &quot;FacilityName&quot; : &quot;hhh&quot;
+  },
+  &quot;ContextId&quot; : &quot;0WO6w000001hHKJGA2&quot;
+}</previewJsonData>
+    <processSuperBulk>false</processSuperBulk>
+    <responseCacheTtlMinutes>0.0</responseCacheTtlMinutes>
+    <rollbackOnError>false</rollbackOnError>
+    <sourceObject>json</sourceObject>
+    <sourceObjectDefault>false</sourceObjectDefault>
+    <synchronousProcessThreshold>0.0</synchronousProcessThreshold>
+    <type>Load</type>
+    <uniqueName>MOUpdate_1</uniqueName>
+    <versionNumber>1.0</versionNumber>
+    <xmlDeclarationRemoved>false</xmlDeclarationRemoved>
+</OmniDataTransform>

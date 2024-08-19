@@ -15,7 +15,7 @@
                         <valueListItems>
                             <value>Case.Log_End_Of_Use</value>
                             <visibilityRule>
-                                <booleanFilter>1 OR (2 AND (3 OR 4 OR 5 OR 6))</booleanFilter>
+                                <booleanFilter>(1 OR (2 AND (3 OR 4 OR 5 OR 6))) AND 7</booleanFilter>
                                 <criteria>
                                     <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
                                     <operator>EQUAL</operator>
@@ -46,6 +46,21 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>Device Delivery</rightValue>
                                 </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Dispensing_Decision__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Able to Dispense</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Request_End_Of_Use</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
@@ -73,16 +88,6 @@
                         <valueListItems>
                             <value>CustomButton.Case.Create_Care_Auth</value>
                         </valueListItems>
-                        <valueListItems>
-                            <value>Case.Send_Empty_Box</value>
-                            <visibilityRule>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.Asset_Recovery}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -103,7 +108,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>5</value>
+                    <value>10</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel</identifier>
@@ -123,7 +128,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>hideUpdateButton</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>variant</name>
@@ -141,10 +146,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Order_Id__c</fieldItem>
-                <identifier>RecordOrder_Id_cField</identifier>
+                <fieldItem>Record.CaseNumber</fieldItem>
+                <identifier>RecordCaseNumberField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -175,6 +180,26 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Interpreting_Physician__c</fieldItem>
                 <identifier>RecordInterpreting_Physician_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.AR_Review_Results__c</fieldItem>
+                <identifier>RecordAR_Review_Results_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.AR_Review_Notes__c</fieldItem>
+                <identifier>RecordAR_Review_Notes_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d1499376-dbb7-43c2-823d-7e771c4ec90a</name>
@@ -209,6 +234,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.ContactEmail</fieldItem>
                 <identifier>RecordContactEmailField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_Patient_Active__c</fieldItem>
+                <identifier>RecordIs_Patient_Active_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -329,6 +364,16 @@
                 <identifier>RecordEnd_of_Use_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Who_Reactivated_the_Cancelled_Order__c</fieldItem>
+                <identifier>RecordWho_Reactivated_the_Cancelled_Order_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-1fabdc2b-2af9-4e1e-926f-b3d7b3c08d87</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -411,6 +456,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.End_of_Use_Log_Date__c</fieldItem>
                 <identifier>RecordEnd_of_Use_Log_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DateTime_Reactivated__c</fieldItem>
+                <identifier>RecordDateTime_Reactivated_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6ff4893c-d6d8-48b3-ab90-34ce875e6f00</name>
@@ -901,7 +956,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>fieldName</name>
-                    <value>Order_Id__c</value>
+                    <value>CaseNumber</value>
                 </componentInstanceProperties>
                 <componentName>lightningConsoleLabelChanger</componentName>
                 <identifier>c_lightningConsoleLabelChanger</identifier>
@@ -1074,7 +1129,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>
-                    <value>10</value>
+                    <value>5</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>parentFieldApiName</name>
@@ -1105,6 +1160,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Request_Status__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Service_Type__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>OWNER.FIRST_NAME</value>
@@ -1416,6 +1474,75 @@
                 <identifier>force_relatedListSingleContainer3</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Assets__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>ASSET.NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>ASSET.SERIAL_NUMBER</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>ASSET.INSTALL_DATE</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>ACCOUNT.NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>PRODUCT2.NAME</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Assets</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList7</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-844ac130-7f37-4dc2-8fce-222973a11f0c</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -1531,6 +1658,75 @@
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
                 <identifier>force_relatedListSingleContainer7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Order_Queue_Timeline__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Name__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Assigned_Date_Time__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Queue_Removal_Date_Time__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Hours_in_Queue__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Order Queue Timeline</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList6</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-fd58bcc1-efd1-4d64-b2c3-484820549439</name>

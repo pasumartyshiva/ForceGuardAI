@@ -2,17 +2,18 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Follow_Ups</fullName>
     <columns>Name</columns>
-    <columns>Jeopardy_Image__c</columns>
-    <columns>Account</columns>
     <columns>ServiceTerritory</columns>
-    <columns>Order_Status__c</columns>
-    <columns>Subject</columns>
+    <columns>Account</columns>
     <columns>Priority</columns>
-    <columns>Status</columns>
-    <columns>Assigned_Resource__c</columns>
-    <columns>Due_Date__c</columns>
     <columns>CreatedDate</columns>
-    <columns>CreatedBy</columns>
+    <columns>Due_Date__c</columns>
+    <columns>Jeopardy_Image__c</columns>
+    <columns>Assigned_Resource__c</columns>
+    <columns>Status</columns>
+    <columns>Scheduled_Service_Appt_Time__c</columns>
+    <columns>LastModifiedBy</columns>
+    <columns>LastModifiedDate</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>WorkType</field>
@@ -35,4 +36,7 @@
         <value>WorkOrder.Follow_Up</value>
     </filters>
     <label>Active Follow-Ups</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

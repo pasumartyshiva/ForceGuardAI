@@ -854,6 +854,7 @@ SUBSTITUTE({!DefaultUserTerritories_ToUpdate}, {!SelectedTerritoryCodeToRemove},
             </defaultValue>
             <fieldText>Add All Territories as My Default</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -861,6 +862,7 @@ SUBSTITUTE({!DefaultUserTerritories_ToUpdate}, {!SelectedTerritoryCodeToRemove},
             <choiceReferences>chServiceTerritoriesToAdd</choiceReferences>
             <dataType>String</dataType>
             <fieldType>MultiSelectPicklist</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -965,6 +967,7 @@ SUBSTITUTE({!DefaultUserTerritories_ToUpdate}, {!SelectedTerritoryCodeToRemove},
             <dataType>Boolean</dataType>
             <fieldText>Remove All Service Territories as My Default</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Update My Default Territories</nextOrFinishButtonLabel>

@@ -13,6 +13,7 @@
     <columns>Override_Fee_for_Service__c</columns>
     <columns>CreatedBy</columns>
     <columns>CreatedDate</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>WorkType</field>
@@ -24,5 +25,18 @@
         <operation>equals</operation>
         <value>WorkOrder.Attempt_to_Follow_Up</value>
     </filters>
-    <label>Attempt to Follow-Up</label>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>StatusCategory</field>
+        <operation>notEqual</operation>
+        <value>3,4,6,7</value>
+    </filters>
+    <label>Active Attempt to Follow-Up</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

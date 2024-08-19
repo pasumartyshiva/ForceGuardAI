@@ -71,6 +71,86 @@
                 <behavior>Edit</behavior>
                 <field>Dispensing_Check_Performed__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>NPS_Score__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Reason_for_Score__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Contact_Consent__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Have_a_smart_phone_with_internet_access__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Have_wi_fi_set_up_at_your_home__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Last_Check_Date__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PECOS_PACID__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Sub_Type__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payer_Add_Update_Completed_By__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payer_Add_Update_Completed_Datetime__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Item_Pricing_Completed_By__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Item_Pricing_Completed_Datetime__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Stalled__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Stalled_Reason__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>C_C_Completed_By__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>C_C_Completed_DateTime__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Is_Patient_Active__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>BrightreePTKey__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>remove_orverride_ATD__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Service_Type__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -89,6 +169,10 @@
                 <behavior>Edit</behavior>
                 <field>OwnerId</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>PotentialDuplicatePatient__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
@@ -105,6 +189,10 @@
             <layoutItems>
                 <behavior>Required</behavior>
                 <field>Origin</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Facility__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -169,27 +257,12 @@
                 <behavior>Edit</behavior>
                 <field>Explain_death_injury_related_to_device__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Other_Reason_For_Score__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
-        <label>Authorization Information</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>AuthorizationRequired__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>AuthorizationStatus__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <style>TwoColumnsLeftToRight</style>
     </layoutSections>
     <layoutSections>
         <customLabel>false</customLabel>
@@ -310,6 +383,16 @@
             <actionType>QuickAction</actionType>
             <sortOrder>8</sortOrder>
         </platformActionListItems>
+        <platformActionListItems>
+            <actionName>Case.SendEmail</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>9</sortOrder>
+        </platformActionListItems>
+        <platformActionListItems>
+            <actionName>SendEmail</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>10</sortOrder>
+        </platformActionListItems>
     </platformActionList>
     <quickActionList>
         <quickActionListItems>
@@ -353,6 +436,8 @@
         <fields>ClinicalEncounter</fields>
         <fields>Severity</fields>
         <fields>Site</fields>
+        <fields>RecordCreator</fields>
+        <fields>AssertionSource</fields>
         <fields>ConditionStatus</fields>
         <relatedList>HealthCondition.Order__c</relatedList>
     </relatedLists>
@@ -361,14 +446,20 @@
     </relatedLists>
     <relatedLists>
         <fields>Name</fields>
+        <fields>Type__c</fields>
+        <fields>MemberPlan</fields>
+        <fields>Authorization_Outcome_Decision__c</fields>
+        <fields>Payer</fields>
         <fields>LastModifiedDate</fields>
         <fields>LastModifiedBy</fields>
-        <fields>MemberPlan</fields>
-        <fields>Payer</fields>
         <relatedList>CarePreauth.Order__c</relatedList>
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <relatedList>DocumentChecklistItems</relatedList>
     </relatedLists>
     <relatedLists>
         <excludeButtons>MassChangeOwner</excludeButtons>
@@ -394,7 +485,6 @@
     </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
-        <fields>Type__c</fields>
         <fields>TASK.STATUS</fields>
         <fields>TASK.DUE_DATE</fields>
         <fields>TASK.PRIORITY</fields>
@@ -419,6 +509,7 @@
         <fields>Status</fields>
         <fields>Priority</fields>
         <fields>Requires_Fit_By__c</fields>
+        <fields>CreatedDate</fields>
         <relatedList>WorkOrders</relatedList>
     </relatedLists>
     <relatedLists>
@@ -426,7 +517,8 @@
         <fields>ORDERS.TYPE</fields>
         <fields>ORDERS.EFFECTIVE_DATE</fields>
         <fields>Who_is_the_Inventory_for__c</fields>
-        <fields>Where_should_it_be_sent__c</fields>
+        <fields>TrackingNumber__c</fields>
+        <fields>Delivery_Date_On_or_Before__c</fields>
         <relatedList>Order.Order__c</relatedList>
     </relatedLists>
     <relatedLists>
@@ -438,12 +530,23 @@
         <relatedList>Problem_Code__c.Case__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>LastModifiedBy</fields>
+        <fields>Asset</fields>
+        <fields>RelatedAsset</fields>
+        <relatedList>AssetRelationship.CCR__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>TASK.SUBJECT</fields>
+        <fields>TASK.WHAT_NAME</fields>
+        <fields>ACTIVITY.TASK</fields>
         <fields>TASK.DUE_DATE</fields>
+        <fields>TASK.TYPE</fields>
         <fields>TASK.STATUS</fields>
-        <fields>CORE.USERS.FULL_NAME</fields>
-        <fields>TASK.PRIORITY</fields>
         <fields>TASK.CLOSED</fields>
+        <fields>TASK.PRIORITY</fields>
+        <fields>CORE.USERS.FULL_NAME</fields>
         <fields>TASK.LAST_UPDATE</fields>
         <relatedList>Activity.Which_Order_it_is_associated_with__c</relatedList>
     </relatedLists>

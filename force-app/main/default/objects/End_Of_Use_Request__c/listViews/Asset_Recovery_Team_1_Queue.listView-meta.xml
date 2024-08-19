@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Recovery_Team_1_Queue</fullName>
+    <booleanFilter>1 AND 2</booleanFilter>
+    <columns>NAME</columns>
+    <columns>End_Of_Use_Category__c</columns>
+    <columns>End_Of_Use_Date__c</columns>
+    <columns>Reason_For_End_Of_Use__c</columns>
+    <columns>Order__c</columns>
+    <columns>Service_Type__c</columns>
+    <columns>Request_Status__c</columns>
+    <columns>Take__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>End_Of_Use_Category__c</field>
+        <operation>notEqual</operation>
+        <value>Cancellation/Refusal</value>
+    </filters>
+    <label>Asset Recovery Team 1</label>
+    <queue>Asset_Recovery_Team_1</queue>
+</ListView>

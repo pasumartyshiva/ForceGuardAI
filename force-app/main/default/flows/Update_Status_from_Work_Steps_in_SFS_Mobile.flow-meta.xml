@@ -1,15 +1,184 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Post_to_Chatter_Action_Need_Assistance</name>
+        <label>Post to Chatter Action - Need Assistance</label>
+        <locationX>1733</locationX>
+        <locationY>2156</locationY>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>NeedAssistanceMessageBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Post_to_Chatter_Action_Scheduled_Time_Changed</name>
+        <label>Post to Chatter Action - Scheduled Time Changed</label>
+        <locationX>710</locationX>
+        <locationY>1814</locationY>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Update_Work_Step</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>AppointmentChangedMessageBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <assignments>
+        <name>Assign_Email_Message_Template_AC</name>
+        <label>Assign Email Message Template - AC</label>
+        <locationX>1634</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>NeedAssistanceMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NeedAssistanceMessageBody_AC</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Need_Assistance</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_Message_Template_AC_DispatchedBy</name>
+        <label>Assign Email Message Template - AC &amp; Dispatched By</label>
+        <locationX>1898</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>NeedAssistanceMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NeedAssistanceMessageBody_AC_DispatchedBy</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Need_Assistance</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_Message_Template_Dispatched_By</name>
+        <label>Assign Email Message Template - Dispatched By</label>
+        <locationX>2162</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>NeedAssistanceMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NeedAssistanceMessageBody_DispatchedByOnly</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Need_Assistance</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_Message_Template_for_Time_Change_AC_DispatchedBy</name>
+        <label>Assign Email Message Template for Time Change - AC &amp; Dispatched By</label>
+        <locationX>578</locationX>
+        <locationY>1622</locationY>
+        <assignmentItems>
+            <assignToReference>AppointmentChangedMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AppointmentChangedMessageBody_AC_DispatchedBy</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Scheduled_Time_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_Message_Template_for_Time_Change_Dispatched_By</name>
+        <label>Assign Email Message Template for Time Change - Dispatched By</label>
+        <locationX>842</locationX>
+        <locationY>1622</locationY>
+        <assignmentItems>
+            <assignToReference>AppointmentChangedMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AppointmentChangedMessageBody_DispatchedByOnly</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Scheduled_Time_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Email_Message_Template_Time_Change_AC</name>
+        <label>Assign Email Message Template for Time Change - AC</label>
+        <locationX>314</locationX>
+        <locationY>1622</locationY>
+        <assignmentItems>
+            <assignToReference>AppointmentChangedMessageBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AppointmentChangedMessageBody_AC</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Post_to_Chatter_Action_Scheduled_Time_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Original_Scheduled_Start</name>
+        <label>Assign Original Scheduled Start</label>
+        <locationX>1304</locationX>
+        <locationY>1106</locationY>
+        <assignmentItems>
+            <assignToReference>OriginalScheduledStart</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ServiceAppointment.SchedStartTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Variables_From_Status_Dispatched</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Assign_Selected_Language</name>
         <label>Assign Selected Language</label>
-        <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationX>776</locationX>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>LanguagePreferenceSelcted</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>WorkOrderRecord.ServiceReportLanguage</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OriginalScheduledStart</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ServiceAppointment.SchedStartTime</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -19,7 +188,7 @@
     <assignments>
         <name>Assign_Variables_From_Status_Confirmed</name>
         <label>Assign Variables - From Status Confirmed</label>
-        <locationX>578</locationX>
+        <locationX>2954</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -56,8 +225,8 @@
     <assignments>
         <name>Assign_Variables_From_Status_Dispatched</name>
         <label>Assign Variables - From Status Dispatched</label>
-        <locationX>314</locationX>
-        <locationY>782</locationY>
+        <locationX>1304</locationX>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
             <operator>Assign</operator>
@@ -79,15 +248,36 @@
                 <elementReference>ScheduledEndOnStartChange</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Scheduled_Service_Appt_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Scheduled_Start</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderNeedsUpdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ConfirmedAppointmentNotes</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes_ConfirmedAppointment</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
-            <targetReference>Update_Work_Step</targetReference>
+            <targetReference>Check_if_Scheduled_Time_is_changed</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Assign_Variables_From_Status_Dispatched_Fitting</name>
         <label>Assign Variables - From Status Dispatched for Fitting</label>
-        <locationX>50</locationX>
-        <locationY>890</locationY>
+        <locationX>776</locationX>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
             <operator>Assign</operator>
@@ -123,6 +313,36 @@
                 <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Scheduled_Service_Appt_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Scheduled_Start_Fitting</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ConfirmedAppointmentNotes</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Notes_ConfirmedAppointment_Fitting</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_if_Scheduled_Time_is_changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Variables_From_Status_Dispatched_Training</name>
+        <label>Assign Variables - From Status Dispatched for Training</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>ServiceAppointment.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Confirmed</stringValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Update_Work_Step</targetReference>
         </connector>
@@ -130,7 +350,7 @@
     <assignments>
         <name>Assign_Variables_Status_Cannot_Complete</name>
         <label>Assign Variables - Status Cannot Complete</label>
-        <locationX>1106</locationX>
+        <locationX>3482</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -146,6 +366,24 @@
                 <elementReference>$Flow.CurrentDateTime</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderNeedsUpdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.StartDate</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
         <connector>
             <targetReference>Update_Work_Step</targetReference>
         </connector>
@@ -153,7 +391,7 @@
     <assignments>
         <name>Assign_Variables_Status_Completed</name>
         <label>Assign Variables - Status Completed</label>
-        <locationX>842</locationX>
+        <locationX>3218</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointment.Status</assignToReference>
@@ -204,6 +442,14 @@
         </value>
     </choices>
     <choices>
+        <name>chConfirmedAppointment</name>
+        <choiceText>Appointment confirmed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>AppointmentScheduled</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chConfirmedStatus</name>
         <choiceText>Confirmed</choiceText>
         <dataType>String</dataType>
@@ -228,6 +474,14 @@
         </value>
     </choices>
     <choices>
+        <name>chNeedAssistance</name>
+        <choiceText>Unable to schedule - assistance required</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>NeedAssistance</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>chOnsiteStatus</name>
         <choiceText>On-Site</choiceText>
         <dataType>String</dataType>
@@ -238,7 +492,7 @@
     <decisions>
         <name>Assess_Appointment_End_Status</name>
         <label>Assess Appointment End Status</label>
-        <locationX>974</locationX>
+        <locationX>3350</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Assign_Variables_Status_Cannot_Complete</targetReference>
@@ -263,8 +517,8 @@
     <decisions>
         <name>Assess_if_WorkOrder_needs_update</name>
         <label>Assess if WorkOrder needs update</label>
-        <locationX>710</locationX>
-        <locationY>1382</locationY>
+        <locationX>2450</locationX>
+        <locationY>2756</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Work_Order_Needs_Update</name>
@@ -285,8 +539,8 @@
     <decisions>
         <name>Assess_Work_Type</name>
         <label>Assess Work Type</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationX>1040</locationX>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>ConfirmedStatusScreen</targetReference>
         </defaultConnector>
@@ -313,11 +567,77 @@
             </connector>
             <label>LifeVest Fitting</label>
         </rules>
+        <rules>
+            <name>PSR_Training_Confirmed_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Work_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>PSR Training</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Already_Confirmed_Screen</targetReference>
+            </connector>
+            <label>PSR Training</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_PSR_Training_WO</name>
+        <label>Check if PSR Training WO</label>
+        <locationX>891</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Confirm_Assistance_Needed_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not PSR Training</defaultConnectorLabel>
+        <rules>
+            <name>PSR_Training</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Work_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>PSR Training</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Confirmed_Status_Screen_PSRTraining</targetReference>
+            </connector>
+            <label>PSR Training</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Scheduled_Time_is_changed</name>
+        <label>Check if Scheduled Time is changed</label>
+        <locationX>1040</locationX>
+        <locationY>1406</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Update_Work_Step</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Changed</defaultConnectorLabel>
+        <rules>
+            <name>Scheduled_Time_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ServiceAppointment.SchedStartTime</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>OriginalScheduledStart</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Scheduled_Time_Changed_Notification</targetReference>
+            </connector>
+            <label>Scheduled Time Changed</label>
+        </rules>
     </decisions>
     <decisions>
         <name>Check_SA_Status_Work_Step</name>
         <label>Check SA Status and Work Step</label>
-        <locationX>710</locationX>
+        <locationX>2450</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Not_Allowed_Screen</targetReference>
@@ -341,8 +661,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <isGoTo>true</isGoTo>
-                <targetReference>Assess_Work_Type</targetReference>
+                <targetReference>Check_if_PSR_Training_WO</targetReference>
             </connector>
             <label>Dispatched -&gt; Confirm Appt Date</label>
         </rules>
@@ -364,6 +683,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>Assess_Work_Type</targetReference>
             </connector>
             <label>Confirmed -&gt; Confirm Appt Date</label>
@@ -435,6 +755,231 @@
             <label>Ended</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Confirmation_Input</name>
+        <label>Confirmation Input</label>
+        <locationX>1733</locationX>
+        <locationY>782</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Assess_Work_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Appointment_Confirmed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Confirmed_Need_Assistance_Selection</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>AppointmentScheduled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assess_Work_Type</targetReference>
+            </connector>
+            <label>Appointment Confirmed</label>
+        </rules>
+        <rules>
+            <name>Need_Assistance_AC_Only</name>
+            <conditionLogic>1 AND 4 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>Confirmed_Need_Assistance_Selection</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NeedAssistance</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>WorkOrderRecord.Dispatched_By__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_AC</targetReference>
+            </connector>
+            <label>Need Assistance - AC only</label>
+        </rules>
+        <rules>
+            <name>Needs_Assistance_AC_DispatchedBy</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Confirmed_Need_Assistance_Selection</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NeedAssistance</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>WorkOrderRecord.Dispatched_By__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_AC_DispatchedBy</targetReference>
+            </connector>
+            <label>Needs Assistance - AC and Dispatched By</label>
+        </rules>
+        <rules>
+            <name>Need_Assistance_Dispatched_By_Only</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_Dispatched_By</targetReference>
+            </connector>
+            <label>Need Assistance - Dispatched By Only</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Scheduled_Time_Changed_Notification</name>
+        <label>Scheduled Time Changed Notification</label>
+        <locationX>710</locationX>
+        <locationY>1514</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Update_Work_Step</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AC_Only</name>
+            <conditionLogic>3 AND (1 OR 2)</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>WorkOrderRecord.Dispatched_By__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_Time_Change_AC</targetReference>
+            </connector>
+            <label>AC Only</label>
+        </rules>
+        <rules>
+            <name>AC_Dispatched_By</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>WorkOrderRecord.Dispatched_By__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_for_Time_Change_AC_DispatchedBy</targetReference>
+            </connector>
+            <label>AC &amp; Dispatched By</label>
+        </rules>
+        <rules>
+            <name>Dispatched_By_Only</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Account_Coordinator_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>WorkOrderRecord.Dispatched_By__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>UserId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Email_Message_Template_for_Time_Change_Dispatched_By</targetReference>
+            </connector>
+            <label>Dispatched By Only</label>
+        </rules>
+    </decisions>
     <description>This flow allows PSR to update status and related fields from Work Plans in SFS Mobile App</description>
     <environments>Default</environments>
     <formulas>
@@ -471,7 +1016,7 @@
     <recordLookups>
         <name>Get_Service_Appointment</name>
         <label>Get Service Appointment</label>
-        <locationX>710</locationX>
+        <locationX>2450</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -514,7 +1059,7 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>710</locationX>
+        <locationX>2450</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -534,11 +1079,15 @@
         <queriedFields>Status</queriedFields>
         <queriedFields>Work_Type__c</queriedFields>
         <queriedFields>ServiceReportLanguage</queriedFields>
+        <queriedFields>Scheduled_Service_Appt_Time__c</queriedFields>
+        <queriedFields>Dispatched_By__c</queriedFields>
+        <queriedFields>Account_Coordinator_ID__c</queriedFields>
+        <queriedFields>WorkOrderNumber</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Step</name>
         <label>Get Work Step</label>
-        <locationX>710</locationX>
+        <locationX>2450</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -561,8 +1110,8 @@
     <recordUpdates>
         <name>Update_Service_Appointment</name>
         <label>Update Service Appointment</label>
-        <locationX>710</locationX>
-        <locationY>1274</locationY>
+        <locationX>2450</locationX>
+        <locationY>2648</locationY>
         <connector>
             <targetReference>Assess_if_WorkOrder_needs_update</targetReference>
         </connector>
@@ -571,8 +1120,8 @@
     <recordUpdates>
         <name>Update_Work_Step</name>
         <label>Update Work Step</label>
-        <locationX>710</locationX>
-        <locationY>1166</locationY>
+        <locationX>2450</locationX>
+        <locationY>2540</locationY>
         <connector>
             <targetReference>Update_Service_Appointment</targetReference>
         </connector>
@@ -595,14 +1144,30 @@
     <recordUpdates>
         <name>Update_WorkOrder</name>
         <label>Update WorkOrder</label>
-        <locationX>578</locationX>
-        <locationY>1490</locationY>
+        <locationX>2318</locationX>
+        <locationY>2864</locationY>
         <inputReference>WorkOrderRecord</inputReference>
     </recordUpdates>
     <screens>
+        <name>Already_Confirmed_Screen</name>
+        <label>Already Confirmed Screen</label>
+        <locationX>1040</locationX>
+        <locationY>998</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Copy_1_of_AlreadyCompletedText</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;{!WorkStep.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;This Work Order is already in status &lt;strong&gt;Confirmed&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Already_Ended_Screen</name>
         <label>Already Ended Screen</label>
-        <locationX>1370</locationX>
+        <locationX>3746</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -618,7 +1183,7 @@
     <screens>
         <name>Completion_Status_Screen</name>
         <label>Completion Status Screen</label>
-        <locationX>974</locationX>
+        <locationX>3350</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -638,16 +1203,53 @@
             <dataType>String</dataType>
             <fieldText>Status</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Confirm_Assistance_Needed_Screen</name>
+        <label>Confirm/Assistance Needed Screen</label>
+        <locationX>1733</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Confirmation_Input</targetReference>
+        </connector>
+        <fields>
+            <name>Confirm_Assistance_Needed_Message_Fitting</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;{!WorkStep.Name}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Confirmed_Need_Assistance_Selection</name>
+            <choiceReferences>chConfirmedAppointment</choiceReferences>
+            <choiceReferences>chNeedAssistance</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Appointment Confirmation Status</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_Need_Assistance</name>
+            <fieldText>Add Notes if unable to schedule</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Confirmed_Status_Screen_Fitting</name>
-        <label>Confirmed Status Screen_Fitting</label>
-        <locationX>50</locationX>
-        <locationY>782</locationY>
+        <label>Confirmed Status Screen - Fitting</label>
+        <locationX>776</locationX>
+        <locationY>1106</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -666,6 +1268,7 @@
             <defaultSelectedChoiceReference>chConfirmedStatus</defaultSelectedChoiceReference>
             <fieldText>Status</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -676,7 +1279,15 @@
             </defaultValue>
             <fieldText>Scheduled Start</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_ConfirmedAppointment_Fitting</name>
+            <fieldText>Add Notes for scheduled appointment change</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
         </fields>
         <fields>
             <name>Patient_s_Language_Preference</name>
@@ -688,6 +1299,36 @@
             </defaultValue>
             <fieldText>Patient&#39;s Language Preference for Patient Agreement Document</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Confirmed_Status_Screen_PSRTraining</name>
+        <label>Confirmed Status Screen</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Variables_From_Status_Dispatched_Training</targetReference>
+        </connector>
+        <fields>
+            <name>Confirm_Message_PSRTraining</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;{!WorkStep.Name}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Status_PSRTraining</name>
+            <choiceReferences>chConfirmedStatus</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>chConfirmedStatus</defaultSelectedChoiceReference>
+            <fieldText>Status</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
@@ -696,13 +1337,13 @@
     <screens>
         <name>ConfirmedStatusScreen</name>
         <label>Confirmed Status Screen</label>
-        <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationX>1304</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Assign_Variables_From_Status_Dispatched</targetReference>
+            <targetReference>Assign_Original_Scheduled_Start</targetReference>
         </connector>
         <fields>
             <name>Confirm_Message</name>
@@ -716,6 +1357,7 @@
             <defaultSelectedChoiceReference>chConfirmedStatus</defaultSelectedChoiceReference>
             <fieldText>Status</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -726,7 +1368,15 @@
             </defaultValue>
             <fieldText>Scheduled Start</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Notes_ConfirmedAppointment</name>
+            <fieldText>Add Notes for scheduled appointment change</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -734,7 +1384,7 @@
     <screens>
         <name>Not_Allowed_Screen</name>
         <label>Not Allowed Screen</label>
-        <locationX>1634</locationX>
+        <locationX>4010</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -750,7 +1400,7 @@
     <screens>
         <name>Onsite_Status_Screen</name>
         <label>Onsite Status Screen</label>
-        <locationX>578</locationX>
+        <locationX>2954</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -770,19 +1420,76 @@
             <defaultSelectedChoiceReference>chOnsiteStatus</defaultSelectedChoiceReference>
             <fieldText>Status</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>584</locationX>
+        <locationX>2324</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Step</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>AppointmentChangedMessageBody_AC</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Account_Coordinator_ID__c}]
+Appointment Start time of {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} has been updated. 
+PSR Notes: {!ConfirmedAppointmentNotes}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>AppointmentChangedMessageBody_AC_DispatchedBy</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Account_Coordinator_ID__c}], @[{!WorkOrderRecord.Dispatched_By__c}]
+Appointment Start time of {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} has been updated.
+PSR Notes: {!ConfirmedAppointmentNotes}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>AppointmentChangedMessageBody_DispatchedByOnly</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Dispatched_By__c}]
+Appointment Start time of {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} has been updated.
+PSR Notes: {!ConfirmedAppointmentNotes}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>NeedAssistanceMessageBody_AC</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Account_Coordinator_ID__c}]
+Unable to schedule appointment for {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} - need assistance.
+PSR Notes: {!Notes_Need_Assistance}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>NeedAssistanceMessageBody_AC_DispatchedBy</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Account_Coordinator_ID__c}], @[{!WorkOrderRecord.Dispatched_By__c}]
+Unable to schedule appointment for {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} - need assistance.
+PSR Notes: {!Notes_Need_Assistance}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>NeedAssistanceMessageBody_DispatchedByOnly</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>@[{!WorkOrderRecord.Dispatched_By__c}]
+Unable to schedule appointment for {!WorkOrderRecord.Work_Type__c} Work Order #{!WorkOrderRecord.WorkOrderNumber} - need assistance.
+PSR Notes: {!Notes_Need_Assistance}</text>
+    </textTemplates>
+    <variables>
+        <name>AppointmentChangedMessageBody</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ConfirmedAppointmentNotes</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>Id</name>
         <dataType>String</dataType>
@@ -798,12 +1505,33 @@
         <isOutput>false</isOutput>
     </variables>
     <variables>
+        <name>NeedAssistanceMessageBody</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>OriginalScheduledStart</name>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
         <name>ServiceAppointment</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>ServiceAppointment</objectType>
+    </variables>
+    <variables>
+        <name>UserId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>WorkOrderNeedsUpdate</name>

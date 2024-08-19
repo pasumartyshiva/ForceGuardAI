@@ -1,0 +1,239 @@
+<template>
+
+    <template if:false={loaded}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <div class="slds-grid">
+        <div class="slds-col slds-size_1-of-2">
+            <template if:false={fromCcr}>
+            <template if:true={isRMAAction}>
+                <lightning-combobox class="slds-m-right_small"
+                                    label="Transfer From"
+                                    value={fromObjectName}
+                                    options={rmaChoices}
+                                    onchange={handleFromChange}
+                                    required>
+                </lightning-combobox>
+            </template>
+            <template if:true={isTransferAction}>
+                <lightning-combobox class="slds-m-right_small"
+                                    label="Transfer From"
+                                    value={fromObjectName}
+                                    options={choices}
+                                    onchange={handleFromChange}
+                                    required>
+                </lightning-combobox>
+            </template>
+        </template>
+        <template if:true={fromCcr}>
+            <lightning-record-picker if:true={isFromPatient} data-from="fp" label="Patient" placeholder="Search Patients..." object-api-name="Account" value={recordId} filter={filter} onchange={handleFromChange} required>
+            </lightning-record-picker>
+        </template>
+        </div>
+        
+        <div if:false={fromCcr} class="slds-col slds-size_1-of-2">
+            <lightning-record-picker if:true={isFromPatient} data-from="fp" label="Patient" placeholder="Search Patients..." object-api-name="Account" value={recordId} filter={filter} onchange={handleFromChange} required>
+            </lightning-record-picker>
+            <lightning-record-picker if:true={isFromLocation} data-from="fl" label="Location" placeholder="Search Locations..." object-api-name="Location" value={recordId} onchange={handleFromChange} required>
+            </lightning-record-picker>
+            <div if:true={isRMAAction}>
+            <lightning-input type="text"
+                             label="Sales Order"
+                             value={salesOrderNumber}
+                             onchange={handleFromChange}
+                             if:true={isBySalesOrder}>
+        </lightning-input>
+    </div>
+        </div>
+    </div><br/>
+    <div if:true={isRMAAction} class="slds-text-align_center">
+    <lightning-button if:true={salesOrderNumber} variant="brand" label="Search" title="Search" onclick={fetchSerializedProducts} ></lightning-button>
+   </div>
+    <div if:true={isTransferAction} class="slds-grid">
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-combobox class="slds-m-right_small" label="Transfer To" value={toObjectName} options={choices} onchange={handleFromChange}>
+            </lightning-combobox>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-record-picker if:true={isToPatient} data-to="tp" label="Patient" placeholder="Search Patients..." object-api-name="Account" value={toRecordId} filter={filter} onchange={handleFromChange}>
+            </lightning-record-picker>
+            <lightning-record-picker if:true={isToLocation} data-to="tl" label="Location" placeholder="Search Locations..." object-api-name="Location" value={toRecordId} onchange={handleFromChange}>
+            </lightning-record-picker>
+        </div>
+    </div> <br/>
+
+    <div class="slds-grid" if:true={noData}>
+        <div class="slds-col slds-size_1-of-2">
+            <b>No Inventory Data found.</b>
+        </div>
+    </div><br/>
+
+    <template if:true={showRMA}>
+        <lightning-card title="RMA Product List" icon-name="standard:record">
+            <lightning-datatable
+            key-field="Id"
+            data={rmaRecords}
+            columns={columns}
+            show-row-number-column
+            hide-checkbox-column>
+            </lightning-datatable><br/>
+        </lightning-card>
+    </template>
+
+    <template if:true={showRecords}>
+        <lightning-card title="Product List" icon-name="standard:record">
+            <lightning-datatable
+            key-field="Id"
+            data={records}
+            columns={selColumns}
+            onrowselection={handleRowSelection}
+            show-row-number-column>
+            </lightning-datatable><br/>
+            <div class="container slds-grid slds-grid_vertical-align-center">
+                <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-end">
+                    <template if:true={isTransferAction}>
+                        <lightning-button class="slds-button slds-m-right_small"
+                                          label="Transfer"
+                                          onclick={transferRecords}
+                                          variant="brand"
+                                          disabled={isTransferDisabled}>
+                        </lightning-button>
+                    </template>
+                    <template if:true={isRMAAction}>
+                        <lightning-button class="slds-button"
+                                          label="Create RMA"
+                                          onclick={createRMA}
+                                          variant="brand"
+                                          disabled={isRMADisabled}>
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+            </lightning-card>
+
+            <template if:false={isButtonDisabled}>
+                <template if:true={rmaButton}>
+                    <div class="slds-box slds-m-top_medium">
+                        <h3 class="slds-section-title--divider slds-m-bottom_medium">Return Order Details</h3>
+                    <div class="slds slds-p-around_large"> 
+                        <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox class="slds-m-right_small" label="Return Order Category"  options={categoryOptions} value={returnOrderCategory} onchange={handleReturnOrderFieldsChange} >
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                        <lightning-record-edit-form object-api-name="ReturnOrder">
+                            <lightning-messages> </lightning-messages>
+                            <lightning-input-field field-name="CCR__c" onchange={handleCaseChange} value={ccrId}> </lightning-input-field>
+                        </lightning-record-edit-form>
+                    </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="HazMat" type="checkbox" checked={hazMat} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="P1S1" type="checkbox" checked={p1s1} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds slds-p-around_large"> 
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="ISP" type="checkbox" checked={isp} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="Holter" type="checkbox" checked={holter} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="IBCleaning" type="checkbox" checked={ibCleaning} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-m-right_small" label="DLOnReceipt" type="checkbox" checked={dlOnReceipt} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                        </div>
+                        </div>
+                        </div>
+                        <div class="slds slds-p-around_large"> 
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input class="slds-m-right_small" label="Is Patient Ending Use" type="checkbox" checked={isPatientEndingUse} onchange={handleReturnOrderFieldsChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                <lightning-textarea class="slds-m-bottom_small" label="Notes" value={notes} onchange={handleReturnOrderFieldsChange}></lightning-textarea>
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+            <div class="slds-box slds-m-top_medium">
+                <h3 class="slds-section-title--divider slds-m-bottom_medium">RMA Details</h3>
+                    <div class="slds slds-p-around_large"> 
+                        <template for:each={selectedRecords} for:item="rma">
+                            <div key={rma.Id} class="slds-grid">
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input class="slds-m-right_small" label="Product Name" value={rma.productName} read-only></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-combobox class="slds-m-right_small" label="RMA Type" value={rma.rmaType} options={picklistOptions} onchange={handlePicklistChange} data-id={rma.Id} required>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-combobox class="slds-m-right_small" label="RMA Reason" value={rma.rmaReason} options={reasonOptions} onchange={handleReasonChange} data-reason={rma.Id} required>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input type="number" name="quantity" label="Quantity Returned" value={rma.quantity} required data-qty={rma.Id} onchange={handleQtyChange}></lightning-input>
+                                    <p style="color:red;" if:true={rma.incorrectQty}>Quantity cannot be more than Quantity on Hand</p>
+                                </div>
+                            </div>
+                        
+                        </template><br/>
+            </div>
+                        <div class="container slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-end">
+                                <lightning-button class="slds-button" label="Save" onclick={saveRMA} variant="brand"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={transferButton}>
+                    <div class="slds slds-p-around_large"> 
+                        <template for:each={selectedRecords} for:item="tp">
+                            <div key={tp.Id} class="slds-grid">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <lightning-input class="slds-m-right_small" label="Product Name" value={tp.productName} read-only></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-3">
+                                    <lightning-input type="number" name="quantity" label="Quantity" value={tp.quantity} required data-qty={tp.Id} onchange={handleQtyChange} disabled={tp.isDisabled}></lightning-input>
+                                    <p style="color:red;" if:true={tp.incorrectQty}>Quantity cannot be more than Quantity on Hand</p>
+                                </div>
+                            </div>
+                        </template><br/>
+                        <div if:true={patientToPatient} class="slds-grid">
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-radio-group name="radioGroup"
+                                label="Delete the Asset Record(s)?"
+                                options={options}
+                                value={assetDelete}
+                                onchange={handleAssetDeletion}
+                                required
+                                type="radio"></lightning-radio-group>
+                            </div>
+                        </div>
+                        <div class="container slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-grid_align-end">
+                                <lightning-button class="slds-button" label="Save" onclick={saveTansfer} variant="brand"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+    </template>
+
+    <div if:true={error} class="slds-grid">
+        <div class="slds-col slds-size_1-of-2">
+            <p style="color:red;">{errorMessageToDisplay}</p>
+        </div>
+    </div>
+
+</template>

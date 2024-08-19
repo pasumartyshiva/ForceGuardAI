@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>AddressValidation</label>
+    <namedCredentialReference>AddressValidation</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>validateaddress</name>
+    </operations>
+    <registrationProviderType>SchemaInferred</registrationProviderType>
+    <schema>{&quot;openapi&quot;:&quot;3.0.1&quot;,&quot;info&quot;:{&quot;title&quot;:&quot;AddressValidation&quot;,&quot;description&quot;:&quot;&quot;},&quot;paths&quot;:{&quot;&quot;:{&quot;post&quot;:{&quot;description&quot;:&quot;&quot;,&quot;operationId&quot;:&quot;ValidateAddress&quot;,&quot;requestBody&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;streetLine2&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;country&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;zipCode&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;streetLine1&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;city&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;stateCode&quot;:{&quot;type&quot;:&quot;string&quot;}}}}},&quot;required&quot;:true},&quot;responses&quot;:{&quot;2XX&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;isExactMatch&quot;:{&quot;type&quot;:&quot;boolean&quot;},&quot;matchingAddresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;zipCode&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;},&quot;country&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;city&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;street&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;isResidential&quot;:{&quot;type&quot;:&quot;boolean&quot;},&quot;stateCode&quot;:{&quot;type&quot;:&quot;string&quot;}}}}}}}}}}}}}}</schema>
+    <schemaType>OpenApi3</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;&quot;,&quot;basePath&quot;:&quot;/&quot;,&quot;allowedSchemes&quot;:[],&quot;requestMediaTypes&quot;:[],&quot;responseMediaTypes&quot;:[],&quot;compatibleMediaTypes&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>5</systemVersion>
+</ExternalServiceRegistration>

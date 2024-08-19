@@ -4,7 +4,7 @@
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
         <locationX>446</locationX>
-        <locationY>2030</locationY>
+        <locationY>2138</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -22,7 +22,7 @@
         <name>Show_Success_Toast</name>
         <label>Show Success Toast</label>
         <locationX>446</locationX>
-        <locationY>1922</locationY>
+        <locationY>2030</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -50,7 +50,7 @@
         <name>New_Equipment_Retrieval_Work_Order</name>
         <label>New Equipment Retrieval Work Order</label>
         <locationX>446</locationX>
-        <locationY>1598</locationY>
+        <locationY>1706</locationY>
         <assignmentItems>
             <assignToReference>NewEquipmentRetrievalWorkOrder.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -150,17 +150,80 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewEquipmentRetrievalWorkOrder.ServiceTerritoryId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>ServiceTerritory.recordId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>NewEquipmentRetrievalWorkOrder.CaseId</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Case.recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.ServiceTerritoryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code_Lookup.Service_Territory__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Parent_Return_Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Fitting_Address__Street__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.street</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Fitting_Address__City__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.city</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Fitting_Address__StateCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.provinceCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Fitting_Address__PostalCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.postalCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Fitting_Address__CountryCode__s</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.countryCode</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.Parent_Return_Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewEquipmentRetrievalWorkOrder.City</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WOAddress.city</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -171,7 +234,7 @@
         <name>Set_Subject</name>
         <label>Set Subject</label>
         <locationX>842</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <assignmentItems>
             <assignToReference>NewEquipmentRetrievalWorkOrder.Subject</assignToReference>
             <operator>Assign</operator>
@@ -187,7 +250,7 @@
         <name>Set_Subject_Both_ST_and_Facility</name>
         <label>Set Subject - Both ST and Facility</label>
         <locationX>50</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <assignmentItems>
             <assignToReference>NewEquipmentRetrievalWorkOrder.Subject</assignToReference>
             <operator>Assign</operator>
@@ -203,7 +266,7 @@
         <name>Set_Subject_Only_ST</name>
         <label>Set Subject - Only ST</label>
         <locationX>578</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <assignmentItems>
             <assignToReference>NewEquipmentRetrievalWorkOrder.Subject</assignToReference>
             <operator>Assign</operator>
@@ -227,7 +290,7 @@
         <name>Check_if_Facility_Added</name>
         <label>Check if Facility Added</label>
         <locationX>446</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Get_Patient</targetReference>
         </defaultConnector>
@@ -252,7 +315,7 @@
         <name>Check_ST_and_Facility</name>
         <label>Check ST and Facility</label>
         <locationX>446</locationX>
-        <locationY>1082</locationY>
+        <locationY>1190</locationY>
         <defaultConnector>
             <targetReference>Set_Subject</targetReference>
         </defaultConnector>
@@ -268,7 +331,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>ServiceTerritory.recordId</leftValueReference>
+                <leftValueReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -290,7 +353,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>ServiceTerritory.recordId</leftValueReference>
+                <leftValueReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -313,7 +376,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>ServiceTerritory.recordId</leftValueReference>
+                <leftValueReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -345,7 +408,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Equipment_Retrieval_Work_Order_Screen</targetReference>
+                <targetReference>Get_Return_Order</targetReference>
             </connector>
             <label>Has Permission</label>
         </rules>
@@ -369,12 +432,12 @@
     <formulas>
         <name>WorkOrderSubject_OnlyST</name>
         <dataType>String</dataType>
-        <expression>&#39;New Equipment Retrieval Work Order in  &#39; + {!ServiceTerritory.recordName}</expression>
+        <expression>&#39;New Equipment Retrieval Work Order in  &#39; + {!Get_Zip_Code_Lookup.Service_Territory__r.Name}</expression>
     </formulas>
     <formulas>
         <name>WorkOrderSubject_WithFacility</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!ServiceTerritory.recordId}),  &#39;New Equipment Retrieval Work Order from &#39;+ {!Get_Facility.Name},  &#39;New Equipment Retrieval Work Order in &#39; + {!ServiceTerritory.recordName} + &#39; from &#39; + {!Get_Facility.Name})</expression>
+        <expression>IF(ISBLANK({!Get_Zip_Code_Lookup.Service_Territory__r.Name}),  &#39;New Equipment Retrieval Work Order from &#39;+ {!Get_Facility.Name},  &#39;New Equipment Retrieval Work Order in &#39; + {!Get_Zip_Code_Lookup.Service_Territory__r.Name} + &#39; from &#39; + {!Get_Facility.Name})</expression>
     </formulas>
     <interviewLabel>Create Equipment Retrieval Work Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Equipment Retrieval Work Order</label>
@@ -401,12 +464,11 @@
         <name>Create_Service_Appointment</name>
         <label>Create Service Appointment</label>
         <locationX>446</locationX>
-        <locationY>1814</locationY>
+        <locationY>1922</locationY>
         <connector>
             <targetReference>Show_Success_Toast</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Fault_Screen</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -437,6 +499,18 @@
             <field>DueDate</field>
             <value>
                 <elementReference>Due_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Duration</field>
+            <value>
+                <elementReference>Get_Work_Type.EstimatedDuration</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DurationType</field>
+            <value>
+                <elementReference>Get_Work_Type.DurationType</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -494,11 +568,12 @@
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
         <locationX>446</locationX>
-        <locationY>1706</locationY>
+        <locationY>1814</locationY>
         <connector>
             <targetReference>Create_Service_Appointment</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Fault_Screen</targetReference>
         </faultConnector>
         <inputReference>NewEquipmentRetrievalWorkOrder</inputReference>
@@ -507,10 +582,10 @@
         <name>Get_Facility</name>
         <label>Get Facility</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Service_Territory</targetReference>
+            <targetReference>Get_Patient</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -579,7 +654,7 @@
         <name>Get_Record_Type</name>
         <label>Get Record Type</label>
         <locationX>446</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>New_Equipment_Retrieval_Work_Order</targetReference>
@@ -604,45 +679,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Service_Territory</name>
-        <label>Get Service Territory</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <name>Get_Return_Order</name>
+        <label>Get Return Order</label>
+        <locationX>446</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Patient</targetReference>
+            <targetReference>Equipment_Retrieval_Work_Order_Screen</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
-            <field>FSL__TerritoryLevel__c</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <numberValue>2.0</numberValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Facility.CT_Territory__r.Name</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Service_Territory_Code__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Facility.CT_Territory__r.CT_Territory_Code__c</elementReference>
+                <elementReference>recordId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>ServiceTerritory</object>
+        <object>ReturnOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Get_Work_Type</name>
         <label>Get Work Type</label>
         <locationX>446</locationX>
-        <locationY>1382</locationY>
+        <locationY>1490</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Record_Type</targetReference>
@@ -659,6 +720,27 @@
         <object>WorkType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Zip_Code_Lookup</name>
+        <label>Get Zip Code Lookup</label>
+        <locationX>446</locationX>
+        <locationY>1082</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_ST_and_Facility</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Zip_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>WOAddress.postalCode</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZIP_Code__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Address_Screen</name>
@@ -669,7 +751,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Check_ST_and_Facility</targetReference>
+            <targetReference>Get_Zip_Code_Lookup</targetReference>
         </connector>
         <fields>
             <name>Address</name>
@@ -678,44 +760,6 @@
             <fields>
                 <name>Address_Column1</name>
                 <fieldType>Region</fieldType>
-                <fields>
-                    <name>ServiceTerritory</name>
-                    <extensionName>flowruntime:lookup</extensionName>
-                    <fieldType>ComponentInstance</fieldType>
-                    <inputParameters>
-                        <name>fieldApiName</name>
-                        <value>
-                            <stringValue>ServiceTerritoryId</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>label</name>
-                        <value>
-                            <stringValue>Service Territory</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>objectApiName</name>
-                        <value>
-                            <stringValue>WorkOrder</stringValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>recordId</name>
-                        <value>
-                            <elementReference>Get_Service_Territory.Id</elementReference>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>false</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                    <storeOutputAutomatically>true</storeOutputAutomatically>
-                </fields>
                 <fields>
                     <name>WOAddress</name>
                     <extensionName>flowruntime:address</extensionName>
@@ -753,7 +797,25 @@
                     <inputParameters>
                         <name>addressLabel</name>
                         <value>
-                            <stringValue> </stringValue>
+                            <stringValue>Service Address</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>required</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>showAddressLookup</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>addressLookupLabel</name>
+                        <value>
+                            <stringValue>Search Address</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
@@ -779,7 +841,7 @@
         <name>Equipment_Retrieval_Work_Order_Screen</name>
         <label>Equipment Retrieval Work Order Screen</label>
         <locationX>446</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -815,6 +877,12 @@
                             <stringValue>WorkOrder</stringValue>
                         </value>
                     </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value>
+                            <elementReference>Get_Return_Order.Account.Id</elementReference>
+                        </value>
+                    </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -839,6 +907,12 @@
                         <name>objectApiName</name>
                         <value>
                             <stringValue>WorkOrder</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value>
+                            <elementReference>Get_Return_Order.Case.Facility__c</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -878,6 +952,12 @@
                             <stringValue>WorkOrder</stringValue>
                         </value>
                     </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value>
+                            <elementReference>Get_Return_Order.Case.Id</elementReference>
+                        </value>
+                    </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -908,13 +988,14 @@
                     </defaultValue>
                     <fieldText>Due Date</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>Notes_Special_Instructions</name>
-                    <dataType>String</dataType>
-                    <fieldText>Notes/Special Instructions</fieldText>
-                    <fieldType>InputField</fieldType>
+                    <fieldText>Notes / Special Instructions</fieldText>
+                    <fieldType>LargeTextArea</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                 </fields>
                 <inputParameters>
@@ -934,8 +1015,8 @@
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>1370</locationX>
-        <locationY>1814</locationY>
+        <locationX>1106</locationX>
+        <locationY>2030</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -979,5 +1060,12 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>WorkOrder</objectType>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>

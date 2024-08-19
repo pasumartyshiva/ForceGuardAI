@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>60.0</apiVersion>
+    <apiVersion>61.0</apiVersion>
     <description>This flow compares the Prescribed and Monitor device settings and shows relevant message to the users</description>
     <environments>Default</environments>
+    <formulas>
+        <name>SettingsDoNotMatch</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+IF (TEXT({!Get_Work_Order.Case.VT_Heart_Rate_BPM__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.VT_Heart_Rate_BPM__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.VF_Heart_Rate_BPM__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.VF_Heart_Rate_BPM__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.Energy1_Joules__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.Energy1_Joules__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.Energy2_Joules__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.Energy2_Joules__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.Energy3_Joules__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.Energy3_Joules__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.Energy4_Joules__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.Energy4_Joules__c}), True, False),
+IF (TEXT({!Get_Work_Order.Case.Energy5_Joules__c}) &lt;&gt; TEXT({!Get_Device_Download_Data.Energy5_Joules__c}), True, False)
+)</expression>
+    </formulas>
     <interviewLabel>ComparePrescribedAndMonitorSettings {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Compare Prescribed And Monitor Settings</label>
     <processMetadataValues>
@@ -66,7 +79,7 @@
         <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <runInMode>DefaultMode</runInMode>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Prescribed_and_Monitor_Settings_Comparison_Screen</name>
         <label>Prescribed and Monitor Settings Comparison Screen</label>
@@ -76,27 +89,299 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <fields>
-            <name>Device_Portal</name>
-            <fieldText>Device Data Portal</fieldText>
+            <name>Patient_Name_Comparison</name>
+            <fieldText>Patient Name Comparison</fieldText>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Device_Portal_Column1</name>
+                <name>Patient_Name_Comparison_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>DevicePortalURL</name>
-                    <fieldText>&lt;p&gt;Click to navigate to the Device Portal to view Baselines:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://devicedataportal.zoll-lifevest.com/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;https://devicedataportal.zoll-lifevest.com/&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>Patient_Name_Header</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Patient Data&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Patient_First_Name_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_Patient_First_Name}: &lt;/span&gt;&lt;span style=&quot;color: rgb(244, 0, 0);&quot;&gt;{!Get_Work_Order.Account.FirstName}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.FirstName</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_First_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_First_Name_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_Patient_First_Name}: {!Get_Work_Order.Account.FirstName}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.FirstName</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_First_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_Last_Name_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_Patient_Last_Name}: &lt;/span&gt;&lt;span style=&quot;color: rgb(247, 0, 0);&quot;&gt;{!Get_Work_Order.Account.LastName}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.LastName</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_Last_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_Last_Name_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_Patient_Last_Name}: {!Get_Work_Order.Account.LastName}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.LastName</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_Last_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>12</stringValue>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Patient_Name_Comparison_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Patient_Name_Monitor_Settings_Header</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Monitor Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Patient_First_Name_Monitor_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_Patient_First_Name}: &lt;/span&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt;{!Get_Device_Download_Data.Patient_First_Name__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.FirstName</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_First_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_First_Name_Monitor_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_Patient_First_Name}: {!Get_Device_Download_Data.Patient_First_Name__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.FirstName</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_First_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_Last_Name_Monitor_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_Patient_Last_Name}: &lt;/span&gt;&lt;span style=&quot;color: rgb(251, 0, 0);&quot;&gt;{!Get_Device_Download_Data.Patient_Last_Name__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.LastName</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_Last_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Patient_Last_Name_Monitor_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_Patient_Last_Name}: {!Get_Device_Download_Data.Patient_Last_Name__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Account.LastName</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Get_Device_Download_Data.Patient_Last_Name__c</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>PatientNameNotMatchingMessage</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(240, 6, 6);&quot;&gt;Patient&#39;s First or Last Name do not match. &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(240, 6, 6);&quot;&gt;Please confirm Patient&#39;s details  with Monitor Settings&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Account.FirstName</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>Get_Device_Download_Data.Patient_First_Name__c</elementReference>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Account.LastName</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>Get_Device_Download_Data.Patient_Last_Name__c</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Center_Code_Comparison</name>
+            <fieldText>Center Code Comparison</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Center_Code_Comparison_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>CC_WO_Header</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Work Order&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>WO_Center_Code_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_CenterCode}: &lt;/span&gt;&lt;span style=&quot;color: rgb(237, 2, 2);&quot;&gt;{!Get_Work_Order.Center_Code__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Center_Code__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <stringValue>7d803289-fb07-4a18-91f0-713aecd54491.Center_Code__c</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>WO_Center_Code_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_CenterCode}: {!Get_Work_Order.Center_Code__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Center_Code__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>7d803289-fb07-4a18-91f0-713aecd54491.Center_Code__c</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Center_Code_Comparison_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>CC_Monitor_Settings_Header</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Monitor Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Monitor_Center_Code_NoMatch</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_CenterCode}: &lt;/span&gt;&lt;span style=&quot;color: rgb(241, 2, 2);&quot;&gt;{!Get_Device_Download_Data.Center_Code__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Center_Code__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <stringValue>7d803289-fb07-4a18-91f0-713aecd54491.Center_Code__c</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Monitor_Center_Code_Match</name>
+                    <fieldText>&lt;p&gt;{!Label_CenterCode}: {!Get_Device_Download_Data.Center_Code__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_Work_Order.Center_Code__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>7d803289-fb07-4a18-91f0-713aecd54491.Center_Code__c</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>CenterCodesNotMatchingMessage</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(240, 6, 6); background-color: rgb(255, 255, 255);&quot;&gt;Center Codes do not match. &lt;/strong&gt;&lt;span style=&quot;color: rgb(240, 6, 6); background-color: rgb(255, 255, 255);&quot;&gt;Please confirm Center Code from Work Order with Monitor Settings&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Work_Order.Center_Code__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>7d803289-fb07-4a18-91f0-713aecd54491.Center_Code__c</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <fields>
             <name>Prescribed_and_Monitor_Settings_Comparison</name>
@@ -107,17 +392,17 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Prescribed_Settings_Header</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(11, 11, 11);&quot;&gt;Prescribed Device Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Prescribed Device Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <fields>
                     <name>Case_VF_Heart_Rate_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_VFHeartRate}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.VF_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_VFHeartRate}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.VF_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VF_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VF_Heart_Rate_BPM__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VF_Heart_Rate_BPM__c</elementReference>
@@ -127,12 +412,12 @@
                 </fields>
                 <fields>
                     <name>Case_VF_Heart_Rate_Match</name>
-                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!Label_VFHeartRate}: {!Get_Work_Order.Case.VF_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Label_VFHeartRate}: {!Get_Work_Order.VF_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VF_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VF_Heart_Rate_BPM__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VF_Heart_Rate_BPM__c</elementReference>
@@ -142,12 +427,12 @@
                 </fields>
                 <fields>
                     <name>Case_VT_Heart_Rate_NoMatch</name>
-                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_VTHeartRate}: &lt;/span&gt;&lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.VT_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Label_VTHeartRate}: &lt;/span&gt;&lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.VT_Heart_Rate_BPM__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VT_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VT_Heart_Rate_BPM__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VT_Heart_Rate_BPM__c</elementReference>
@@ -157,12 +442,12 @@
                 </fields>
                 <fields>
                     <name>Case_VT_Heart_Rate_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_VTHeartRate}: {!Get_Work_Order.Case.VT_Heart_Rate_BPM__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_VTHeartRate}: {!Get_Work_Order.VT_Heart_Rate_BPM__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VT_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VT_Heart_Rate_BPM__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VT_Heart_Rate_BPM__c</elementReference>
@@ -172,12 +457,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy1_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy1Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.Energy1_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy1Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Energy1_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy1_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy1_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy1_Joules__c</elementReference>
@@ -187,12 +472,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy1_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy1Joules}: {!Get_Work_Order.Case.Energy1_Joules__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy1Joules}: {!Get_Work_Order.Energy1_Joules__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy1_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy1_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy1_Joules__c</elementReference>
@@ -202,12 +487,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy2_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy2Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.Energy2_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy2Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Energy2_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy2_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy2_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy2_Joules__c</elementReference>
@@ -217,12 +502,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy2_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy2Joules}: {!Get_Work_Order.Case.Energy2_Joules__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy2Joules}: {!Get_Work_Order.Energy2_Joules__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy2_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy2_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy2_Joules__c</elementReference>
@@ -232,12 +517,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy3_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy3Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.Energy3_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy3Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Energy3_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy3_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy3_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy3_Joules__c</elementReference>
@@ -247,12 +532,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy3_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy3Joules}: {!Get_Work_Order.Case.Energy3_Joules__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy3Joules}: {!Get_Work_Order.Energy3_Joules__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy3_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy3_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy3_Joules__c</elementReference>
@@ -262,12 +547,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy4_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy4Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.Energy4_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy4Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Energy4_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy4_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy4_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy4_Joules__c</elementReference>
@@ -277,12 +562,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy4_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy4Joules}: {!Get_Work_Order.Case.Energy4_Joules__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy4Joules}: {!Get_Work_Order.Energy4_Joules__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy4_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy4_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy4_Joules__c</elementReference>
@@ -292,12 +577,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy5_NoMatch</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy5Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Case.Energy5_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy5Joules}: &lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;{!Get_Work_Order.Energy5_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy5_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy5_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy5_Joules__c</elementReference>
@@ -307,12 +592,12 @@
                 </fields>
                 <fields>
                     <name>Case_Energy5_Match</name>
-                    <fieldText>&lt;p&gt;{!Label_Energy5Joules}: &lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Get_Work_Order.Case.Energy5_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!Label_Energy5Joules}: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!Get_Work_Order.Energy5_Joules__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy5_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy5_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy5_Joules__c</elementReference>
@@ -333,7 +618,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Monitor_Settings_Header</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/strong&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;﻿&lt;/strong&gt;&lt;strong style=&quot;color: rgb(11, 11, 11); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Monitor Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;﻿﻿Monitor Settings&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <fields>
@@ -343,7 +628,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VF_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VF_Heart_Rate_BPM__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VF_Heart_Rate_BPM__c</elementReference>
@@ -358,7 +643,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VF_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VF_Heart_Rate_BPM__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VF_Heart_Rate_BPM__c</elementReference>
@@ -373,7 +658,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VT_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VT_Heart_Rate_BPM__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VT_Heart_Rate_BPM__c</elementReference>
@@ -388,7 +673,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.VT_Heart_Rate_BPM__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.VT_Heart_Rate_BPM__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.VT_Heart_Rate_BPM__c</elementReference>
@@ -403,7 +688,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy1_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy1_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy1_Joules__c</elementReference>
@@ -418,7 +703,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy1_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy1_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy1_Joules__c</elementReference>
@@ -433,7 +718,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy2_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy2_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy2_Joules__c</elementReference>
@@ -448,7 +733,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy2_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy2_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy2_Joules__c</elementReference>
@@ -463,7 +748,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy3_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy3_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy3_Joules__c</elementReference>
@@ -478,7 +763,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy3_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy3_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy3_Joules__c</elementReference>
@@ -493,7 +778,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy4_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy4_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy4_Joules__c</elementReference>
@@ -508,7 +793,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy4_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy4_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy4_Joules__c</elementReference>
@@ -523,7 +808,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy5_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy5_Joules__c</leftValueReference>
                             <operator>NotEqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy5_Joules__c</elementReference>
@@ -538,7 +823,7 @@
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>Get_Work_Order.Case.Energy5_Joules__c</leftValueReference>
+                            <leftValueReference>Get_Work_Order.Energy5_Joules__c</leftValueReference>
                             <operator>EqualTo</operator>
                             <rightValue>
                                 <elementReference>Get_Device_Download_Data.Energy5_Joules__c</elementReference>
@@ -559,57 +844,15 @@
         </fields>
         <fields>
             <name>SettingNotMatchingMessage</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(240, 6, 6);&quot;&gt;Settings do not match. &lt;/strong&gt;&lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;Please confirm Prescribed Device Settings from WO with Monitor Settings&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(240, 6, 6);&quot;&gt;Settings do not match. &lt;/strong&gt;&lt;span style=&quot;color: rgb(240, 6, 6);&quot;&gt;Please confirm Prescribed Device Settings from MO with Monitor Settings&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <visibilityRule>
-                <conditionLogic>or</conditionLogic>
+                <conditionLogic>and</conditionLogic>
                 <conditions>
-                    <leftValueReference>Get_Work_Order.Case.VT_Heart_Rate_BPM__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
+                    <leftValueReference>SettingsDoNotMatch</leftValueReference>
+                    <operator>EqualTo</operator>
                     <rightValue>
-                        <elementReference>Get_Device_Download_Data.VT_Heart_Rate_BPM__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.VF_Heart_Rate_BPM__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.VF_Heart_Rate_BPM__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.Energy1_Joules__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.Energy1_Joules__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.Energy2_Joules__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.Energy2_Joules__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.Energy3_Joules__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.Energy3_Joules__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.Energy4_Joules__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.Energy4_Joules__c</elementReference>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>Get_Work_Order.Case.Energy5_Joules__c</leftValueReference>
-                    <operator>NotEqualTo</operator>
-                    <rightValue>
-                        <elementReference>Get_Device_Download_Data.Energy5_Joules__c</elementReference>
+                        <booleanValue>true</booleanValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -625,6 +868,11 @@
         </connector>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>Label_CenterCode</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Center Code</text>
+    </textTemplates>
     <textTemplates>
         <name>Label_Energy1Joules</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -649,6 +897,16 @@
         <name>Label_Energy5Joules</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>Energy5 (Joules)</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Label_Patient_First_Name</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Patient First Name</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Label_Patient_Last_Name</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Patient Last Name</text>
     </textTemplates>
     <textTemplates>
         <name>Label_VFHeartRate</name>

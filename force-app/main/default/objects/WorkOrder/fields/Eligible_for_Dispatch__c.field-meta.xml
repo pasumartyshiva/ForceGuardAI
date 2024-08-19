@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eligible_for_Dispatch__c</fullName>
+    <externalId>false</externalId>
+    <formula>OR(RecordType.DeveloperName &lt;&gt; &#39;Fitting&#39;,
+AND(RecordType.DeveloperName = &#39;Fitting&#39;,ISPICKVAL(Case.Dispensing_Decision__c, &quot;Able to Dispense&quot;)))</formula>
+    <label>Eligible for Dispatch</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Creation_if_Order_is_Canclled</fullName>
+    <active>true</active>
+    <errorConditionFormula>TEXT(Order__r.Status) =&#39;Cancelled&#39;</errorConditionFormula>
+    <errorMessage>Sales Order Can not be created for a Cancelled Order.</errorMessage>
+</ValidationRule>

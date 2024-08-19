@@ -1,10 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>Approved_Email</name>
+        <label>Approved Email</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddressesArray</name>
+            <value>
+                <elementReference>RecipientIdList</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>orgwideEmailAddress</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Escalation Approved</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ApprEscalationBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Order__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
         <name>OrderEscalationNotification</name>
         <label>OrderEscalationNotification</label>
         <locationX>50</locationX>
-        <locationY>971</locationY>
+        <locationY>647</locationY>
         <actionName>customNotificationAction</actionName>
         <actionType>customNotificationAction</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -49,26 +102,40 @@
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
-        <name>SetDispensingDecision</name>
-        <label>SetDispensingDecision</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
+        <name>Assign_Email_Recipients</name>
+        <label>Assign Email Recipients</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
         <assignmentItems>
-            <assignToReference>OrderDispensingDecision</assignToReference>
-            <operator>Assign</operator>
+            <assignToReference>RecipientIdList</assignToReference>
+            <operator>Add</operator>
             <value>
-                <elementReference>DispensingDecisionFormula</elementReference>
+                <elementReference>RMEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RecipientIdList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ADEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RecipientIdList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$User.Email</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>UpdateParentOrder</targetReference>
+            <targetReference>Approved_Email</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>SetRecipientIds</name>
         <label>SetRecipientIds</label>
         <locationX>50</locationX>
-        <locationY>863</locationY>
+        <locationY>539</locationY>
         <assignmentItems>
             <assignToReference>RecipientIdList</assignToReference>
             <operator>Add</operator>
@@ -83,8 +150,8 @@
     <decisions>
         <name>SubmitForApprovalCheck</name>
         <label>SubmitForApprovalCheck</label>
-        <locationX>182</locationX>
-        <locationY>539</locationY>
+        <locationX>446</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>SubmitForApproval</name>
@@ -97,38 +164,111 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>UpdateOrderSubStatus</targetReference>
+                <targetReference>GetNotificationTypeId</targetReference>
             </connector>
             <label>SubmitForApproval</label>
+        </rules>
+        <rules>
+            <name>Resolved</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved for Escalation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Able To Dispense</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dispensing Denied</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateParentOrder</targetReference>
+            </connector>
+            <label>Resolved</label>
+        </rules>
+        <rules>
+            <name>DeniedRquest</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Denied Escalation Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved for Escalation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateOrderSLA</targetReference>
+            </connector>
+            <label>DeniedRquest</label>
         </rules>
     </decisions>
     <environments>Default</environments>
     <formulas>
+        <name>ADEmail</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.AD_for_Escalation__r.Email} != null, 
+{!$Record.AD_for_Escalation__r.Email}, &#39;&#39;)</expression>
+    </formulas>
+    <formulas>
         <name>DispensingDecisionFormula</name>
         <dataType>String</dataType>
-        <expression>IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Able to Dispense&quot;), &quot;Able to Dispense&quot;, 
-IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Dispensing Denied&quot;) &amp;&amp; ISPICKVAL({!$Record.Order__r.Service_Type__c}, &quot;LifeVest&quot;), &quot;Dispensing Denied&quot;, 
-IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Dispensing Denied&quot;) &amp;&amp; ISPICKVAL({!$Record.Order__r.Service_Type__c}, &quot;HFMS&quot;), &quot;Pending Deny&quot;, TEXT({!$Record.Order__r.Dispensing_Decision__c}))))</expression>
+        <expression>IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Approved for Escalation&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Able to Dispense&quot;), &quot;Able to Dispense&quot;, 
+IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Approved for Escalation&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Dispensing Denied&quot;) &amp;&amp; ISPICKVAL({!$Record.Order__r.Service_Type__c}, &quot;LifeVest&quot;), &quot;Dispensing Denied&quot;, 
+IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Approved for Escalation&quot;) &amp;&amp; ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Dispensing Denied&quot;) &amp;&amp; ISPICKVAL({!$Record.Order__r.Service_Type__c}, &quot;HFMS&quot;), &quot;Deny - Intake Team Action Required&quot;, TEXT({!$Record.Order__r.Dispensing_Decision__c}))))</expression>
     </formulas>
     <formulas>
         <name>EscalatedFormula</name>
         <dataType>Boolean</dataType>
-        <expression>IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;), true, false)</expression>
+        <expression>IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Approved for Escalation&quot;), true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>LinkToOrder</name>
+        <dataType>String</dataType>
+        <expression>LEFT($Api.Partner_Server_URL_260, FIND( &#39;/services&#39;, $Api.Partner_Server_URL_260))&amp;{!$Record.Order__c}</expression>
     </formulas>
     <formulas>
         <name>NotificationBody</name>
         <dataType>String</dataType>
-        <expression>&apos;Order Escalation Number: &apos; + {!$Record.Name} + &apos;, Order Id: &apos; + {!$Record.Order__r.Order_Id__c} + &apos;, Reason for Escalation: &apos; + TEXT({!$Record.Reason_for_escalation__c})</expression>
+        <expression>&#39;Order Escalation Number: &#39; + {!$Record.Name} + &#39;, Order Id: &#39; + {!$Record.Order__r.CaseNumber} + &#39;, Reason for Escalation: &#39; + TEXT({!$Record.Reason_for_escalation__c})</expression>
     </formulas>
     <formulas>
         <name>NotificationTitle</name>
         <dataType>String</dataType>
-        <expression>{!$User.FirstName} + &apos; &apos; + {!$User.LastName} + &apos; is requesting approval for Order Escalation&apos;</expression>
+        <expression>{!$User.FirstName} + &#39; &#39; + {!$User.LastName} + &#39; is requesting approval for Order Escalation&#39;</expression>
     </formulas>
     <formulas>
         <name>RecipientId</name>
         <dataType>String</dataType>
         <expression>IF(ISPICKVAL({!$Record.Order__r.Service_Type__c}, &quot;LifeVest&quot;) &amp;&amp; !{!$Record.Order__r.IsSunday__c}, {!$Record.RM_for_Escalation__c}, {!$Record.AD_for_Escalation__c})</expression>
+    </formulas>
+    <formulas>
+        <name>RMEmail</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.RM_for_Escalation__r.Email} != null, 
+{!$Record.RM_for_Escalation__r.Email}, &#39;&#39;)</expression>
+    </formulas>
+    <formulas>
+        <name>SLAFormula</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Flow.CurrentDateTime} + (1/24)</expression>
     </formulas>
     <interviewLabel>Update Order On Escalation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Order On Escalation</label>
@@ -152,10 +292,33 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <name>Get_Org_wide_Email_Address</name>
+        <label>Get Org wide Email Address</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Email_Recipients</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DisplayName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ZOLL Salesforce</stringValue>
+            </value>
+        </filters>
+        <object>OrgWideEmailAddress</object>
+        <outputAssignments>
+            <assignToReference>orgwideEmailAddress</assignToReference>
+            <field>Address</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
         <name>GetNotificationTypeId</name>
         <label>GetNotificationTypeId</label>
         <locationX>50</locationX>
-        <locationY>755</locationY>
+        <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SetRecipientIds</targetReference>
@@ -173,13 +336,10 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>UpdateOrderSubStatus</name>
-        <label>UpdateOrderSubStatus</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>GetNotificationTypeId</targetReference>
-        </connector>
+        <name>UpdateOrderSLA</name>
+        <label>UpdateOrderSLA</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -189,20 +349,20 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
             </value>
         </filters>
         <inputAssignments>
-            <field>SubStatus__c</field>
-            <value>
-                <stringValue>Field ReReview</stringValue>
-            </value>
+            <field>SLA_End_Date_Time__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SLA_Start_Date_Time__c</field>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
     <recordUpdates>
         <name>UpdateParentOrder</name>
         <label>UpdateParentOrder</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>431</locationY>
         <connector>
-            <targetReference>SubmitForApprovalCheck</targetReference>
+            <targetReference>Get_Org_wide_Email_Address</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -227,7 +387,7 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
         <inputAssignments>
             <field>Dispensing_Decision__c</field>
             <value>
-                <elementReference>OrderDispensingDecision</elementReference>
+                <elementReference>DispensingDecisionFormula</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -236,22 +396,34 @@ IF(ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) &amp;&amp; I
                 <elementReference>EscalatedFormula</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>SLA_End_Date_Time__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SLA_Start_Date_Time__c</field>
+        </inputAssignments>
         <object>Case</object>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>SetDispensingDecision</targetReference>
+            <targetReference>SubmitForApprovalCheck</targetReference>
         </connector>
-        <filterFormula>((ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Resolved&quot;) || ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Able To Dispense&quot;) || ISPICKVAL({!$Record.Escalation_Sub_Status__c}, &quot;Dispensing Denied&quot;)) &amp;&amp; (ISCHANGED({!$Record.Escalation_Status__c}) || ISCHANGED({!$Record.Escalation_Sub_Status__c}))) || (ISNEW() &amp;&amp; ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Pending&quot;))</filterFormula>
+        <filterFormula>((ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Approved for Escalation&quot;) || ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Denied Escalation Request&quot;)) &amp;&amp; (ISCHANGED({!$Record.Escalation_Status__c}) || ISCHANGED({!$Record.Escalation_Sub_Status__c}))) || (ISNEW() &amp;&amp; ISPICKVAL({!$Record.Escalation_Status__c}, &quot;Pending&quot;))</filterFormula>
         <object>OrderEscalation__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>ApprEscalationBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Your Escalation for Order Number {!$Record.Order__r.CaseNumber} for Patient Z# {!$Record.Order__r.Account.ZNumber__c} has been approved.
+{!LinkToOrder}</text>
+    </textTemplates>
     <variables>
-        <name>OrderDispensingDecision</name>
+        <name>orgwideEmailAddress</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

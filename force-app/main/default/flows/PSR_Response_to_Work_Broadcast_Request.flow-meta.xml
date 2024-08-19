@@ -3,8 +3,8 @@
     <assignments>
         <name>Assign_Message_Variables</name>
         <label>Assign Message Variables</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationX>842</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>SRMessageVariable.Message_Body__c</assignToReference>
             <operator>Assign</operator>
@@ -26,8 +26,8 @@
     <assignments>
         <name>Assign_Variables</name>
         <label>Assign Variables</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>SRConversationVariable.Status__c</assignToReference>
             <operator>Assign</operator>
@@ -70,9 +70,60 @@
         </value>
     </choices>
     <decisions>
+        <name>Assess_Conversation_Status</name>
+        <label>Assess Conversation Status</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Respond_to_Work_Broadcast</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Available</defaultConnectorLabel>
+        <rules>
+            <name>NotAvailable</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SRConversationVariable.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Service No Longer Available</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Not_Available_Screen</targetReference>
+            </connector>
+            <label>Not Available</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Conversation_Status_From_Message</name>
+        <label>Assess Conversation Status</label>
+        <locationX>710</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Message_Response_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Available</defaultConnectorLabel>
+        <rules>
+            <name>Not_Available_From_Message</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SRConversationVariable.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Service No Longer Available</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Not_Available_Screen</targetReference>
+            </connector>
+            <label>Not Available</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Message_Source</name>
         <label>Check Message Source</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Get_SR_Message</targetReference>
@@ -89,7 +140,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Respond_to_Work_Broadcast</targetReference>
+                <targetReference>Assess_Conversation_Status</targetReference>
             </connector>
             <label>From Conversation</label>
         </rules>
@@ -120,14 +171,37 @@
     <recordCreates>
         <name>Create_SR_Message</name>
         <label>Create SR Message</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationX>446</locationX>
+        <locationY>1058</locationY>
         <inputReference>SRMessageVariable</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>Get_Parent_SR_Conversation</name>
+        <label>Get Parent SR Conversation</label>
+        <locationX>710</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Conversation_Status_From_Message</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CurrentSRMessageRecord.Service_Resource_Conversation__c</elementReference>
+            </value>
+        </filters>
+        <object>Service_Resource_Conversation__c</object>
+        <outputReference>SRConversationVariable</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Status__c</queriedFields>
+        <queriedFields>Type__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Service_Resource_Conversation</name>
         <label>Get Service Resource Conversation</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -147,16 +221,15 @@
         <queriedFields>Status__c</queriedFields>
         <queriedFields>Type__c</queriedFields>
         <queriedFields>Message_Body__c</queriedFields>
-        <queriedFields>Response__c</queriedFields>
     </recordLookups>
     <recordLookups>
         <name>Get_SR_Message</name>
         <label>Get SR Message</label>
-        <locationX>314</locationX>
+        <locationX>710</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Message_Response_Screen</targetReference>
+            <targetReference>Get_Parent_SR_Conversation</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -174,8 +247,8 @@
     <recordUpdates>
         <name>Update_SR_Conversation_Record</name>
         <label>Update SR Conversation Record</label>
-        <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
         <connector>
             <targetReference>Create_SR_Message</targetReference>
         </connector>
@@ -184,8 +257,8 @@
     <screens>
         <name>Message_Response_Screen</name>
         <label>Message Response Screen</label>
-        <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationX>842</locationX>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -196,7 +269,24 @@
             <name>Message_to_Send</name>
             <fieldText>Message to Send:</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Not_Available_Screen</name>
+        <label>Not Available Screen</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Not_Available_Message</name>
+            <fieldText>&lt;p&gt;This request is status &#39;Service No Longer Available&#39; and cannot be responded to&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -204,8 +294,8 @@
     <screens>
         <name>Respond_to_Work_Broadcast</name>
         <label>Respond to Work Broadcast</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -219,19 +309,21 @@
             <dataType>String</dataType>
             <fieldText>Response</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Comments</name>
             <fieldText>Comments</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Service_Resource_Conversation</targetReference>

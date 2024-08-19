@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email Template for sending fingerprinting verification notification for Ohio</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>PSR Fingerprinting Verification for Ohio</name>
+    <pageDevName>PSR_Fingerprinting_Verification_for_Ohio</pageDevName>
+    <relatedEntityType>Candidate__c</relatedEntityType>
+    <style>none</style>
+    <subject>PSR Fingerprinting Verification for Ohio</subject>
+    <textOnly>Hello {{{Candidate__c.First_Name__c}}},
+
+Please see below for instructions on completion of the BCI screening: 
+
+Ohio Fingerprinting:
+
+In accordance with Ohio Statutory Authority 4752.17(A)(5), § 4761:1-9-05(C)(3), all individuals who provide direct patient care to residents of the state of Ohio are required to have a criminal background screening by the Ohio Bureau of Criminal Investigations. ZOLL’s PSRs will be ineligible to provide direct patient care if there is a record of conviction in a court of law, hearing, or other administrative procedure with any violation of the laws of the United States or of any individual state, relating to dangerous illegal drugs, alcohol, fraud, theft, sexual misconduct, assault, or homicide. 
+
+Each independent contractor that is affected by this law must report to an Ohio WebCheck® station to complete the background screening requirement. You will be asked for your name and other identifying information and electronic fingerprints will be taken. Please bring your driver’s license with you to the WebCheck® station (click on this link to find a location):
+
+http://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing 
+
+(Search by county or zip code). 
+
+The background check can take up to 6 weeks, so please get this done as soon as possible. You can call BCSP at 614-466-6742 to find out the status of your screening. I will only notify you if the results come back unfavorable.
+
+When you get your fingerprints done and you fill out the “Request for a Background Check” form, be sure to note the following:
+
+Check off &quot;BCI&quot; 
+
+Reason for background check: &quot;3701 881&quot; 
+
+Address for results to be mailed to:
+
+ZOLL 
+
+Attn: {{{Sender.Name}}}
+
+121 Gamma Dr. 
+
+Pittsburgh, PA 15238 
+
+The fee for the background screening is $15 and the independent vendor that provides the service may add an additional $5-$40 service charge. ZOLL does not reimburse the cost of the background screening. You may want to contact the WebCheck® station directly to confirm that the service is available and the hours of availability.
+
+Once we receive the results of your background check along with your fingerprinting results, we will be in touch with the next steps of the enrollment process. 
+
+Thank you,
+
+{{{Sender.Name}}}
+
+{{{Sender.Title}}}
+
+ZOLL LifeVest
+
+121 Gamma Drive
+
+Pittsburgh, PA 15238
+
+1-800-543-3267 x {{{Sender.Extension}}}
+
+{{{Sender.Email}}}
+
+www.zoll.com</textOnly>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

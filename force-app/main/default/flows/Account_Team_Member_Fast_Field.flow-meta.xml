@@ -1,6 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>58.0</apiVersion>
+    <customErrors>
+        <name>CoPA_Error_Message</name>
+        <label>CoPA Error Message</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <connector>
+            <targetReference>Check_Role</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Only one CoPA may be assigned to an Account.</errorMessage>
+            <fieldSelection>TeamMemberRole</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_Existing_CoPA_Role</name>
+        <label>Check Existing CoPA Role</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Check_Role</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CoPA_Role_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Account_Team_Members</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Patient Administration (CoPA)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CoPA_Error_Message</targetReference>
+            </connector>
+            <label>CoPA Role Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Role</name>
+        <label>Check Role</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <defaultConnector>
+            <targetReference>Role_Check</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CoPA_or_MPA</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Patient Administration (CoPA)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Manager of Patient Administration (MPA)</stringValue>
+                </rightValue>
+            </conditions>
+            <label>CoPA or MPA</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Account Team Member Fast Field {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Account Team Member Fast Field</label>
@@ -23,11 +98,46 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account_Team_Members</name>
+        <label>Get Account Team Members</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Existing_CoPA_Role</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>TeamMemberRole</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Patient Administration (CoPA)</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountTeamMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Role_Check</name>
         <label>Role Check</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationX>314</locationX>
+        <locationY>803</locationY>
         <inputAssignments>
             <field>TeamMemberRole</field>
             <value>
@@ -37,10 +147,10 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Role_Check</targetReference>
+            <targetReference>Get_Account_Team_Members</targetReference>
         </connector>
         <object>AccountTeamMember</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>UPSPickUpRequest</label>
+    <namedCredentialReference>UPSPickup</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>upspickup</name>
+    </operations>
+    <registrationProviderType>SchemaInferred</registrationProviderType>
+    <schema>{&quot;openapi&quot;:&quot;3.0.1&quot;,&quot;info&quot;:{&quot;title&quot;:&quot;UPSPickUpRequest&quot;,&quot;description&quot;:&quot;&quot;},&quot;paths&quot;:{&quot;&quot;:{&quot;post&quot;:{&quot;description&quot;:&quot;&quot;,&quot;operationId&quot;:&quot;UPSPickUp&quot;,&quot;requestBody&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;pickupDateTime&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date-time&quot;},&quot;pickupAddress&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;pickupPoint&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;city&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;contactName&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;postalCode&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;companyName&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;stateProvince&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;addressLine&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;urbanization&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;room&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;phone&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;extension&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;phoneNumber&quot;:{&quot;type&quot;:&quot;string&quot;}}},&quot;countryCode&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;residentialIndicator&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;floor&quot;:{&quot;type&quot;:&quot;string&quot;}}},&quot;specialInstructions&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;weightInPounds&quot;:{&quot;type&quot;:&quot;string&quot;}}}}},&quot;required&quot;:true},&quot;responses&quot;:{&quot;2XX&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}}}}}}}</schema>
+    <schemaType>OpenApi3</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;&quot;,&quot;basePath&quot;:&quot;/&quot;,&quot;allowedSchemes&quot;:[],&quot;requestMediaTypes&quot;:[],&quot;responseMediaTypes&quot;:[],&quot;compatibleMediaTypes&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>5</systemVersion>
+</ExternalServiceRegistration>

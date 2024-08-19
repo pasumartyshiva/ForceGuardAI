@@ -16,7 +16,7 @@
                 <field>Description</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Assigned_Resource__c</field>
             </layoutItems>
             <layoutItems>
@@ -82,6 +82,10 @@
                 <behavior>Readonly</behavior>
                 <field>Order_is_Paused__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Second_Use__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -105,8 +109,12 @@
                 <field>End_of_Use_Reason__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Paused_by__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Second_Use_Notes__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -142,7 +150,7 @@
                 <field>Service_Location__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>In_Jeopardy__c</field>
             </layoutItems>
             <layoutItems>
@@ -152,7 +160,7 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Status</field>
             </layoutItems>
             <layoutItems>
@@ -160,11 +168,11 @@
                 <field>Center_Code__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>ServiceTerritoryId</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Territory__c</field>
             </layoutItems>
             <layoutItems>
@@ -176,7 +184,7 @@
                 <field>Missed_SLA_Reason__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>In_Jeopardy_Reason__c</field>
             </layoutItems>
         </layoutColumns>
@@ -197,6 +205,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Fitting_Address__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Service_Address_Validated__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -297,17 +309,17 @@
                 <field>Payment_Amount__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Check_Number__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Adjustments_Applied__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Payment_Date__c</field>
             </layoutItems>
         </layoutColumns>
@@ -427,10 +439,10 @@
         <excludeButtons>MassChangeOwner</excludeButtons>
         <excludeButtons>New</excludeButtons>
         <fields>NAME</fields>
+        <fields>Status__c</fields>
         <fields>CREATED_DATE</fields>
         <fields>CREATEDBY_USER</fields>
         <fields>Service_Resource__c</fields>
-        <fields>Status__c</fields>
         <relatedList>Service_Resource_Conversation__c.Work_Order__c</relatedList>
         <sortField>CREATED_DATE</sortField>
         <sortOrder>Desc</sortOrder>
@@ -468,6 +480,7 @@
         <relatedList>WorkSteps</relatedList>
     </relatedLists>
     <relatedLists>
+        <excludeButtons>New</excludeButtons>
         <fields>Name</fields>
         <fields>Product_Name__c</fields>
         <fields>QuantityConsumed</fields>
@@ -491,9 +504,9 @@
         <excludeButtons>MassChangeOwner</excludeButtons>
         <excludeButtons>New</excludeButtons>
         <fields>NAME</fields>
-        <fields>Monitor_Serial__c</fields>
-        <fields>First_Download_Date_Time__c</fields>
         <fields>Last_Download_Date_Time__c</fields>
+        <fields>Monitor_Serial__c</fields>
+        <fields>Center_Code__c</fields>
         <fields>Territory_Name__c</fields>
         <relatedList>Device_Download_Data__c.Work_Order__c</relatedList>
     </relatedLists>
@@ -513,9 +526,6 @@
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedFileList</relatedList>
-    </relatedLists>
-    <relatedLists>
-        <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>ASSET.NAME</fields>
@@ -544,6 +554,9 @@
         <fields>Total_Roundtrip_Mileage__c</fields>
         <fields>Approval_Request_Reason__c</fields>
         <relatedList>Work_Order_Approval_Request__c.Work_Order__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>

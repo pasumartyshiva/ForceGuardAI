@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case.WorkOrders$Assigned_Resource__c.Territory__c.Name</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Case.WorkOrders$Assigned_Resource__c.Territory__c.CT_Territory_Code__c</field>
+    </columns>
+    <columns>
+        <field>Case.WorkOrders$Work_Type__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Case.WorkOrders$WorkType</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Fitting</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Case.WorkOrders.ServiceAppointments.ServiceResources$ServiceResource</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>PSR Information Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Case_With_WO_With_SA_With_AR__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>false</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case.WorkOrders$Completion_Date__c</dateColumn>
+        <interval>INTERVAL_LAST120</interval>
+    </timeFrameFilter>
+</Report>

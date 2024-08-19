@@ -14,7 +14,7 @@
         onclick={handleBeginScanClick}>
       </lightning-button>
     </div>
-    <template if:false={workStepStatus}>
+   <!--  <template if:false={workStepStatus}>
     <div class="slds-align_absolute-center slds-m-vertical_large">
       <lightning-button
         variant="brand"
@@ -25,7 +25,7 @@
         onclick={handleCompleteWorkStep}>
       </lightning-button>
     </div>
-  </template>
+  </template> -->
     <!-- If scanner is not available, allow user to enter serial number manually -->
     <template if:true={noscanner}>
       <div class="slds-align_absolute-center slds-m-vertical_large"  style="width:80%">
@@ -94,6 +94,19 @@
     <template if:true={row}>
        <div class="slds-var-m-vertical_large slds-var-p-vertical_medium slds-text-align_center slds-border_top slds-border_bottom">
           Success: {row}
+        </div>
+      </template>
+
+      <template if:false={workStepStatus}>
+        <div class="slds-align_absolute-center slds-m-vertical_large">
+          <lightning-button
+            variant="brand"
+            class="slds-var-m-left_x-small"
+            icon-name=""
+            label="Complete Work Step"
+            title="Complete"
+            onclick={handleCompleteWorkStep}>
+          </lightning-button>
         </div>
       </template>
       

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Assign_to_CDx_Dispensing_Queue</name>
+        <label>Assign to CDx Dispensing Queue</label>
+        <locationX>1106</locationX>
+        <locationY>1043</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_CDx_Queue_Id.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_To_FRS_Queue</name>
+        <label>Assign To FRS Queue</label>
+        <locationX>578</locationX>
+        <locationY>1043</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_FRS_Queue_Id.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_to_FRS_User</name>
+        <label>Assign to FRS User</label>
+        <locationX>314</locationX>
+        <locationY>1043</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OrderOwnerId</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_to_LV_Dispensing_Queue</name>
+        <label>Assign to LV Dispensing Queue</label>
+        <locationX>842</locationX>
+        <locationY>1043</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_LV_Queue_Id.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_to_VA_Dispensing_Queue</name>
+        <label>Assign to VA Dispensing Queue</label>
+        <locationX>50</locationX>
+        <locationY>827</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_VA_Queue_Id.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Assigned_to_FRS_User</name>
+        <label>Check Assigned to FRS User</label>
+        <locationX>446</locationX>
+        <locationY>935</locationY>
+        <defaultConnector>
+            <targetReference>Assign_To_FRS_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Assigned_to_FRS_User</name>
+            <conditionLogic>(1 AND 3) OR (2 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Active_Primary_Member_Plan__r.Plan.HFMS_FRS_Assignee__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_FRS_User</targetReference>
+            </connector>
+            <label>Assigned to FRS User</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_FRS_Target_Account</name>
+        <label>Check FRS Target Account</label>
+        <locationX>710</locationX>
+        <locationY>827</locationY>
+        <defaultConnector>
+            <targetReference>Check_Service_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>FRS_Target_Account</name>
+            <conditionLogic>(1 AND 2 )OR (3 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Target_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Active_Primary_Member_Plan__r.Plan.HFMS_FRS_Target_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Assigned_to_FRS_User</targetReference>
+            </connector>
+            <label>FRS Target Account</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Service_Type</name>
+        <label>Check Service Type</label>
+        <locationX>974</locationX>
+        <locationY>935</locationY>
+        <defaultConnector>
+            <targetReference>Assign_to_CDx_Dispensing_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Service_Type_LifeVest</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_LV_Dispensing_Queue</targetReference>
+            </connector>
+            <label>Service Type LifeVest</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_VA_Order</name>
+        <label>Check VA Order</label>
+        <locationX>380</locationX>
+        <locationY>719</locationY>
+        <defaultConnector>
+            <targetReference>Check_FRS_Target_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>VA_Order</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Active_Primary_Member_Plan__r.Plan.PlanType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>VA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_VA_Dispensing_Queue</targetReference>
+            </connector>
+            <label>VA Order</label>
+        </rules>
+    </decisions>
+    <description>This flow will be fired when the Order Sub Status field changes to Field ReReview - ZCSI-1492</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>OrderOwnerId</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Service_Type__c}, &#39;LifeVest&#39;), {!$Record.Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__c}, {!$Record.Account.Active_Primary_Member_Plan__r.Plan.HFMS_FRS_Assignee__c})</expression>
+    </formulas>
+    <interviewLabel>Order ReReview Ownership Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Order ReReview Ownership Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_CDx_Queue_Id</name>
+        <label>Get CDx Queue Id</label>
+        <locationX>380</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_VA_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CDx_Dispensing_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_FRS_Queue_Id</name>
+        <label>Get FRS Queue Id</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_VA_Queue_Id</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>FRS_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_LV_Queue_Id</name>
+        <label>Get LV Queue Id</label>
+        <locationX>380</locationX>
+        <locationY>503</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_CDx_Queue_Id</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>LV_Dispensing_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_VA_Queue_Id</name>
+        <label>Get VA Queue Id</label>
+        <locationX>380</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_LV_Queue_Id</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>VA_Dispensing_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_FRS_Queue_Id</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND(
+ISNEW(), ISPICKVAL({!$Record.SubStatus__c}, &#39;Field ReReview&#39;)
+),
+AND(
+ISCHANGED({!$Record.SubStatus__c}), ISPICKVAL({!$Record.SubStatus__c}, &#39;Field ReReview&#39;)
+)
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

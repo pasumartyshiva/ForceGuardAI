@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reorder_Approved_Overall_Denied</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Reactivation_Request_Status__c</columns>
+    <columns>AC_Senior_Review_Status__c</columns>
+    <columns>Asset_Recovery_Review_Status__c</columns>
+    <columns>ReOrder_Review_Status__c</columns>
+    <columns>VA_Review_Status__c</columns>
+    <columns>Patient__c</columns>
+    <columns>Z__c</columns>
+    <columns>Order__c</columns>
+    <columns>EOU_Date__c</columns>
+    <columns>Region__c</columns>
+    <columns>Territory__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ReOrder_Review_Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </filters>
+    <filters>
+        <field>ReOrder_Review_Status__c</field>
+        <operation>equals</operation>
+        <value>Second Use</value>
+    </filters>
+    <filters>
+        <field>Reactivation_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Denied</value>
+    </filters>
+    <label>Reorder Approved Overall Denied</label>
+</ListView>

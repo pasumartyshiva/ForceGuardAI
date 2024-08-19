@@ -154,7 +154,7 @@
             <name>Location_is_Empty</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.PSR_Location_Inventory_Is_For__c</leftValueReference>
+                <leftValueReference>$Record.PSR_to_send_inventory_to_Location__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -387,7 +387,7 @@
             </value>
         </filters>
         <inputAssignments>
-            <field>PSR_Location_Inventory_Is_For__c</field>
+            <field>PSR_to_send_inventory_to_Location__c</field>
             <value>
                 <elementReference>PSRLocationId</elementReference>
             </value>

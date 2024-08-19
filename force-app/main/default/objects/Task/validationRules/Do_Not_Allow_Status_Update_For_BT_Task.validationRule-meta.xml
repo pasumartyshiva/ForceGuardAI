@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Do_Not_Allow_Status_Update_For_BT_Task</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Status), OR(TEXT(Status) == &#39;Closed&#39;, TEXT(Status) == &#39;Completed&#39;), CONTAINS(CreatedBy.Full_Name__c , &#39;Integration&#39;),
+CONTAINS( $User.Full_Name__c , &#39;Integration&#39;) )</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>You&#39;re not allowed to change the Status</errorMessage>
+</ValidationRule>

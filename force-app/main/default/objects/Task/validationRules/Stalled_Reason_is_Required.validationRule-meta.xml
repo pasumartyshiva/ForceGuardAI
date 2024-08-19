@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stalled_Reason_is_Required</fullName>
+    <active>true</active>
+    <description>When Task Status is Stalled, Stalled Reason is required</description>
+    <errorConditionFormula>AND(  OR( RecordType.DeveloperName = &#39;Standard_Tasks&#39;, RecordType.DeveloperName = &#39;Field_Facing_Note&#39;) ,  ISPICKVAL( Status , &#39;Stalled&#39;) ,  ISPICKVAL( Stalled_Reason__c , &#39;&#39;))</errorConditionFormula>
+    <errorDisplayField>Stalled_Reason__c</errorDisplayField>
+    <errorMessage>Stalled Reason is required when the Status is Stalled.</errorMessage>
+</ValidationRule>

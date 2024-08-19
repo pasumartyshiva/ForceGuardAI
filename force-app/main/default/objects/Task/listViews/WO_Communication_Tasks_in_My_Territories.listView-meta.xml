@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WO_Communication_Tasks_in_My_Territories</fullName>
+    <columns>SUBJECT</columns>
+    <columns>DUE_DATE</columns>
+    <columns>TYPE</columns>
+    <columns>WHAT_NAME</columns>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>Take__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Territory_Lookup__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>WO Communication Tasks in My Territories</label>
+    <queue>PSR_Work_Order_Communication</queue>
+</ListView>

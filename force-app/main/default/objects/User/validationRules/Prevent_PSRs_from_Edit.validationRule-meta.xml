@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_PSRs_from_Edit</fullName>
+    <active>true</active>
+    <description>This validation rule prevents PSRs from editing their user profile settings</description>
+    <errorConditionFormula>AND(
+$Profile.Name = &quot;PSR Contractor&quot;,
+OR(
+ISCHANGED(FirstName),
+ISCHANGED(LastName),
+ISCHANGED(MiddleName),
+ISCHANGED(Suffix),
+ISCHANGED(Alias),
+ISCHANGED(IsActive),
+ISCHANGED(Email),
+ISCHANGED(Phone),
+ISCHANGED(Username),
+ISCHANGED(Extension),
+ISCHANGED(CommunityNickname),
+ISCHANGED(Fax),
+ISCHANGED(Title),
+ISCHANGED(MobilePhone),
+ISCHANGED(CompanyName),
+ISCHANGED(Department),
+ISCHANGED(Division),
+ISCHANGED(Address),
+ISCHANGED(TimeZoneSidKey),
+ISCHANGED(LocaleSidKey),
+ISCHANGED(EmployeeNumber)
+))</errorConditionFormula>
+    <errorMessage>You do not have permissions to change your profile settings. Please contact your PSR Coordinator for any updates.</errorMessage>
+</ValidationRule>

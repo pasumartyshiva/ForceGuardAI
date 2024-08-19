@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email Template for sending fingerprinting verification notification for Florida</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>PSR Fingerprinting Verification for Florida</name>
+    <relatedEntityType>ServiceResource</relatedEntityType>
+    <style>none</style>
+    <subject>PSR Fingerprinting Verification for Florida</subject>
+    <textOnly>Hello {{{Candidate__c.First_Name__c}}},
+
+Registering with AHCA and submitting your fingerprints is the next step, and is a requirement for healthcare workers in the state of Florida that is enforced by the Florida Department of Law Enforcement. Please see the instructions below and reach out to me directly if you have any questions.
+
+Please sign and return the attached (1) Privacy Policy, (2) Attestation of Compliance, and (3) Background Check Application Request form (all three forms are attached to this email). Please email directly to {{{Sender.Email}}}. These forms will allow me to look up your information in the AHCA website. I will inform you if you are already in the ACHA system. If you are not, I will reach out with further instructions. Do not schedule a fingerprinting appointment until these forms have been returned.
+
+Let me know if you have any questions or need any assistance. Thank you!
+
+Thank you,
+
+{{{Sender.Name}}}
+
+{{{Sender.Title}}}
+
+ZOLL LifeVest
+
+121 Gamma Drive
+
+Pittsburgh, PA 15238
+
+1-800-543-3267 x {{{Sender.Extension}}}
+
+{{{Sender.Email}}}
+
+www.zoll.com</textOnly>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

@@ -9,7 +9,7 @@ public class ErrorLoggerTest {
             Integer result = 1 / 0;
         } catch (Exception e) {
             Test.startTest();
-            ErrorLogger.logError('Class','ErrorLoggerTest','testErrorLogging', 'Error occurred in test method', e, null);
+            ErrorLogger.logError('Exception','Class','ErrorLoggerTest','testErrorLogging', 'Error occurred in test method','', e, null);
             Test.stopTest();
         }
 

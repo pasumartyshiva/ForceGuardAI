@@ -5,6 +5,10 @@
     <deployed>true</deployed>
     <description>Product Items with Serialized Products</description>
     <join>
+        <join>
+            <outerJoin>true</outerJoin>
+            <relationship>Shipments__r</relationship>
+        </join>
         <outerJoin>true</outerJoin>
         <relationship>SerializedProducts</relationship>
     </join>
@@ -72,7 +76,26 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Location Type</displayNameOverride>
             <field>Location.LocationType</field>
+            <table>ProductItem</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Territory</displayNameOverride>
+            <field>Location.Territory_Hierarchy__c</field>
+            <table>ProductItem</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Territory Lookup</displayNameOverride>
+            <field>Location.Territory_Lookup__c</field>
+            <table>ProductItem</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Territory Code</displayNameOverride>
+            <field>Location.Territory_Hierarchy__c.CT_Territory_Code__c</field>
             <table>ProductItem</table>
         </columns>
         <masterLabel>Product Items</masterLabel>
@@ -140,6 +163,7 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Family</displayNameOverride>
             <field>Product2.Family</field>
             <table>ProductItem.SerializedProducts</table>
         </columns>
@@ -152,6 +176,36 @@
             <checkedByDefault>false</checkedByDefault>
             <field>Sales_Order_Number__c</field>
             <table>ProductItem.SerializedProducts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Where_is_this_Product__c</field>
+            <table>ProductItem.SerializedProducts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Days_Since_Shipped__c</field>
+            <table>ProductItem.SerializedProducts.Shipments__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TrackingNumber</field>
+            <table>ProductItem.SerializedProducts.Shipments__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Has_Download_after_Ship_Date__c</field>
+            <table>ProductItem.SerializedProducts</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ExpectedDeliveryDate</field>
+            <table>ProductItem.SerializedProducts.Shipments__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Ship_Date__c</field>
+            <table>ProductItem.SerializedProducts.Shipments__r</table>
         </columns>
         <masterLabel>Serialized Products</masterLabel>
     </sections>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Choose_value_multiple_sections</fullName>
+    <active>true</active>
+    <errorConditionFormula>(IF(
+    (MI_Less_than_or_equal_to_28_days_old__c || 
+    MI_Greater_than_28_days_old__c || 
+    DCM_Dilated_Cardiomyopathy__c || 
+    CABG_90_days_old__c || 
+    PCI_PTCA_Stents_90_days_old__c || 
+    PCI_PTCA_Planned_Includes_stents__c || 
+    NICM_Nonischemic_Cardiomyopathy__c || 
+    Planned_CABG__c), 1, 0
+)
++
+IF(
+    (ICD_Infection__c || 
+    ICD_Malfunction__c || 
+    ICD_Deactivation__c), 1, 0
+)
++
+IF(
+    (Other_Conditions__c || 
+    Other_Congenital_Childhood_Conditions__c || 
+    Brugada_Syndrome__c || 
+    ARVD__c || 
+    LQTS_Long_QT_Syndrome__c || 
+    WPW_Wolff_Parkinson_White_Syndrome__c || 
+    HOCM__c), 1, 0
+)
++
+IF(
+    (VT_Sustained_Ventricular_Tachycardia__c || 
+    VF_Ventricular_Fibrillation__c || 
+    Cardiac_Arrest_Unspecified__c), 1, 0
+)
++
+IF(
+    (MI_EF_Greater_than_or_equal_to_36__c || 
+    NICM_EF_Greater_than_or_equal_to_36__c || 
+    DCM_EF_Greater_than_or_equal_to_36__c || 
+    Cardiac_Arrest_trans_revers_cause__c || 
+    Syncope__c || 
+    ICM_Ischemic_Cardiomyopathy_any_EF__c || 
+    NSVT__c || 
+    Other_EF__c), 1, 0
+)) &gt; 1</errorConditionFormula>
+    <errorMessage>You can only choose values from only one section at a time.</errorMessage>
+</ValidationRule>

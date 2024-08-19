@@ -2,8 +2,10 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Territory_Lookup__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(ISBLANK(ServiceTerritory.Service_Territory_Code__c),FALSE, IF(CONTAINS($User.Territory__c,TEXT(ServiceTerritory.Service_Territory_Code__c)),TRUE,
-IF(CONTAINS($User.Territory__c,&quot;All&quot;), TRUE, FALSE)))</formula>
+    <formula>IF(ISBLANK(ServiceTerritory.Service_Territory_Code__c),FALSE,
+IF(NOT($Permission.AC),TRUE,  
+IF(CONTAINS($User.Territory__c,TEXT(ServiceTerritory.Service_Territory_Code__c)),TRUE,
+IF(CONTAINS($User.Territory__c,&quot;All&quot;), TRUE, FALSE))))</formula>
     <label>Territory Lookup</label>
     <trackHistory>false</trackHistory>
     <type>Checkbox</type>

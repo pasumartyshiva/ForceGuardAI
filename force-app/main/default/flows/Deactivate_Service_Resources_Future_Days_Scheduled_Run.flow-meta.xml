@@ -51,6 +51,9 @@
         <label>Deactivate Service Resource</label>
         <locationX>50</locationX>
         <locationY>360</locationY>
+        <connector>
+            <targetReference>Wait_for_1_minute</targetReference>
+        </connector>
         <inputAssignments>
             <field>IsActive</field>
             <value>
@@ -64,6 +67,27 @@
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Deactivate_User</name>
+        <label>Deactivate User</label>
+        <locationX>50</locationX>
+        <locationY>576</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.RelatedRecordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IsActive</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>User</object>
     </recordUpdates>
     <start>
         <locationX>56</locationX>
@@ -95,4 +119,21 @@
         <triggerType>Scheduled</triggerType>
     </start>
     <status>Active</status>
+    <waits>
+        <name>Wait_for_1_minute</name>
+        <elementSubtype>WaitDuration</elementSubtype>
+        <label>Wait for 1 min</label>
+        <locationX>50</locationX>
+        <locationY>468</locationY>
+        <defaultConnectorLabel>Default Path</defaultConnectorLabel>
+        <waitEvents>
+            <conditionLogic>and</conditionLogic>
+            <connector>
+                <targetReference>Deactivate_User</targetReference>
+            </connector>
+            <label>el_0</label>
+            <offset>1</offset>
+            <offsetUnit>Minutes</offsetUnit>
+        </waitEvents>
+    </waits>
 </Flow>

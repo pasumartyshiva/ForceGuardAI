@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServiceTypeNotEditablePostDispense</fullName>
+    <active>true</active>
+    <errorConditionFormula>$Profile.Name !=&#39;System Administrator&#39; &amp;&amp;  ISCHANGED( Service_Type__c ) &amp;&amp;  (ISPICKVAL( Dispensing_Decision__c ,&#39;Able to Dispense&#39;) ||  ISPICKVAL( Dispensing_Decision__c ,&#39;Able to Dispense - FCP&#39;) ) &amp;&amp;  !BypassSeviceTypeUpdateValidation__c</errorConditionFormula>
+    <errorMessage>You are not permitted to update service type post dispense.</errorMessage>
+</ValidationRule>

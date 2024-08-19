@@ -299,7 +299,7 @@ export default class BarcodeScannerWithLookup extends NavigationMixin(LightningE
           this.dispatchEvent(
             new ShowToastEvent({
               title: "Success",
-              message: "WorkStep Completed Successfully",
+              message: "Work Step Completed Successfully",
               variant: "success",
             }),
           );

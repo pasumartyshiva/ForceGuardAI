@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>Reload_Page</name>
+        <label>Reload Page</label>
+        <locationX>732</locationX>
+        <locationY>2306</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <actionCalls>
         <name>Show_Toast_Success_Message</name>
         <label>Show Toast - Success Message</label>
         <locationX>50</locationX>
-        <locationY>1298</locationY>
+        <locationY>1922</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -29,7 +47,7 @@
         <name>Add_CDL_Record_to_List</name>
         <label>Add CDL Record to List</label>
         <locationX>138</locationX>
-        <locationY>998</locationY>
+        <locationY>1514</locationY>
         <assignmentItems>
             <assignToReference>ContentDocumentLinksList</assignToReference>
             <operator>Add</operator>
@@ -45,7 +63,7 @@
         <name>Assign_Information_to_CDLRecord</name>
         <label>Assign Information to CDLRecord</label>
         <locationX>138</locationX>
-        <locationY>890</locationY>
+        <locationY>1406</locationY>
         <assignmentItems>
             <assignToReference>ContentDocumentLinkRecord.ContentDocumentId</assignToReference>
             <operator>Assign</operator>
@@ -81,12 +99,15 @@
     <decisions>
         <name>Attach_Documents_to_Work_Order</name>
         <label>Attach Documents to Work Order?</label>
-        <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationX>446</locationX>
+        <locationY>1190</locationY>
+        <defaultConnector>
+            <targetReference>Reload_Page</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Is_it_a_fitting_Work_Order</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Work_Order.WorkType.Name</leftValueReference>
                 <operator>EqualTo</operator>
@@ -95,7 +116,14 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>DocumentClass</leftValueReference>
+                <leftValueReference>Get_Work_Order.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Refit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Document_Class</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Blank Insurance Document</stringValue>
@@ -107,14 +135,107 @@
             <label>Is it a fitting Work Order?</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Copy_1_of_IFAccOrCaseRec</name>
+        <label>Copy 1 of IFAccOrCaseRec</label>
+        <locationX>732</locationX>
+        <locationY>974</locationY>
+        <defaultConnector>
+            <targetReference>Reload_Page</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfCase</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsAccOrCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Case</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Work_Order</targetReference>
+            </connector>
+            <label>IfCase</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IFAccOrCaseRec</name>
+        <label>IFAccOrCaseRec</label>
+        <locationX>732</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>Get_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfAccount</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsAccOrCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Account</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Account</targetReference>
+            </connector>
+            <label>IfAccount</label>
+        </rules>
+    </decisions>
+    <description>This flow allows user to upload Insurance Documents to a Case and automatically upload them on related Fitting WorkOrders</description>
+    <dynamicChoiceSets>
+        <name>DocClassPickVal</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Document_Class__c</picklistField>
+        <picklistObject>ContentVersion</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>DocumentClassCDx</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Document_Class_CDx__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>DocumentClassLV</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" />
+        <object xsi:nil="true" />
+        <picklistField>Document_Class_LifeVest__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>DocumentClass</name>
+        <dataType>String</dataType>
+        <expression>IF({!IsAccOrCase} = &quot;Account&quot;,{!Document_Class},IF(Text({!Get_Case.Service_Type__c}) =&quot;LifeVest&quot;,{!Document_Class_LV1},{!Document_Class_CDx1}))</expression>
+    </formulas>
+    <formulas>
+        <name>IsAccOrCase</name>
+        <dataType>String</dataType>
+        <expression>IF(LEFT({!recordId},3)== &#39;001&#39;,&#39;Account&#39;,&#39;Case&#39;)</expression>
+    </formulas>
+    <formulas>
+        <name>WorkOrderDescription</name>
+        <dataType>String</dataType>
+        <expression>IF(
+CONTAINS({!Get_Work_Order.Description}, &#39;Please have the patient complete the attached forms before the completion of your service&#39;),
+{!Get_Work_Order.Description},
+{!Get_Work_Order.Description} &amp; &#39; Please have the patient complete the attached forms before the completion of your service&#39;)</expression>
+    </formulas>
     <interviewLabel>Upload Insurance Forms {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Upload Insurance Forms</label>
+    <label>Upload Docs</label>
     <loops>
         <name>Loop_Through_Content_Document_Links</name>
         <label>Loop Through Content Document Links</label>
         <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationY>1298</locationY>
         <collectionReference>UploadInsuranceDocuments.contentDocIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -147,9 +268,9 @@
         <name>Create_CDL_on_Work_Order</name>
         <label>Create CDL on Work Order</label>
         <locationX>50</locationX>
-        <locationY>1190</locationY>
+        <locationY>1706</locationY>
         <connector>
-            <targetReference>Show_Toast_Success_Message</targetReference>
+            <targetReference>Update_WO_Notes</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Fault_Screen</targetReference>
@@ -157,10 +278,31 @@
         <inputReference>ContentDocumentLinksList</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>600</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Upload_Insurance_Forms</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Case</name>
         <label>Get Case</label>
-        <locationX>314</locationX>
-        <locationY>134</locationY>
+        <locationX>864</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Upload_Insurance_Forms</targetReference>
@@ -178,13 +320,90 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Work_Order</name>
-        <label>Get Work Order</label>
-        <locationX>314</locationX>
-        <locationY>458</locationY>
+        <name>Get_Entity_Definition</name>
+        <label>Get Entity Definition</label>
+        <locationX>732</locationX>
+        <locationY>542</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Update_WO_Notes</targetReference>
+            <targetReference>Get_Field_Definition</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ContentVersion</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>EntityDefinition</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Field_Definition</name>
+        <label>Get Field Definition</label>
+        <locationX>732</locationX>
+        <locationY>650</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Picklist_Value_Info</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>QualifiedApiName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Document_Class__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>EntityDefinitionId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Entity_Definition.DurableId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>FieldDefinition</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Picklist_Value_Info</name>
+        <label>Get Picklist Value Info</label>
+        <locationX>732</locationX>
+        <locationY>758</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>UpdateContentVersion</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EntityParticleId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Field_Definition.DurableId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Label</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>DocumentClass</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PicklistValueInfo</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Work_Order</name>
+        <label>Get Work Order</label>
+        <locationX>446</locationX>
+        <locationY>1082</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Attach_Documents_to_Work_Order</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -194,6 +413,20 @@
                 <elementReference>Get_Case.Id</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -201,11 +434,15 @@
     <recordUpdates>
         <name>Update_WO_Notes</name>
         <label>Update WO Notes</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationX>50</locationX>
+        <locationY>1814</locationY>
         <connector>
-            <targetReference>Attach_Documents_to_Work_Order</targetReference>
+            <targetReference>Show_Toast_Success_Message</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -217,7 +454,7 @@
         <inputAssignments>
             <field>Description</field>
             <value>
-                <stringValue>Please have the patient complete the attached forms before the completion of your service</stringValue>
+                <elementReference>WorkOrderDescription</elementReference>
             </value>
         </inputAssignments>
         <object>WorkOrder</object>
@@ -225,10 +462,10 @@
     <recordUpdates>
         <name>UpdateContentVersion</name>
         <label>UpdateContentVersion</label>
-        <locationX>314</locationX>
-        <locationY>350</locationY>
+        <locationX>732</locationX>
+        <locationY>866</locationY>
         <connector>
-            <targetReference>Get_Work_Order</targetReference>
+            <targetReference>Copy_1_of_IFAccOrCaseRec</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -239,18 +476,25 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>Comments__c</field>
+            <value>
+                <elementReference>Comments</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Document_Class__c</field>
             <value>
-                <elementReference>DocumentClass</elementReference>
+                <elementReference>Get_Picklist_Value_Info.Value</elementReference>
             </value>
         </inputAssignments>
         <object>ContentVersion</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>314</locationX>
-        <locationY>1298</locationY>
+        <locationX>578</locationX>
+        <locationY>1814</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -265,22 +509,98 @@
     <screens>
         <name>Upload_Insurance_Forms</name>
         <label>Upload Insurance Forms</label>
-        <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationX>732</locationX>
+        <locationY>434</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>UpdateContentVersion</targetReference>
+            <targetReference>Get_Entity_Definition</targetReference>
         </connector>
         <fields>
-            <name>DocumentClass</name>
+            <name>Document_Class</name>
+            <choiceReferences>DocClassPickVal</choiceReferences>
             <dataType>String</dataType>
-            <defaultValue>
-                <stringValue>Blank Insurance Document</stringValue>
-            </defaultValue>
             <fieldText>Document Class</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>IfAccount</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Document_Class_LV1</name>
+            <choiceReferences>DocumentClassLV</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Document Class</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Case.Service_Type__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>IsAccOrCase</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>Account</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Document_Class_CDx1</name>
+            <choiceReferences>DocumentClassCDx</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Document Class</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Case.Service_Type__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>LifeVest</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Case.Service_Type__c</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>IsAccOrCase</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>Account</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Comments</name>
+            <dataType>String</dataType>
+            <fieldText>Comments</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <fields>
@@ -302,22 +622,37 @@
             <inputParameters>
                 <name>recordId</name>
                 <value>
-                    <elementReference>Get_Case.Id</elementReference>
+                    <elementReference>recordId</elementReference>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+        <fields>
+            <name>UploadedFiles</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Files Uploaded : {!UploadInsuranceDocuments.fileNames}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>UploadInsuranceDocuments.fileNames</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>188</locationX>
+        <locationX>606</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_Case</targetReference>
+            <targetReference>IFAccOrCaseRec</targetReference>
         </connector>
     </start>
     <status>Active</status>

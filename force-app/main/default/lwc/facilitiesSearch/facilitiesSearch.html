@@ -1,0 +1,110 @@
+<template>
+    <lightning-card icon-name="standard:account" variant="base">
+        <div slot="title">
+            Facilities Search
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <div style="display: flex; flex-direction: column; gap: 4px; position: relative;">
+                <div style="width: 100%;  display: flex; flex-direction: column; gap: 4px;">
+                    <div style="display: flex; gap: 4px;">
+                        <lightning-input 
+                            style="width: 100%;"
+                            type="text"
+                            label="Facility Name"
+                            data-mappedname="name"
+                            value={changedParams.name}
+                            onchange={dynamicChangeInput}
+                        ></lightning-input>
+                        <lightning-input 
+                            style="width: 100%;"
+                            type="text"
+                            label="Facility Street"
+                            data-mappedname="street"
+                            value={changedParams.street}
+                            onchange={dynamicChangeInput}
+                        ></lightning-input>
+                    </div>
+                    <div style="display: flex; gap: 4px;">
+                        <lightning-input 
+                            style="width: 100%;"
+                            type="text"
+                            label="Facility ZIP Code"
+                            data-mappedname="zip"
+                            value={changedParams.zip}
+                            onchange={dynamicChangeInput}
+                        ></lightning-input>
+                        <lightning-input 
+                            style="width: 100%;"
+                            type="text"
+                            label="Facility NPI"
+                            data-mappedname="npi"
+                            value={changedParams.npi}
+                            onchange={dynamicChangeInput}
+                        ></lightning-input>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end;">
+                        <div style="position: relative;">
+                            <lightning-spinner 
+                                alternative-text="Loading" 
+                                size="small"
+                                variant="base"
+                                if:true={loadingApiSearch}
+                            ></lightning-spinner>
+    
+                            <lightning-button 
+                                variant="brand"
+                                label="Query Facilities" 
+                                onclick={executeSearch} 
+                                disabled={loadingApiSearch}
+                            ></lightning-button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <!-- <lightning-datatable
+                        key-field="id"
+                        data={facilities}
+                        columns={columns}
+                    ></lightning-datatable> -->
+
+                    <c-custom-data-table
+                        onbuttondata={logButtonClick}
+                        hide-checkbox-column
+                        key-field="RandomCode"
+                        data={facilities}
+                        columns={columns}
+                    ></c-custom-data-table>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="position: relative; max-width: 500px;">
+
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">
+                        {lastChoosenFacility.ActionName}
+                    </h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" style="position: relative;">
+                    <lightning-spinner 
+                        if:true={loadingApexAction}
+                        alternative-text="Loading" 
+                        size="small"
+                        variant="base"
+                    ></lightning-spinner>
+
+                    This action is irreversible. Do you wish to proceed?
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={cancelAction} disabled={loadingApexAction}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={confirmAction} disabled={loadingApexAction}>Continue</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

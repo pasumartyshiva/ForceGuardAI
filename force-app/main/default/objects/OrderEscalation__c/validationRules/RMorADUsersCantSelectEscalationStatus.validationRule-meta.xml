@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RMorADUsersCantSelectEscalationStatus</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Show_Approval_Button__c, ISCHANGED(Escalation_Status__c),  NOT($Permission.Intake_Leadership),
+TEXT(Escalation_Status__c) != &#39;Sales Leadership Approved&#39;, TEXT(Escalation_Status__c) != &#39;Sales Leadership Denied&#39;)</errorConditionFormula>
+    <errorDisplayField>Escalation_Status__c</errorDisplayField>
+    <errorMessage>RM or AD Users should only select “Sales Leadership Approved” or “Sales Leadership Denied” values</errorMessage>
+</ValidationRule>

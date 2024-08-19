@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VA</fullName>
+    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Reactivation_Request_Status__c</columns>
+    <columns>AC_Senior_Review_Status__c</columns>
+    <columns>Asset_Recovery_Review_Status__c</columns>
+    <columns>ReOrder_Review_Status__c</columns>
+    <columns>VA_Review_Status__c</columns>
+    <columns>Patient__c</columns>
+    <columns>Z__c</columns>
+    <columns>Order__c</columns>
+    <columns>EOU_Date__c</columns>
+    <columns>Region__c</columns>
+    <columns>Territory__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>VA_Review_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Approved</value>
+    </filters>
+    <filters>
+        <field>VA_Review_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Denied</value>
+    </filters>
+    <filters>
+        <field>Is_VA_Order__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>VA</label>
+</ListView>

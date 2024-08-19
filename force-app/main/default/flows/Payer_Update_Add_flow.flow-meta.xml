@@ -1,12 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
-    <description>ZCSI-230</description>
+    <decisions>
+        <name>Check_Add_Update</name>
+        <label>Check Add/Update</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IfAdd</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Add_or_Update__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Update</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Queue_Id</targetReference>
+            </connector>
+            <label>IfAdd</label>
+        </rules>
+        <rules>
+            <name>IFUpdate</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Add_or_Update__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Update</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_C_C_Queue_Id</targetReference>
+            </connector>
+            <label>IFUpdate</label>
+        </rules>
+    </decisions>
+    <description>ZCSI-230, ZCSI-231</description>
     <environments>Default</environments>
     <formulas>
         <name>ActionPlanName</name>
         <dataType>String</dataType>
         <expression>{!GetActionPlanTempId.Name} + &quot; - &quot; + TEXT(MONTH(today()))+&quot;/&quot; +TEXT(DAY(today()))+&quot;/&quot; +TEXT(YEAR(today()))</expression>
+    </formulas>
+    <formulas>
+        <name>PayerNameUpdate</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Plan__r.Name} + &quot; Update&quot;</expression>
     </formulas>
     <formulas>
         <name>StartDateToday</name>
@@ -37,8 +79,8 @@
     <recordCreates>
         <name>Create_Action_Plan</name>
         <label>Create Action Plan</label>
-        <locationX>176</locationX>
-        <locationY>647</locationY>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
         <inputAssignments>
             <field>ActionPlanTemplateVersionId</field>
             <value>
@@ -73,10 +115,38 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
+        <name>Get_C_C_Queue_Id</name>
+        <label>Get C &amp; C Queue Id</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Copy_1_of_Assign_Owner_to_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contracts_Credentialing_Tasks</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Queue_Id</name>
         <label>Get Queue Id</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_Owner_to_Queue</targetReference>
@@ -103,8 +173,8 @@
     <recordLookups>
         <name>GetActionPlanTempId</name>
         <label>GetActionPlanTempId</label>
-        <locationX>176</locationX>
-        <locationY>539</locationY>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Action_Plan</targetReference>
@@ -133,8 +203,8 @@
     <recordUpdates>
         <name>Assign_Owner_to_Queue</name>
         <label>Assign Owner to Queue</label>
-        <locationX>176</locationX>
-        <locationY>431</locationY>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
         <connector>
             <targetReference>GetActionPlanTempId</targetReference>
         </connector>
@@ -146,11 +216,30 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>Copy_1_of_Assign_Owner_to_Queue</name>
+        <label>Copy 1 of Assign Owner to Queue</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>PayerNameUpdate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_C_C_Queue_Id.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_Queue_Id</targetReference>
+            <targetReference>Check_Add_Update</targetReference>
         </connector>
         <object>Payer_Add_Update_Request__c</object>
         <recordTriggerType>Create</recordTriggerType>

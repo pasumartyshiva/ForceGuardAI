@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Edit_PA_SNF_Info</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF(
+AND(
+ISCHANGED( Status )
+,
+  ISPICKVAL(Type, &quot;PA SNF Info&quot;)
+),true,false)</errorConditionFormula>
+    <errorMessage>You&#39;re not allowed to change this Task - Naughty Naughty</errorMessage>
+</ValidationRule>

@@ -2,6 +2,54 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>Assign_Critical</name>
+        <label>Assign Critical</label>
+        <locationX>402</locationX>
+        <locationY>1898</locationY>
+        <assignmentItems>
+            <assignToReference>CriticalBoolean</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>NewPCRecordAssignment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Non_Critical</name>
+        <label>Assign Non Critical</label>
+        <locationX>666</locationX>
+        <locationY>1898</locationY>
+        <assignmentItems>
+            <assignToReference>CriticalBoolean</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>NewPCRecordAssignment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Selected_Critical_Code_ids</name>
+        <label>Assign Selected Critical Code ids</label>
+        <locationX>402</locationX>
+        <locationY>1490</locationY>
+        <assignmentItems>
+            <assignToReference>CritialCodesId</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Over_Selected_Critical_Codes.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Over_Selected_Critical_Codes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>MergeCDxList</name>
         <label>MergeCDxList</label>
         <locationX>314</locationX>
@@ -53,7 +101,7 @@
         <name>NewPCRecordAssignment</name>
         <label>NewPCRecordAssignment</label>
         <locationX>534</locationX>
-        <locationY>1490</locationY>
+        <locationY>2090</locationY>
         <assignmentItems>
             <assignToReference>NewPCRecord.Case__c</assignToReference>
             <operator>Assign</operator>
@@ -72,7 +120,7 @@
             <assignToReference>NewPCRecord.Critical__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>NewProblemCodeLoop.Critical__c</elementReference>
+                <elementReference>CriticalBoolean</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -104,7 +152,7 @@
         <name>SetAssessmentCheck</name>
         <label>SetAssessmentCheck</label>
         <locationX>402</locationX>
-        <locationY>1814</locationY>
+        <locationY>2414</locationY>
         <assignmentItems>
             <assignToReference>CCRRecordToUpdate.Id</assignToReference>
             <operator>Assign</operator>
@@ -150,7 +198,7 @@
         <name>SetNewPCList</name>
         <label>SetNewPCList</label>
         <locationX>534</locationX>
-        <locationY>1598</locationY>
+        <locationY>2198</locationY>
         <assignmentItems>
             <assignToReference>NewProblemCodeList</assignToReference>
             <operator>Add</operator>
@@ -173,7 +221,7 @@
         <name>SetPSRCheck</name>
         <label>SetPSRCheck</label>
         <locationX>182</locationX>
-        <locationY>2306</locationY>
+        <locationY>2906</locationY>
         <assignmentItems>
             <assignToReference>UpdateCCRCheck</assignToReference>
             <operator>Assign</operator>
@@ -304,7 +352,7 @@
         <name>CCRUpdateNeededCheck</name>
         <label>CCRUpdateNeededCheck</label>
         <locationX>314</locationX>
-        <locationY>2498</locationY>
+        <locationY>3098</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>UpdateCCR</name>
@@ -326,7 +374,7 @@
         <name>Check_PSR_Code</name>
         <label>Check PSR Code</label>
         <locationX>314</locationX>
-        <locationY>2198</locationY>
+        <locationY>2798</locationY>
         <defaultConnector>
             <targetReference>CCRUpdateNeededCheck</targetReference>
         </defaultConnector>
@@ -372,7 +420,7 @@
         <name>CheckForAssessment</name>
         <label>CheckForAssessment</label>
         <locationX>534</locationX>
-        <locationY>1706</locationY>
+        <locationY>2306</locationY>
         <defaultConnector>
             <targetReference>NewProblemCodeLoop</targetReference>
         </defaultConnector>
@@ -447,6 +495,31 @@
             <label>BlankTypeOnCDxCCR</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>IsCritical</name>
+        <label>IsCritical</label>
+        <locationX>534</locationX>
+        <locationY>1790</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Non_Critical</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Critical</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CritialCodesId</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>NewProblemCodeLoop.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Critical</targetReference>
+            </connector>
+            <label>Critical</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Add Problem Codes to CCR {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Add Problem Codes to CCR</label>
@@ -465,14 +538,28 @@
         </noMoreValuesConnector>
     </loops>
     <loops>
+        <name>Loop_Over_Selected_Critical_Codes</name>
+        <label>Loop Over Selected Critical Codes</label>
+        <locationX>314</locationX>
+        <locationY>1382</locationY>
+        <collectionReference>CriticalPriorityCodes.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Selected_Critical_Code_ids</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>NewProblemCodeLoop</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
         <name>NewProblemCodeLoop</name>
         <label>NewProblemCodeLoop</label>
         <locationX>314</locationX>
-        <locationY>1382</locationY>
+        <locationY>1682</locationY>
         <collectionReference>ProblemCodeTable.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>NewPCRecordAssignment</targetReference>
+            <targetReference>IsCritical</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>CreateNewPCRecords</targetReference>
@@ -501,7 +588,7 @@
         <name>CreateNewPCRecords</name>
         <label>CreateNewPCRecords</label>
         <locationX>314</locationX>
-        <locationY>2090</locationY>
+        <locationY>2690</locationY>
         <connector>
             <targetReference>Check_PSR_Code</targetReference>
         </connector>
@@ -604,7 +691,7 @@
         <name>Update_CCR</name>
         <label>Update CCR</label>
         <locationX>182</locationX>
-        <locationY>2606</locationY>
+        <locationY>3206</locationY>
         <inputReference>CCRRecordToUpdate</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
@@ -618,7 +705,7 @@
         <allowPause>false</allowPause>
         <backButtonLabel>Back</backButtonLabel>
         <connector>
-            <targetReference>NewProblemCodeLoop</targetReference>
+            <targetReference>Loop_Over_Selected_Critical_Codes</targetReference>
         </connector>
         <fields>
             <name>ProblemCodeTable</name>
@@ -674,6 +761,64 @@
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+        <fields>
+            <name>CriticalPriorityCodes</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>CodeSet</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Critical Priority Codes</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectionMode</name>
+                <value>
+                    <stringValue>MULTI_SELECT</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>minRowSelection</name>
+                <value>
+                    <numberValue>0.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>shouldDisplayLabel</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>ProblemCodeTable.selectedRows</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Code&quot;,&quot;guid&quot;:&quot;column-90b2&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Code&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;CodeDescription&quot;,&quot;guid&quot;:&quot;column-d6ea&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Code Description&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ProblemCodeTable.firstSelectedRow.Id</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -714,6 +859,20 @@
         <name>Codes</name>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>CritialCodesId</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>CriticalBoolean</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>

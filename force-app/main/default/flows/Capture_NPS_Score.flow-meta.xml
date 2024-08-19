@@ -2,33 +2,65 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>Assign_Case</name>
+        <label>Assign Case</label>
+        <locationX>446</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>CaseRecord</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Case_Record</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Capture_NPS_Score</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Case_Record</name>
+        <label>Assign Case Record</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>CaseRecord</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>getCase</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Capture_NPS_Score</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_LV_values</name>
         <label>SetLVValues</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>866</locationY>
         <assignmentItems>
-            <assignToReference>getCase.NPS_Score__c</assignToReference>
+            <assignToReference>CaseRecord.NPS_Score__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>NPSScore</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Reason_for_Score__c</assignToReference>
+            <assignToReference>CaseRecord.Reason_for_Score__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Reason_for_Score</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Other_Reason_For_Score__c</assignToReference>
+            <assignToReference>CaseRecord.Other_Reason_For_Score__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Other_Reason_For_Score</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Contact_Consent__c</assignToReference>
+            <assignToReference>CaseRecord.Contact_Consent__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Contact_Consent</elementReference>
@@ -42,30 +74,30 @@
         <name>SetCdxValues</name>
         <label>SetCdxValues</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>866</locationY>
         <assignmentItems>
-            <assignToReference>getCase.NPS_Score__c</assignToReference>
+            <assignToReference>CaseRecord.NPS_Score__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>NPS_Score_CDx</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Have_a_smart_phone_with_internet_access__c</assignToReference>
+            <assignToReference>CaseRecord.Have_a_smart_phone_with_internet_access__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Do_you_have_a_smart_phone_that_is_able_to_access_the_internet</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Have_wi_fi_set_up_at_your_home__c</assignToReference>
+            <assignToReference>CaseRecord.Have_wi_fi_set_up_at_your_home__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Do_you_have_wireless_internet_service_wi_fi_set_up_at_your_home</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>getCase.Contact_Consent__c</assignToReference>
+            <assignToReference>CaseRecord.Contact_Consent__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Contact_Consent</elementReference>
@@ -76,16 +108,41 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Check_Object_Type</name>
+        <label>Check Object Type</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>Get_Return_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Return Order</defaultConnectorLabel>
+        <rules>
+            <name>Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>500</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getCase</targetReference>
+            </connector>
+            <label>Case</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>LV_or_CDx</name>
         <label>LV or CDx</label>
         <locationX>314</locationX>
-        <locationY>350</locationY>
+        <locationY>758</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>LV</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>LifeVest</stringValue>
@@ -100,7 +157,7 @@
             <name>CDx</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
                     <stringValue>LifeVest</stringValue>
@@ -154,6 +211,11 @@
         <picklistObject>Case</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>CaseId</name>
+        <dataType>String</dataType>
+        <expression>IF(!ISBLANK({!Get_Return_Order.CaseId}),{!Get_Return_Order.CaseId},{!Get_Return_Order.CCR__c})</expression>
+    </formulas>
     <interviewLabel>Capture NPS Score {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Capture NPS Score</label>
     <processMetadataValues>
@@ -176,13 +238,55 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>getCase</name>
-        <label>getCase</label>
-        <locationX>314</locationX>
-        <locationY>134</locationY>
+        <name>Get_Case_Record</name>
+        <label>Get Case Record</label>
+        <locationX>446</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Capture_NPS_Score</targetReference>
+            <targetReference>Assign_Case</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CaseId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Return_Order</name>
+        <label>Get Return Order</label>
+        <locationX>446</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Case_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ReturnOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getCase</name>
+        <label>getCase</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Case_Record</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -200,15 +304,15 @@
         <name>UpdateCase</name>
         <label>UpdateCase</label>
         <locationX>314</locationX>
-        <locationY>650</locationY>
-        <inputReference>getCase</inputReference>
+        <locationY>1058</locationY>
+        <inputReference>CaseRecord</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Capture_NPS_Score</name>
         <label>Capture NPS Score</label>
         <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationY>650</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -222,7 +326,7 @@
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
-                    <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                    <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
                         <stringValue>LifeVest</stringValue>
@@ -243,6 +347,7 @@
                     <dataType>String</dataType>
                     <fieldText>NPS Score</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -251,6 +356,7 @@
                     <dataType>String</dataType>
                     <fieldText>Reason for Score</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -274,6 +380,7 @@
                     <name>Other_Reason_For_Score</name>
                     <fieldText>Other Reason For Score</fieldText>
                     <fieldType>LargeTextArea</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -313,7 +420,7 @@
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
-                    <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                    <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
                         <stringValue>LifeVest</stringValue>
@@ -328,7 +435,7 @@
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
-                    <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                    <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                     <operator>NotEqualTo</operator>
                     <rightValue>
                         <stringValue>LifeVest</stringValue>
@@ -349,6 +456,7 @@
                     <dataType>String</dataType>
                     <fieldText>NPS Score</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -357,6 +465,7 @@
                     <dataType>String</dataType>
                     <fieldText>Do you have a smart phone that is able to access the internet?</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -365,6 +474,7 @@
                     <dataType>String</dataType>
                     <fieldText>Do you have wireless internet service (wi-fi) set up at your home?</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -380,7 +490,7 @@
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
-                    <leftValueReference>getCase.Service_Type__c</leftValueReference>
+                    <leftValueReference>CaseRecord.Service_Type__c</leftValueReference>
                     <operator>NotEqualTo</operator>
                     <rightValue>
                         <stringValue>LifeVest</stringValue>
@@ -399,6 +509,7 @@
             <dataType>String</dataType>
             <fieldText>Contact Consent</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -409,10 +520,18 @@
         <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>getCase</targetReference>
+            <targetReference>Check_Object_Type</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>CaseRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>

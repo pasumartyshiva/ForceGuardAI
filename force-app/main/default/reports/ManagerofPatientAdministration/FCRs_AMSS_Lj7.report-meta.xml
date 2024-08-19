@@ -8,7 +8,7 @@
             <axisBinding>y</axisBinding>
             <column>RowCount</column>
         </chartSummaries>
-        <chartType>HorizontalBar</chartType>
+        <chartType>VerticalColumn</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
         <groupingColumn>Field_Coaching_Report__c.Assigned_User__c</groupingColumn>
@@ -25,13 +25,10 @@
         <titleSize>18</titleSize>
     </chart>
     <columns>
-        <field>Field_Coaching_Report__c.Field_Ride_Date__c</field>
-    </columns>
-    <columns>
         <field>Field_Coaching_Report__c.FCR_Name__c</field>
     </columns>
     <columns>
-        <field>CUST_NAME</field>
+        <field>Field_Coaching_Report__c.Field_Ride_Date__c</field>
     </columns>
     <columns>
         <field>Field_Coaching_Report__c.Date_Delivered__c</field>
@@ -40,29 +37,69 @@
         <field>Field_Coaching_Report__c.User_Signoff_Date__c</field>
     </columns>
     <columns>
+        <field>Field_Coaching_Report__c.Manager_Signoff__c</field>
+    </columns>
+    <columns>
         <field>Field_Coaching_Report__c.Manager_Signoff_Date__c</field>
     </columns>
     <columns>
-        <field>Field_Coaching_Report__c.Individual_Rank__c</field>
+        <field>Field_Coaching_Report__c.Individual_Rank_SG__c</field>
     </columns>
     <columns>
-        <field>Field_Coaching_Report__c.Individual_Rank_MBO__c</field>
+        <field>Field_Coaching_Report__c.Segment_Goals__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_T_TM__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Territory_Time_Management__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_SE_Comp__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Sales_Execution_Competencies__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_CA_PK__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Clinical_Acumen_Product_Knowledge__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_SBA__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Strategic_Business_Approach__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.POA_Execution__c</field>
     </columns>
     <columns>
         <field>Field_Coaching_Report__c.Go_Forward_Objectives__c</field>
     </columns>
     <columns>
-        <field>Field_Coaching_Report__c.Go_Forward_Objectives_CoPA__c</field>
+        <field>Field_Coaching_Report__c.Individual_Rank_EM__c</field>
     </columns>
     <columns>
-        <field>Field_Coaching_Report__c.Go_Forward_Objectives_MBO__c</field>
+        <field>Field_Coaching_Report__c.Individual_Rank_EO__c</field>
     </columns>
-    <format>Matrix</format>
-    <groupingsAcross>
-        <dateGranularity>Day</dateGranularity>
-        <field>Field_Coaching_Report__c.Month__c</field>
-        <sortOrder>Asc</sortOrder>
-    </groupingsAcross>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_MBO__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_PE__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_MO_OI__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank__c</field>
+    </columns>
+    <columns>
+        <field>Field_Coaching_Report__c.Individual_Rank_ZPM__c</field>
+    </columns>
+    <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
         <field>CUST_CREATED_NAME</field>
@@ -81,7 +118,7 @@
     <reportType>CustomEntity$Field_Coaching_Report__c</reportType>
     <scope>team</scope>
     <showDetails>true</showDetails>
-    <showGrandTotal>true</showGrandTotal>
+    <showGrandTotal>false</showGrandTotal>
     <showSubTotals>false</showSubTotals>
     <timeFrameFilter>
         <dateColumn>Field_Coaching_Report__c.Date_Delivered__c</dateColumn>

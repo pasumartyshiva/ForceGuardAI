@@ -54,32 +54,44 @@
     <decisions>
         <name>CheckObjType</name>
         <label>CheckObjType</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>134</locationY>
-        <defaultConnector>
-            <targetReference>GetPatient</targetReference>
-        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>IFCase</name>
+            <name>ReturnOrder</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>ObjType</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>recordId</leftValueReference>
+                <operator>StartsWith</operator>
                 <rightValue>
-                    <stringValue>Case</stringValue>
+                    <stringValue>2oN</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>GetCase</targetReference>
+                <targetReference>GetReturnOrder</targetReference>
             </connector>
-            <label>IFCase</label>
+            <label>ReturnOrder</label>
+        </rules>
+        <rules>
+            <name>Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>001</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetPatient</targetReference>
+            </connector>
+            <label>Account</label>
         </rules>
     </decisions>
     <decisions>
         <name>IFPBEPresent</name>
         <label>IFPBEPresent</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>758</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -103,22 +115,12 @@
     <formulas>
         <name>AccIdFinal</name>
         <dataType>String</dataType>
-        <expression>IF({!ObjType} == &quot;Case&quot;,{!GetCase.AccountId},{!GetPatient.Id})</expression>
-    </formulas>
-    <formulas>
-        <name>ObjType</name>
-        <dataType>String</dataType>
-        <expression>IF(LEFT({!recordId},3) == &quot;500&quot;,&quot;Case&quot;,&quot;Account&quot;)</expression>
-    </formulas>
-    <formulas>
-        <name>RecordIdFinal</name>
-        <dataType>String</dataType>
-        <expression>IF({!ObjType} == &quot;Case&quot;,{!GetCase.Id}, &quot;&quot;)</expression>
+        <expression>IF(LEFT({!recordId},3) == &quot;001&quot;, {!GetPatient.Id}, {!GetReturnOrder.AccountId})</expression>
     </formulas>
     <formulas>
         <name>ServiceType</name>
         <dataType>String</dataType>
-        <expression>IF(ISPICKVAL({!GetCase.Service_Type__c},&#39;LifeVest&#39;),&#39;LifeVest&#39;,&#39;CDx&#39;)</expression>
+        <expression>IF(({!GetReturnOrder.CaseId} != null &amp;&amp; ISPICKVAL({!GetReturnOrder.Case.Service_Type__c}, &#39;LifeVest&#39;)) || ({!GetReturnOrder.CCR__c} != null &amp;&amp; ISPICKVAL({!GetReturnOrder.CCR__r.Service_Type__c}, &#39;LifeVest&#39;)), &#39;LifeVest&#39;, &#39;CDx&#39;)</expression>
     </formulas>
     <formulas>
         <name>Today</name>
@@ -154,6 +156,10 @@
         <connector>
             <targetReference>Confirmation_Message</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>OrderId</field>
             <value>
@@ -195,10 +201,25 @@
         <connector>
             <targetReference>CreateOrderProduct</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Error_Message</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
                 <elementReference>AccIdFinal</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CCR__c</field>
+            <value>
+                <elementReference>GetReturnOrder.CCR__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Delivery_Time__c</field>
+            <value>
+                <stringValue>9:00</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -210,7 +231,7 @@
         <inputAssignments>
             <field>Order__c</field>
             <value>
-                <elementReference>RecordIdFinal</elementReference>
+                <elementReference>GetReturnOrder.CaseId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -232,12 +253,6 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Where_should_it_be_sent__c</field>
-            <value>
-                <stringValue>Self</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>Who_is_the_Inventory_for__c</field>
             <value>
                 <stringValue>Patient</stringValue>
@@ -247,30 +262,9 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
-        <name>GetCase</name>
-        <label>GetCase</label>
-        <locationX>50</locationX>
-        <locationY>242</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Screen1</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Case</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>GetPatient</name>
         <label>GetPatient</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -291,7 +285,7 @@
     <recordLookups>
         <name>GetPriceBookEntry</name>
         <label>GetPriceBookEntry</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>650</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -312,7 +306,7 @@
     <recordLookups>
         <name>GetProduct</name>
         <label>GetProduct</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>542</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -328,6 +322,27 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Product2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetReturnOrder</name>
+        <label>GetReturnOrder</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Screen1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ReturnOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
@@ -352,9 +367,26 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>Error_Message</name>
+        <label>Error Message</label>
+        <locationX>578</locationX>
+        <locationY>974</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErrorMsg</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; color: rgb(215, 17, 17);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Screen1</name>
         <label>Screen1</label>
-        <locationX>182</locationX>
+        <locationX>446</locationX>
         <locationY>434</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -371,6 +403,7 @@
             <dataType>String</dataType>
             <fieldText>Please select a shipping box</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -378,7 +411,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>CheckObjType</targetReference>

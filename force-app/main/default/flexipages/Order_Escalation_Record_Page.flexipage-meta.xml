@@ -15,7 +15,7 @@
                         <valueListItems>
                             <value>OrderEscalation__c.Manager_Approval</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2</booleanFilter>
+                                <booleanFilter>(1 AND 2) OR (3 AND (4 OR 5))</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Escalation_Status__c}</leftValue>
                                     <operator>EQUAL</operator>
@@ -25,6 +25,21 @@
                                     <leftValue>{!Record.Show_Approval_Button__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.Intake_Leadership}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Escalation_Status__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Sales Leadership Approved</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Escalation_Status__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>MORe Team Submitted</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -36,9 +51,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>FeedItem.ContentNote</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>PrintableView</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -76,8 +88,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.OrderId__c</fieldItem>
-                <identifier>RecordOrderId_cField</identifier>
+                <fieldItem>Record.Order__c</fieldItem>
+                <identifier>RecordOrder_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -104,7 +116,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>required</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AD_for_Escalation__c</fieldItem>
                 <identifier>RecordAD_for_Escalation_cField</identifier>
@@ -128,6 +140,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Notes__c</fieldItem>
                 <identifier>RecordNotes_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Purchaser_Plan__c</fieldItem>
+                <identifier>RecordPurchaser_Plan__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-9c01ac4b-fcbe-47e8-a1e8-4e48d07b74d8</name>
@@ -192,9 +214,29 @@
                     <criteria>
                         <leftValue>{!Record.Escalation_Status__c}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>Resolved</rightValue>
+                        <rightValue>Approved for Escalation</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Purchaser_Plan_Coverage_Sheet_Type__c</fieldItem>
+                <identifier>RecordPurchaser_Plan_Coverage_Sheet_Type__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6b297886-24dd-49e3-8c4f-27217c9345b0</name>
@@ -380,24 +422,6 @@
         <type>Region</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListContainer</componentName>
-                <identifier>force_relatedListContainer2</identifier>
-            </componentInstance>
-        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentName>forceChatter:recordFeedContainer</componentName>

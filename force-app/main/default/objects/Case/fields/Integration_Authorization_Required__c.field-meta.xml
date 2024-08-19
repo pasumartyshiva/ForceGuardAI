@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Integration_Authorization_Required__c</fullName>
+    <externalId>false</externalId>
+    <formula>(TEXT(Service_Type__c) = &#39;LifeVest&#39;    &amp;&amp; LEFT(TEXT(Account.Active_Primary_Purchaser_Plan__r.LV_Authorization_Requirement__c), 4) = &#39;Auth&#39;) ||
+(TEXT(Service_Type__c) = &#39;MCT&#39;         &amp;&amp; LEFT(TEXT(Account.Active_Primary_Purchaser_Plan__r.MCT_Authorization_Requirement__c), 4) = &#39;Auth&#39;) ||
+(TEXT(Service_Type__c) = &#39;CEM&#39;         &amp;&amp; LEFT(TEXT(Account.Active_Primary_Purchaser_Plan__r.CEM_Authorization_Requirement__c), 4) = &#39;Auth&#39;) ||
+(TEXT(Service_Type__c) = &#39;HFMS&#39;        &amp;&amp; LEFT(TEXT(Account.Active_Primary_Purchaser_Plan__r.HFMS_Authorization_Requirement__c), 4) = &#39;Auth&#39;) ||
+(TEXT(Service_Type__c) = &#39;HST&#39;         &amp;&amp; LEFT(TEXT(Account.Active_Primary_Purchaser_Plan__r.HST_Authorization_Requirement__c), 4) = &#39;Auth&#39;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Integration Authorization Required</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

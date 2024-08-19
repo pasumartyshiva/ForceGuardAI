@@ -6,6 +6,29 @@
     <description>Customer Call Report - Use this to record when a Customer reaches out to ZOLL for assistance</description>
     <label>CCR</label>
     <picklistValues>
+        <picklist>AR_Review_Results__c</picklist>
+        <values>
+            <fullName>Approved with Existing Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved with New Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied for MIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied for Outstanding Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied for Outstanding Equipment and MIA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Are_you_reporting_a_death_or_injury__c</picklist>
         <values>
             <fullName>No</fullName>
@@ -63,6 +86,17 @@
         </values>
         <values>
             <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Authorization_Override__c</picklist>
+        <values>
+            <fullName>PAF%2FCTA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Financial Responsibility</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -248,6 +282,25 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Destination__c</picklist>
+        <values>
+            <fullName>Appeals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAP Confirmation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Dispensing_Correction_By_Picklist__c</picklist>
         <values>
             <fullName>Reviewer</fullName>
@@ -265,7 +318,27 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Able to Dispense - FCP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deny - Intake Team Action Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deny - Sales Team Action Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intake Approved - pending AR Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intake Approved FCP - pending AR Review</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -298,7 +371,213 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Able to Dispense - FCP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deny - Intake Team Action Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deny - Sales Team Action Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Document_Class_CDx__c</picklist>
+        <values>
+            <fullName>CDx ZPM Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Document</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Itamar Fax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MISC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Report Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VA Purchase Order</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Document_Class_LifeVest__c</picklist>
+        <values>
+            <fullName>ABN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AttorneyLetter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Charitable Contribution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChartOrder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ConsentToAppeal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Authorization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EOrder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eorder Reorder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EorderEHR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Facility Checklist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FacilityAgreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HospitalAgreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Document</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOMN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MRR-Reorder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MedicalOrderForm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MedicalRecords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PHI Consent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR Document</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR In Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSR Work Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Agreement Spanish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Assistance Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Awareness Form</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Death Questionnaire</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PatientAgreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plan of Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proof Of Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rental Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reorder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Settings Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sticker Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TitleXIX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown ZOLL - Patient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VA Purchase Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vest Call Letter</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -634,6 +913,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Has_Patient_had_prior_Holter__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Has_had_previous_Ablation_procedure__c</picklist>
         <values>
             <fullName>No</fullName>
@@ -950,6 +1240,540 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Order_Priority__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>17</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>18</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>19</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>22</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>23</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>24</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>26</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>27</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>28</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>31</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>32</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>33</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>34</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>35</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>36</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>37</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>38</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>39</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>42</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>43</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>46</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>48</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>49</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>51</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>52</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>53</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>54</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>55</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>56</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>57</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>58</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>59</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>62</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>63</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>64</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>65</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>66</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>67</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>68</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>69</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>70</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>71</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>72</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>73</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>74</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>76</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>77</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>78</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>79</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>80</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>81</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>82</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>83</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>84</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>85</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>86</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>87</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>88</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>89</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>91</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>92</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>93</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>94</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>95</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>96</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>97</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>98</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>99</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Order_Status_at_time_of_Cancellation__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authorization Discrepancy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BPI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Baseline %2F Set up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed - Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed - No action needed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contracting %26 Credentialing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Use %2F Consumption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doctor %2F Prescriber inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Escalated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Merged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opened In Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Order Finalization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resolved Equipment Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resolved via PSR Visit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resolved via Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Response Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Review Needed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales field inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Customer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Order_Type__c</picklist>
         <values>
             <fullName>Chart order</fullName>
@@ -1138,6 +1962,21 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>ReOrder_Rejection_Reason__c</picklist>
+        <values>
+            <fullName>End Of Use Passed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid ReOrder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Total Length Of Need Exceeds 90 days</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>ReReview_Reason__c</picklist>
         <values>
             <fullName>Field Requested</fullName>
@@ -1246,10 +2085,6 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Expansion Options for LV%3A Device - Alarms</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Financial Reasons - PT Attributes Outside ZOLL</fullName>
             <default>false</default>
         </values>
@@ -1321,6 +2156,21 @@
         </values>
         <values>
             <fullName>Patient%2FPatient Representative</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reorder_Status__c</picklist>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ReOrder Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valid ReOrder Accepted</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -1523,6 +2373,14 @@
     <picklistValues>
         <picklist>Specific_End_Of_Use_Reason__c</picklist>
         <values>
+            <fullName>Awaiting Authorization - Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Payment - PAP%2FLease</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Benefits</fullName>
             <default>false</default>
         </values>
@@ -1532,6 +2390,10 @@
         </values>
         <values>
             <fullName>Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>D%2FC Delayed</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1555,6 +2417,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Equipment Returned - Unspecified Reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Incapable</fullName>
             <default>false</default>
         </values>
@@ -1575,11 +2441,31 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Outstanding Equipment %2F Balance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Decision - Dr Aware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient Decision - Dr Unaware</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Patient Refused - Insurance Concern</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Patient Undecided</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Decision - MO Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physician Decision - Patient Not Compliant</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1615,6 +2501,14 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Uncomfortable - Dr%2E Aware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncomfortable - Dr%2E Unaware</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Uncovered</fullName>
             <default>false</default>
         </values>
@@ -1624,33 +2518,6 @@
         </values>
         <values>
             <fullName>VA Patient Engagement Initiative</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Stage__c</picklist>
-        <values>
-            <fullName>Closed</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Device Delivery</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Device Use %2F Consumption</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Dispensing</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>New</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Order Finalization</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -1666,35 +2533,12 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>SubStage__c</picklist>
-        <values>
-            <fullName>Authorization</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Authorization Discrepancy</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Billing Submission</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Fitting Process</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Gathering Documentation</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Scheduling PSR</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>SubStatus__c</picklist>
         <values>
+            <fullName>AABF Followup</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Authorization</fullName>
             <default>false</default>
         </values>
@@ -1703,11 +2547,31 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Field ReReview</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Fitting Process</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Gathering Documentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Item Pricing Add%2FUpdate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Docs Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payer Add%2FUpdate</fullName>
             <default>false</default>
         </values>
         <values>
@@ -2164,6 +3028,57 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>WIP_Status__c</picklist>
+        <values>
+            <fullName>02 PAR Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11 Appeals Pending Actual Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 Escalation Senior Confirmation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 Medical Documentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 Confirmation Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 Product Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 Ready to Confirm%2FBill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>51 Returned From Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appeals %28HFMS Denials%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EOU Report Pending %28MCT%2FCEM%2FHST%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Baseline %28HFMS%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>X9999 Process Complete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Whats_your_fatigue_level__c</picklist>
         <values>
             <fullName>0%2E5 Very%2C very slight</fullName>
@@ -2260,7 +3175,54 @@
     <picklistValues>
         <picklist>Why_not_a_Complaint__c</picklist>
         <values>
+            <fullName>Customer support call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Garments exceeded expected end-of-life</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Opened in error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patient not wearing the device at death</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Treatment was appropriate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Workstation_Status__c</picklist>
+        <values>
+            <fullName>Able to Dispense</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Signature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispensing Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open</fullName>
             <default>false</default>
         </values>
     </picklistValues>

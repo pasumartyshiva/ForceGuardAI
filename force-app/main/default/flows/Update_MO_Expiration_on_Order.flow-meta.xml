@@ -5,7 +5,7 @@
     <formulas>
         <name>MOExpirationFormula</name>
         <dataType>Date</dataType>
-        <expression>IF(ISPICKVAL({!$Record.Estimated_Length_Of_Need_Units__c}, &quot;Months&quot;), ADDMONTHS({!$Record.MO_Start_Date__c}, {!$Record.Estimated_Length_Of_Need__c}), {!$Record.MO_Start_Date__c} + {!$Record.Estimated_Length_Of_Need__c})</expression>
+        <expression>IF(ISPICKVAL({!$Record.Estimated_Length_Of_Need_Units__c}, &quot;Months&quot;), (ADDMONTHS({!$Record.MO_Start_Date__c}, {!$Record.Estimated_Length_Of_Need__c}) - 1), {!$Record.MO_Start_Date__c} + {!$Record.Estimated_Length_Of_Need__c})</expression>
     </formulas>
     <interviewLabel>Update MO Expiration on Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update MO Expiration on Order</label>

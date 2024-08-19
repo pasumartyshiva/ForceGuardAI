@@ -4,11 +4,17 @@
         <field>WorkOrder$Work_Order_Number__c</field>
     </columns>
     <columns>
+        <field>WorkOrder$Account.Name</field>
+    </columns>
+    <columns>
         <field>WorkOrder$Work_Type__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
         <field>WorkOrder$Fee_for_Service__c</field>
+    </columns>
+    <columns>
+        <field>WorkOrder$PSR_Payment_Status__c</field>
     </columns>
     <columns>
         <field>WorkOrder$Completion_Date__c</field>
@@ -29,7 +35,7 @@
         <field>WorkOrder$Status</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>PSR Open Work Orders</name>
+    <name>PSR In-Progress Work Orders</name>
     <params>
         <name>co</name>
         <value>1</value>

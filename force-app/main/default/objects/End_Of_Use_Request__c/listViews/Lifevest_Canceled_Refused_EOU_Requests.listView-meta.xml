@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lifevest_Canceled_Refused_EOU_Requests</fullName>
+    <columns>NAME</columns>
+    <columns>End_Of_Use_Category__c</columns>
+    <columns>End_Of_Use_Date__c</columns>
+    <columns>Order__c</columns>
+    <columns>Service_Type__c</columns>
+    <columns>Reason_For_End_Of_Use__c</columns>
+    <columns>Request_Status__c</columns>
+    <columns>Take__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>End_Of_Use_Category__c</field>
+        <operation>equals</operation>
+        <value>Cancellation/Refusal</value>
+    </filters>
+    <filters>
+        <field>Service_Type__c</field>
+        <operation>equals</operation>
+        <value>LifeVest</value>
+    </filters>
+    <label>Lifevest Canceled/Refused EOU Requests</label>
+</ListView>

@@ -6,28 +6,29 @@
     <label>Dispensing Decision</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
         <controllingField>Service_Type__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
-            <sorted>false</sorted>
-            <value>
-                <fullName>Dispensing Denied</fullName>
-                <default>false</default>
-                <label>Dispensing Denied</label>
-            </value>
+            <sorted>true</sorted>
             <value>
                 <fullName>Able to Dispense</fullName>
                 <default>false</default>
                 <label>Able to Dispense</label>
             </value>
             <value>
-                <fullName>Deny - Sales Team Action Required</fullName>
+                <fullName>Able to Dispense - FCP</fullName>
                 <default>false</default>
-                <label>Deny - Sales Team Action Required</label>
+                <label>Able to Dispense - FCP</label>
+            </value>
+            <value>
+                <fullName>Deny Deny</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Deny Deny</label>
             </value>
             <value>
                 <fullName>Deny - Intake Team Action Required</fullName>
@@ -35,10 +36,24 @@
                 <label>Deny - Intake Team Action Required</label>
             </value>
             <value>
-                <fullName>Deny Deny</fullName>
+                <fullName>Deny - Sales Team Action Required</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Deny Deny</label>
+                <label>Deny - Sales Team Action Required</label>
+            </value>
+            <value>
+                <fullName>Dispensing Denied</fullName>
+                <default>false</default>
+                <label>Dispensing Denied</label>
+            </value>
+            <value>
+                <fullName>Intake Approved FCP - pending AR Review</fullName>
+                <default>false</default>
+                <label>Intake Approved FCP - pending AR Review</label>
+            </value>
+            <value>
+                <fullName>Intake Approved - pending AR Review</fullName>
+                <default>false</default>
+                <label>Intake Approved - pending AR Review</label>
             </value>
             <value>
                 <fullName>Pending Deny</fullName>
@@ -49,10 +64,6 @@
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Dispensing Denied</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>LifeVest</controllingFieldValue>
             <controllingFieldValue>MCT</controllingFieldValue>
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
@@ -60,11 +71,24 @@
             <valueName>Able to Dispense</valueName>
         </valueSettings>
         <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Able to Dispense - FCP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Dispensing Denied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Intake Approved FCP - pending AR Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
             <controllingFieldValue>MCT</controllingFieldValue>
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Deny - Sales Team Action Required</valueName>
+            <valueName>Intake Approved - pending AR Review</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
@@ -72,6 +96,13 @@
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
             <valueName>Deny - Intake Team Action Required</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Deny - Sales Team Action Required</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

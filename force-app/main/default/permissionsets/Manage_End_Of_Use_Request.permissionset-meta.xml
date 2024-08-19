@@ -45,6 +45,16 @@
         <field>End_Of_Use_Request__c.Reason_Explanation_Notes__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>End_Of_Use_Request__c.Reason_For_End_Of_Use__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>End_Of_Use_Request__c.Service_Type__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Manage End Of Use Request</label>
     <objectPermissions>
@@ -92,10 +102,6 @@
         <object>End_Of_Use_Request__c</object>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
-    <recordTypeVisibilities>
-        <recordType>Case.Order</recordType>
-        <visible>true</visible>
-    </recordTypeVisibilities>
     <tabSettings>
         <tab>End_Of_Use_Request__c</tab>
         <visibility>Visible</visibility>

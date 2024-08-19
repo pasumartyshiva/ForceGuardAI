@@ -7,6 +7,21 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+                            <value>CarePreauth.BT_Mapped_Task</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CarePreauth.Send_ReAuth_To_Billing</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CarePreauth.Reauth_Send_to_Billing</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Order__r.BrightreePTKey__c}</leftValue>
+                                    <operator>NE</operator>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
@@ -58,7 +73,43 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Authorization_Reference_Number__c</fieldItem>
+                <identifier>RecordAuthorization_Reference_Number_cField3</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Partial Approval</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Reference_Number__c</fieldItem>
                 <identifier>RecordAuthorization_Reference_Number_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Partial Approval</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -87,15 +138,18 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Auth_Approval_Number_s__c</fieldItem>
-                <identifier>RecordAuth_Approval_Number_s_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Approved</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <fieldItem>Record.End_Of_Use_Date_Of_Order__c</fieldItem>
+                <identifier>RecordEnd_Of_Use_Date_Of_Order_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Is_Patient_Active__c</fieldItem>
+                <identifier>RecordIs_Patient_Active_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8cd33cd8-04a4-491d-874b-14a1a832a9d1</name>
@@ -116,6 +170,16 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Type__c</fieldItem>
+                <identifier>RecordType__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.MemberPlanId</fieldItem>
@@ -128,8 +192,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Approval_Expiration__c</fieldItem>
-                <identifier>RecordApproval_Expiration_cField</identifier>
+                <fieldItem>Record.Auth_Approval_Number_s__c</fieldItem>
+                <identifier>RecordAuth_Approval_Number_s_cField</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
@@ -137,6 +201,16 @@
                         <rightValue>Approved</rightValue>
                     </criteria>
                 </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Authorization_Match__c</fieldItem>
+                <identifier>RecordAuthorization_Match_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-f02ee47a-3ecf-4b43-bdb2-8ba6890d72ad</name>
@@ -173,30 +247,6 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Start_Date_of_Authorization__c</fieldItem>
-                <identifier>RecordStart_Date_of_Authorization_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.End_Date_of_Authorization__c</fieldItem>
-                <identifier>RecordEnd_Date_of_Authorization_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-600a402e-b833-4838-9dec-1c823c46f366</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Number_of_Units__c</fieldItem>
                 <identifier>RecordNumber_of_Units_cField</identifier>
             </fieldInstance>
@@ -209,6 +259,44 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Unit_of_Time_used__c</fieldItem>
                 <identifier>RecordUnit_of_Time_used_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-600a402e-b833-4838-9dec-1c823c46f366</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Start_Date_of_Authorization__c</fieldItem>
+                <identifier>RecordStart_Date_of_Authorization_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.End_Date_of_Authorization__c</fieldItem>
+                <identifier>RecordEnd_Date_of_Authorization_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Outcome_Decision__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Approved</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-85d1840e-9134-4d57-9ae8-3797051e31ec</name>
@@ -563,6 +651,33 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(186, 38, 38);&quot;&gt;Your authorization does not match the Length Of Need on the Medical Order. Verify if an HFMS ReAuth Task needs opening.&lt;/strong&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Authorization_Match__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>false</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Service_Type__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>HFMS</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>columns</name>
                     <value>Facet-effaae1a-ba7a-4cf6-a525-4c5258d8dab7</value>
                 </componentInstanceProperties>
@@ -660,6 +775,58 @@
                 <identifier>force_relatedListContainer</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>CarePreauth.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>OpenActivities</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>CarePreauth.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>ActivityHistories</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer2</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-57e3e449-177c-44bc-8b6d-da461d859cfc</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -722,7 +889,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>showLegacyActivityComposer</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentName>runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>

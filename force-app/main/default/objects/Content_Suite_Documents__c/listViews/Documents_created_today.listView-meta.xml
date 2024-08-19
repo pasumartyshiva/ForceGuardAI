@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Documents_created_today</fullName>
+    <columns>NAME</columns>
+    <columns>Category__c</columns>
+    <columns>Content_suite_ID__c</columns>
+    <columns>File_Extension__c</columns>
+    <columns>Order__c</columns>
+    <columns>Patient__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Take__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Documents created today</label>
+</ListView>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SalesOrderActivationValidation</fullName>
+    <active>true</active>
+    <description>Sales Order cannot be activated unless the shipping address on the Sales Order has been Validated.</description>
+    <errorConditionFormula>ISPICKVAL(Status, &quot;Activated&quot;) &amp;&amp; NOT(Shipping_Address_Validated__c)</errorConditionFormula>
+    <errorMessage>Sales Order cannot be activated unless the shipping address has been Validated.</errorMessage>
+</ValidationRule>

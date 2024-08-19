@@ -4,8 +4,8 @@
     <assignments>
         <name>SetCaseRecord</name>
         <label>SetCaseRecord</label>
-        <locationX>182</locationX>
-        <locationY>650</locationY>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>CaseRecord.Id</assignToReference>
             <operator>Assign</operator>
@@ -32,13 +32,6 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>ReReviewCountFormula</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>CaseRecord.OwnerId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>QueueRecord.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -91,31 +84,6 @@
             <stringValue>New Docs Received</stringValue>
         </value>
     </choices>
-    <decisions>
-        <name>IsLVOrder</name>
-        <label>IsLVOrder</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
-        <defaultConnector>
-            <targetReference>GetCDxQueue</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
-        <rules>
-            <name>LVOrder</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>GetOrderDetails.Service_Type__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>LifeVest</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>GetLVQueue</targetReference>
-            </connector>
-            <label>LVOrder</label>
-        </rules>
-    </decisions>
     <description>Added Rereview Reason field</description>
     <dynamicChoiceSets>
         <name>ReReviewReasonPicklist</name>
@@ -159,67 +127,9 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>GetCDxQueue</name>
-        <label>GetCDxQueue</label>
-        <locationX>314</locationX>
-        <locationY>458</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>SetCaseRecord</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>CDx_Dispensing_Queue</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Type</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Queue</stringValue>
-            </value>
-        </filters>
-        <object>Group</object>
-        <outputReference>QueueRecord</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>Name</queriedFields>
-    </recordLookups>
-    <recordLookups>
-        <name>GetLVQueue</name>
-        <label>GetLVQueue</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>SetCaseRecord</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>LV_Dispensing_Queue</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Type</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Queue</stringValue>
-            </value>
-        </filters>
-        <object>Group</object>
-        <outputReference>QueueRecord</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>Name</queriedFields>
-    </recordLookups>
-    <recordLookups>
         <name>GetOrderDetails</name>
         <label>GetOrderDetails</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -243,22 +153,22 @@
     <recordUpdates>
         <name>UpdateOrder</name>
         <label>UpdateOrder</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
         <inputReference>CaseRecord</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Request_ReReview</name>
         <label>Request ReReview</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>242</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Back</backButtonLabel>
         <connector>
-            <targetReference>IsLVOrder</targetReference>
+            <targetReference>SetCaseRecord</targetReference>
         </connector>
         <fields>
             <name>PrefillData</name>
@@ -296,7 +206,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetOrderDetails</targetReference>

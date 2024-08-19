@@ -5,7 +5,7 @@
     <formulas>
         <name>SubjectFormula</name>
         <dataType>String</dataType>
-        <expression>&quot;Authorization Request (&quot; + {!$Record.Name} + &quot;) has been denied for Order - &quot; + {!$Record.Order__r.Order_Id__c}</expression>
+        <expression>&quot;Authorization Request (&quot; + {!$Record.Name} + &quot;) has been denied for Order - &quot; + {!$Record.Order__r.CaseNumber}</expression>
     </formulas>
     <interviewLabel>Create Task on PreAuth Denial {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Task on PreAuth Denial</label>
@@ -32,7 +32,7 @@
         <name>CreateDenialTask</name>
         <label>CreateDenialTask</label>
         <locationX>176</locationX>
-        <locationY>647</locationY>
+        <locationY>539</locationY>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -97,7 +97,7 @@
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>UpdateOrder</targetReference>
+            <targetReference>CreateDenialTask</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -120,51 +120,6 @@
         <queriedFields>Name</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordUpdates>
-        <name>UpdateOrder</name>
-        <label>UpdateOrder</label>
-        <locationX>176</locationX>
-        <locationY>539</locationY>
-        <connector>
-            <targetReference>CreateDenialTask</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Order__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>AuthorizationRequired__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Auth Not Required</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>AuthorizationRequired__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Do Not Submit</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>AuthorizationRequired__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>AuthorizationStatus__c</field>
-            <value>
-                <stringValue>Denied</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Text_Messages</fullName>
+    <columns>WHO_NAME</columns>
+    <columns>PatientPhone1__c</columns>
+    <columns>HNumber__c</columns>
+    <columns>MNumber__c</columns>
+    <columns>SNumber__c</columns>
+    <columns>ZNumber__c</columns>
+    <columns>ZOLL_Patient_Id__c</columns>
+    <columns>Service_Type__c</columns>
+    <columns>Patient__c</columns>
+    <columns>Purchaser_Plan__c</columns>
+    <columns>Order__c</columns>
+    <columns>Facility__c</columns>
+    <columns>Text_Template__c</columns>
+    <columns>Sent__c</columns>
+    <columns>Take__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Text_Template__c</field>
+        <operation>equals</operation>
+        <value>Basic Return Text - Approved Alt Contact,Basic Return Text - Patient,CDx AR 1,CDx AR 2,CDx AR 3,CDx NPS,Missing Component,Reminder - UPS Drop-off,Reminder - UPS Single pickup,Return Text - Deceased,Scout Box and Pickup</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Task.Text_Message</value>
+    </filters>
+    <label>Text Messages</label>
+</ListView>

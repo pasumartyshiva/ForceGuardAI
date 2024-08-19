@@ -1,43 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
-        <name>Create_SNF_POD_Document</name>
-        <label>Create SNF/POD Document</label>
-        <locationX>1106</locationX>
-        <locationY>2306</locationY>
-        <actionName>createServiceDocument</actionName>
-        <actionType>createServiceDocument</actionType>
-        <connector>
-            <targetReference>Success_Toast</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>title</name>
-            <value>
-                <stringValue>SNF/POD Agreement</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>recordId</name>
-            <value>
-                <elementReference>WorkOrderRecord.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>templateId</name>
-            <value>
-                <stringValue>0M06w0000008gue</stringValue>
-            </value>
-        </inputParameters>
-        <nameSegment>createServiceDocument</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>Redirect_to_Work_Order</name>
         <label>Redirect to Work Order</label>
-        <locationX>1238</locationX>
-        <locationY>2606</locationY>
+        <locationX>2338</locationX>
+        <locationY>4646</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -54,8 +21,8 @@
     <actionCalls>
         <name>Success_Toast</name>
         <label>Success Toast</label>
-        <locationX>1238</locationX>
-        <locationY>2498</locationY>
+        <locationX>2338</locationX>
+        <locationY>4538</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <connector>
@@ -80,10 +47,72 @@
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <assignments>
+        <name>Assign_Device_Setting_Values</name>
+        <label>Assign Device Setting Values</label>
+        <locationX>1788</locationX>
+        <locationY>1190</locationY>
+        <assignmentItems>
+            <assignToReference>Get_LV_MO.Sleep_Time_Start__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Sleep_Time_Start</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_LV_MO.Sleep_Time_End__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Sleep_Time_End</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_LV_MO.Response_Time_Ext__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Response_Time_Ext</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assess_Health_Survey_Setup_Response</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Order_ID_to_CCR</name>
+        <label>Assign Order ID to CCR</label>
+        <locationX>1920</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Case.Order_at_time_of_CCR__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LifeVestOrderId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_LV_MO</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Order_ID_Variable</name>
+        <label>Assign Order ID to Variable</label>
+        <locationX>1788</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>LifeVestOrderId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Case.Order_at_time_of_CCR__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Follow_Up_Screen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>820</locationX>
-        <locationY>1706</locationY>
+        <locationX>1920</locationX>
+        <locationY>3746</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
             <operator>Assign</operator>
@@ -92,14 +121,56 @@
             </value>
         </assignmentItems>
         <connector>
+            <targetReference>Check_Work_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_SNF_POD_SUbject</name>
+        <label>Assign SNF/POD SUbject</label>
+        <locationX>1920</locationX>
+        <locationY>4046</locationY>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderSubject_SNF_POD</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
             <targetReference>Work_Order_Assignment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Reset_Number_of_Iterations_HS</name>
+        <label>Reset Number of Iterations</label>
+        <locationX>1634</locationX>
+        <locationY>1706</locationY>
+        <assignmentItems>
+            <assignToReference>Get_LV_MO.Number_of_Iterations_Health_Survey__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assess_Walk_Test_Setup_Response</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Reset_Number_of_Iterations_WT</name>
+        <label>Reset Number of Iterations</label>
+        <locationX>1634</locationX>
+        <locationY>2306</locationY>
+        <assignmentItems>
+            <assignToReference>Get_LV_MO.Number_of_Iterations_Walk_Test__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_MO</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>952</locationX>
-        <locationY>1382</locationY>
+        <locationX>2052</locationX>
+        <locationY>3422</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -149,6 +220,13 @@
                 <elementReference>Get_Case.Facility__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Case.Facility__r.CT_Territory__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Get_Service_Territory</targetReference>
         </connector>
@@ -156,8 +234,8 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>1260</locationX>
-        <locationY>1382</locationY>
+        <locationX>2360</locationX>
+        <locationY>3422</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
             <operator>Assign</operator>
@@ -207,8 +285,8 @@
     <assignments>
         <name>Work_Order_Assignment</name>
         <label>Work Order Assignment</label>
-        <locationX>1238</locationX>
-        <locationY>1982</locationY>
+        <locationX>2338</locationX>
+        <locationY>4322</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Street</assignToReference>
             <operator>Assign</operator>
@@ -323,8 +401,8 @@
     <assignments>
         <name>WorkOrder_Assignment_Follow_Up</name>
         <label>WorkOrder Assignment - Follow-Up</label>
-        <locationX>1634</locationX>
-        <locationY>674</locationY>
+        <locationX>1920</locationX>
+        <locationY>3014</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
             <operator>Assign</operator>
@@ -473,7 +551,7 @@
             <assignToReference>DoNotUseCaseFacility</assignToReference>
             <operator>Assign</operator>
             <value>
-                <booleanValue>true</booleanValue>
+                <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -535,6 +613,174 @@
         </value>
     </choices>
     <decisions>
+        <name>Assess_Device_Settings_Response</name>
+        <label>Assess Device Settings Response</label>
+        <locationX>1920</locationX>
+        <locationY>974</locationY>
+        <defaultConnector>
+            <targetReference>Assess_Health_Survey_Setup_Response</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Include_Device_Settings</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Device_Settings.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Device_Settings_Screen</targetReference>
+            </connector>
+            <label>Include Device Settings</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Health_Survey_Setup_Response</name>
+        <label>Assess Health Survey Setup Response</label>
+        <locationX>1920</locationX>
+        <locationY>1382</locationY>
+        <defaultConnector>
+            <targetReference>Assess_Walk_Test_Setup_Response</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Include_Health_Survey_Setup</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Health_Survey.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Health_Survey_Setup_Screen</targetReference>
+            </connector>
+            <label>Include Health Survey Setup</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Iterations_Health_Survey</name>
+        <label>Assess Iterations Health Survey</label>
+        <locationX>1766</locationX>
+        <locationY>1598</locationY>
+        <defaultConnector>
+            <targetReference>Assess_Walk_Test_Setup_Response</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Indefinite_HS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_LV_MO.Indefinite_Iterations_Health_Survey__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reset_Number_of_Iterations_HS</targetReference>
+            </connector>
+            <label>Indefinite</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Iterations_Walk_Test</name>
+        <label>Assess Iterations Walk Test</label>
+        <locationX>1766</locationX>
+        <locationY>2198</locationY>
+        <defaultConnector>
+            <targetReference>Update_MO</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Indefinite_WT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_LV_MO.Indefinite_Iterations_Walk_Test__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reset_Number_of_Iterations_WT</targetReference>
+            </connector>
+            <label>Indefinite</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Assess_Walk_Test_Setup_Response</name>
+        <label>Assess Walk Test Setup Response</label>
+        <locationX>1920</locationX>
+        <locationY>1982</locationY>
+        <defaultConnector>
+            <targetReference>Update_MO</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Include_Walk_Test</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Walk_Test.value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Walk_Test_Setup_Screen</targetReference>
+            </connector>
+            <label>Include Walk Test</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_DC_or_FollowUp_or_SNF_POD</name>
+        <label>Check DC or FollowUp or SNF/POD</label>
+        <locationX>3042</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Is_Order_on_CCR</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Follow-Up</defaultConnectorLabel>
+        <rules>
+            <name>DC_AC_TS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_DC_SNF_POD_FollowUp</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Document Collection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Document_Collection_Screen</targetReference>
+            </connector>
+            <label>DC</label>
+        </rules>
+        <rules>
+            <name>SNF_POD_AC_TS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_DC_SNF_POD_FollowUp</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SNF/POD</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>SNF_POD_Screen</targetReference>
+            </connector>
+            <label>SNF/POD</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_DC_or_SNF_POD</name>
         <label>Check DC or SNF/POD</label>
         <locationX>446</locationX>
@@ -562,8 +808,8 @@
     <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>1238</locationX>
-        <locationY>1274</locationY>
+        <locationX>2338</locationX>
+        <locationY>3314</locationY>
         <defaultConnector>
             <targetReference>Work_Order_Assignment</targetReference>
         </defaultConnector>
@@ -614,6 +860,65 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Check_Refit_or_DC_or_FollowUp_or_SNF_POD</name>
+        <label>Check Refit or DC or FollowUp or SNF/POD</label>
+        <locationX>3966</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Is_Order_on_CCR</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Follow-Up</defaultConnectorLabel>
+        <rules>
+            <name>Refit_AllPermissions</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_Refit_DC_SNF_POD_FollowUp</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Refit</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Refit_Screen</targetReference>
+            </connector>
+            <label>Refit</label>
+        </rules>
+        <rules>
+            <name>DC_AllPermissions</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_Refit_DC_SNF_POD_FollowUp</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Document Collection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Document_Collection_Screen</targetReference>
+            </connector>
+            <label>DC</label>
+        </rules>
+        <rules>
+            <name>SNF_POD_AllPermissions</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Work_Type_Refit_DC_SNF_POD_FollowUp</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SNF/POD</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>SNF_POD_Screen</targetReference>
+            </connector>
+            <label>SNF/POD</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Refit_or_DC_or_SNF_POD</name>
         <label>Check Refit or DC or SNF/POD</label>
         <locationX>1106</locationX>
@@ -659,11 +964,11 @@
     <decisions>
         <name>Check_Refit_or_Follow_Up</name>
         <label>Check Refit or Follow-Up</label>
-        <locationX>2030</locationX>
+        <locationX>2382</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
-            <targetReference>Follow_Up_Screen</targetReference>
+            <targetReference>Is_Order_on_CCR</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Follow-Up</defaultConnectorLabel>
         <rules>
@@ -686,10 +991,10 @@
     <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>952</locationX>
-        <locationY>1598</locationY>
+        <locationX>2052</locationX>
+        <locationY>3638</locationY>
         <defaultConnector>
-            <targetReference>Work_Order_Assignment</targetReference>
+            <targetReference>Check_Work_Type</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Not Found</defaultConnectorLabel>
         <rules>
@@ -711,7 +1016,7 @@
     <decisions>
         <name>Check_User_Permission</name>
         <label>Check User Permission</label>
-        <locationX>1238</locationX>
+        <locationX>2338</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>No_Permission</targetReference>
@@ -829,7 +1134,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Follow_Up_Screen</targetReference>
+                <targetReference>Is_Order_on_CCR</targetReference>
             </connector>
             <label>Tech Support Only</label>
         </rules>
@@ -862,18 +1167,76 @@
             </connector>
             <label>AC Leadership and Tech Support Only</label>
         </rules>
+        <rules>
+            <name>AC_and_Tech_Support</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC_or_SNF_POD_or_Follow_Up_Screen</targetReference>
+            </connector>
+            <label>AC and Tech Support</label>
+        </rules>
+        <rules>
+            <name>AC_AC_Leadership_and_Tech_Support</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.AC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.AC_Leadership</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Tech_Support</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Refit_Or_DC_or_SNF_POD_or_Follow_Up_Screen</targetReference>
+            </connector>
+            <label>AC, AC Leadership and Tech Support</label>
+        </rules>
     </decisions>
     <decisions>
-        <name>Is_SNF_POD</name>
-        <label>Is SNF/POD?</label>
-        <locationX>1238</locationX>
-        <locationY>2198</locationY>
+        <name>Check_Work_Type</name>
+        <label>Check Work Type</label>
+        <locationX>2052</locationX>
+        <locationY>3938</locationY>
         <defaultConnector>
-            <targetReference>Success_Toast</targetReference>
+            <targetReference>Work_Order_Assignment</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Not SNF/POD</defaultConnectorLabel>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>SNF_POD_Work_Order</name>
+            <name>SNF_POD_Type</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>WorkOrderRecord.WorkType.Name</leftValueReference>
@@ -883,12 +1246,37 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Create_SNF_POD_Document</targetReference>
+                <targetReference>Assign_SNF_POD_SUbject</targetReference>
             </connector>
             <label>SNF/POD</label>
         </rules>
     </decisions>
-    <description>This screen flow allows creation of Refit, Follow-Up, SNF/POD, Equipment Retrieval and Document Collection Work Orders from Case based on custom permissions</description>
+    <decisions>
+        <name>Is_Order_on_CCR</name>
+        <label>Is Order on CCR?</label>
+        <locationX>1920</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Follow_Up_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Order on CCR</defaultConnectorLabel>
+        <rules>
+            <name>Yes_CCR_has_Order</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case.Order_at_time_of_CCR__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Order_ID_Variable</targetReference>
+            </connector>
+            <label>Yes, CCR has Order</label>
+        </rules>
+    </decisions>
+    <description>This screen flow allows creation of Refit, Follow-Up, SNF/POD and Document Collection Work Orders from Case based on custom permissions</description>
     <dynamicChoiceSets>
         <name>chSystemLevel</name>
         <dataType>Picklist</dataType>
@@ -904,6 +1292,46 @@
         <object xsi:nil="true" />
         <picklistField>Priority</picklistField>
         <picklistObject>WorkOrder</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>LifeVestOrders</name>
+        <dataType>String</dataType>
+        <displayField>CaseNumber</displayField>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Service_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>LifeVest</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Order</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <outputAssignments>
+            <assignToReference>LifeVestOrderId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <valueField>CaseNumber</valueField>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>WorkOrderPriority</name>
@@ -938,7 +1366,7 @@
     <formulas>
         <name>WorkOrderSubject_SNF_POD</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Facility_Name}),  &#39;New SNF/POD Work Order&#39;,  &#39;New SNF/POD Work Order in &#39; + {!Facility_Name})</expression>
+        <expression>IF(ISBLANK({!WorkOrderRecord.ServiceTerritoryId}),&quot;New &quot; +{!WorkOrderRecord.WorkType.Name} +&quot; in &quot; +{!WorkOrderRecord.Facility__r.Name}, &quot;New &quot; +{!WorkOrderRecord.WorkType.Name} + &quot; in &quot; +{!Get_Service_Territory.Name} + &quot; from &quot; +{!WorkOrderRecord.Facility__r.Name})</expression>
     </formulas>
     <interviewLabel>Create Work Order from Case {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Work Order from Case</label>
@@ -964,17 +1392,17 @@
     <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>1238</locationX>
-        <locationY>2090</locationY>
+        <locationX>2338</locationX>
+        <locationY>4430</locationY>
         <connector>
-            <targetReference>Is_SNF_POD</targetReference>
+            <targetReference>Success_Toast</targetReference>
         </connector>
         <inputReference>WorkOrderRecord</inputReference>
     </recordCreates>
     <recordLookups>
         <name>Get_Case</name>
         <label>Get Case</label>
-        <locationX>1238</locationX>
+        <locationX>2338</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1072,8 +1500,8 @@
     <recordLookups>
         <name>Get_Follow_Up_Record_Type</name>
         <label>Get Follow-Up Record Type</label>
-        <locationX>1634</locationX>
-        <locationY>566</locationY>
+        <locationX>1920</locationX>
+        <locationY>2906</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>WorkOrder_Assignment_Follow_Up</targetReference>
@@ -1100,8 +1528,8 @@
     <recordLookups>
         <name>Get_Follow_Up_Work_Type</name>
         <label>Get Follow-Up Work Type</label>
-        <locationX>1634</locationX>
-        <locationY>458</locationY>
+        <locationX>1920</locationX>
+        <locationY>2798</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Follow_Up_Record_Type</targetReference>
@@ -1119,10 +1547,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_LV_MO</name>
+        <label>Get LV MO</label>
+        <locationX>1920</locationX>
+        <locationY>866</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assess_Device_Settings_Response</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>LifeVestOrderId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>1238</locationX>
-        <locationY>1166</locationY>
+        <locationX>2338</locationX>
+        <locationY>3206</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Facility</targetReference>
@@ -1170,25 +1619,18 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>952</locationX>
-        <locationY>1490</locationY>
+        <locationX>2052</locationX>
+        <locationY>3530</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>FSL__TerritoryLevel__c</field>
             <operator>EqualTo</operator>
             <value>
                 <numberValue>2.0</numberValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Case.Facility__r.CT_Territory__r.Name</elementReference>
             </value>
         </filters>
         <filters>
@@ -1251,13 +1693,58 @@
         <object>WorkType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_CCR</name>
+        <label>Update CCR</label>
+        <locationX>1920</locationX>
+        <locationY>2690</locationY>
+        <connector>
+            <targetReference>Get_Follow_Up_Work_Type</targetReference>
+        </connector>
+        <inputReference>Get_Case</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_MO</name>
+        <label>Update MO</label>
+        <locationX>1920</locationX>
+        <locationY>2582</locationY>
+        <connector>
+            <targetReference>Update_CCR</targetReference>
+        </connector>
+        <inputReference>Get_LV_MO</inputReference>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>DC_or_SNF_POD_or_Follow_Up_Screen</name>
+        <label>DC or SNF/POD or Follow-Up Screen</label>
+        <locationX>3042</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Check_DC_or_FollowUp_or_SNF_POD</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_DC_SNF_POD_FollowUp</name>
+            <choiceReferences>chDocumentCollection</choiceReferences>
+            <choiceReferences>chFollowUp</choiceReferences>
+            <choiceReferences>chSNF_POD</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Work Type</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>DC_or_SNF_POD_Screen</name>
         <label>DC or SNF/POD Screen</label>
         <locationX>446</locationX>
         <locationY>350</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
@@ -1270,7 +1757,208 @@
             <dataType>String</dataType>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Device_Settings_Screen</name>
+        <label>Device Settings Screen</label>
+        <locationX>1788</locationX>
+        <locationY>1082</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Device_Setting_Values</targetReference>
+        </connector>
+        <fields>
+            <name>Device_Settings_Section</name>
+            <fieldText>Prescribed Device Settings</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Device_Settings_Section_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.VF_Heart_Rate_BPM__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.VT_Heart_Rate_BPM__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Energy1_Joules__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Energy2_Joules__c</objectFieldReference>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Device_Settings_Section_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Energy3_Joules__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Energy4_Joules__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Energy5_Joules__c</objectFieldReference>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Additional_Device_Settings</name>
+            <fieldText>Additional Device Settings</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Additional_Device_Settings_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Lead_Preference__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.VF_Response_Time__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.VT_Response_Time__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Pre_confirmation_AArD__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <name>Center_Code</name>
+                    <dataType>String</dataType>
+                    <fieldText>Center Code</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Additional_Device_Settings_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Trend_Metrics__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <name>Sleep_Time_Start</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <elementReference>Get_LV_MO.Sleep_Time_Start__c</elementReference>
+                    </defaultValue>
+                    <fieldText>Sleep Time Start</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(247, 1, 1);&quot;&gt;Please enter a value from 0-24 hours&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>REGEX(TEXT({!Sleep_Time_Start}), &quot;^(\\d|1\\d|2[0-4])&quot;)</formulaExpression>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <name>Sleep_Time_End</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <elementReference>Get_LV_MO.Sleep_Time_End__c</elementReference>
+                    </defaultValue>
+                    <fieldText>Sleep Time End</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(247, 1, 1); background-color: rgb(255, 255, 255);&quot;&gt;Please enter a value from 0-24 hours&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>REGEX(TEXT({!Sleep_Time_End}), &quot;^(\\d|1\\d|2[0-4])&quot;)</formulaExpression>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <name>Response_Time_Ext</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <elementReference>Get_LV_MO.Response_Time_Ext__c</elementReference>
+                    </defaultValue>
+                    <fieldText>Response Time Ext</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt;Please enter a value from 0-30 seconds&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>REGEX(TEXT({!Response_Time_Ext}), &quot;^(\\d|1\\d|2[0-9]|30)&quot;)</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1293,6 +1981,7 @@
             <defaultSelectedChoiceReference>chDocumentCollection</defaultSelectedChoiceReference>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -1302,12 +1991,14 @@
             <defaultSelectedChoiceReference>chNormalPriority</defaultSelectedChoiceReference>
             <fieldText>Work Order Priority</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Notes_Special_Instructions_DC</name>
             <fieldText>Notes / Special Instructions</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -1317,66 +2008,426 @@
     <screens>
         <name>Follow_Up_Screen</name>
         <label>Follow Up Screen</label>
-        <locationX>1634</locationX>
-        <locationY>350</locationY>
+        <locationX>1920</locationX>
+        <locationY>650</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Get_Follow_Up_Work_Type</targetReference>
+            <targetReference>Assign_Order_ID_to_CCR</targetReference>
         </connector>
         <fields>
-            <name>Work_Type_Follow_Up</name>
-            <choiceReferences>chFollowUp</choiceReferences>
-            <dataType>String</dataType>
-            <defaultSelectedChoiceReference>chFollowUp</defaultSelectedChoiceReference>
-            <fieldText>Work Type</fieldText>
-            <fieldType>RadioButtons</fieldType>
-            <isRequired>true</isRequired>
-        </fields>
-        <fields>
-            <name>Priority_FollowUp</name>
-            <choiceReferences>chWOPriority</choiceReferences>
-            <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>DefaultPriorityFollowUp</elementReference>
-            </defaultValue>
-            <fieldText>Work Order Priority</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <isRequired>true</isRequired>
-        </fields>
-        <fields>
-            <name>Due_Date_FollowUp</name>
-            <dataType>DateTime</dataType>
-            <defaultValue>
-                <elementReference>DefaultDueDateFollowUp</elementReference>
-            </defaultValue>
-            <fieldText>Due Date</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>true</isRequired>
-        </fields>
-        <fields>
-            <name>System_Level</name>
-            <choiceReferences>chSystemLevel</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>System Level</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <isRequired>true</isRequired>
-        </fields>
-        <fields>
-            <name>Notes_Special_Instructions_FollowUp</name>
-            <fieldText>Notes / Special Instructions</fieldText>
-            <fieldType>LargeTextArea</fieldType>
+            <name>Work_Order_Information</name>
+            <fieldText>Work Order Information</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Work_Order_Information_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Work_Type_Follow_Up</name>
+                    <choiceReferences>chFollowUp</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultSelectedChoiceReference>chFollowUp</defaultSelectedChoiceReference>
+                    <fieldText>Work Type</fieldText>
+                    <fieldType>RadioButtons</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>Due_Date_FollowUp</name>
+                    <dataType>DateTime</dataType>
+                    <defaultValue>
+                        <elementReference>DefaultDueDateFollowUp</elementReference>
+                    </defaultValue>
+                    <fieldText>Due Date</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Work_Order_Information_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Priority_FollowUp</name>
+                    <choiceReferences>chWOPriority</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <elementReference>DefaultPriorityFollowUp</elementReference>
+                    </defaultValue>
+                    <fieldText>Work Order Priority</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <fields>
+                    <name>System_Level</name>
+                    <choiceReferences>chSystemLevel</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>System Level</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
         </fields>
-        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <fields>
+            <name>Follow_Up_Screen_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Follow_Up_Screen_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Notes_Special_Instructions_FollowUp</name>
+                    <fieldText>Notes / Special Instructions</fieldText>
+                    <fieldType>LargeTextArea</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Additional_Details</name>
+            <fieldText>Monitor Settings</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Additional_Details_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Device_Settings</name>
+                    <extensionName>flowruntime:toggle</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Include Device Settings</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleActive</name>
+                        <value>
+                            <stringValue>Include</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>disabled</name>
+                        <value>
+                            <booleanValue>false</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleInactive</name>
+                        <value>
+                            <stringValue>Exclude</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Additional_Details_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Health_Survey</name>
+                    <extensionName>flowruntime:toggle</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Include Health Survey Setup</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleActive</name>
+                        <value>
+                            <stringValue>Include</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>disabled</name>
+                        <value>
+                            <booleanValue>false</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleInactive</name>
+                        <value>
+                            <stringValue>Exclude</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Additional_Details_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Walk_Test</name>
+                    <extensionName>flowruntime:toggle</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Include Walk Test Setup</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleActive</name>
+                        <value>
+                            <stringValue>Include</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>disabled</name>
+                        <value>
+                            <booleanValue>false</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>messageToggleInactive</name>
+                        <value>
+                            <stringValue>Exclude</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Order</name>
+            <fieldText>Order</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Order_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Order_at_the_time_of_CCR</name>
+                    <choiceReferences>LifeVestOrders</choiceReferences>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Order at the time of CCR</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+            <visibilityRule>
+                <conditionLogic>4 AND (1 OR 2 OR 3)</conditionLogic>
+                <conditions>
+                    <leftValueReference>Device_Settings.value</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Health_Survey.value</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Walk_Test.value</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Case.Order_at_time_of_CCR__c</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Health_Survey_Setup_Screen</name>
+        <label>Health Survey Setup Screen</label>
+        <locationX>1766</locationX>
+        <locationY>1490</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assess_Iterations_Health_Survey</targetReference>
+        </connector>
+        <fields>
+            <name>Health_Survey_Setup</name>
+            <fieldText>Health Survey Setup</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Health_Survey_Setup_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Iterations__c</objectFieldReference>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Health_Survey_Setup_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Health_Survey_Setup_Screen_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Health_Survey_Setup_Screen_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Indefinite_Iterations_Health_Survey__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Number_of_Iterations_Health_Survey__c</objectFieldReference>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_LV_MO.Indefinite_Iterations_Health_Survey__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>false</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Health_Survey_Setup_Screen_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_LV_MO.Iterations__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>Disable</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <fieldType>ObjectProvided</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <objectFieldReference>Get_LV_MO.Health_Survey_Setup_Questions__c</objectFieldReference>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>No_Permission</name>
         <label>No Permission</label>
-        <locationX>2426</locationX>
+        <locationX>4626</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1409,16 +2460,42 @@
             <dataType>String</dataType>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
-        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Refit_Or_DC_or_SNF_POD_or_Follow_Up_Screen</name>
+        <label>Refit Or DC or SNF/POD or Follow-Up Screen</label>
+        <locationX>3966</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Check_Refit_or_DC_or_FollowUp_or_SNF_POD</targetReference>
+        </connector>
+        <fields>
+            <name>Work_Type_Refit_DC_SNF_POD_FollowUp</name>
+            <choiceReferences>chDocumentCollection</choiceReferences>
+            <choiceReferences>chFollowUp</choiceReferences>
+            <choiceReferences>chRefit</choiceReferences>
+            <choiceReferences>chSNF_POD</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Work Type</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Refit_Or_Follow_Up_Screen</name>
         <label>Refit Or Follow-Up Screen</label>
-        <locationX>2030</locationX>
+        <locationX>2382</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1433,9 +2510,9 @@
             <dataType>String</dataType>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
-        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -1457,6 +2534,7 @@
             <defaultSelectedChoiceReference>chRefit</defaultSelectedChoiceReference>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -1465,12 +2543,14 @@
             <dataType>String</dataType>
             <fieldText>Work Order Priority</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Notes_Special_Instructions_Refit</name>
             <fieldText>Notes / Special Instructions</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
@@ -1495,6 +2575,7 @@
             <defaultSelectedChoiceReference>chSNF_POD</defaultSelectedChoiceReference>
             <fieldText>Work Type</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -1504,6 +2585,7 @@
             <defaultSelectedChoiceReference>chNormalPriority</defaultSelectedChoiceReference>
             <fieldText>Work Order Priority</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -1514,6 +2596,7 @@
             </defaultValue>
             <fieldText>Due Date</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <fields>
@@ -1521,20 +2604,132 @@
             <dataType>String</dataType>
             <fieldText>Facility Name</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <fields>
             <name>Notes_Special_Instructions_SNF_POD</name>
             <fieldText>Notes / Special Instructions</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>Walk_Test_Setup_Screen</name>
+        <label>Walk Test Setup Screen</label>
+        <locationX>1766</locationX>
+        <locationY>2090</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assess_Iterations_Walk_Test</targetReference>
+        </connector>
+        <fields>
+            <name>Walk_Test_Setup</name>
+            <fieldText>Walk Test Setup</fieldText>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Walk_Test_Setup_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Schedule_Walk_Test__c</objectFieldReference>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Walk_Test_Setup_Screen_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Walk_Test_Setup_Screen_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Indefinite_Iterations_Walk_Test__c</objectFieldReference>
+                </fields>
+                <fields>
+                    <fieldType>ObjectProvided</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <objectFieldReference>Get_LV_MO.Number_of_Iterations_Walk_Test__c</objectFieldReference>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Get_LV_MO.Indefinite_Iterations_Walk_Test__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>false</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Walk_Test_Setup_Screen_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_LV_MO.Schedule_Walk_Test__c</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <stringValue>Disable</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <fieldType>ObjectProvided</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <objectFieldReference>Get_LV_MO.Whats_your_shortness_of_breath_level__c</objectFieldReference>
+        </fields>
+        <fields>
+            <fieldType>ObjectProvided</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <objectFieldReference>Get_LV_MO.Whats_your_fatigue_level__c</objectFieldReference>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>1112</locationX>
+        <locationX>2212</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Case</targetReference>
@@ -1560,6 +2755,13 @@
         <value>
             <booleanValue>false</booleanValue>
         </value>
+    </variables>
+    <variables>
+        <name>LifeVestOrderId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>recordId</name>

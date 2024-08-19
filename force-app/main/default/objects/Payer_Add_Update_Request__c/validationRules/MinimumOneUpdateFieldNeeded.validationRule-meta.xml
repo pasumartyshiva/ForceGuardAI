@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MinimumOneUpdateFieldNeeded</fullName>
+    <active>true</active>
+    <description>At least one update checkbox must be checked</description>
+    <errorConditionFormula>Contract_Status_Update__c      != true
+&amp;&amp; Payer_Record_Update__c      != true 
+&amp;&amp; Authorization_PRC_Update__c != true 
+&amp;&amp; Intake_PRC_Update__c        != true 
+&amp;&amp; Pricing_Update__c           != true 
+&amp;&amp; Billing_Guide_Update__c     != true 
+&amp;&amp; ReOrder_PRC_Update__c       != true</errorConditionFormula>
+    <errorMessage>Please select at least one of the checkboxes above in order to proceed</errorMessage>
+</ValidationRule>

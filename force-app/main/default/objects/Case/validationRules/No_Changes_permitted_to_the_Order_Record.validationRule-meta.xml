@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Changes_permitted_to_the_Order_Record</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(TEXT(PRIORVALUE(Status)) = &quot;Cancelled&quot;,
+TEXT(Status)= &quot;Cancelled&quot;)</errorConditionFormula>
+    <errorMessage>You are not Permitted to update Cancelled Order.</errorMessage>
+</ValidationRule>

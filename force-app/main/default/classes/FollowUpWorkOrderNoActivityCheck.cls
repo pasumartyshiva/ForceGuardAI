@@ -215,7 +215,7 @@ public class FollowUpWorkOrderNoActivityCheck implements Database.Batchable<sObj
             }
             catch(Exception ex)
             {
-                ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
+               // ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
             } 
         }
             
@@ -227,7 +227,7 @@ public class FollowUpWorkOrderNoActivityCheck implements Database.Batchable<sObj
             }
             catch(Exception ex)
             {
-                ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
+                //ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
             } 
         }
             
@@ -240,7 +240,7 @@ public class FollowUpWorkOrderNoActivityCheck implements Database.Batchable<sObj
             }
             catch(Exception ex)
             {
-                ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
+                //ErrorLogger.logError('Schedule Apex','FollowUpWorkOrderNoActivityCheck','execute',ex.getMessage(),ex,null);
             } 
         }
         }

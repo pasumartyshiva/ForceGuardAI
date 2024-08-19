@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>SetCareAuthValues</name>
+        <label>SetCareAuthValues</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>CareAuthRecord.Service_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Service_Type__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CareAuthRecord.MemberPlanId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.Active_Primary_Member_Plan__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CareAuthRecord.Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Initial Auth</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CareAuthRecord.Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CreateCareAuth</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>CheckAuthReq</name>
+        <label>CheckAuthReq</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Auth_after_fit_req</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AuthReqFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetCareAuthValues</targetReference>
+            </connector>
+            <label>Auth after fit req</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>AuthReqFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;LifeVest&quot;), {!$Record.Account.Active_Primary_Member_Plan__r.LV_Authorization_Requirement__c}, IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;HST&quot;), {!$Record.Account.Active_Primary_Member_Plan__r.HST_Authorization_Requirement__c}, IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;MCT&quot;), {!$Record.Account.Active_Primary_Member_Plan__r.MCT_Authorization_Requirement__c}, IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;HFMS&quot;), {!$Record.Account.Active_Primary_Member_Plan__r.HFMS_Authorization_Requirement__c}, IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;CEM&quot;), {!$Record.Account.Active_Primary_Member_Plan__r.CEM_Authorization_Requirement__c}, &quot;&quot;)))))</expression>
+    </formulas>
+    <interviewLabel>Create Care Auth on Order Dispense {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Create Care Auth on Order Dispense</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>CreateCareAuth</name>
+        <label>CreateCareAuth</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputReference>CareAuthRecord</inputReference>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CheckAuthReq</targetReference>
+        </connector>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.Dispensing_Decision__c})) &amp;&amp; ISPICKVAL({!$Record.Dispensing_Decision__c}, &quot;Able to Dispense&quot;) &amp;&amp; NOT(ISPICKVAL({!$Record.Service_Type__c}, &quot;&quot;)) &amp;&amp; NOT(ISBLANK({!$Record.AccountId})) &amp;&amp; NOT(ISBLANK({!$Record.Account.Active_Primary_Member_Plan__c}))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>CareAuthRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CarePreauth</objectType>
+    </variables>
+</Flow>

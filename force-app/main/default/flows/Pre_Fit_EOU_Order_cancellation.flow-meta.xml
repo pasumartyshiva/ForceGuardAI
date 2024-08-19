@@ -4,8 +4,8 @@
     <assignments>
         <name>Add_the_WOLI_to_the_List_Variable</name>
         <label>Add the WOLI to the List Variable</label>
-        <locationX>264</locationX>
-        <locationY>1271</locationY>
+        <locationX>138</locationX>
+        <locationY>1487</locationY>
         <assignmentItems>
             <assignToReference>WOLIList</assignToReference>
             <operator>Add</operator>
@@ -20,8 +20,8 @@
     <assignments>
         <name>Assign_new_service_appointment_value</name>
         <label>Assign new service appointment value</label>
-        <locationX>264</locationX>
-        <locationY>1679</locationY>
+        <locationX>138</locationX>
+        <locationY>1895</locationY>
         <assignmentItems>
             <assignToReference>Loop_through_related_service_appointments.Status</assignToReference>
             <operator>Assign</operator>
@@ -47,8 +47,8 @@
     <assignments>
         <name>Assign_new_values_to_service_appointment_collection</name>
         <label>Assign new values to service appointment collection</label>
-        <locationX>264</locationX>
-        <locationY>1787</locationY>
+        <locationX>138</locationX>
+        <locationY>2003</locationY>
         <assignmentItems>
             <assignToReference>ServiceAppointmentColVar</assignToReference>
             <operator>Add</operator>
@@ -63,8 +63,8 @@
     <assignments>
         <name>Assign_new_values_to_work_order_collection</name>
         <label>Assign new values to work order collection</label>
-        <locationX>264</locationX>
-        <locationY>755</locationY>
+        <locationX>138</locationX>
+        <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderColVar</assignToReference>
             <operator>Add</operator>
@@ -79,8 +79,8 @@
     <assignments>
         <name>Assign_new_work_order_values</name>
         <label>Assign new work order values</label>
-        <locationX>264</locationX>
-        <locationY>647</locationY>
+        <locationX>138</locationX>
+        <locationY>863</locationY>
         <assignmentItems>
             <assignToReference>Loop_through_related_work_orders.Status</assignToReference>
             <operator>Assign</operator>
@@ -106,8 +106,8 @@
     <assignments>
         <name>Assign_Work_Order_Ids</name>
         <label>Assign Work Order Ids</label>
-        <locationX>264</locationX>
-        <locationY>539</locationY>
+        <locationX>138</locationX>
+        <locationY>755</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderIds</assignToReference>
             <operator>Add</operator>
@@ -122,8 +122,8 @@
     <assignments>
         <name>Assignment_6</name>
         <label>Cancel The WOLI</label>
-        <locationX>264</locationX>
-        <locationY>1163</locationY>
+        <locationX>138</locationX>
+        <locationY>1379</locationY>
         <assignmentItems>
             <assignToReference>Loop_all_WOLIs.Status</assignToReference>
             <operator>Assign</operator>
@@ -135,6 +135,95 @@
             <targetReference>Add_the_WOLI_to_the_List_Variable</targetReference>
         </connector>
     </assignments>
+    <customErrors>
+        <name>Custom_Error_Message_1</name>
+        <label>Custom Error Message 1</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <customErrorMessages>
+            <errorMessage>You can not log Cancellation as service already started.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>CDx_vs_Lifevest</name>
+        <label>CDx vs Lifevest</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Allowed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CDx</defaultConnectorLabel>
+        <rules>
+            <name>Lifevest</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Fitting_Work_Type</targetReference>
+            </connector>
+            <label>Lifevest</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Dispense_Decision</name>
+        <label>Check Dispensing Status</label>
+        <locationX>50</locationX>
+        <locationY>2627</locationY>
+        <defaultConnector>
+            <targetReference>Close_All_Open_Tasks</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Able To Dispense</defaultConnectorLabel>
+        <rules>
+            <name>Not_Able_To_Dispense</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Dispensing_Decision__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Able to Dispense</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Able To Dispense</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Allowed</name>
+        <label>Check if Allowed</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Cancel_CDx_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Do_Not_Allow</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Dispensing_Decision__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Able to Dispense</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Start_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Custom_Error_Message_1</targetReference>
+            </connector>
+            <label>Do Not Allow</label>
+        </rules>
+    </decisions>
     <description>This flow cancels the Case on which Pre-Fit EOU has been logged, cancels all related WorkOrders and ServiceAppointments, and clears jeopardy on them</description>
     <environments>Default</environments>
     <interviewLabel>Pre-Fit EOU Order cancellation {!$Flow.CurrentDateTime}</interviewLabel>
@@ -142,8 +231,8 @@
     <loops>
         <name>Loop_all_WOLIs</name>
         <label>Loop all WOLIs</label>
-        <locationX>176</locationX>
-        <locationY>1055</locationY>
+        <locationX>50</locationX>
+        <locationY>1271</locationY>
         <collectionReference>Get_all_WOLIs</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -156,8 +245,8 @@
     <loops>
         <name>Loop_through_related_service_appointments</name>
         <label>Loop through related service appointments</label>
-        <locationX>176</locationX>
-        <locationY>1571</locationY>
+        <locationX>50</locationX>
+        <locationY>1787</locationY>
         <collectionReference>Get_Service_Appointment</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -170,8 +259,8 @@
     <loops>
         <name>Loop_through_related_work_orders</name>
         <label>Loop through related work orders</label>
-        <locationX>176</locationX>
-        <locationY>431</locationY>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
         <collectionReference>Get_All_Related_Work_Orders</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -203,13 +292,13 @@
     <recordLookups>
         <name>Get_All_Related_Work_Orders</name>
         <label>Get All Related Work Orders</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_through_related_work_orders</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>1 AND (2 OR 3) AND 4</filterLogic>
         <filters>
             <field>CaseId</field>
             <operator>EqualTo</operator>
@@ -231,6 +320,13 @@
                 <stringValue>Completed</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>WorkTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Fitting_Work_Type.Id</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>WorkOrder</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -238,8 +334,8 @@
     <recordLookups>
         <name>Get_all_WOLIs</name>
         <label>Get all WOLIs</label>
-        <locationX>176</locationX>
-        <locationY>947</locationY>
+        <locationX>50</locationX>
+        <locationY>1163</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_all_WOLIs</targetReference>
@@ -257,10 +353,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Fitting_Work_Type</name>
+        <label>Get Fitting Work Type</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_All_Related_Work_Orders</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fitting</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>WorkType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Service_Appointment</name>
         <label>Get Service Appointment</label>
-        <locationX>176</locationX>
-        <locationY>1463</locationY>
+        <locationX>50</locationX>
+        <locationY>1679</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_through_related_service_appointments</targetReference>
@@ -299,10 +416,110 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Cancel_CDx_Order</name>
+        <label>Cancel CDx Order</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Close_CDx_Work_Order</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Order_Status_at_time_of_Cancellation__c</field>
+            <value>
+                <elementReference>$Record.Status</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Cancelled</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Close_All_Open_Tasks</name>
+        <label>Close All Open Tasks</label>
+        <locationX>182</locationX>
+        <locationY>2735</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Open_at_Time_of_Cancellation__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Close_All_Open_Tasks_For_CDx_Order</name>
+        <label>Close All Open Tasks For CDx Order</label>
+        <locationX>710</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Open_at_Time_of_Cancellation__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Close_CDx_Work_Order</name>
+        <label>Close CDx Work Order</label>
+        <locationX>710</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Close_All_Open_Tasks_For_CDx_Order</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CaseId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_Case</name>
         <label>Update Case</label>
-        <locationX>176</locationX>
-        <locationY>1979</locationY>
+        <locationX>50</locationX>
+        <locationY>2195</locationY>
         <connector>
             <targetReference>Update_Work_Orders</targetReference>
         </connector>
@@ -315,9 +532,27 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>DateTime_Cancelled__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Status_at_time_of_Cancellation__c</field>
+            <value>
+                <elementReference>$Record.Status</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Cancelled</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WIP_State__c</field>
+            <value>
+                <stringValue>14 Cancellation Pending</stringValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -325,8 +560,8 @@
     <recordUpdates>
         <name>Update_Service_Appointments</name>
         <label>Update Service Appointments</label>
-        <locationX>176</locationX>
-        <locationY>2195</locationY>
+        <locationX>50</locationX>
+        <locationY>2411</locationY>
         <connector>
             <targetReference>Update_WOLIs</targetReference>
         </connector>
@@ -335,40 +570,36 @@
     <recordUpdates>
         <name>Update_WOLIs</name>
         <label>Update WOLIs</label>
-        <locationX>176</locationX>
-        <locationY>2303</locationY>
+        <locationX>50</locationX>
+        <locationY>2519</locationY>
+        <connector>
+            <targetReference>Check_Dispense_Decision</targetReference>
+        </connector>
         <inputReference>WOLIList</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Work_Orders</name>
         <label>Update Work Orders</label>
-        <locationX>176</locationX>
-        <locationY>2087</locationY>
+        <locationX>50</locationX>
+        <locationY>2303</locationY>
         <connector>
             <targetReference>Update_Service_Appointments</targetReference>
         </connector>
         <inputReference>WorkOrderColVar</inputReference>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Get_All_Related_Work_Orders</targetReference>
+            <targetReference>CDx_vs_Lifevest</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
-        <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
-        <filters>
-            <field>Service_Type__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>LifeVest</stringValue>
-            </value>
-        </filters>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>End_Of_Use_Category__c</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Prefit EOU</stringValue>
+                <stringValue>Cancellation/Refusal</stringValue>
             </value>
         </filters>
         <filters>

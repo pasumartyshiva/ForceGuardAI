@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Send_fault_Email</name>
         <label>Send fault Email</label>
-        <locationX>853</locationX>
-        <locationY>852</locationY>
+        <locationX>314</locationX>
+        <locationY>1463</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -33,8 +33,8 @@
     <decisions>
         <name>Is_Role_not_Empty</name>
         <label>Is Role not  Empty?</label>
-        <locationX>1013</locationX>
-        <locationY>521</locationY>
+        <locationX>908</locationX>
+        <locationY>1031</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Not_Empty</name>
@@ -55,8 +55,8 @@
     <decisions>
         <name>Perm_Set_Group_Exists</name>
         <label>Perm Set Group Exists</label>
-        <locationX>1385</locationX>
-        <locationY>703</locationY>
+        <locationX>446</locationX>
+        <locationY>1247</locationY>
         <defaultConnector>
             <targetReference>Get_Perm_Set_Group_ID_Based_on_Profile</targetReference>
         </defaultConnector>
@@ -80,8 +80,8 @@
     <decisions>
         <name>Previous_Perm_Set_Group_Exists</name>
         <label>Previous Perm Set Group Exists</label>
-        <locationX>841</locationX>
-        <locationY>388</locationY>
+        <locationX>1128</locationX>
+        <locationY>647</locationY>
         <defaultConnector>
             <targetReference>Loop_Previous_PSG</targetReference>
         </defaultConnector>
@@ -103,10 +103,32 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Profile_Related_PS_Check</name>
+        <label>Profile Related PS Check</label>
+        <locationX>842</locationX>
+        <locationY>1463</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>PS_Check</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Perm_Set_Group_ID_Based_on_Profile.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Perm_Set_Group_Based_on_Profile</targetReference>
+            </connector>
+            <label>PS Check</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>User_Check</name>
         <label>User Check</label>
-        <locationX>405</locationX>
-        <locationY>185</locationY>
+        <locationX>1271</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Passed</name>
@@ -132,6 +154,7 @@
         </rules>
     </decisions>
     <description>ZR-18_phase0_v.1_2022-04-29</description>
+    <environments>Default</environments>
     <formulas>
         <name>ProfileName</name>
         <dataType>String</dataType>
@@ -147,8 +170,8 @@
     <loops>
         <name>Loop_Previous_PSG</name>
         <label>Loop Previous PSG</label>
-        <locationX>776</locationX>
-        <locationY>170</locationY>
+        <locationX>908</locationX>
+        <locationY>539</locationY>
         <collectionReference>Get_Previous_PSG</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -167,7 +190,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -180,9 +203,10 @@
     <recordCreates>
         <name>Assign_Perm_Set_Group_Based_on_Profile</name>
         <label>Assign Perm Set Group Based on Profile</label>
-        <locationX>1124</locationX>
-        <locationY>899</locationY>
+        <locationX>578</locationX>
+        <locationY>1571</locationY>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Send_fault_Email</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -203,8 +227,8 @@
     <recordCreates>
         <name>Assign_Perm_Set_Group_Based_on_Role</name>
         <label>Assign Perm Set Group Based on Role</label>
-        <locationX>1120</locationX>
-        <locationY>754</locationY>
+        <locationX>50</locationX>
+        <locationY>1355</locationY>
         <faultConnector>
             <targetReference>Send_fault_Email</targetReference>
         </faultConnector>
@@ -226,8 +250,8 @@
     <recordDeletes>
         <name>Delete_previous_assignment_if_exists</name>
         <label>Delete previous assignment if exists</label>
-        <locationX>1226</locationX>
-        <locationY>204</locationY>
+        <locationX>996</locationX>
+        <locationY>755</locationY>
         <connector>
             <targetReference>Loop_Previous_PSG</targetReference>
         </connector>
@@ -251,11 +275,11 @@
     <recordLookups>
         <name>Get_Perm_Set_Group_ID_Based_on_Profile</name>
         <label>Get Perm Set Group ID Based on Profile</label>
-        <locationX>1394</locationX>
-        <locationY>889</locationY>
+        <locationX>842</locationX>
+        <locationY>1355</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Assign_Perm_Set_Group_Based_on_Profile</targetReference>
+            <targetReference>Profile_Related_PS_Check</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -273,8 +297,8 @@
     <recordLookups>
         <name>Get_Perm_Set_Group_ID_Based_on_Role</name>
         <label>Get Perm Set Group ID Based on Role</label>
-        <locationX>1193</locationX>
-        <locationY>514</locationY>
+        <locationX>446</locationX>
+        <locationY>1139</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Perm_Set_Group_Exists</targetReference>
@@ -295,8 +319,8 @@
     <recordLookups>
         <name>Get_Previous_PSG</name>
         <label>Get Previous PSG</label>
-        <locationX>607</locationX>
-        <locationY>170</locationY>
+        <locationX>908</locationX>
+        <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Loop_Previous_PSG</targetReference>
@@ -314,8 +338,8 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>287</locationX>
-        <locationY>408</locationY>
+        <locationX>1145</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>User_Check</targetReference>
         </connector>

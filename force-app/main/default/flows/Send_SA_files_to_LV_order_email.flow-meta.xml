@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Send_Email_with_Attachment</name>
         <label>Send Email with Attachment</label>
-        <locationX>176</locationX>
-        <locationY>539</locationY>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
         <actionName>SendBetterEmail</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -24,15 +24,9 @@
             </value>
         </inputParameters>
         <inputParameters>
-            <name>SendCCthisOneEmailAddress</name>
-            <value>
-                <stringValue>d.lange@salesforce.com</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
             <name>SendTOthisOneEmailAddress</name>
             <value>
-                <stringValue>rkotwal@salesforce.com</stringValue>
+                <stringValue>fantunes@salesforce.com</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -46,6 +40,28 @@
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>Files_Found</name>
+        <label>Files Found?</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>No Files Attached</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Files_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_WO_related_files</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_with_Attachment</targetReference>
+            </connector>
+            <label>Yes, Files Found</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Send SA files to {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Send SA files to LV order email</label>
@@ -71,11 +87,11 @@
     <recordLookups>
         <name>Get_WO_related_files</name>
         <label>Get WO related files</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>431</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Send_Email_with_Attachment</targetReference>
+            <targetReference>Files_Found</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -92,7 +108,7 @@
     <recordLookups>
         <name>Get_Work_Order</name>
         <label>Get Work Order</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -111,7 +127,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Work_Order</targetReference>
@@ -129,7 +145,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>Emailbody</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

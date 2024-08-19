@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authorization_Match__c</fullName>
+    <externalId>false</externalId>
+    <formula>(TEXT(Unit_of_Time_used__c) ==  TEXT(Order__r.Estimated_Length_Of_Need_Units__c) || (TEXT(Unit_of_Time_used__c) == &#39;Daily&#39; &amp;&amp; TEXT(Order__r.Estimated_Length_Of_Need_Units__c) == &#39;Days&#39;) || (TEXT(Unit_of_Time_used__c) == &#39;Monthly&#39; &amp;&amp; TEXT(Order__r.Estimated_Length_Of_Need_Units__c) == &#39;Months&#39;)) &amp;&amp; ( TEXT(Number_of_Units__c) ==  TEXT(Order__r.Estimated_Length_Of_Need__c) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Authorization Match</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

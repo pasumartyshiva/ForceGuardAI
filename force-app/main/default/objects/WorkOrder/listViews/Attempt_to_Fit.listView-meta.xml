@@ -13,6 +13,7 @@
     <columns>Override_Fee_for_Service__c</columns>
     <columns>CreatedBy</columns>
     <columns>CreatedDate</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>WorkType</field>
@@ -29,5 +30,13 @@
         <operation>equals</operation>
         <value>WorkOrder.Attempt_to_Fit</value>
     </filters>
-    <label>Attempt to Fit</label>
+    <filters>
+        <field>StatusCategory</field>
+        <operation>notEqual</operation>
+        <value>3,4,6,7</value>
+    </filters>
+    <label>Active Attempt to Fit</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

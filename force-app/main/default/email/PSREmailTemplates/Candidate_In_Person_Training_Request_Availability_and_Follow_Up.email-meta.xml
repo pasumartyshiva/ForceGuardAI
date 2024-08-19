@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email templates for requesting training dates availability from Candidates</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Candidate In-Person Training Request Availability and Follow Up</name>
+    <pageDevName>Candidate_In_Person_Training_Request_Availability_and_Follow_Up</pageDevName>
+    <relatedEntityType>Training__c</relatedEntityType>
+    <style>none</style>
+    <subject>Candidate In-Person Training Request Availability and Follow Up</subject>
+    <textOnly>Hello PSR Candidates!
+
+I would like to schedule a PSR training class on an upcoming Saturday from
+
+9 AM - 4 PMin the {{{Training__c.Location_Name__c}}}area. Please send me your availability by &lt;insert date here&gt;for all of the dates below. 
+
+Only one of these dates will be selected for the training class date, based on when the majority is available.
+
+{{{Training__c.Training_Date_1__c}}}
+
+{{{Training__c.Training_Date_2__c}}}
+
+{{{Training__c.Training_Date_3__c}}}
+
+{{{Training__c.Training_Date_4__c}}}
+
+{{{Training__c.Training_Date_5__c}}}
+
+{{{Training__c.Training_Date_6__c}}}
+
+Please note that it can take up to two weeks for an email notification to be sent with a final training date and/or training location.
+
+Thank you!
+
+{{{Sender.Name}}}
+
+{{{Sender.Title}}} | ZOLL LifeVest
+
+Direct Line {{{Sender.Phone}}}
+
+Fax Line (412) 567-9586
+
+{{{Sender.Email}}} | www.zoll.com
+
+CONFIDENTIALITY NOTICE: This email message may contain information that is privileged, confidential, and/or medical information protected by HIPAA that is intended only for the use of the individual or entity to which it is addressed.   If the reader of this message is not the intended recipient, or the employee or agent responsible for delivering the message to the intended recipient, you are hereby notified that any distribution of this information is prohibited.  If you have received this message in error, please notify the sender immediately by return email and delete the original email from your systems.</textOnly>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

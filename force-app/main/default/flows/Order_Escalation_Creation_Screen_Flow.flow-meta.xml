@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Redirect_To_Order_Escalation</name>
+        <label>Redirect To Order Escalation</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>Get_Order_Escalations.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
         <name>AssignDefaultValues</name>
         <label>AssignDefaultValues</label>
-        <locationX>176</locationX>
-        <locationY>1166</locationY>
+        <locationX>402</locationX>
+        <locationY>1382</locationY>
         <assignmentItems>
             <assignToReference>OrderEscalationRecord.Who_is_requesting__c</assignToReference>
             <operator>Assign</operator>
@@ -41,8 +59,8 @@
     <assignments>
         <name>AssignScreenValues</name>
         <label>AssignScreenValues</label>
-        <locationX>176</locationX>
-        <locationY>1382</locationY>
+        <locationX>402</locationX>
+        <locationY>1598</locationY>
         <assignmentItems>
             <assignToReference>OrderEscalationRecord.RM_for_Escalation__c</assignToReference>
             <operator>Assign</operator>
@@ -71,8 +89,8 @@
     <assignments>
         <name>SetRMGroupIds</name>
         <label>SetRMGroupIds</label>
-        <locationX>264</locationX>
-        <locationY>350</locationY>
+        <locationX>490</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>RMGroupIds</assignToReference>
             <operator>Add</operator>
@@ -87,8 +105,8 @@
     <assignments>
         <name>SetRMUsersId</name>
         <label>SetRMUsersId</label>
-        <locationX>264</locationX>
-        <locationY>758</locationY>
+        <locationX>490</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>RMUserIds</assignToReference>
             <operator>Add</operator>
@@ -100,6 +118,31 @@
             <targetReference>GroupMembersLoop</targetReference>
         </connector>
     </assignments>
+    <decisions>
+        <name>Check_Pending_Escalations</name>
+        <label>Check Pending Escalations</label>
+        <locationX>226</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>GetRMGroups</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Escalation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Order_Escalations.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Redirect_To_Order_Escalation</targetReference>
+            </connector>
+            <label>Pending Escalation</label>
+        </rules>
+    </decisions>
     <description>ZCSI-549</description>
     <dynamicChoiceSets>
         <name>RMUserList</name>
@@ -130,8 +173,8 @@
     <loops>
         <name>GroupMembersLoop</name>
         <label>GroupMembersLoop</label>
-        <locationX>176</locationX>
-        <locationY>650</locationY>
+        <locationX>402</locationX>
+        <locationY>866</locationY>
         <collectionReference>GetRMGroupMembers</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -144,8 +187,8 @@
     <loops>
         <name>RMGroupLoop</name>
         <label>RMGroupLoop</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>402</locationX>
+        <locationY>458</locationY>
         <collectionReference>GetRMGroups</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -177,15 +220,46 @@
     <recordCreates>
         <name>CreateOrderEscalation</name>
         <label>CreateOrderEscalation</label>
-        <locationX>176</locationX>
-        <locationY>1490</locationY>
+        <locationX>402</locationX>
+        <locationY>1706</locationY>
         <inputReference>OrderEscalationRecord</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>Get_Order_Escalations</name>
+        <label>Get Order Escalations</label>
+        <locationX>226</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Pending_Escalations</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Order__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Escalation_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrderEscalation__c</object>
+        <queriedFields>Id</queriedFields>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>GetParentOrderDetails</name>
         <label>GetParentOrderDetails</label>
-        <locationX>176</locationX>
-        <locationY>1058</locationY>
+        <locationX>402</locationX>
+        <locationY>1274</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>AssignDefaultValues</targetReference>
@@ -208,8 +282,8 @@
     <recordLookups>
         <name>GetRMGroupMembers</name>
         <label>GetRMGroupMembers</label>
-        <locationX>176</locationX>
-        <locationY>542</locationY>
+        <locationX>402</locationX>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>GroupMembersLoop</targetReference>
@@ -229,8 +303,8 @@
     <recordLookups>
         <name>GetRMGroups</name>
         <label>GetRMGroups</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <locationX>402</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>RMGroupLoop</targetReference>
@@ -258,8 +332,8 @@
     <recordLookups>
         <name>GetRMUsers</name>
         <label>GetRMUsers</label>
-        <locationX>176</locationX>
-        <locationY>950</locationY>
+        <locationX>402</locationX>
+        <locationY>1166</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>GetParentOrderDetails</targetReference>
@@ -279,8 +353,8 @@
     <screens>
         <name>New_Order_Escalation</name>
         <label>New Order Escalation</label>
-        <locationX>176</locationX>
-        <locationY>1274</locationY>
+        <locationX>402</locationX>
+        <locationY>1490</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -429,10 +503,10 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>100</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetRMGroups</targetReference>
+            <targetReference>Get_Order_Escalations</targetReference>
         </connector>
     </start>
     <status>Active</status>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Anticipating_Discharge_In__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF((ISPICKVAL(Status,&#39;Completed&#39;) || ISPICKVAL(Status,&#39;Canceled&#39;)),
+(IF(ABS(Anticipated_Discharge_Date__c - LastModifiedDate ) &gt; 0, TEXT(FLOOR(Anticipated_Discharge_Date__c - LastModifiedDate)) + &#39; days &#39;, &#39;&#39;) +
+IF(ABS(Anticipated_Discharge_Date__c - LastModifiedDate ) &gt; 0 &amp;&amp; FLOOR(MOD((Anticipated_Discharge_Date__c - LastModifiedDate) * 1440, 1440) / 60) &lt;&gt; 0, TEXT(FLOOR(MOD((Anticipated_Discharge_Date__c - LastModifiedDate) * 1440, 1440) / 60) ) + &#39; hours &#39;, &#39;&#39;)+
+IF(ABS(Anticipated_Discharge_Date__c - LastModifiedDate ) &gt; 0 &amp;&amp; Round(MOD(MOD((Anticipated_Discharge_Date__c - LastModifiedDate) * 1440, 1440), 60),0) &lt;&gt; 0,
+TEXT(Round(MOD(MOD((Anticipated_Discharge_Date__c - LastModifiedDate) * 1440, 1440), 60),0) ) + &#39; mins&#39;, &#39;&#39;)),
+(IF(ABS(Anticipated_Discharge_Date__c - NOW()) &gt; 0, TEXT( FLOOR(Anticipated_Discharge_Date__c - NOW()) ) + &#39; days &#39;, &#39;&#39;) +
+IF(ABS(Anticipated_Discharge_Date__c - NOW()) &gt; 0 &amp;&amp; FLOOR(MOD((Anticipated_Discharge_Date__c - NOW()) * 1440, 1440) / 60) &lt;&gt; 0, TEXT( FLOOR(MOD((Anticipated_Discharge_Date__c - NOW()) * 1440, 1440) / 60) ) + &#39; hours &#39;, &#39;&#39;)+
+IF(ABS(Anticipated_Discharge_Date__c - NOW()) &gt; 0 &amp;&amp; Round(MOD(MOD((Anticipated_Discharge_Date__c - NOW()) * 1440, 1440), 60),0) &lt;&gt; 0,
+TEXT(Round(MOD(MOD((Anticipated_Discharge_Date__c - NOW()) * 1440, 1440), 60),0) ) + &#39; mins&#39;, &#39;&#39;)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Anticipating Discharge In</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

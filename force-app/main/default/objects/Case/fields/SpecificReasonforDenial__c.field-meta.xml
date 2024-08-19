@@ -12,11 +12,26 @@
         <controllingField>Service_Type__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
-            <sorted>false</sorted>
+            <sorted>true</sorted>
             <value>
                 <fullName>Additional Testing Requested</fullName>
                 <default>false</default>
                 <label>Additional Testing Requested</label>
+            </value>
+            <value>
+                <fullName>AR Approval Request pending</fullName>
+                <default>false</default>
+                <label>AR Approval Request pending</label>
+            </value>
+            <value>
+                <fullName>Asset Recovery Denial of Second Use</fullName>
+                <default>false</default>
+                <label>Asset Recovery Denial of Second Use</label>
+            </value>
+            <value>
+                <fullName>Auth App. Before Fit - AD Approved Req</fullName>
+                <default>false</default>
+                <label>Auth App. Before Fit - AD Approved Req</label>
             </value>
             <value>
                 <fullName>Auth App. Before Fit - No SMA Allowed</fullName>
@@ -29,14 +44,24 @@
                 <label>Auth App. Before Fit - VP Approval Req</label>
             </value>
             <value>
-                <fullName>Auth App. Before Fit - AD Approved Req</fullName>
+                <fullName>Auth approval prior to fit</fullName>
                 <default>false</default>
-                <label>Auth App. Before Fit - AD Approved Req</label>
+                <label>Auth approval prior to fit</label>
+            </value>
+            <value>
+                <fullName>Auth denied</fullName>
+                <default>false</default>
+                <label>Auth denied</label>
             </value>
             <value>
                 <fullName>Auth Submission Before Fit Required</fullName>
                 <default>false</default>
                 <label>Auth Submission Before Fit Required</label>
+            </value>
+            <value>
+                <fullName>Auth sub prior to fit</fullName>
+                <default>false</default>
+                <label>Auth sub prior to fit</label>
             </value>
             <value>
                 <fullName>Charity Care Documents Invalid</fullName>
@@ -49,6 +74,11 @@
                 <label>Coverage International Patient</label>
             </value>
             <value>
+                <fullName>Decompensated HF outside range</fullName>
+                <default>false</default>
+                <label>Decompensated HF outside range</label>
+            </value>
+            <value>
                 <fullName>Dispensable Order Not Received</fullName>
                 <default>false</default>
                 <label>Dispensable Order Not Received</label>
@@ -57,6 +87,16 @@
                 <fullName>Does not Meet Payer Criteria</fullName>
                 <default>false</default>
                 <label>Does not Meet Payer Criteria</label>
+            </value>
+            <value>
+                <fullName>e-Order Auto-Denial: Awaiting Docs</fullName>
+                <default>false</default>
+                <label>e-Order Auto-Denial: Awaiting Docs</label>
+            </value>
+            <value>
+                <fullName>Epworth without Neck Circum. and BMI</fullName>
+                <default>false</default>
+                <label>Epworth without Neck Circum. and BMI</label>
             </value>
             <value>
                 <fullName>Forms Required</fullName>
@@ -79,6 +119,11 @@
                 <label>Initial Testing Not Received</label>
             </value>
             <value>
+                <fullName>Insurance does not cover equipment</fullName>
+                <default>false</default>
+                <label>Insurance does not cover equipment</label>
+            </value>
+            <value>
                 <fullName>Insurance Does Not Cover LifeVest</fullName>
                 <default>false</default>
                 <label>Insurance Does Not Cover LifeVest</label>
@@ -89,9 +134,64 @@
                 <label>Insurance Info Missing/Incomplete</label>
             </value>
             <value>
+                <fullName>Invalid HPA Received</fullName>
+                <default>false</default>
+                <label>Invalid HPA Received</label>
+            </value>
+            <value>
+                <fullName>Invalid MO</fullName>
+                <default>false</default>
+                <label>Invalid MO</label>
+            </value>
+            <value>
+                <fullName>Low Sleep Score and Missing Indications</fullName>
+                <default>false</default>
+                <label>Low Sleep Score and Missing Indications</label>
+            </value>
+            <value>
                 <fullName>Medicaid Prescriber Not Enrolled</fullName>
                 <default>false</default>
                 <label>Medicaid Prescriber Not Enrolled</label>
+            </value>
+            <value>
+                <fullName>Medical Order Missing</fullName>
+                <default>false</default>
+                <label>Medical Order Missing</label>
+            </value>
+            <value>
+                <fullName>Missing Sleep Score</fullName>
+                <default>false</default>
+                <label>Missing Sleep Score</label>
+            </value>
+            <value>
+                <fullName>MO Rcvd with no supporting documentation</fullName>
+                <default>false</default>
+                <label>MO Rcvd with no supporting documentation</label>
+            </value>
+            <value>
+                <fullName>No coverage</fullName>
+                <default>false</default>
+                <label>No coverage</label>
+            </value>
+            <value>
+                <fullName>No Decompensated HF Event</fullName>
+                <default>false</default>
+                <label>No Decompensated HF Event</label>
+            </value>
+            <value>
+                <fullName>No insurance info rcvd</fullName>
+                <default>false</default>
+                <label>No insurance info rcvd</label>
+            </value>
+            <value>
+                <fullName>PAF Required Before Fit NO SMA Allowed</fullName>
+                <default>false</default>
+                <label>PAF Required Before Fit NO SMA Allowed</label>
+            </value>
+            <value>
+                <fullName>Patient Acceptance of Financial Responsibility Required</fullName>
+                <default>false</default>
+                <label>Patient Acceptance of Financial Responsibility Required</label>
             </value>
             <value>
                 <fullName>Pending Asset Recov./Collections Review</fullName>
@@ -109,69 +209,9 @@
                 <label>Pending Patient Deposit</label>
             </value>
             <value>
-                <fullName>Uninsured Patient</fullName>
+                <fullName>PT has subcutaneous LVAD Implanted</fullName>
                 <default>false</default>
-                <label>Uninsured Patient</label>
-            </value>
-            <value>
-                <fullName>PAF Required Before Fit NO SMA Allowed</fullName>
-                <default>false</default>
-                <label>PAF Required Before Fit NO SMA Allowed</label>
-            </value>
-            <value>
-                <fullName>Insurance does not cover equipment</fullName>
-                <default>false</default>
-                <label>Insurance does not cover equipment</label>
-            </value>
-            <value>
-                <fullName>Same/similar</fullName>
-                <default>false</default>
-                <label>Same/similar</label>
-            </value>
-            <value>
-                <fullName>Auth sub prior to fit</fullName>
-                <default>false</default>
-                <label>Auth sub prior to fit</label>
-            </value>
-            <value>
-                <fullName>Auth approval prior to fit</fullName>
-                <default>false</default>
-                <label>Auth approval prior to fit</label>
-            </value>
-            <value>
-                <fullName>No coverage</fullName>
-                <default>false</default>
-                <label>No coverage</label>
-            </value>
-            <value>
-                <fullName>No insurance info rcvd</fullName>
-                <default>false</default>
-                <label>No insurance info rcvd</label>
-            </value>
-            <value>
-                <fullName>Invalid MO</fullName>
-                <default>false</default>
-                <label>Invalid MO</label>
-            </value>
-            <value>
-                <fullName>Auth denied</fullName>
-                <default>false</default>
-                <label>Auth denied</label>
-            </value>
-            <value>
-                <fullName>Sent to FRS Team for Auth Submission</fullName>
-                <default>false</default>
-                <label>Sent to FRS Team for Auth Submission</label>
-            </value>
-            <value>
-                <fullName>No Decompensated HF Event</fullName>
-                <default>false</default>
-                <label>No Decompensated HF Event</label>
-            </value>
-            <value>
-                <fullName>Decompensated HF outside range</fullName>
-                <default>false</default>
-                <label>Decompensated HF outside range</label>
+                <label>PT has subcutaneous LVAD Implanted</label>
             </value>
             <value>
                 <fullName>PT in or starting Dialysis</fullName>
@@ -179,24 +219,14 @@
                 <label>PT in or starting Dialysis</label>
             </value>
             <value>
-                <fullName>PT has subcutaneous LVAD Implanted</fullName>
+                <fullName>Same/similar</fullName>
                 <default>false</default>
-                <label>PT has subcutaneous LVAD Implanted</label>
+                <label>Same/similar</label>
             </value>
             <value>
-                <fullName>Missing Sleep Score</fullName>
+                <fullName>Sent to FRS Team for Auth Submission</fullName>
                 <default>false</default>
-                <label>Missing Sleep Score</label>
-            </value>
-            <value>
-                <fullName>Low Sleep Score and Missing Indications</fullName>
-                <default>false</default>
-                <label>Low Sleep Score and Missing Indications</label>
-            </value>
-            <value>
-                <fullName>Epworth without Neck Circum. and BMI</fullName>
-                <default>false</default>
-                <label>Epworth without Neck Circum. and BMI</label>
+                <label>Sent to FRS Team for Auth Submission</label>
             </value>
             <value>
                 <fullName>SNF Discharge Noted</fullName>
@@ -204,14 +234,14 @@
                 <label>SNF Discharge Noted</label>
             </value>
             <value>
-                <fullName>e-Order Auto-Denial: Awaiting Docs</fullName>
+                <fullName>Uninsured Patient</fullName>
                 <default>false</default>
-                <label>e-Order Auto-Denial: Awaiting Docs</label>
+                <label>Uninsured Patient</label>
             </value>
             <value>
-                <fullName>MO Rcvd with no supporting documentation</fullName>
+                <fullName>VA/CCN - AABF</fullName>
                 <default>false</default>
-                <label>MO Rcvd with no supporting documentation</label>
+                <label>VA/CCN - AABF</label>
             </value>
         </valueSetDefinition>
         <valueSettings>
@@ -220,15 +250,31 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>AR Approval Request pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Asset Recovery Denial of Second Use</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>Auth App. Before Fit - AD Approved Req</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Auth App. Before Fit - No SMA Allowed</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Auth App. Before Fit - VP Approval Req</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Auth App. Before Fit - AD Approved Req</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -256,6 +302,10 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>e-Order Auto-Denial: Awaiting Docs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Forms Required</valueName>
         </valueSettings>
         <valueSettings>
@@ -280,10 +330,58 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Invalid HPA Received</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Medicaid Prescriber Not Enrolled</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Medical Order Missing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>MO Rcvd with no supporting documentation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>No insurance info rcvd</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <valueName>PAF Required Before Fit NO SMA Allowed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Patient Acceptance of Financial Responsibility Required</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>LifeVest</controllingFieldValue>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
             <valueName>Pending Asset Recov./Collections Review</valueName>
         </valueSettings>
         <valueSettings>
@@ -293,14 +391,6 @@
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
             <valueName>Pending Patient Deposit</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>Uninsured Patient</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>PAF Required Before Fit NO SMA Allowed</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -316,7 +406,7 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
-            <valueName>e-Order Auto-Denial: Awaiting Docs</valueName>
+            <valueName>Uninsured Patient</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>LifeVest</controllingFieldValue>
@@ -324,28 +414,7 @@
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>MO Rcvd with no supporting documentation</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>MCT</controllingFieldValue>
-            <controllingFieldValue>CEM</controllingFieldValue>
-            <controllingFieldValue>HFMS</controllingFieldValue>
-            <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Insurance does not cover equipment</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>MCT</controllingFieldValue>
-            <controllingFieldValue>CEM</controllingFieldValue>
-            <controllingFieldValue>HFMS</controllingFieldValue>
-            <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Same/similar</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>MCT</controllingFieldValue>
-            <controllingFieldValue>CEM</controllingFieldValue>
-            <controllingFieldValue>HFMS</controllingFieldValue>
-            <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Auth sub prior to fit</valueName>
+            <valueName>VA/CCN - AABF</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
@@ -359,14 +428,21 @@
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>No coverage</valueName>
+            <valueName>Auth denied</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>No insurance info rcvd</valueName>
+            <valueName>Auth sub prior to fit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Insurance does not cover equipment</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>MCT</controllingFieldValue>
@@ -380,11 +456,14 @@
             <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Auth denied</valueName>
+            <valueName>No coverage</valueName>
         </valueSettings>
         <valueSettings>
+            <controllingFieldValue>MCT</controllingFieldValue>
+            <controllingFieldValue>CEM</controllingFieldValue>
             <controllingFieldValue>HFMS</controllingFieldValue>
-            <valueName>No Decompensated HF Event</valueName>
+            <controllingFieldValue>HST</controllingFieldValue>
+            <valueName>Same/similar</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HFMS</controllingFieldValue>
@@ -392,15 +471,19 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HFMS</controllingFieldValue>
-            <valueName>PT in or starting Dialysis</valueName>
+            <valueName>No Decompensated HF Event</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HFMS</controllingFieldValue>
             <valueName>PT has subcutaneous LVAD Implanted</valueName>
         </valueSettings>
         <valueSettings>
+            <controllingFieldValue>HFMS</controllingFieldValue>
+            <valueName>PT in or starting Dialysis</valueName>
+        </valueSettings>
+        <valueSettings>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Missing Sleep Score</valueName>
+            <valueName>Epworth without Neck Circum. and BMI</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HST</controllingFieldValue>
@@ -408,7 +491,7 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>HST</controllingFieldValue>
-            <valueName>Epworth without Neck Circum. and BMI</valueName>
+            <valueName>Missing Sleep Score</valueName>
         </valueSettings>
     </valueSet>
     <visibleLines>5</visibleLines>

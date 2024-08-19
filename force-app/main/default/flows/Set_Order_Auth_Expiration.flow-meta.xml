@@ -99,12 +99,6 @@ IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;HFMS&quot;) &amp;&amp; {!$Record.
             <targetReference>Check_Error_Message</targetReference>
         </faultConnector>
         <inputAssignments>
-            <field>Authorization_Expiration_Date__c</field>
-            <value>
-                <elementReference>$Record.End_Date_of_Authorization__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>Department__c</field>
             <value>
                 <elementReference>DepartmentValue</elementReference>
@@ -124,7 +118,7 @@ IF(ISPICKVAL({!$Record.Service_Type__c}, &quot;HFMS&quot;) &amp;&amp; {!$Record.
         <connector>
             <targetReference>Update_related_Order</targetReference>
         </connector>
-        <filterFormula>ISNEW() || ISCHANGED({!$Record.End_Date_of_Authorization__c}) || ISCHANGED({!$Record.Reason_for_Denial_Withdrawal__c})</filterFormula>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Reason_for_Denial_Withdrawal__c})</filterFormula>
         <object>CarePreauth</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

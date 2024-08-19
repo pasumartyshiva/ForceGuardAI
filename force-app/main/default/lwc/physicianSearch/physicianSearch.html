@@ -1,0 +1,163 @@
+<template>
+    <lightning-card icon-name="standard:contact" variant="base">
+        <div slot="title">
+            Physician Search
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <div style="display: flex; flex-direction: column; gap: 4px; position: relative;">
+                <div style="width: 100%;  display: flex; flex-direction: column; gap: 4px;">
+                    <div style="display: flex; gap: 4px;">
+                        <lightning-input style="width: 100%;" type="text" label="First Name" data-mappedname="firstName"
+                            value={changedParams.firstName} onchange={dynamicChangeInput}></lightning-input>
+                        <lightning-input style="width: 100%;" type="text" label="Last Name" data-mappedname="lastName"
+                            value={changedParams.lastName} onchange={dynamicChangeInput}></lightning-input>
+                        <lightning-input style="width: 100%;" type="text" label="NPI" data-mappedname="npi"
+                            value={changedParams.npi} onchange={dynamicChangeInput}></lightning-input>
+                    </div>
+                    <div style="display: flex; gap: 4px;">
+                        <lightning-input style="width: 100%;" type="text" label="Street" data-mappedname="streetAddress"
+                            value={changedParams.streetAddress} onchange={dynamicChangeInput}></lightning-input>
+                        <lightning-input style="width: 100%;" type="text" label="City" data-mappedname="city"
+                            value={changedParams.city} onchange={dynamicChangeInput}></lightning-input>
+                        <lightning-input style="width: 100%;" type="text" label="ZIP Code" data-mappedname="zip"
+                            value={changedParams.zip} onchange={dynamicChangeInput}></lightning-input>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end;">
+                        <div style="position: relative;">
+                            <lightning-spinner alternative-text="Loading" size="small" variant="base"
+                                if:true={loadingApiSearch}></lightning-spinner>
+
+                            <lightning-button variant="brand" label="Query Physicians" onclick={executeSearch}
+                                disabled={loadingApiSearch}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+
+                    <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered" aria-label="Example table of Opportunities with striped rows">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" style="height: 32px; min-width: 170px; border-left: 1px solid rgb(201, 201, 201);" scope="col">
+                                    <div class="slds-truncate" title="Action">Action</div>
+                                </th>
+
+                                <template for:each={columns} for:item="column">
+                                    <th class="" style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" scope="col" key={column.label}>
+                                        <div class="slds-truncate" title={column.label}>{column.label}</div>
+                                    </th>
+                                </template>
+                                <template for:each={addresscolumns} for:item="column">
+                                    <th class="" style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" scope="col" key={column.label}>
+                                        <div class="slds-truncate" title={column.label}>{column.label}</div>
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={physicians} for:item="physician">
+                                <template if:false={physician.ShowFacilities}>
+                                    <tr key={physician.RandomCode} class="slds-hint-parent">
+
+                                        <td style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" data-label="Action">
+                                            <lightning-button 
+                                                variant="brand"
+                                                label={physician.ActionName} 
+                                                onclick={logButtonClick} 
+                                                data-recordid={physician.RandomCode}
+                                                style="margin: auto; width: 120px;"
+                                            ></lightning-button>
+                                        </td>
+
+                                        <template for:each={columns} for:item="column">
+                                            <td style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" data-label={column.label} key={column.label}>
+                                                <c-physician-search-item-val physician={physician} field-name={column.fieldName}></c-physician-search-item-val>
+                                            </td>
+                                        </template>
+                                        <template for:each={addresscolumns} for:item="column">
+                                            <td style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" data-label={column.label} key={column.label}>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+
+                                <template if:true={physician.ShowFacilities}>
+                                    <template for:each={physician.facilities} for:item="physicianFacility">
+
+                                        <tr key={physician.RandomCode} class="slds-hint-parent">
+                                            <template if:true={physicianFacility.FirstFacility}>
+                                                <td rowspan={physician.FacilityCount} style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" data-label="Action">
+                                                    <lightning-button 
+                                                        variant="brand"
+                                                        label={physician.ActionName} 
+                                                        onclick={logButtonClick} 
+                                                        data-recordid={physician.RandomCode}
+                                                        style="margin: auto; width: 120px;"
+                                                    ></lightning-button>
+                                                </td>
+                                                
+                                                <template for:each={columns} for:item="column">
+                                                    <td rowspan={physician.FacilityCount} style="height: 32px; border-left: 1px solid rgb(201, 201, 201);" data-label={column.label} key={column.label}>
+                                                        <c-physician-search-item-val physician={physician} field-name={column.fieldName}></c-physician-search-item-val>
+                                                    </td>
+                                                </template>
+                                            </template>
+
+                                            <template for:each={addresscolumns} for:item="column">
+                                                <td style="height: 32px; padding: 4px 8px !important; border-left: 1px solid rgb(201, 201, 201);" data-label={column.label} key={column.label}>
+                                                    <c-physician-search-item-val physician={physicianFacility} field-name={column.fieldName}></c-physician-search-item-val>
+                                                </td>
+                                            </template>
+                                        </tr>
+
+                                    </template>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+
+                    <!-- <lightning-datatable
+                        key-field="id"
+                        data={physicians}
+                        columns={columns}
+                    ></lightning-datatable> -->
+
+                    <!-- <c-custom-data-table
+                        onbuttondata={logButtonClick}
+                        hide-checkbox-column
+                        key-field="RandomCode"
+                        data={physicians}
+                        columns={columns}
+                    ></c-custom-data-table> -->
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="position: relative; max-width: 500px;">
+
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">
+                        {lastChoosenPhysician.ActionName}
+                    </h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" style="position: relative;">
+                    <lightning-spinner if:true={loadingApexAction} alternative-text="Loading" size="small"
+                        variant="base"></lightning-spinner>
+
+                    This action is irreversible. Do you wish to proceed?
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={cancelAction}
+                        disabled={loadingApexAction}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={confirmAction}
+                        disabled={loadingApexAction}>Continue</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

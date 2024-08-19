@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Quick Links">
+        <div class="slds-p-around_medium">
+            <div if:true={patManId}>
+                <a href={pMVal} target="_blank">Patient Management</a>
+            </div>
+            <div class="slds-p-top_small" if:true={patManId}>
+                <a href={alVal} target="_blank">Auth Log</a>
+            </div>
+            <div class="slds-p-top_small" if:true={patManId}>
+                <a href={arVal} target="_blank">Asset Recovery</a>
+            </div>
+            <div class="slds-p-top_small" if:true={bTLvId}>
+                <a href={lvVal} target="_blank">Brightree (LifeVest)</a>
+            </div>
+            <div class="slds-p-top_small" if:true={btCdxId}>
+                <a href={dxVal} target="_blank">Brightree (CDx)</a>
+            </div>
+            <!-- Jian Liu 8/10/24: Comment out showing ID as it is displyed in ID section-->
+             <!--
+            <lightning-record-view-form record-id={recordId} object-api-name="Account" if:true={patManId}>
+                <lightning-output-field field-name="PatMan_ID__c"></lightning-output-field>
+            </lightning-record-view-form>
+            -->
+        </div>
+    </lightning-card>
+</template>

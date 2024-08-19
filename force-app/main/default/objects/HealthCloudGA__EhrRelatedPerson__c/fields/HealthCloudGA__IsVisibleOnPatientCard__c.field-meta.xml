@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HealthCloudGA__IsVisibleOnPatientCard__c</fullName>
+    <deprecated>false</deprecated>
+    <description>IF (Relationship = agent OR guardian OR guarantor) AND (Period Start &gt;= TODAY OR NULL) AND (Period End &lt;=TODAY OR NULL)  return true else return false.</description>
+    <externalId>false</externalId>
+    <formula>IF( AND(  OR(  UPPER(HealthCloudGA__Relationship__c) = &#39;AGENT&#39;, UPPER(HealthCloudGA__Relationship__c) = &#39;GUARDIAN&#39;, UPPER(HealthCloudGA__Relationship__c) = &#39;GUARANTOR&#39; ) ,OR( DATEVALUE(HealthCloudGA__PeriodStart__c) &lt;= TODAY() ,ISBLANK(HealthCloudGA__PeriodStart__c)),OR( DATEVALUE(HealthCloudGA__PeriodEnd__c) &gt;= TODAY() ,ISBLANK(HealthCloudGA__PeriodEnd__c))) 
+                        , true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>IsVisibleOnPatientCard</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

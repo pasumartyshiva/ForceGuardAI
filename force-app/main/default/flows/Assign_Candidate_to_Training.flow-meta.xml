@@ -1,8 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Show_Toast_Message</name>
-        <label>Show Toast Message</label>
+        <name>Redirect_to_Candidate_Record</name>
+        <label>Redirect to Candidate Record</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Redirect_to_Candidate_Record_2</name>
+        <label>Redirect to Candidate Record</label>
+        <locationX>1106</locationX>
+        <locationY>674</locationY>
+        <actionName>c:RedirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:RedirectAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Toast_Fingerprinting_Required</name>
+        <label>Show Toast Fingerprinting Required</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Redirect_to_Candidate_Record</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>error</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>Candidates from OH and FL must have fingerprinting verified. Please make sure Candidate is verified and checkbox &#39;Fingerprinting Verified&#39; is checked</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Toast_No_Training_Record_Found</name>
+        <label>Show Toast - No Training Record Found</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <actionName>c:LightningToast</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <targetReference>Redirect_to_Candidate_Record_2</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>info</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>No active Training record was found</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LightningToast</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Show_Toast_Success_Message</name>
+        <label>Show Toast - Success Message</label>
         <locationX>446</locationX>
         <locationY>1382</locationY>
         <actionName>c:LightningToast</actionName>
@@ -86,7 +176,7 @@
         <locationX>776</locationX>
         <locationY>458</locationY>
         <defaultConnector>
-            <targetReference>NoTrainingRecordsScreen</targetReference>
+            <targetReference>Show_Toast_No_Training_Record_Found</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Training Records Not Found</defaultConnectorLabel>
         <rules>
@@ -171,7 +261,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Ineligible_Error</targetReference>
+                <targetReference>Show_Toast_Fingerprinting_Required</targetReference>
             </connector>
             <label>Not Eligible</label>
         </rules>
@@ -270,7 +360,7 @@
         <locationX>446</locationX>
         <locationY>1274</locationY>
         <connector>
-            <targetReference>Show_Toast_Message</targetReference>
+            <targetReference>Show_Toast_Success_Message</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Fault_Screen</targetReference>
@@ -357,39 +447,6 @@
         <fields>
             <name>Fault_Message</name>
             <fieldText>&lt;p&gt;An error occurred, please try again later.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>Ineligible_Error</name>
-        <label>Ineligible Error</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Missing_Fingerprints_Error</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt;Candidate States from &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt;OH&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt; or &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt;FL&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt; must have fingerprint verified. Please make sure candidate is verified and checkbox is checked. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: sans-serif; color: rgb(0, 0, 0);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;‘Fingerprinting Verified’ checkbox field value not selected&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>NoTrainingRecordsScreen</name>
-        <label>NoTrainingRecordsScreen</label>
-        <locationX>1106</locationX>
-        <locationY>566</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>NoTrainingDisplay</name>
-            <fieldText>&lt;p&gt;No active Training records were found. &lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Exit</nextOrFinishButtonLabel>

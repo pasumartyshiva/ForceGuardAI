@@ -16,6 +16,37 @@
                             <value>Delete</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Content_Suite_Documents__c.Mark_as_Signed</value>
+                            <visibilityRule>
+                                <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Category__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Patient Awareness Form</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Category__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>ConsentToAppeal</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Has_Been_Signed__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Content_Suite_Documents__c.Send_to_Brightree</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.is_Document_Sent__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>false</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Global.Log_an_Activity</value>
                         </valueListItems>
                         <valueListItems>
@@ -123,6 +154,32 @@
                 <identifier>RecordCategory_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.View_Link__c</fieldItem>
+                <identifier>RecordView_Link_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.occ_Instance_Type__c</fieldItem>
+                <identifier>RecordInstance_Type__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.OCC_Received_Date_Time__c</fieldItem>
+                <identifier>RecordOCC_Received_Date_Time__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-3bb5fd78-7662-4114-a415-b4ac00c768ed</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -161,6 +218,16 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.is_Document_Sent__c</fieldItem>
+                <identifier>Recordis_Document_Sent_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.File_Extension__c</fieldItem>
@@ -171,10 +238,23 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.View_Link__c</fieldItem>
-                <identifier>RecordView_Link_cField</identifier>
+                <fieldItem>Record.Has_Been_Signed__c</fieldItem>
+                <identifier>RecordHas_Been_Signed_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Category__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Patient Awareness Form</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Category__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>ConsentToAppeal</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-73c8b2ec-6433-4c5a-baf0-7bd51ec25cbf</name>
@@ -407,6 +487,16 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>showLegacyActivityComposer</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <identifier>runtime_sales_activities_activityPanel2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>relatedListComponentOverride</name>
                     <value>NONE</value>
                 </componentInstanceProperties>
@@ -420,6 +510,26 @@
                 </componentInstanceProperties>
                 <componentName>force:relatedListContainer</componentName>
                 <identifier>force_relatedListContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>showLegacyActivityComposer</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>runtime_sales_activities:activityPanel</componentName>
+                <identifier>runtime_sales_activities_activityPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>context</name>
+                    <value>RECORD</value>
+                </componentInstanceProperties>
+                <componentName>forceChatter:publisher</componentName>
+                <identifier>forceChatter_publisher</identifier>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>

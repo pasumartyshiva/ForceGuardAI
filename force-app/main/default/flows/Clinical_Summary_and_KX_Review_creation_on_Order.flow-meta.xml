@@ -20,6 +20,13 @@
                 <stringValue>New</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewClinicalSummary.Patient__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>CreateNewCSRecord</targetReference>
         </connector>
@@ -50,6 +57,13 @@
                 <elementReference>NewClinicalSummary.Id</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>NewKXReview.Patient__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>CreateKXReview</targetReference>
         </connector>
@@ -67,10 +81,10 @@
             <name>PrimaryPlan</name>
             <conditionLogic>1 OR (2 AND 3)</conditionLogic>
             <conditions>
-                <leftValueReference>ActivePlansLoop.Plan.Policy_Type__c</leftValueReference>
+                <leftValueReference>ActivePlansLoop.Plan.PlanType</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>MCR FFS (Medicare)</stringValue>
+                    <stringValue>Medicare</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -193,7 +207,7 @@
         <connector>
             <targetReference>AssignCSValues</targetReference>
         </connector>
-        <filterFormula>ISPICKVAL({!$Record.Service_Type__c}, &apos;LifeVest&apos;) &amp;&amp; ISPICKVAL({!$Record.Status}, &apos;Device Use / Consumption&apos;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Service_Type__c}) || ISCHANGED({!$Record.Status}))</filterFormula>
+        <filterFormula>ISPICKVAL({!$Record.Service_Type__c}, &#39;LifeVest&#39;) &amp;&amp; ISPICKVAL({!$Record.Status}, &#39;Device Use / Consumption&#39;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.Service_Type__c}) || ISCHANGED({!$Record.Status}))</filterFormula>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Search Physicians</masterLabel>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightning__Tab</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="isFromFlow" label="This component is in flow?" type="Boolean" role="inputOnly"/>
+            <property name="buttonLabel" type="String" role="inputOnly"/>
+            <property name="headerLabel" type="String" role="inputOnly"/>
+            <property name="choosenRecord" label="Choosen Record Data" type="String"/>
+            <!-- <property name="choosenName" label="Choosen Record Id" type="Integer" role="outputOnly"/> -->
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Redirect_to_Training_Record</name>
         <label>Redirect to Training Record</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>566</locationY>
         <actionName>c:RedirectAction</actionName>
         <actionType>component</actionType>
@@ -22,7 +22,7 @@
         <name>Show_Toast</name>
         <label>Show Toast</label>
         <locationX>50</locationX>
-        <locationY>974</locationY>
+        <locationY>1190</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -45,7 +45,7 @@
     <actionCalls>
         <name>Show_Toast_No_Equipments</name>
         <label>Show Toast - No Equipments</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>458</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
@@ -71,6 +71,26 @@
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Assign_Start_Date_to_Training</name>
+        <label>Assign Start Date to Training</label>
+        <locationX>50</locationX>
+        <locationY>974</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Training_Record.Equipment_Assignment_Start_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Training_Record.Equipment_Assignment_End_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Training</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Get_Training_Equipment_IDs</name>
         <label>Get Training Equipment IDs</label>
         <locationX>138</locationX>
@@ -89,7 +109,7 @@
     <decisions>
         <name>Check_if_Training_Equipments_were_found</name>
         <label>Check if Training Equipments were found</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Show_Toast_No_Equipments</targetReference>
@@ -111,6 +131,7 @@
             <label>Training Equipments Found</label>
         </rules>
     </decisions>
+    <description>This screen flow assigns Training Equipment to a Training Class with the Shipping Tracking #</description>
     <environments>Default</environments>
     <interviewLabel>Assign Training Equipment To Candidate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Assign Training Equipment To Training</label>
@@ -150,7 +171,7 @@
     <recordLookups>
         <name>Get_Equipment</name>
         <label>Get Equipment</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -164,6 +185,13 @@
                 <booleanValue>true</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>Candidate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Training_Equipment__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -171,7 +199,7 @@
     <recordLookups>
         <name>Get_Training_Record</name>
         <label>Get Training Record</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -195,7 +223,7 @@
         <locationX>50</locationX>
         <locationY>866</locationY>
         <connector>
-            <targetReference>Show_Toast</targetReference>
+            <targetReference>Assign_Start_Date_to_Training</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Fault_Screen</targetReference>
@@ -209,12 +237,32 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>Shipping_Tracking__c</field>
+            <value>
+                <elementReference>Shipping_Tracking</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Training_Class__c</field>
             <value>
                 <elementReference>recordId</elementReference>
             </value>
         </inputAssignments>
         <object>Training_Equipment__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Training</name>
+        <label>Update Training</label>
+        <locationX>50</locationX>
+        <locationY>1082</locationY>
+        <connector>
+            <targetReference>Show_Toast</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Fault_Screen</targetReference>
+        </faultConnector>
+        <inputReference>Get_Training_Record</inputReference>
     </recordUpdates>
     <screens>
         <name>Available_Equipment_Screen</name>
@@ -228,8 +276,44 @@
             <targetReference>Loop_selections</targetReference>
         </connector>
         <fields>
+            <name>Available_Equipment_Screen_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Available_Equipment_Screen_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Shipping_Tracking</name>
+                    <dataType>String</dataType>
+                    <fieldText>Shipping Tracking #</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Available_Equipment_Screen_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
             <name>Training_Equipment_Screen_Message</name>
-            <fieldText>&lt;p&gt;Please select one or more Training Equipments:&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Please select one or more Training Equipments to assign to &lt;strong&gt;{!Get_Training_Record.Name}&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -287,7 +371,7 @@
     <screens>
         <name>Fault_Screen</name>
         <label>Fault Screen</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>974</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -301,7 +385,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>188</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Training_Record</targetReference>

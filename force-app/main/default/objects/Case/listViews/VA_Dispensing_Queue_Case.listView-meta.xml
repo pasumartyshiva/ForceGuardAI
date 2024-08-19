@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>VA_Dispensing_Queue_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Service_Type__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>SubStatus__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Region__c</columns>
+    <columns>MO_Received_Date_Time__c</columns>
+    <columns>SLA_Time_Remaining_Hours__c</columns>
+    <columns>PotentialDuplicatePatient__c</columns>
+    <columns>Take__c</columns>
     <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Complete,Cancelled</value>
+    </filters>
     <label>VA Dispensing Queue</label>
     <queue>VA_Dispensing_Queue</queue>
     <sharedTo>

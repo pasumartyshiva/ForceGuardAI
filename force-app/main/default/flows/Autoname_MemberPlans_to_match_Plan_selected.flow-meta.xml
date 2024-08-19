@@ -1,8 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>SetFirst3CharOfMemberId</name>
+        <label>SetFirst3CharOfMemberId</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>MemberId3Char</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>MemberId3CharFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetCarveOutRecord</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>CheckForPlanCarveOut</name>
+        <label>CheckForPlanCarveOut</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>HasCarveOut</name>
+            <conditionLogic>1 AND 3 AND 5 AND (2 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan.Carve_Out_Plan_Option__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PlanId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.PlanId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.PlanId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.HCNMemberId__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetFirst3CharOfMemberId</targetReference>
+            </connector>
+            <label>HasCarveOut</label>
+        </rules>
+        <rules>
+            <name>RemoveCarveOut</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Plan.Carve_Out_Plan_Option__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PlanId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.PlanId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.PlanId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>UpdateCarveOutOnMemberPlan</targetReference>
+            </connector>
+            <label>RemoveCarveOut</label>
+        </rules>
+    </decisions>
     <description>This flow populates selected plan name on memberplans.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>MemberId3CharFormula</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.HCNMemberId__c}, 3)</expression>
+    </formulas>
     <formulas>
         <name>NameFormula</name>
         <dataType>String</dataType>
@@ -29,35 +130,43 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordUpdates>
-        <name>Update_Member_Plan_Name</name>
-        <label>Update Member Plan Name</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
+    <recordLookups>
+        <name>GetCarveOutRecord</name>
+        <label>GetCarveOutRecord</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Update_Member_Plan_Type</targetReference>
+            <targetReference>UpdateCarveOutOnMemberPlan</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Name</field>
-            <operator>NotEqualTo</operator>
+            <field>Prefix__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <elementReference>NameFormula</elementReference>
+                <elementReference>MemberId3Char</elementReference>
             </value>
         </filters>
+        <object>Carve_Out_Prefix__c</object>
+        <outputAssignments>
+            <assignToReference>CarveOutId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Member_Plan</name>
+        <label>Update Member Plan</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <connector>
+            <targetReference>CheckForPlanCarveOut</targetReference>
+        </connector>
         <inputAssignments>
             <field>Name</field>
             <value>
                 <elementReference>NameFormula</elementReference>
             </value>
         </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Update_Member_Plan_Type</name>
-        <label>Update Member Plan Type</label>
-        <locationX>176</locationX>
-        <locationY>395</locationY>
         <inputAssignments>
             <field>Purchaser_Plan_Type__c</field>
             <value>
@@ -66,11 +175,24 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
-    <start>
+    <recordUpdates>
+        <name>UpdateCarveOutOnMemberPlan</name>
+        <label>UpdateCarveOutOnMemberPlan</label>
         <locationX>50</locationX>
+        <locationY>719</locationY>
+        <inputAssignments>
+            <field>Carve_Out_Prefix__c</field>
+            <value>
+                <elementReference>CarveOutId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Update_Member_Plan_Name</targetReference>
+            <targetReference>Update_Member_Plan</targetReference>
         </connector>
         <filterFormula>ISNEW() || ISCHANGED({!$Record.PlanId}) || ISCHANGED({!$Record.Coverage_Sheet_Type__c}) || ISCHANGED({!$Record.Pending__c})</filterFormula>
         <object>MemberPlan</object>
@@ -78,4 +200,21 @@
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>CarveOutId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>MemberId3Char</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>

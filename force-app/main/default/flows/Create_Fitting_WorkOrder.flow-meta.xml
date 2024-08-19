@@ -2,9 +2,78 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
     <assignments>
+        <name>Assign_cancelled_WO_Ids</name>
+        <label>Assign cancelled WO Ids</label>
+        <locationX>462</locationX>
+        <locationY>2111</locationY>
+        <assignmentItems>
+            <assignToReference>CancelledWOIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_through_cancelled_WOs.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_through_cancelled_WOs</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_CD_Ids</name>
+        <label>Assign CD Ids</label>
+        <locationX>638</locationX>
+        <locationY>2735</locationY>
+        <assignmentItems>
+            <assignToReference>ContentDocIdsVar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_through_CDLs.ContentDocumentId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_to_collection_variable</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_CDL</name>
+        <label>Assign CDL</label>
+        <locationX>550</locationX>
+        <locationY>2519</locationY>
+        <assignmentItems>
+            <assignToReference>CDLRecord.ContentDocumentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_through_CDLs.ContentDocumentId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CDLRecord.LinkedEntityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>WorkOrderRecord.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CDLRecord.ShareType</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>V</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CDLRecord.Visibility</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>AllUsers</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CDIds_already_exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Service_Territory</name>
         <label>Assign Service Territory</label>
-        <locationX>143</locationX>
+        <locationX>176</locationX>
         <locationY>1295</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.ServiceTerritoryId</assignToReference>
@@ -27,7 +96,7 @@
     <assignments>
         <name>Assign_Subject</name>
         <label>Assign Subject</label>
-        <locationX>407</locationX>
+        <locationX>440</locationX>
         <locationY>1295</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Subject</assignToReference>
@@ -41,9 +110,25 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_to_collection_variable</name>
+        <label>Assign to collection variable</label>
+        <locationX>638</locationX>
+        <locationY>2843</locationY>
+        <assignmentItems>
+            <assignToReference>CDLRecords</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>CDLRecord</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_through_CDLs</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_WorkOrder_Fields</name>
         <label>Assign WorkOrder Fields</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>1571</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.WorkTypeId</assignToReference>
@@ -143,6 +228,13 @@
                 <elementReference>Get_Record_Type.Id</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Second_Use_Notes__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Second_Use_Notes__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Work_Order</targetReference>
         </connector>
@@ -150,7 +242,7 @@
     <assignments>
         <name>Set_Fitting_Address_as_Facility_Address</name>
         <label>Set Fitting Address as Facility Address</label>
-        <locationX>275</locationX>
+        <locationX>308</locationX>
         <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Fitting_Address__Street__s</assignToReference>
@@ -194,6 +286,13 @@
                 <elementReference>$Record.Facility__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>WorkOrderRecord.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Facility__r.CT_Territory__c</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Get_Service_Territory</targetReference>
         </connector>
@@ -201,7 +300,7 @@
     <assignments>
         <name>Set_Fitting_Address_as_Home_Address</name>
         <label>Set Fitting Address as Home Address</label>
-        <locationX>671</locationX>
+        <locationX>704</locationX>
         <locationY>971</locationY>
         <assignmentItems>
             <assignToReference>WorkOrderRecord.Subject</assignToReference>
@@ -250,9 +349,56 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Are_there_cancelled_WOs</name>
+        <label>Are there cancelled WOs</label>
+        <locationX>506</locationX>
+        <locationY>1895</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Cancelled_WO_from_case</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_through_cancelled_WOs</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CDIds_already_exist</name>
+        <label>CDIds already exist?</label>
+        <locationX>550</locationX>
+        <locationY>2627</locationY>
+        <defaultConnector>
+            <targetReference>Assign_CD_Ids</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ContentDocIdsVar</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>Loop_through_CDLs.ContentDocumentId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_through_CDLs</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Check_Facility</name>
         <label>Check Facility</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>863</locationY>
         <defaultConnector>
             <targetReference>Set_Fitting_Address_as_Home_Address</targetReference>
@@ -299,7 +445,7 @@
     <decisions>
         <name>Check_Service_Territory</name>
         <label>Check Service Territory</label>
-        <locationX>275</locationX>
+        <locationX>308</locationX>
         <locationY>1187</locationY>
         <defaultConnector>
             <targetReference>Assign_Subject</targetReference>
@@ -321,10 +467,38 @@
             <label>Service Territory Found</label>
         </rules>
     </decisions>
-    <description>This flow creates a Fitting WorkOrder when a Case of Record Type &apos;Order&apos; and Service Type &apos;LifeVest&apos; is created</description>
+    <description>This flow creates a Fitting WorkOrder when a Case of Record Type &#39;Order&#39; and Service Type &#39;LifeVest&#39; is created</description>
     <environments>Default</environments>
     <interviewLabel>Create Fitting WorkOrder {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Fitting WorkOrder</label>
+    <loops>
+        <name>Loop_through_cancelled_WOs</name>
+        <label>Loop through cancelled WOs</label>
+        <locationX>374</locationX>
+        <locationY>2003</locationY>
+        <collectionReference>Get_Cancelled_WO_from_case</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_cancelled_WO_Ids</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_CDLs</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_through_CDLs</name>
+        <label>Loop through CDLs</label>
+        <locationX>374</locationX>
+        <locationY>2411</locationY>
+        <collectionReference>Get_CDLs</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_CDL</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_CDLs_on_WO</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -345,10 +519,20 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
+        <name>Create_CDLs_on_WO</name>
+        <label>Create CDLs on WO</label>
+        <locationX>374</locationX>
+        <locationY>3119</locationY>
+        <inputReference>CDLRecords</inputReference>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Work_Order</name>
         <label>Create Work Order</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>1679</locationY>
+        <connector>
+            <targetReference>Get_Cancelled_WO_from_case</targetReference>
+        </connector>
         <inputReference>WorkOrderRecord</inputReference>
     </recordCreates>
     <recordLookups>
@@ -380,9 +564,65 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Cancelled_WO_from_case</name>
+        <label>Get Cancelled WO from case</label>
+        <locationX>506</locationX>
+        <locationY>1787</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Are_there_cancelled_WOs</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CaseId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Work_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fitting</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>WorkOrder</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_CDLs</name>
+        <label>Get CDLs</label>
+        <locationX>374</locationX>
+        <locationY>2303</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_through_CDLs</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>LinkedEntityId</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>CancelledWOIds</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ContentDocumentLink</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Patient_Address</name>
         <label>Get Patient Address</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -410,7 +650,7 @@
     <recordLookups>
         <name>Get_Record_Type</name>
         <label>Get Record Type</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -438,25 +678,18 @@
     <recordLookups>
         <name>Get_Service_Territory</name>
         <label>Get Service Territory</label>
-        <locationX>275</locationX>
+        <locationX>308</locationX>
         <locationY>1079</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Service_Territory</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>FSL__TerritoryLevel__c</field>
             <operator>EqualTo</operator>
             <value>
                 <numberValue>2.0</numberValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Facility__r.CT_Territory__r.Name</elementReference>
             </value>
         </filters>
         <filters>
@@ -473,7 +706,7 @@
     <recordLookups>
         <name>Get_WorkType</name>
         <label>Get WorkType</label>
-        <locationX>473</locationX>
+        <locationX>506</locationX>
         <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -498,11 +731,13 @@
             <targetReference>Get_Active_WorkOrders</targetReference>
         </connector>
         <filterFormula>AND(
-TEXT({!$Record.Service_Type__c}) == &apos;LifeVest&apos;, 
-{!$Record.RecordType.DeveloperName} = &apos;Order&apos;,
+TEXT({!$Record.Service_Type__c}) == &#39;LifeVest&#39;, 
+{!$Record.RecordType.DeveloperName} = &#39;Order&#39;,
+TEXT({!$Record.Status}) != &#39;Cancelled&#39;,
 OR (
 ISNEW(),
-TEXT({!$Record__Prior.Service_Type__c}) != &apos;LifeVest&apos;
+TEXT({!$Record__Prior.Service_Type__c}) != &#39;LifeVest&#39;,
+TEXT({!$Record__Prior.Status}) == &#39;Cancelled&#39;
 )
 )</filterFormula>
         <object>Case</object>
@@ -525,6 +760,36 @@ TEXT({!$Record__Prior.Service_Type__c}) != &apos;LifeVest&apos;
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>New LifeVest Fitting in {!$Record.Facility__r.CT_Territory__r.Name} from {!$Record.Facility__r.Name}</text>
     </textTemplates>
+    <variables>
+        <name>CancelledWOIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>CDLRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContentDocumentLink</objectType>
+    </variables>
+    <variables>
+        <name>CDLRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContentDocumentLink</objectType>
+    </variables>
+    <variables>
+        <name>ContentDocIdsVar</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>WorkOrderRecord</name>
         <dataType>SObject</dataType>

@@ -4,8 +4,8 @@
     <assignments>
         <name>Prepare_Action_Plan_Collection</name>
         <label>Prepare Action Plan Collection</label>
-        <locationX>270</locationX>
-        <locationY>539</locationY>
+        <locationX>1848</locationX>
+        <locationY>1116</locationY>
         <assignmentItems>
             <assignToReference>ActionPlanRecord.Name</assignToReference>
             <operator>Assign</operator>
@@ -17,7 +17,7 @@
             <assignToReference>ActionPlanRecord.ActionPlanTemplateVersionId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Plan.Authorization_Action_Plan_Template__c</elementReference>
+                <elementReference>FinalAPTMappingLoop.Action_Plan_Template__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -56,14 +56,115 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Iterate_Over_Open_Orders</targetReference>
+            <targetReference>FinalAPTMappingLoop</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>SetCEMAuthReq</name>
+        <label>SetCEMAuthReq</label>
+        <locationX>1892</locationX>
+        <locationY>708</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CEM_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetHFMSAuthReq</name>
+        <label>SetHFMSAuthReq</label>
+        <locationX>2156</locationX>
+        <locationY>708</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.HFMS_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetHSTAuthReq</name>
+        <label>SetHSTAuthReq</label>
+        <locationX>1628</locationX>
+        <locationY>708</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.HST_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetLVAuthReq</name>
+        <label>SetLVAuthReq</label>
+        <locationX>1100</locationX>
+        <locationY>708</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.LV_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetMCTAuthReq</name>
+        <label>SetMCTAuthReq</label>
+        <locationX>1364</locationX>
+        <locationY>708</locationY>
+        <assignmentItems>
+            <assignToReference>AuthReq</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.MCT_Authorization_Requirement__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </connector>
+    </assignments>
+    <collectionProcessors>
+        <name>FilterAPTMappingRecords</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>FilterAPTMappingRecords</label>
+        <locationX>1760</locationX>
+        <locationY>900</locationY>
+        <assignNextValueToReference>currentItem_FilterAPTMappingRecords</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>GetAPTMapping</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_FilterAPTMappingRecords.Authorization_Requirement__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <elementReference>AuthReq</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>FinalAPTMappingLoop</targetReference>
+        </connector>
+    </collectionProcessors>
     <decisions>
         <name>Action_Plans_Exist</name>
         <label>Action Plans Exist?</label>
-        <locationX>182</locationX>
-        <locationY>839</locationY>
+        <locationX>1012</locationX>
+        <locationY>1500</locationY>
         <defaultConnector>
             <targetReference>Create_Action_Plans</targetReference>
         </defaultConnector>
@@ -84,11 +185,96 @@
             <label>Yes</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>CheckForServiceType</name>
+        <label>CheckForServiceType</label>
+        <locationX>1760</locationX>
+        <locationY>600</locationY>
+        <defaultConnector>
+            <targetReference>FilterAPTMappingRecords</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>LV</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Iterate_Over_Open_Orders.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetLVAuthReq</targetReference>
+            </connector>
+            <label>LV</label>
+        </rules>
+        <rules>
+            <name>MCT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Iterate_Over_Open_Orders.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MCT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetMCTAuthReq</targetReference>
+            </connector>
+            <label>MCT</label>
+        </rules>
+        <rules>
+            <name>HST</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Iterate_Over_Open_Orders.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HST</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetHSTAuthReq</targetReference>
+            </connector>
+            <label>HST</label>
+        </rules>
+        <rules>
+            <name>CEM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Iterate_Over_Open_Orders.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CEM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetCEMAuthReq</targetReference>
+            </connector>
+            <label>CEM</label>
+        </rules>
+        <rules>
+            <name>HFMS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Iterate_Over_Open_Orders.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetHFMSAuthReq</targetReference>
+            </connector>
+            <label>HFMS</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <formulas>
         <name>ActionPlanName</name>
         <dataType>String</dataType>
-        <expression>{!$Record.Plan.Authorization_Action_Plan_Template__r.Name} + &quot; - &quot; + TEXT(MONTH(today()))+&quot;/&quot; +TEXT(DAY(today()))+&quot;/&quot; +TEXT(YEAR(today()))</expression>
+        <expression>{!FinalAPTMappingLoop.Action_Plan_Template__r.Name} + &quot; - &quot; + TEXT(MONTH(today()))+&quot;/&quot; +TEXT(DAY(today()))+&quot;/&quot; +TEXT(YEAR(today()))</expression>
     </formulas>
     <formulas>
         <name>Today</name>
@@ -98,14 +284,28 @@
     <interviewLabel>Stamp Action Plan on Orders {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Stamp Action Plan on Orders on Plan Change</label>
     <loops>
-        <name>Iterate_Over_Open_Orders</name>
-        <label>Iterate Over Open Orders</label>
-        <locationX>182</locationX>
-        <locationY>431</locationY>
-        <collectionReference>Get_Open_Orders</collectionReference>
+        <name>FinalAPTMappingLoop</name>
+        <label>FinalAPTMappingLoop</label>
+        <locationX>1760</locationX>
+        <locationY>1008</locationY>
+        <collectionReference>FilterAPTMappingRecords</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Prepare_Action_Plan_Collection</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Iterate_Over_Open_Orders</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Iterate_Over_Open_Orders</name>
+        <label>Iterate Over Open Orders</label>
+        <locationX>1012</locationX>
+        <locationY>492</locationY>
+        <collectionReference>Get_Open_Orders</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>CheckForServiceType</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Get_Existing_Action_Plans</targetReference>
@@ -133,15 +333,15 @@
     <recordCreates>
         <name>Create_Action_Plans</name>
         <label>Create Action Plans</label>
-        <locationX>182</locationX>
-        <locationY>1139</locationY>
+        <locationX>1012</locationX>
+        <locationY>1800</locationY>
         <inputReference>ActionPlanRecordCollection</inputReference>
     </recordCreates>
     <recordDeletes>
         <name>Delete_Existing_Action_Plans</name>
         <label>Delete Existing Action Plans</label>
-        <locationX>50</locationX>
-        <locationY>947</locationY>
+        <locationX>880</locationX>
+        <locationY>1608</locationY>
         <connector>
             <targetReference>Create_Action_Plans</targetReference>
         </connector>
@@ -150,8 +350,8 @@
     <recordLookups>
         <name>Get_Existing_Action_Plans</name>
         <label>Get Existing Action Plans</label>
-        <locationX>182</locationX>
-        <locationY>731</locationY>
+        <locationX>1012</locationX>
+        <locationY>1392</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Action_Plans_Exist</targetReference>
@@ -171,11 +371,11 @@
     <recordLookups>
         <name>Get_Open_Orders</name>
         <label>Get Open Orders</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
+        <locationX>1012</locationX>
+        <locationY>276</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Iterate_Over_Open_Orders</targetReference>
+            <targetReference>GetAPTMapping</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -199,19 +399,62 @@
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>Service_Type__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <start>
-        <locationX>56</locationX>
-        <locationY>0</locationY>
+    <recordLookups>
+        <name>GetAPTMapping</name>
+        <label>GetAPTMapping</label>
+        <locationX>1012</locationX>
+        <locationY>384</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Open_Orders</targetReference>
+            <targetReference>Iterate_Over_Open_Orders</targetReference>
         </connector>
-        <filterFormula>!ISBLANK({!$Record.Plan.Authorization_Action_Plan_Template__c}) &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.PrimarySecondaryTertiary}) || ISCHANGED({!$Record.Status}))</filterFormula>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Action_Plan_Template__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Authorization_Requirement__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Action_Plan_Template_Mapping__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterFormula>!ISBLANK({!$Record.PlanId}) &amp;&amp; ISPICKVAL({!$Record.PrimarySecondaryTertiary}, &quot;Primary&quot;) &amp;&amp; ISPICKVAL({!$Record.Status}, &quot;Active&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.PrimarySecondaryTertiary}) || ISCHANGED({!$Record.Status}) || ISCHANGED({!$Record.PlanId}))</filterFormula>
         <object>MemberPlan</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>RunSchedulePath</name>
+            <connector>
+                <targetReference>Get_Open_Orders</targetReference>
+            </connector>
+            <label>RunSchedulePath</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>LastModifiedDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
@@ -230,6 +473,21 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>ActionPlan</objectType>
+    </variables>
+    <variables>
+        <name>AuthReq</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>currentItem_FilterAPTMappingRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Action_Plan_Template_Mapping__c</objectType>
     </variables>
     <variables>
         <name>orderIds</name>

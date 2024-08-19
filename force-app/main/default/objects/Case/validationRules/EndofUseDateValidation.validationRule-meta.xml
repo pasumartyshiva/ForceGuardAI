@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EndofUseDateValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( RecordType.DeveloperName == &quot;Order&quot;,
+OR(ISCHANGED(End_of_Use_Date__c), ISCHANGED(MO_Received_Date_Time__c)),
+End_of_Use_Date__c &lt; MO_Received_Date__c ,
+NOT(CONTAINS( $User.Full_Name__c , &#39;Integration&#39;))
+)</errorConditionFormula>
+    <errorDisplayField>End_of_Use_Date__c</errorDisplayField>
+    <errorMessage>End Of Use Date must be equal or after the MO Received Date/Time</errorMessage>
+</ValidationRule>

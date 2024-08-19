@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contracted_Status_Without_Resource</fullName>
+    <active>true</active>
+    <errorConditionFormula>Service_Resource__c ==null  &amp;&amp;  TEXT(Status__c) ==&#39;Contracted&#39;</errorConditionFormula>
+    <errorMessage>Candidate cannot be moved to Contracted status manually. Please use Create Service Resource button to activate this candidate as a PSR.</errorMessage>
+</ValidationRule>

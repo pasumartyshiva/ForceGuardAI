@@ -1,0 +1,312 @@
+body.hasMotif {
+    margin: 0;
+}
+
+.hidden-0-height {
+    visibility: hidden;
+    height: 0;
+}
+
+.menu-container {
+    min-height: 500px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.tab-no-wrap {
+    flex-wrap: nowrap;
+}
+
+.white-space-no-wrap {
+    white-space: nowrap;
+}
+
+.no-under-line {
+    text-decoration: none;
+}
+
+.menu-more {
+    display: block;
+    border-bottom: 2px solid transparent;
+    color: #54698d;
+    padding: 1.5rem 1rem .5rem;
+}
+
+.related-list-border {
+    border-left: 1px solid #e0e5ee;
+    border-right: 1px solid #e0e5ee;
+    border-top: 1px solid #e0e5ee;
+}
+
+.more-tab {
+    width: 55px;
+}
+
+.dropdown__action {
+    border: none;
+    background: none;
+}
+
+.bodyNoScroll{
+    overflow: hidden;
+}
+
+
+.auraMsgMask {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: -webkit-radial-gradient(circle, rgba(0, 0, 0, .2), #000);
+    z-index: 1000;
+    display: none
+}
+
+.auraMsgBox {
+    display: none;
+    width: 100%;
+    margin: 120px auto 0;
+    background-color: #708090;
+    z-index: 1002;
+    border-radius: 5px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .8), inset 0 1px 1px rgba(255, 255, 255, .3);
+    overflow: hidden
+}
+
+.auraMsgBox h2 {
+    font-weight: 700;
+    font-size: 1.2em;
+    line-height: 1.5em;
+    margin: 0;
+    padding: 10px;
+    overflow: hidden
+}
+
+.auraErrorBox h2 {
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, .5);
+    color: #fff
+}
+
+.auraMsgBox a.close {
+    float: right;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1em;
+    color: #fff;
+    background-color: transparent;
+    border: 1px solid #666;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), 0 1px 1px rgba(0, 0, 0, .4);
+    border-radius: 4px;
+    padding: 0 6px 4px;
+    margin: 0
+}
+
+.auraLoadingBox {
+    text-align: center;
+    width: 200px;
+    line-height: 80px
+}
+
+.auraErrorBox {
+    position: relative;
+    width: 80%;
+    z-index: 999
+}
+
+.auraError #auraErrorMessage {
+    background-color: #dcdcdc;
+    margin: 0 10px 10px;
+    padding: 10px;
+    color: #333;
+    min-height: 200px;
+    max-height: 300px;
+    overflow: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, .4);
+    border: 1px solid #666
+}
+
+.auraForcedErrorBox .auraErrorBox,
+.auraForcedErrorBox.auraMsgMask,
+body.auraError .auraErrorBox,
+body.auraError .auraMsgMask,
+body.loading .auraLoadingBox {
+    display: block
+}
+
+.assistiveText {
+    position: absolute!important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px)
+}
+
+.visible {
+    display: block
+}
+
+.invisible {
+    display: none
+}
+
+.slds-grid.health1-today-wrapper{
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 100%;
+}
+
+
+.health1-today-section1{
+  overflow: auto;
+  height: 100%;
+
+}
+
+.health1-today-section2{
+  overflow: auto;
+  height: 100%;
+
+}
+
+/* UI date+time picker component fixes */
+.uiDatePicker--default.uiInputDate{
+  position: absolute;
+}
+
+
+
+body .uiInputTimePicker--default{
+  z-index: 9999;
+}
+
+body .uiInputTimePicker--default .datepicker--time__list > li {
+  margin-left: 0;
+  padding: 0.25rem 0.5rem 0 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+
+/*
+///// Chatter styling to prevent old landmark from
+//// bricking everything */
+
+
+#lightningout-chatter .zen-btn{
+    width:auto !important;
+}
+
+#lightningout-chatter .quickActionFieldElement input{
+    box-sizing: border-box !important;
+}
+
+#lightningout-chatter .publishercontainer .quickActionForm .zen-line .zen-line .zen-size1of2.zen-lastUnit {
+    margin-top: 24px;
+}
+
+#lightningout-chatter .publishercontainer .quickActionPanel .dateInput .dateFormat {
+    color: #fff;
+    position: absolute;
+    right: -6px;
+    top: -27px;
+    font-size: .75rem !important;
+}
+
+#lightningout-chatter .publishercontainer .quickActionPanel .quickActionFieldLabel {
+    padding-bottom: 3px;
+    padding-top: 2px;
+    white-space: nowrap;
+}
+
+#lightningout-chatter .publishercontainer .quickActionPanel textarea {
+    height: 100px;
+    overflow: auto;
+    box-sizing: border-box !important;
+}
+
+
+/* Styling chatter in CareTeam page*/
+
+.lightningout #lightningout-chatter,
+.lightningout #today-chatter {
+    padding: 25px 20px;
+    font-size: .875rem !important;
+}
+
+#today-chatter {
+    background-color: #ecf1f5;
+}
+
+.lightningout #lightningout-chatter *,
+.lightningout #lightningout-chatter *:before,
+.lightningout #lightningout-chatter *:after {
+    box-sizing: content-box;
+}
+#lightningout-chatter .LinkPost table,
+#lightningout-chatter input.publisherpollchoiceinput,
+#lightningout-chatter input.fileFormInputElement{
+    width: 95%;
+}
+
+#lightningout-chatter h1,
+#lightningout-chatter h2,
+#lightningout-chatter h3,
+#lightningout-chatter h4,
+#lightningout-chatter a,
+#lightningout-chatter span,
+#lightningout-chatter input{
+  font-family: "Salesforce Sans",Arial,sans-serif !important;
+}
+
+#lightningout-chatter .publishercontainer a.publisherattach span, a.cxcontentcommentaction span {
+    line-height: normal;
+}
+
+#lightningout-chatter span.truncateLabel {
+    overflow-y: hidden;
+}
+
+
+/*////// END of chatter styling*/
+
+/* Patient network styles */
+.hc-patientnetwork__container {
+  height: 450px;
+  position: relative;
+}
+
+
+
+
+/* ie specific code here
+ * (This is a hacky way need revisit or refactor)
+ */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  input, select {
+    height: 32px !important;
+  }
+
+  .hc-no-ie-hack input, .hc-no-ie-hack select {
+    height: auto !important;
+  }
+}
+/* ///End IE hack
+
+/* Begin hacks for Health Cloud in Lightning Experience */
+header.oneAnchorHeader {
+    display: none;
+}
+
+.oneFlexipage .pageBody {
+    margin-top: 0px;
+}
+
+.oneFlexipage .pageBody .flexipagePage div.flexipageDefaultAppHomeTemplate {
+    margin-left: 0px;
+    margin-right: 0px;
+}
+/* End hacks for Health Cloud in Lightning Experience */

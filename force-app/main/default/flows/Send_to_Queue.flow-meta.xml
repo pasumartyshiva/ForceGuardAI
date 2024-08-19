@@ -3,8 +3,8 @@
     <actionCalls>
         <name>FailureMessage</name>
         <label>FailureMessage</label>
-        <locationX>842</locationX>
-        <locationY>3182</locationY>
+        <locationX>1018</locationX>
+        <locationY>3482</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -25,12 +25,145 @@
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
+        <name>Refresh_Screen</name>
+        <label>Refresh Screen</label>
+        <locationX>534</locationX>
+        <locationY>4190</locationY>
+        <actionName>HealthCloudGA:HcFlowRedirectLocalAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>url</name>
+            <value>
+                <stringValue>/{!recordId}</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>HealthCloudGA:HcFlowRedirectLocalAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Email_To_CDx_Order</name>
+        <label>Send Email To CDx Order</label>
+        <locationX>468</locationX>
+        <locationY>3914</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Refresh_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>CDxToEmailAddress</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>OrgwideEmailAddress</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>CDxEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>CDxEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>GetCase.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Email_To_LifeVest_Order</name>
+        <label>Send Email To LifeVest Order</label>
+        <locationX>204</locationX>
+        <locationY>3914</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Refresh_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>LifeVestToEmailAddress</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>OrgwideEmailAddress</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>LifeVestEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>LifeVestEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>GetCase.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
         <name>SuccessMessage</name>
         <label>SuccessMessage</label>
-        <locationX>358</locationX>
-        <locationY>3182</locationY>
+        <locationX>534</locationX>
+        <locationY>3482</locationY>
         <actionName>c:LightningToast</actionName>
         <actionType>component</actionType>
+        <connector>
+            <targetReference>Check_Patient_Pay_Queue</targetReference>
+        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>type</name>
@@ -52,7 +185,7 @@
     <assignments>
         <name>SetCDxQueueValues</name>
         <label>SetCDxQueueValues</label>
-        <locationX>490</locationX>
+        <locationX>666</locationX>
         <locationY>2390</locationY>
         <assignmentItems>
             <assignToReference>AvailableQueueList</assignToReference>
@@ -68,13 +201,13 @@
     <assignments>
         <name>SetFRSValues</name>
         <label>SetFRSValues</label>
-        <locationX>226</locationX>
-        <locationY>2774</locationY>
+        <locationX>50</locationX>
+        <locationY>2882</locationY>
         <assignmentItems>
             <assignToReference>FRSDetails.Id</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>GetCase.Account.Active_Primary_Purchaser_Plan__r.FRS_Assignee__c</elementReference>
+                <elementReference>FRSAssigneeId</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -96,9 +229,25 @@
         </connector>
     </assignments>
     <assignments>
+        <name>SetFRSValues_No_Assignee</name>
+        <label>SetFRSValues (No Assignee)</label>
+        <locationX>314</locationX>
+        <locationY>2990</locationY>
+        <assignmentItems>
+            <assignToReference>AvailableQueueList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Filter_to_FRS_Queue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>SendtoQueue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>SetLVQueueValues</name>
         <label>SetLVQueueValues</label>
-        <locationX>138</locationX>
+        <locationX>314</locationX>
         <locationY>2390</locationY>
         <assignmentItems>
             <assignToReference>AvailableQueueList</assignToReference>
@@ -114,7 +263,7 @@
     <assignments>
         <name>SetPPQueue</name>
         <label>SetPPQueue</label>
-        <locationX>314</locationX>
+        <locationX>490</locationX>
         <locationY>1790</locationY>
         <assignmentItems>
             <assignToReference>AvailableQueueList</assignToReference>
@@ -130,7 +279,7 @@
     <assignments>
         <name>SetVAValues</name>
         <label>SetVAValues</label>
-        <locationX>314</locationX>
+        <locationX>490</locationX>
         <locationY>1190</locationY>
         <assignmentItems>
             <assignToReference>AvailableQueueList</assignToReference>
@@ -152,10 +301,31 @@
         </value>
     </choices>
     <collectionProcessors>
+        <name>Filter_to_FRS_Queue</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filter to FRS Queue</label>
+        <locationX>314</locationX>
+        <locationY>2882</locationY>
+        <assignNextValueToReference>currentItem_Filter_to_FRS_Queue</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>GetQueueRecs</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Filter_to_FRS_Queue.DeveloperName</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>FRS_Queue</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>SetFRSValues_No_Assignee</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
         <name>FilterCDxQueue</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterCDxQueue</label>
-        <locationX>402</locationX>
+        <locationX>578</locationX>
         <locationY>2174</locationY>
         <assignNextValueToReference>currentItem_Copy_1_of_FilterLVQueue</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -176,7 +346,7 @@
         <name>FilterLVQueue</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterLVQueue</label>
-        <locationX>50</locationX>
+        <locationX>226</locationX>
         <locationY>2174</locationY>
         <assignNextValueToReference>currentItem_Copy_1_of_FilterLVQueue</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -197,7 +367,7 @@
         <name>FilterPatientPayQueue</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterPatientPayQueue</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>1574</locationY>
         <assignNextValueToReference>currentItem_FilterPatientPayQueue</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -218,7 +388,7 @@
         <name>FilterVAQueue</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>FilterVAQueue</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>974</locationY>
         <assignNextValueToReference>currentItem_FilterVAQueue</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -236,9 +406,59 @@
         </connector>
     </collectionProcessors>
     <decisions>
+        <name>Check_for_Service_Type</name>
+        <label>Check for Service Type</label>
+        <locationX>336</locationX>
+        <locationY>3806</locationY>
+        <defaultConnector>
+            <targetReference>Send_Email_To_CDx_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>CDx</defaultConnectorLabel>
+        <rules>
+            <name>LifeVest</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetCase.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_To_LifeVest_Order</targetReference>
+            </connector>
+            <label>LifeVest</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Patient_Pay_Queue</name>
+        <label>Check Patient Pay Queue</label>
+        <locationX>534</locationX>
+        <locationY>3590</locationY>
+        <defaultConnector>
+            <targetReference>Refresh_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Patient_Pay_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedQueue.firstSelectedRow.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Patient_Pay_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Org_Wide_Email_Address</targetReference>
+            </connector>
+            <label>Patient Pay Queue</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>CheckForCaseOwner</name>
         <label>CheckForCaseOwner</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>CheckforVAQueue</targetReference>
@@ -263,7 +483,7 @@
     <decisions>
         <name>CheckForFRSQueue</name>
         <label>CheckForFRSQueue</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>2666</locationY>
         <defaultConnector>
             <targetReference>SendtoQueue</targetReference>
@@ -271,7 +491,7 @@
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>FRS</name>
-            <conditionLogic>1 AND 2 AND 3 AND 4 AND 5 AND (6 OR 7)</conditionLogic>
+            <conditionLogic>1 AND 2 AND 3 AND (4 OR 5 OR 6)</conditionLogic>
             <conditions>
                 <leftValueReference>GetCase.Account.Active_Primary_Member_Plan__r.Name</leftValueReference>
                 <operator>IsNull</operator>
@@ -280,49 +500,42 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>GetCase.Account.Active_Primary_Purchaser_Plan__r.FRS_Target_Account__c</leftValueReference>
+                <leftValueReference>FRSTargetAccFormula</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>GetCase.Account.Active_Primary_Purchaser_Plan__r.FRS_Assignee__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>GetCase.Show_Button__c</leftValueReference>
+                <leftValueReference>GetCase.OwnerId</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <stringValue>No FRS</stringValue>
+                    <elementReference>FRSAssigneeId</elementReference>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>GetCase.Account.Active_Primary_Member_Plan__r.Coverage_Benefit_Count__c</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <numberValue>0.0</numberValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>GetCase.AuthorizationRequired__c</leftValueReference>
+                <leftValueReference>AuthReqFormula</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>AABF</stringValue>
+                    <stringValue>Auth approval before fit</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>GetCase.AuthorizationRequired__c</leftValueReference>
+                <leftValueReference>AuthReqFormula</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>ASBF</stringValue>
+                    <stringValue>Auth Sub before fit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>AuthReqFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Auth after fit req</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>SetFRSValues</targetReference>
+                <targetReference>Is_the_FRS_Assignee_Set</targetReference>
             </connector>
             <label>FRS</label>
         </rules>
@@ -330,7 +543,7 @@
     <decisions>
         <name>CheckForPatientPayQueue</name>
         <label>CheckForPatientPayQueue</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>1466</locationY>
         <defaultConnector>
             <targetReference>CheckForServiceType</targetReference>
@@ -355,7 +568,7 @@
     <decisions>
         <name>CheckForServiceType</name>
         <label>CheckForServiceType</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>2066</locationY>
         <defaultConnector>
             <targetReference>CheckForFRSQueue</targetReference>
@@ -430,7 +643,7 @@
     <decisions>
         <name>CheckforVAQueue</name>
         <label>CheckforVAQueue</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>866</locationY>
         <defaultConnector>
             <targetReference>CheckForPatientPayQueue</targetReference>
@@ -447,10 +660,10 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>GetCase.Show_Button__c</leftValueReference>
+                <leftValueReference>GetCase.Owner:Group.DeveloperName</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <stringValue>No VA</stringValue>
+                    <stringValue>VA_Dispensing_Queue</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -459,13 +672,107 @@
             <label>VA Queue</label>
         </rules>
     </decisions>
+    <decisions>
+        <description>Is the FRS Assignee Set and it&#39;s not the same as the current owner?  if not set (so we&#39;d send to the queue) is it not already assigned to the FRS Queue?</description>
+        <name>Is_the_FRS_Assignee_Set</name>
+        <label>Is the FRS Assignee Set?</label>
+        <locationX>314</locationX>
+        <locationY>2774</locationY>
+        <defaultConnector>
+            <targetReference>SendtoQueue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Already Assigned to the FRS Assignee or Queue</defaultConnectorLabel>
+        <rules>
+            <name>FRS_Assignee_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FRSAssigneeId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetCase.OwnerId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>FRSAssigneeId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SetFRSValues</targetReference>
+            </connector>
+            <label>FRS Assignee Set</label>
+        </rules>
+        <rules>
+            <name>FRS_Assignee_Not_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FRSAssigneeId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetCase.Owner_Queue_Name__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>FRS_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Filter_to_FRS_Queue</targetReference>
+            </connector>
+            <label>FRS Assignee Not Set</label>
+        </rules>
+    </decisions>
+    <description>Added Screen Refresh to End of Flow on success</description>
     <environments>Default</environments>
+    <formulas>
+        <name>AuthReqFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;LifeVest&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.LV_Authorization_Requirement__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;HST&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.HST_Authorization_Requirement__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;HFMS&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.HFMS_Authorization_Requirement__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;MCT&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.MCT_Authorization_Requirement__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;CEM&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.CEM_Authorization_Requirement__c}, &quot;&quot;)))))</expression>
+    </formulas>
+    <formulas>
+        <name>CDxEmailBody</name>
+        <dataType>String</dataType>
+        <expression>&#39;A Fit payment is required for this Order: &#39;+
+LEFT({!$Api.Partner_Server_URL_260}, FIND( &#39;/services&#39;, {!$Api.Partner_Server_URL_260})) &amp; {!recordId}</expression>
+    </formulas>
+    <formulas>
+        <name>CDxEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&#39;Fit payment required &#39;+IF(OR(TEXT({!GetCase.Service_Type__c}) == &#39;MST&#39;, TEXT({!GetCase.Service_Type__c}) == &#39;CEM&#39;), {!GetCase.MNumber__c}, IF(TEXT({!GetCase.Service_Type__c}) == &#39;HST&#39;, {!GetCase.HNumber__c}, {!GetCase.SNumber__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FRSAssigneeId</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;LifeVest&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.Plan.FRS_Assignee__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;HFMS&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.Plan.HFMS_FRS_Assignee__c}, null))</expression>
+    </formulas>
+    <formulas>
+        <name>FRSTargetAccFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;LifeVest&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.Plan.FRS_Target_Account__c}, IF(ISPICKVAL({!GetCase.Service_Type__c}, &quot;HFMS&quot;), {!GetCase.Account.Active_Primary_Member_Plan__r.Plan.HFMS_FRS_Target_Account__c}, false))</expression>
+    </formulas>
+    <formulas>
+        <name>LifeVestEmailBody</name>
+        <dataType>String</dataType>
+        <expression>&#39;A PAP Referral has been received for this Order: &#39;+
+LEFT({!$Api.Partner_Server_URL_260}, FIND( &#39;/services&#39;, {!$Api.Partner_Server_URL_260})) &amp; {!recordId}</expression>
+    </formulas>
+    <formulas>
+        <name>LifeVestEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&#39;PAP Referral &#39;+{!GetCase.ZNumber__c}+&#39; &#39;+{!GetCase.Current_Territory_Number__c}+&#39; &#39;+{!GetCase.Region__c}</expression>
+    </formulas>
     <interviewLabel>Send to Queue {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Send to Queue</label>
     <loops>
         <name>CDxQueueLoop</name>
         <label>CDxQueueLoop</label>
-        <locationX>402</locationX>
+        <locationX>578</locationX>
         <locationY>2282</locationY>
         <collectionReference>FilterCDxQueue</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -479,7 +786,7 @@
     <loops>
         <name>LVQueueLoop</name>
         <label>LVQueueLoop</label>
-        <locationX>50</locationX>
+        <locationX>226</locationX>
         <locationY>2282</locationY>
         <collectionReference>FilterLVQueue</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -493,7 +800,7 @@
     <loops>
         <name>PPLoop</name>
         <label>PPLoop</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>1682</locationY>
         <collectionReference>FilterPatientPayQueue</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -507,7 +814,7 @@
     <loops>
         <name>VALoop</name>
         <label>VALoop</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>1082</locationY>
         <collectionReference>FilterVAQueue</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -538,9 +845,32 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
+        <name>Get_Org_Wide_Email_Address</name>
+        <label>Get Org Wide Email Address</label>
+        <locationX>336</locationX>
+        <locationY>3698</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_for_Service_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DisplayName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ZOLL Salesforce</stringValue>
+            </value>
+        </filters>
+        <object>OrgWideEmailAddress</object>
+        <outputAssignments>
+            <assignToReference>OrgwideEmailAddress</assignToReference>
+            <field>Address</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
         <name>GetCase</name>
         <label>GetCase</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -561,7 +891,7 @@
     <recordLookups>
         <name>GetDispensingPS</name>
         <label>GetDispensingPS</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -582,7 +912,7 @@
     <recordLookups>
         <name>GetPSA</name>
         <label>GetPSA</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -617,7 +947,7 @@
     <recordLookups>
         <name>GetPSGrp</name>
         <label>GetPSGrp</label>
-        <locationX>226</locationX>
+        <locationX>402</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -638,13 +968,13 @@
     <recordLookups>
         <name>GetQueueRecs</name>
         <label>GetQueueRecs</label>
-        <locationX>358</locationX>
+        <locationX>534</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CheckForCaseOwner</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3 OR 4 OR 5)</filterLogic>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5 OR 6)</filterLogic>
         <filters>
             <field>Type</field>
             <operator>EqualTo</operator>
@@ -680,6 +1010,13 @@
                 <stringValue>CDx_Dispensing_Queue</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>FRS_Queue</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Group</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -687,8 +1024,8 @@
     <recordUpdates>
         <name>UpdateOrderOwner</name>
         <label>UpdateOrderOwner</label>
-        <locationX>358</locationX>
-        <locationY>3074</locationY>
+        <locationX>534</locationX>
+        <locationY>3374</locationY>
         <connector>
             <targetReference>SuccessMessage</targetReference>
         </connector>
@@ -715,8 +1052,8 @@
     <screens>
         <name>SendtoQueue</name>
         <label>Send to Queue</label>
-        <locationX>358</locationX>
-        <locationY>2966</locationY>
+        <locationX>534</locationX>
+        <locationY>3266</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -783,7 +1120,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>232</locationX>
+        <locationX>408</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>GetCase</targetReference>
@@ -810,7 +1147,25 @@
         <objectType>Group</objectType>
     </variables>
     <variables>
+        <name>CDxToEmailAddress</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>cardiacdiagnosticscollectionsteam@zoll.com</stringValue>
+        </value>
+    </variables>
+    <variables>
         <name>currentItem_Copy_1_of_FilterLVQueue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_Filter_to_FRS_Queue</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -840,6 +1195,23 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>LifeVestToEmailAddress</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>patientassistance@zoll.com</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>OrgwideEmailAddress</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>PPQueueRec</name>

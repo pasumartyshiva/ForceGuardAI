@@ -1,9 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
+    <decisions>
+        <name>Address_Type</name>
+        <label>Address Type</label>
+        <locationX>556</locationX>
+        <locationY>359</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Shipping_Address</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Shipping</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePatientMailingAddress</targetReference>
+            </connector>
+            <label>Is Shipping Address</label>
+        </rules>
+        <rules>
+            <name>Is_Billing_Address</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Billing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePatientBillingAddress</targetReference>
+            </connector>
+            <label>Is Billing Address</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
     <interviewLabel>Populate Default Patient Address {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Populate Default Patient Address</label>
+    <label>Populate Default Patient Addresses</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -13,7 +50,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -24,10 +61,55 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
+        <name>UpdatePatientBillingAddress</name>
+        <label>UpdatePatientBillingAddress</label>
+        <locationX>690</locationX>
+        <locationY>514</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BillingCity</field>
+            <value>
+                <elementReference>$Record.City</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BillingCountry</field>
+            <value>
+                <elementReference>$Record.Country</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BillingPostalCode</field>
+            <value>
+                <elementReference>$Record.PostalCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BillingState</field>
+            <value>
+                <elementReference>$Record.State</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BillingStreet</field>
+            <value>
+                <elementReference>$Record.Street</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>UpdatePatientMailingAddress</name>
-        <label>UpdatePatientMailingAddress</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <label>UpdatePatientMailingAndShippingAddress</label>
+        <locationX>438</locationX>
+        <locationY>517</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -66,13 +148,43 @@
                 <elementReference>$Record.Street</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>ShippingCity</field>
+            <value>
+                <elementReference>$Record.City</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ShippingCountry</field>
+            <value>
+                <elementReference>$Record.Country</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ShippingPostalCode</field>
+            <value>
+                <elementReference>$Record.PostalCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ShippingState</field>
+            <value>
+                <elementReference>$Record.State</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ShippingStreet</field>
+            <value>
+                <elementReference>$Record.Street</elementReference>
+            </value>
+        </inputAssignments>
         <object>Account</object>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
-        <locationY>0</locationY>
+        <locationX>438</locationX>
+        <locationY>48</locationY>
         <connector>
-            <targetReference>UpdatePatientMailingAddress</targetReference>
+            <targetReference>Address_Type</targetReference>
         </connector>
         <filterFormula>({!$Record.IsDefault}) &amp;&amp; ISPICKVAL({!$Record.AddressType},&quot;Shipping&quot;) &amp;&amp; (ISNEW() || ISCHANGED({!$Record.City}) || ISCHANGED({!$Record.Street}) || ISCHANGED({!$Record.State}) || ISCHANGED({!$Record.Country}) || ISCHANGED({!$Record.PostalCode}) || ISCHANGED({!$Record.IsDefault}) ||ISCHANGED({!$Record.IsDefault}))</filterFormula>
         <object>ContactPointAddress</object>

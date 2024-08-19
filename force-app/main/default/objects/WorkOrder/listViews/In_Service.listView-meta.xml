@@ -12,6 +12,8 @@
     <columns>Due_Date__c</columns>
     <columns>CreatedDate</columns>
     <columns>CreatedBy</columns>
+    <columns>Jeopardy_Image__c</columns>
+    <columns>Take__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>WorkType</field>
@@ -21,7 +23,7 @@
     <filters>
         <field>Status</field>
         <operation>notEqual</operation>
-        <value>Closed,Canceled</value>
+        <value>Closed,Canceled,Cancelled</value>
     </filters>
     <filters>
         <field>RecordType</field>
@@ -29,4 +31,7 @@
         <value>WorkOrder.In_Service</value>
     </filters>
     <label>Active In-Service</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
 </ListView>

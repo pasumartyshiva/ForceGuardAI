@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>GetBaselineData</label>
+    <namedCredentialReference>PatientBaselineData</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>baselinedownloaddata</name>
+    </operations>
+    <registrationProviderType>SchemaInferred</registrationProviderType>
+    <schema>{&quot;openapi&quot;:&quot;3.0.1&quot;,&quot;info&quot;:{&quot;title&quot;:&quot;GetBaselineData&quot;,&quot;description&quot;:&quot;&quot;},&quot;paths&quot;:{&quot;&quot;:{&quot;post&quot;:{&quot;description&quot;:&quot;&quot;,&quot;operationId&quot;:&quot;BaselineDownloadData&quot;,&quot;requestBody&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;monitorSerialNumber&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;salesforcePatientId&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;wcdPatientNumber&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;reimbursementPatientId&quot;:{&quot;type&quot;:&quot;string&quot;}}}}},&quot;required&quot;:true},&quot;responses&quot;:{&quot;2XX&quot;:{&quot;description&quot;:&quot;&quot;,&quot;content&quot;:{&quot;application/json&quot;:{&quot;schema&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;territoryName&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;monitorSerialNumber&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;downloadDateTime&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date-time&quot;},&quot;eventId&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;eventDateTime&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date-time&quot;},&quot;patientName&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;wcdPatientNumber&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;dateOfBirth&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date-time&quot;},&quot;downloadLogId&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;},&quot;patientStatusId&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;garmentVersion&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;wearId&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;centerCode&quot;:{&quot;type&quot;:&quot;string&quot;},&quot;reimbursementPatientId&quot;:{&quot;type&quot;:&quot;string&quot;}}}}}}}}}}}}</schema>
+    <schemaType>OpenApi3</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;&quot;,&quot;basePath&quot;:&quot;/&quot;,&quot;allowedSchemes&quot;:[],&quot;requestMediaTypes&quot;:[],&quot;responseMediaTypes&quot;:[],&quot;compatibleMediaTypes&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>5</systemVersion>
+</ExternalServiceRegistration>

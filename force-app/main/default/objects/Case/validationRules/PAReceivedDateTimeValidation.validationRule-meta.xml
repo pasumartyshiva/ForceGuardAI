@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAReceivedDateTimeValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( RecordType.DeveloperName == &quot;Order&quot;,
+      OR(ISCHANGED(PA_Received_Date_Time__c), ISCHANGED(Service_Start_Date__c)),
+					 ISPICKVAL(Service_Type__c, &quot;LifeVest&quot;),
+	     PA_Received_Date_Time__c	&lt;= Service_Start_Date__c,
+					NOT(CONTAINS( $User.Full_Name__c , &#39;Integration&#39;))
+				)</errorConditionFormula>
+    <errorDisplayField>PA_Received_Date_Time__c</errorDisplayField>
+    <errorMessage>PA received Date/Time must be after Service Start Date/Time</errorMessage>
+</ValidationRule>

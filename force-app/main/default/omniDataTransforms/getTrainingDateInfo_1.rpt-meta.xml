@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OmniDataTransform xmlns="http://soap.sforce.com/2006/04/metadata">
-    <active>false</active>
+    <active>true</active>
     <assignmentRulesUsed>false</assignmentRulesUsed>
     <deletedOnSuccess>false</deletedOnSuccess>
     <errorIgnored>false</errorIgnored>
@@ -45,16 +45,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <filterOperator>=</filterOperator>
-        <filterValue>TrainingId</filterValue>
-        <globalKey>getTrainingDateInfoCustom3247</globalKey>
-        <inputFieldName>Id</inputFieldName>
-        <inputObjectName>Training__c</inputObjectName>
-        <inputObjectQuerySequence>1.0</inputObjectQuerySequence>
+        <globalKey>getTrainingDateInfoCustom9068</globalKey>
+        <inputFieldName>Candidates:TrainingDate5Truth</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Training</outputFieldName>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Candidates:TrainingDate5Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -62,44 +60,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom8930</globalKey>
-        <inputFieldName>Candidates:TrainingDate6Truth</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom7745</globalKey>
+        <inputFieldName>Training:Training_Date_5__c</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate6Truth</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom8492</globalKey>
-        <inputFieldName>Candidates:Id</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:CandidateId</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom6611</globalKey>
-        <inputFieldName>Candidates:TrainingDate2Truth</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate2Truth</outputFieldName>
+        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
+        <outputFieldName>TrainingDate5</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -139,14 +107,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom9068</globalKey>
-        <inputFieldName>Candidates:TrainingDate5Truth</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom8492</globalKey>
+        <inputFieldName>Candidates:Id</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate5Truth</outputFieldName>
+        <outputFieldName>Candidates:CandidateId</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -154,29 +122,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom7745</globalKey>
-        <inputFieldName>Training:Training_Date_5__c</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>TrainingDate5</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom9461</globalKey>
-        <inputFieldName>Candidates:TrainingDate1Truth</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom6611</globalKey>
+        <inputFieldName>Candidates:TrainingDate2Truth</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate1Truth</outputFieldName>
+        <outputFieldName>Candidates:TrainingDate2Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -184,14 +137,91 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom7575</globalKey>
-        <inputFieldName>Training:Training_Date_6__c</inputFieldName>
+        <filterOperator>=</filterOperator>
+        <filterValue>TrainingId</filterValue>
+        <globalKey>getTrainingDateInfoCustom3247</globalKey>
+        <inputFieldName>Id</inputFieldName>
+        <inputObjectName>Training__c</inputObjectName>
+        <inputObjectQuerySequence>1.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Training</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom8930</globalKey>
+        <inputFieldName>Candidates:TrainingDate6Truth</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Candidates:TrainingDate6Truth</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom1477</globalKey>
+        <inputFieldName>Candidates:TrainingDate4Truth</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Candidates:TrainingDate4Truth</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom1956</globalKey>
+        <inputFieldName>Candidates:Status__c</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Candidates:CandidateStatus</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom4333</globalKey>
+        <inputFieldName>Training:Training_Date_4__c</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>TrainingDate6</outputFieldName>
+        <outputFieldName>TrainingDate4</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom1040</globalKey>
+        <inputFieldName>Training:Training_Date_3__c</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
+        <outputFieldName>TrainingDate3</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -231,14 +261,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom4333</globalKey>
-        <inputFieldName>Training:Training_Date_4__c</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom7575</globalKey>
+        <inputFieldName>Training:Training_Date_6__c</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>TrainingDate4</outputFieldName>
+        <outputFieldName>TrainingDate6</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -246,29 +276,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom1040</globalKey>
-        <inputFieldName>Training:Training_Date_3__c</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>TrainingDate3</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom1477</globalKey>
-        <inputFieldName>Candidates:TrainingDate4Truth</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom4671</globalKey>
+        <inputFieldName>Candidates:Training__c</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate4Truth</outputFieldName>
+        <outputFieldName>Candidates:Training</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -276,14 +291,14 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom1956</globalKey>
-        <inputFieldName>Candidates:Status__c</inputFieldName>
+        <globalKey>getTrainingDateInfoCustom9461</globalKey>
+        <inputFieldName>Candidates:TrainingDate1Truth</inputFieldName>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
         <outputCreationSequence>1.0</outputCreationSequence>
         <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:CandidateStatus</outputFieldName>
+        <outputFieldName>Candidates:TrainingDate1Truth</outputFieldName>
         <outputObjectName>json</outputObjectName>
         <requiredForUpsert>false</requiredForUpsert>
         <upsertKey>false</upsertKey>
@@ -291,58 +306,11 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom6342</globalKey>
-        <inputFieldName>Training:Training_Date_1__c</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
-        <outputFieldName>TrainingDate1</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Training:Training_Date_6__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_6__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
-        <formulaExpression>IF(Training:Training_Date_6__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_6__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
-        <formulaResultPath>Candidates:TrainingDate6Truth</formulaResultPath>
-        <formulaSequence>6.0</formulaSequence>
-        <globalKey>getTrainingDateInfoCustom1733</globalKey>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>0.0</outputCreationSequence>
-        <outputFieldName>Formula</outputFieldName>
-        <outputObjectName>Formula</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <globalKey>getTrainingDateInfoCustom7079</globalKey>
-        <inputFieldName>Candidates:TrainingDate3Truth</inputFieldName>
-        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
-        <linkedObjectSequence>0.0</linkedObjectSequence>
-        <name>getTrainingDateInfo</name>
-        <outputCreationSequence>1.0</outputCreationSequence>
-        <outputFieldFormat>String</outputFieldFormat>
-        <outputFieldName>Candidates:TrainingDate3Truth</outputFieldName>
-        <outputObjectName>json</outputObjectName>
-        <requiredForUpsert>false</requiredForUpsert>
-        <upsertKey>false</upsertKey>
-    </omniDataTransformItem>
-    <omniDataTransformItem>
-        <disabled>false</disabled>
-        <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Training:Training_Date_1__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_1__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
-        <formulaExpression>IF(Training:Training_Date_1__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_1__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
-        <formulaResultPath>Candidates:TrainingDate1Truth</formulaResultPath>
-        <formulaSequence>1.0</formulaSequence>
-        <globalKey>getTrainingDateInfoCustom1374</globalKey>
+        <formulaConverted>| var:Training:Training_Date_5__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_5__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_5__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_5__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
+        <formulaResultPath>Candidates:TrainingDate5Truth</formulaResultPath>
+        <formulaSequence>5.0</formulaSequence>
+        <globalKey>getTrainingDateInfoCustom3500</globalKey>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>
@@ -385,11 +353,59 @@
     <omniDataTransformItem>
         <disabled>false</disabled>
         <filterGroup>0.0</filterGroup>
-        <formulaConverted>| var:Training:Training_Date_5__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_5__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_5__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
-        <formulaExpression>IF(Training:Training_Date_5__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_5__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_5__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
-        <formulaResultPath>Candidates:TrainingDate5Truth</formulaResultPath>
-        <formulaSequence>5.0</formulaSequence>
-        <globalKey>getTrainingDateInfoCustom3500</globalKey>
+        <globalKey>getTrainingDateInfoCustom7079</globalKey>
+        <inputFieldName>Candidates:TrainingDate3Truth</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>String</outputFieldFormat>
+        <outputFieldName>Candidates:TrainingDate3Truth</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <formulaConverted>| var:Training:Training_Date_1__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_1__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_1__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_1__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_1__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_1__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
+        <formulaResultPath>Candidates:TrainingDate1Truth</formulaResultPath>
+        <formulaSequence>1.0</formulaSequence>
+        <globalKey>getTrainingDateInfoCustom1374</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>0.0</outputCreationSequence>
+        <outputFieldName>Formula</outputFieldName>
+        <outputObjectName>Formula</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <defaultValue>No Date</defaultValue>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>getTrainingDateInfoCustom6342</globalKey>
+        <inputFieldName>Training:Training_Date_1__c</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>getTrainingDateInfo</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldFormat>Date(MM/dd/yyyy)</outputFieldFormat>
+        <outputFieldName>TrainingDate1</outputFieldName>
+        <outputObjectName>json</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <formulaConverted>| var:Training:Training_Date_6__c | var:Candidates:Requested_Training_Date_1__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_2__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_3__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_4__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_5__c var:Training:Training_Date_6__c == true | var:Candidates:Requested_Training_Date_6__c var:Training:Training_Date_6__c == true false IF IF IF IF IF IF &quot;No/\/\/Date&quot; IF</formulaConverted>
+        <formulaExpression>IF(Training:Training_Date_6__c, IF(Candidates:Requested_Training_Date_1__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_2__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_3__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_4__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_5__c == Training:Training_Date_6__c, true, IF(Candidates:Requested_Training_Date_6__c == Training:Training_Date_6__c, true, false)))))), &quot;No Date&quot;)</formulaExpression>
+        <formulaResultPath>Candidates:TrainingDate6Truth</formulaResultPath>
+        <formulaSequence>6.0</formulaSequence>
+        <globalKey>getTrainingDateInfoCustom1733</globalKey>
         <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
         <linkedObjectSequence>0.0</linkedObjectSequence>
         <name>getTrainingDateInfo</name>

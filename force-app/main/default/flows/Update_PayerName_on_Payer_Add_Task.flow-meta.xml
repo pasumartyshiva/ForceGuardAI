@@ -5,7 +5,7 @@
     <formulas>
         <name>UpdatedSubject</name>
         <dataType>String</dataType>
-        <expression>SUBSTITUTE({!$Record.Subject},&#39;{PayerName}&#39;,{!GetPayerAdd_UpdateRecord.Name})</expression>
+        <expression>IF(ISPICKVAL({!GetPayerAdd_UpdateRecord.Add_or_Update__c}, &quot;Update&quot;), SUBSTITUTE({!$Record.Subject}, &#39;{PayerName}&#39;, {!GetPayerAdd_UpdateRecord.Plan__r.Name}), SUBSTITUTE({!$Record.Subject}, &#39;{PayerName}&#39;, {!GetPayerAdd_UpdateRecord.Name}))</expression>
     </formulas>
     <interviewLabel>Update PayerName on Payer Add Task {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update PayerName on Payer Add Task</label>
@@ -49,6 +49,8 @@
         <object>Payer_Add_Update_Request__c</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Name</queriedFields>
+        <queriedFields>Add_or_Update__c</queriedFields>
+        <queriedFields>Plan__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -70,12 +72,47 @@
         <connector>
             <targetReference>GetPayerAdd_UpdateRecord</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>or</filterLogic>
         <filters>
             <field>Type__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Payer Add Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Payer Update</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>BPI Payer Add</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>C&amp;C Payer Add</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>BPI Payer Update</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>C&amp;C Payer Update</stringValue>
             </value>
         </filters>
         <object>Task</object>

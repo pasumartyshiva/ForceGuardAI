@@ -2,10 +2,15 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Able_to_Escalate__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 5 == -5, true,
-IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 5 &gt; 1 &amp;&amp; HOUR(TIMENOW()) - 5 &lt; 21, true,
+    <formula>IF(TODAY() &gt;= DATE(YEAR(TODAY()), 3, 10) &amp;&amp; TODAY() &lt; DATE(YEAR(TODAY()), 11, 3),
+IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 4 == -4, true,
+IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 4 &gt; 8 &amp;&amp; HOUR(TIMENOW()) - 4 &lt; 21, true,
+IF(WEEKDAY(TODAY()) == 7 &amp;&amp; HOUR(TIMENOW()) - 4 &gt; 9 &amp;&amp; HOUR(TIMENOW()) - 4 &lt; 17, true,
+IF(WEEKDAY(TODAY()) == 1 &amp;&amp; HOUR(TIMENOW()) - 4 &gt; 13 &amp;&amp; (HOUR(TIMENOW()) - 4 &lt; 17 || (HOUR(TIMENOW()) - 4 == 17 &amp;&amp; MINUTE(TIMENOW()) &lt; 30)), true, false)))), 
+IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 5 == -5, true,
+IF(WEEKDAY(TODAY()) &gt; 1 &amp;&amp; WEEKDAY(TODAY()) &lt; 7 &amp;&amp; HOUR(TIMENOW()) - 5 &gt; 8 &amp;&amp; HOUR(TIMENOW()) - 5 &lt; 21, true,
 IF(WEEKDAY(TODAY()) == 7 &amp;&amp; HOUR(TIMENOW()) - 5 &gt; 9 &amp;&amp; HOUR(TIMENOW()) - 5 &lt; 17, true,
-IF(WEEKDAY(TODAY()) == 1 &amp;&amp; HOUR(TIMENOW()) - 5 &gt; 13 &amp;&amp; (HOUR(TIMENOW()) - 5 &lt; 17 || (HOUR(TIMENOW()) - 5 == 17 &amp;&amp; MINUTE(TIMENOW()) &lt; 30)), true, false))))</formula>
+IF(WEEKDAY(TODAY()) == 1 &amp;&amp; HOUR(TIMENOW()) - 5 &gt; 13 &amp;&amp; (HOUR(TIMENOW()) - 5 &lt; 17 || (HOUR(TIMENOW()) - 5 == 17 &amp;&amp; MINUTE(TIMENOW()) &lt; 30)), true, false)))))</formula>
     <label>Able to Escalate?</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

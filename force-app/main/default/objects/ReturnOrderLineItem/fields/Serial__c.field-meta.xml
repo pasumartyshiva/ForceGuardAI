@@ -2,7 +2,15 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Serial__c</fullName>
     <externalId>false</externalId>
-    <formula>Asset.SerialNumber</formula>
+    <formula>IF(
+    NOT(ISBLANK(AssetId)),
+    Asset.SerialNumber,
+    IF(
+        NOT(ISBLANK(Serialized_Inventory__c)),
+        Serialized_Inventory__r.SerialNumber,
+        &quot;&quot;
+    )
+)</formula>
     <label>Serial#</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

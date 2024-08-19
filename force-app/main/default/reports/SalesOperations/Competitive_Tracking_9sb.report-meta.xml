@@ -45,9 +45,16 @@
     <description>Strategic Initiative Status by Account</description>
     <filter>
         <criteriaItems>
-            <column>Opportunity.Opportunity_Type__c</column>
+            <column>RECORDTYPE</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Opportunity.Sales_Initiatives</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Opportunity.Opportunity_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
             <operator>equals</operator>
             <value>Competition</value>
         </criteriaItems>
@@ -72,7 +79,7 @@
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
-    <sortColumn>DESCRIPTION</sortColumn>
+    <sortColumn>FULL_NAME</sortColumn>
     <sortOrder>Asc</sortOrder>
     <timeFrameFilter>
         <dateColumn>CLOSE_DATE</dateColumn>

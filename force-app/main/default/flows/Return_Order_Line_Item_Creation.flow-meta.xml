@@ -2,10 +2,23 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>SetNewROLIValues</name>
-        <label>SetNewROLIValues</label>
+        <name>Assign_Error_Message</name>
+        <label>Assign Error Message</label>
+        <locationX>440</locationX>
+        <locationY>650</locationY>
+        <assignmentItems>
+            <assignToReference>ErrorText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_ROLI_Fields</name>
+        <label>Assign ROLI Fields</label>
         <locationX>264</locationX>
-        <locationY>758</locationY>
+        <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>NewReturnOrderLI.ReturnOrderId</assignToReference>
             <operator>Assign</operator>
@@ -14,31 +27,24 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewReturnOrderLI.Product2Id</assignToReference>
+            <assignToReference>NewReturnOrderLI.AssetId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>ProductConsumedlLoop.Product2Id</elementReference>
+                <elementReference>AssetsLoop.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>NewReturnOrderLI.ProductItemId</assignToReference>
+            <assignToReference>NewReturnOrderLI.Product2Id</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>ProductConsumedlLoop.ProductItemId</elementReference>
+                <elementReference>AssetsLoop.Product2Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>NewReturnOrderLI.QuantityReturned</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>ProductConsumedlLoop.QuantityConsumed</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>NewReturnOrderLI.QuantityUnitOfMeasure</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>Each</stringValue>
+                <elementReference>AssetQtyFormula</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -49,54 +55,30 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>ProductConsumedlLoop</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>SetWorkOrderIds</name>
-        <label>SetWorkOrderIds</label>
-        <locationX>264</locationX>
-        <locationY>350</locationY>
-        <assignmentItems>
-            <assignToReference>WorkOrderIds</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>WorkOrderLoop.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>WorkOrderLoop</targetReference>
+            <targetReference>AssetsLoop</targetReference>
         </connector>
     </assignments>
     <environments>Default</environments>
+    <formulas>
+        <name>AssetQtyFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISNULL({!AssetsLoop.Quantity}), 1, {!AssetsLoop.Quantity})</expression>
+        <scale>0</scale>
+    </formulas>
     <interviewLabel>Return Order Line Item Creation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Return Order Line Item Creation</label>
     <loops>
-        <name>ProductConsumedlLoop</name>
-        <label>ProductConsumedlLoop</label>
+        <name>AssetsLoop</name>
+        <label>AssetsLoop</label>
         <locationX>176</locationX>
-        <locationY>650</locationY>
-        <collectionReference>GetProductConsumed</collectionReference>
+        <locationY>242</locationY>
+        <collectionReference>Get_Assets</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>SetNewROLIValues</targetReference>
+            <targetReference>Assign_ROLI_Fields</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>CreateReturnOrderLI</targetReference>
-        </noMoreValuesConnector>
-    </loops>
-    <loops>
-        <name>WorkOrderLoop</name>
-        <label>WorkOrderLoop</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
-        <collectionReference>GetWorkOrderIds</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>SetWorkOrderIds</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>GetProductConsumed</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -122,72 +104,45 @@
         <name>CreateReturnOrderLI</name>
         <label>CreateReturnOrderLI</label>
         <locationX>176</locationX>
-        <locationY>950</locationY>
+        <locationY>542</locationY>
+        <faultConnector>
+            <targetReference>Assign_Error_Message</targetReference>
+        </faultConnector>
         <inputReference>NewReturnOrderLIList</inputReference>
     </recordCreates>
     <recordLookups>
-        <name>GetProductConsumed</name>
-        <label>GetProductConsumed</label>
-        <locationX>176</locationX>
-        <locationY>542</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>ProductConsumedlLoop</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>WorkOrderId</field>
-            <operator>In</operator>
-            <value>
-                <elementReference>WorkOrderIds</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>IsProduct2Serialized</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>QuantityConsumed</field>
-            <operator>GreaterThan</operator>
-            <value>
-                <numberValue>0.0</numberValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Waste__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>ProductConsumed</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>GetWorkOrderIds</name>
-        <label>GetWorkOrderIds</label>
+        <name>Get_Assets</name>
+        <label>Get Assets</label>
         <locationX>176</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>WorkOrderLoop</targetReference>
+            <targetReference>AssetsLoop</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>CaseId</field>
+            <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>OrderId</elementReference>
+                <elementReference>PatientId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SerialNumber</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>WorkOrder</object>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>AccountId</queriedFields>
+        <object>Asset</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
@@ -195,10 +150,24 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetWorkOrderIds</targetReference>
+            <targetReference>Get_Assets</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>AssetIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ErrorText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
     <variables>
         <name>NewReturnOrderLI</name>
         <dataType>SObject</dataType>
@@ -217,6 +186,13 @@
     </variables>
     <variables>
         <name>OrderId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>PatientId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>

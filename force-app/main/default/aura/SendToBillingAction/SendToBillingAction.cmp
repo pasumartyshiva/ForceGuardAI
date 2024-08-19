@@ -1,0 +1,26 @@
+<aura:component implements="force:lightningQuickAction" >
+    <aura:attribute name="isModalOpen" type="boolean" default="true"/>
+    <aura:if isTrue="{!v.isModalOpen}">
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container" style="height:900px">
+            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick="{!c.closeModel}">
+                <span class="slds-assistive-text">Cancel and close</span>
+            </button>
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Send To Billing</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                 <lightning:recordEditForm objectApiName="Case"
+                                         onsubmit="{!c.saveDetails}">
+                <lightning:inputField fieldName="Destination__c"/>
+                </lightning:recordEditForm>
+                </div>
+            <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral slds-align_absolute-center " aria-label="Cancel and close" onclick="{!c.closeModel}">Cancel</button>
+                <button class="slds-button slds-button_brand slds-align_absolute-center " onclick="{!c.saveDetails}">Save</button>
+            </div>
+        </div>
+    </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+         </aura:if>
+</aura:component>

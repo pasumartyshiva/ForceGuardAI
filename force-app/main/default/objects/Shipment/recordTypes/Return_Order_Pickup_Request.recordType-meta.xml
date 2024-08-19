@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_Order_Pickup_Request</fullName>
+    <active>true</active>
+    <label>Return Order Pickup Request</label>
+    <picklistValues>
+        <picklist>Pickup_Type__c</picklist>
+        <values>
+            <fullName>3 attempt%2C driver has label</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Attempt package labelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One attempt%2C driver has label</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Provider</picklist>
+        <values>
+            <fullName>FedEx</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>UPS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USPS</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Delivered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipped</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -4,7 +4,7 @@
         <name>Task_Completed_Email</name>
         <label>Task Completed Email</label>
         <locationX>176</locationX>
-        <locationY>335</locationY>
+        <locationY>323</locationY>
         <actionName>Task.Task_Completed_Email</actionName>
         <actionType>emailAlert</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -52,7 +52,8 @@
 ISPICKVAL(
 {!$Record.Status}, &#39;Completed&#39;
 ), 
-{!$Record.CreatedBy.Id} &lt;&gt; {!$Record.Owner:User.Id}
+{!$Record.CreatedBy.Id} &lt;&gt; {!$Record.Owner:User.Id},
+{!$Record.RecordType.Name} &lt;&gt; &quot;Standard Tasks&quot;
 )</filterFormula>
         <object>Task</object>
         <recordTriggerType>Update</recordTriggerType>

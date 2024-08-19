@@ -1,17 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>Assign_Updated_Zip_Code_ST_and_Territory</name>
+        <label>Assign Updated Zip Code, ST and Territory</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Territory__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Zip_Code_Lookup.Territory_Hierarchy__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ServiceTerritoryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Service_Territory.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Work_Order</targetReference>
+        </connector>
+    </assignments>
     <decisions>
-        <name>Check_Due_Date</name>
-        <label>Check Due Date</label>
+        <name>Assess_Zip_Code_Change_No_Case</name>
+        <label>Assess Zip Code Change - No Parent Case</label>
         <locationX>182</locationX>
         <locationY>323</locationY>
         <defaultConnector>
+            <targetReference>CheckForAddressUpdate</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update Not Required</defaultConnectorLabel>
+        <rules>
+            <name>Zip_Code_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__PostalCode__s</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.PostalCode</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CaseId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Zip_Code_Lookup</targetReference>
+            </connector>
+            <label>Zip Code Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_Due_Date_Changed</name>
+        <label>Check If Due Date Changed</label>
+        <locationX>182</locationX>
+        <locationY>1247</locationY>
+        <defaultConnector>
             <targetReference>Update_Active_Service_Appointments_No_Due_Date</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Due Date Not Present</defaultConnectorLabel>
+        <defaultConnectorLabel>Due Date Not Changed</defaultConnectorLabel>
         <rules>
-            <name>Due_Date_Present</name>
+            <name>Due_Date_Changed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.Due_Date__c</leftValueReference>
@@ -20,10 +75,84 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Record.Due_Date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Update_Active_Service_Appointments</targetReference>
             </connector>
-            <label>Due Date Present</label>
+            <label>Due Date Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckForAddressUpdate</name>
+        <label>CheckForAddressUpdate</label>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Due_Date_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ServiceAddressUpdated</name>
+            <conditionLogic>(1 OR 2 OR 3 OR 4 OR 5) AND 6 AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__City__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__Street__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__StateCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__CountryCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fitting_Address__PostalCode__s</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Address_Validated__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service_Address_Validated__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ResetAddressValidatedCheck</targetReference>
+            </connector>
+            <label>ServiceAddressUpdated</label>
         </rules>
     </decisions>
     <description>This flow updates Service Appointment fields - Address, DueDate and ServiceTerritory when these fields are changed on the parent Work Order</description>
@@ -49,11 +178,76 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Service_Territory</name>
+        <label>Get Service Territory</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Updated_Zip_Code_ST_and_Territory</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>FSL__TerritoryLevel__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Service_Territory_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Zip_Code_Lookup.Territory_Hierarchy__r.CT_Territory_Code__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ServiceTerritory</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Zip_Code_Lookup</name>
+        <label>Get Zip Code Lookup</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Service_Territory</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Zip_Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Fitting_Address__PostalCode__s</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZIP_Code__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>ResetAddressValidatedCheck</name>
+        <label>ResetAddressValidatedCheck</label>
+        <locationX>50</locationX>
+        <locationY>1055</locationY>
+        <connector>
+            <targetReference>Check_If_Due_Date_Changed</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Service_Address_Validated__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <recordUpdates>
         <name>Update_Active_Service_Appointments</name>
         <label>Update Active Service Appointments</label>
         <locationX>50</locationX>
-        <locationY>431</locationY>
+        <locationY>1355</locationY>
         <filterLogic>or</filterLogic>
         <filters>
             <field>Status</field>
@@ -74,13 +268,6 @@
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Dispatched</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Confirmed</stringValue>
             </value>
         </filters>
         <inputAssignments>
@@ -131,7 +318,7 @@
         <name>Update_Active_Service_Appointments_No_Due_Date</name>
         <label>Update Active Service Appointments - No Due Date</label>
         <locationX>314</locationX>
-        <locationY>431</locationY>
+        <locationY>1355</locationY>
         <filterLogic>or</filterLogic>
         <filters>
             <field>Status</field>
@@ -199,11 +386,21 @@
         </inputAssignments>
         <inputReference>$Record.ServiceAppointments</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order</name>
+        <label>Update Work Order</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>CheckForAddressUpdate</targetReference>
+        </connector>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Check_Due_Date</targetReference>
+            <targetReference>Assess_Zip_Code_Change_No_Case</targetReference>
         </connector>
         <filterLogic>or</filterLogic>
         <filters>

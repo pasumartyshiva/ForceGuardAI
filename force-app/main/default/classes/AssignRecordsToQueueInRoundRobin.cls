@@ -5,39 +5,64 @@ public class AssignRecordsToQueueInRoundRobin {
         
         List<String> listRecordIds = input.get(0).recordIds;
         List<String> listUserId = input.get(0).userIds;
+        List<String> listObjectName = input.get(0)?.ObjectName;
         Set<String> setUserId = new Set<String>();
         setUserId.addAll(listUserId);
         listUserId.clear();
         listUserId.addAll(setUserId);
         List<ReturnOrder> listUpdatedRetOrder = new List<ReturnOrder>();
+        List<Case> listUpdatedCase = new List<Case>();
+        List< End_Of_Use_Request__c > listUpdatedEour = new List< End_Of_Use_Request__c >();
+
         Integer userIndex = 0;
-        /*if(!listGrpId.isEmpty()){
-           for(Integer i=0;i < listGrpId.size();i++){
-            System.debug(listGrpId[i].substring(0,3));
-            if( listGrpId[i].substring(0,3) == '005'){
-                listUserId.add(listGrpId[i]);
-                listGrpId.remove(i);
+        
+        if(listObjectName[0] == 'Case'){
+            for(Case casRec : [Select Id,ownerId from Case where Id IN:listRecordIds]){
+                casRec.OwnerId = listUserId[userIndex];
+                if(userIndex < listUserId.size()){
+                    userIndex++;
+                }
+                if(userIndex == listUserId.size()){
+                    userIndex = 0;
+                }
+                listUpdatedCase.add(casRec);
             }
-        } 
-        }
-        for(GroupMember grpMem : [Select Id,UserOrGroupId from GroupMember where groupId IN:listGrpId]){
-            listUserId.add(grpMem.UserOrGroupId);
-        }*/
-        for(ReturnOrder retOrder : [Select Id,ownerId from ReturnOrder where Id IN:listRecordIds]){
-            retOrder.OwnerId = listUserId[userIndex];
-            if(userIndex < listUserId.size()){
-                userIndex++;
+            if(listUpdatedCase.size() > 0){
+                update listUpdatedCase;
             }
-            if(userIndex == listUserId.size()){
-                userIndex = 0;
+        }else if(listObjectName[0] == 'ReturnOrder'){
+            for(ReturnOrder retOrder : [Select Id,ownerId from ReturnOrder where Id IN:listRecordIds]){
+                retOrder.OwnerId = listUserId[userIndex];
+                if(userIndex < listUserId.size()){
+                    userIndex++;
+                }
+                if(userIndex == listUserId.size()){
+                    userIndex = 0;
+                }
+                listUpdatedRetOrder.add(retOrder);
             }
-            listUpdatedRetOrder.add(retOrder);
+            if(listUpdatedRetOrder.size() > 0){
+                update listUpdatedRetOrder;
+            }
+        }else{
+            for(End_Of_Use_Request__c eour : [Select Id,ownerId from End_Of_Use_Request__c where Id IN:listRecordIds]){
+                eour.OwnerId = listUserId[userIndex];
+                if(userIndex < listUserId.size()){
+                    userIndex++;
+                }
+                if(userIndex == listUserId.size()){
+                    userIndex = 0;
+                }
+                listUpdatedEour.add(eour);
+            }
+            if(listUpdatedEour.size() > 0){
+                update listUpdatedEour;
+            }
         }
-        if(listUpdatedRetOrder.size() > 0){
-            update listUpdatedRetOrder;
-        }
+       
         return null;
     }
+    
     public class FlowInput{
         
         @InvocableVariable
@@ -45,7 +70,11 @@ public class AssignRecordsToQueueInRoundRobin {
         
         @InvocableVariable
         public List<String> recordIds;
+        
+        @InvocableVariable
+        public List<String> ObjectName;
     }
+    
     public class FlowOutput{
         
         @InvocableVariable

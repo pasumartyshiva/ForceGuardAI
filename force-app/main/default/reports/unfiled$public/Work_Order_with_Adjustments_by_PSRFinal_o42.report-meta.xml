@@ -14,13 +14,16 @@
         <field>WorkOrder$Work_Type__c</field>
     </columns>
     <columns>
-        <field>WorkOrder$Account</field>
-    </columns>
-    <columns>
         <field>WorkOrder$Status</field>
     </columns>
     <columns>
+        <field>WorkOrder$Description</field>
+    </columns>
+    <columns>
         <field>WorkOrder$PSR_Payment_Status__c</field>
+    </columns>
+    <columns>
+        <field>WorkOrder$Account</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
@@ -59,6 +62,9 @@
     <columns>
         <field>WorkOrder.Service_Adjustments__r$Deduction_Type__c</field>
     </columns>
+    <columns>
+        <field>WorkOrder.Service_Adjustments__r$CreatedBy</field>
+    </columns>
     <description>Used in an action button on the Service Resource.  Do not update or delete</description>
     <filter>
         <criteriaItems>
@@ -86,7 +92,7 @@
         <field>WorkOrder$Name</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Work Order with Adjustments by PSR-Final</name>
+    <name>Work Order with Adjustments by PSR</name>
     <params>
         <name>co</name>
         <value>1</value>

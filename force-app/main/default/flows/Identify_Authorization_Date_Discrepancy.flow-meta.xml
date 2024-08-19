@@ -4,7 +4,7 @@
     <assignments>
         <name>SetExpectedEndDate</name>
         <label>SetExpectedEndDate</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>323</locationY>
         <assignmentItems>
             <assignToReference>ExpectedEndDate</assignToReference>
@@ -20,7 +20,7 @@
     <decisions>
         <name>CompareEndDates</name>
         <label>CompareEndDates</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>GetTaskRecordTypeId</targetReference>
@@ -36,6 +36,9 @@
                     <elementReference>ExpectedEndDate</elementReference>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>UpdateOrderStatusbacktodispensing</targetReference>
+            </connector>
             <label>IsEndDateCorrect</label>
         </rules>
     </decisions>
@@ -74,8 +77,8 @@
     <recordCreates>
         <name>CreateDiscrepencyTask</name>
         <label>CreateDiscrepencyTask</label>
-        <locationX>308</locationX>
-        <locationY>755</locationY>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -95,6 +98,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Auth Discrepancy</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>WhatId</field>
             <value>
                 <elementReference>$Record.Id</elementReference>
@@ -106,18 +115,18 @@
     <recordLookups>
         <name>GetTaskRecordTypeId</name>
         <label>GetTaskRecordTypeId</label>
-        <locationX>308</locationX>
+        <locationX>314</locationX>
         <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>UpdateOrderStatus</targetReference>
+            <targetReference>CreateDiscrepencyTask</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Standard_Tasks</stringValue>
+                <stringValue>Field_Facing_Note</stringValue>
             </value>
         </filters>
         <filters>
@@ -134,13 +143,10 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>UpdateOrderStatus</name>
-        <label>UpdateOrderStatus</label>
-        <locationX>308</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>CreateDiscrepencyTask</targetReference>
-        </connector>
+        <name>UpdateOrderStatusbacktodispensing</name>
+        <label>UpdateOrderStatusbacktodispensing</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -152,13 +158,13 @@
         <inputAssignments>
             <field>Status</field>
             <value>
-                <stringValue>Authorization Discrepancy</stringValue>
+                <stringValue>Dispensing</stringValue>
             </value>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>SetExpectedEndDate</targetReference>

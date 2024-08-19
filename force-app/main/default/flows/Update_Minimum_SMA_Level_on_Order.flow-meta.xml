@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>CheckDenialReasons</name>
+        <label>CheckDenialReasons</label>
+        <locationX>446</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>UpdateSMALevelToBlank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NoSMAAllowed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - No SMA Allowed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Coverage International Patient</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Dispensable Order Not Received</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>HPA Required - No SMA Allowed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Medicaid Prescriber Not Enrolled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Pending Asset Recov./Collections Review</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Pending PAP Review</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Pending Patient Deposit</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Uninsured Patient</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Insurance Info Missing/Incomplete</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>SNF Discharge Noted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateSMAAllowed</targetReference>
+            </connector>
+            <label>NoSMAAllowed</label>
+        </rules>
+        <rules>
+            <name>VPApproval</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Additional Testing Requested</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - VP Approval Req</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth Submission Before Fit Required</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Charity Care Documents Invalid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Does not Meet Payer Criteria</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Initial Testing Not Received</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Insurance Does Not Cover LifeVest</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateVPApproval</targetReference>
+            </connector>
+            <label>VPApproval</label>
+        </rules>
+        <rules>
+            <name>ADApproval</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Auth App. Before Fit - AD Approved Req</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SpecificReasonforDenial__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Forms Required</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateADApproval</targetReference>
+            </connector>
+            <label>ADApproval</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Update Minimum SMA Level on Order {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Minimum SMA Level on Order</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>UpdateADApproval</name>
+        <label>UpdateADApproval</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Minimum_SMA_Level_Allowed__c</field>
+            <value>
+                <stringValue>AD Approval Needed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateSMAAllowed</name>
+        <label>UpdateSMAAllowed</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Minimum_SMA_Level_Allowed__c</field>
+            <value>
+                <stringValue>No SMA Allowed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateSMALevelToBlank</name>
+        <label>UpdateSMALevelToBlank</label>
+        <locationX>842</locationX>
+        <locationY>395</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Minimum_SMA_Level_Allowed__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Minimum_SMA_Level_Allowed__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateVPApproval</name>
+        <label>UpdateVPApproval</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Minimum_SMA_Level_Allowed__c</field>
+            <value>
+                <stringValue>VP Approval Needed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CheckDenialReasons</targetReference>
+        </connector>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.SpecificReasonforDenial__c})) &amp;&amp; {!$Record.RecordType.DeveloperName} = &#39;Order&#39; &amp;&amp; !Includes({!$Record.SpecificReasonforDenial__c}, &#39;MO Rcvd with no supporting documentation&#39;)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -2,75 +2,148 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>Assign_Service_Appointment_Variables</name>
-        <label>Assign Service Appointment Variables</label>
-        <locationX>138</locationX>
-        <locationY>947</locationY>
+        <name>Clear_Jeopardy</name>
+        <label>Clear Jeopardy</label>
+        <locationX>1106</locationX>
+        <locationY>539</locationY>
         <assignmentItems>
-            <assignToReference>ServiceAppointmentRecordVariable</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Loop_Through_Service_Appointments</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>ServiceAppointmentRecordVariable.Status</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>ServiceAppointmentRecordVariable.FSL__InJeopardy__c</assignToReference>
+            <assignToReference>$Record.In_Jeopardy__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>ServiceAppointmentRecordVariable.FSL__InJeopardyReason__c</assignToReference>
+            <assignToReference>$Record.In_Jeopardy_Reason__c</assignToReference>
             <operator>Assign</operator>
         </assignmentItems>
-        <assignmentItems>
-            <assignToReference>ServiceAppointmentRecordCollectionVariable</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>ServiceAppointmentRecordVariable</elementReference>
-            </value>
-        </assignmentItems>
         <connector>
-            <targetReference>Loop_Through_Service_Appointments</targetReference>
+            <targetReference>Update_Work_Order</targetReference>
         </connector>
     </assignments>
     <decisions>
-        <name>Service_Appointments_Found</name>
-        <label>Service Appointments Found?</label>
-        <locationX>182</locationX>
-        <locationY>731</locationY>
-        <defaultConnectorLabel>No Open Service Appointments</defaultConnectorLabel>
+        <name>Assess_Work_Type_and_Status</name>
+        <label>Assess Work Type and Status</label>
+        <locationX>710</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>WO_In_Jeopardy</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>LifeVest</defaultConnectorLabel>
         <rules>
-            <name>Yes_Found</name>
+            <name>CDx_Completion</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Service_Appointments</leftValueReference>
-                <operator>IsNull</operator>
+                <leftValueReference>$Record.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>false</booleanValue>
+                    <stringValue>CDx</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Loop_Through_Service_Appointments</targetReference>
+                <targetReference>Is_Service_Type_HFMS</targetReference>
             </connector>
-            <label>Yes, Found</label>
+            <label>CDx Completion</label>
+        </rules>
+        <rules>
+            <name>CDx_Cancellation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WorkType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CDx</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <label>CDx Cancellation</label>
+        </rules>
+        <rules>
+            <name>Fitting_Complete</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fitting Complete</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Complete_Observation_Fitting</targetReference>
+            </connector>
+            <label>Fitting Complete</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Completion_or_Cancellation</name>
+        <label>Completion or Cancellation</label>
+        <locationX>1238</locationX>
+        <locationY>839</locationY>
+        <defaultConnector>
+            <targetReference>Cancel_Service_Appointments</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancellation</defaultConnectorLabel>
+        <rules>
+            <name>Completion</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Complete_Service_Appointments</targetReference>
+            </connector>
+            <label>Completion</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Service_Type_HFMS</name>
+        <label>Is Service Type HFMS?</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Update_Case_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yesitis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Case.Service_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HFMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Status_WIP_State</targetReference>
+            </connector>
+            <label>Yes</label>
         </rules>
     </decisions>
     <decisions>
         <name>WO_In_Jeopardy</name>
         <label>WO In Jeopardy?</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
+        <locationX>1238</locationX>
+        <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Update_Work_Order</targetReference>
+            <targetReference>Completion_or_Cancellation</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Not In Jeopardy</defaultConnectorLabel>
         <rules>
@@ -84,29 +157,15 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Work_Order_Jeopardy</targetReference>
+                <targetReference>Clear_Jeopardy</targetReference>
             </connector>
             <label>In Jeopardy</label>
         </rules>
     </decisions>
-    <description>This flow clears Jeopardy from the Work Order on completion, and completes any associated Service Appointments</description>
+    <description>This flow clears Jeopardy from the Work Order on completion and cancellation, and completes / cancels any associated Service Appointments</description>
     <environments>Default</environments>
     <interviewLabel>Work Order Completion Updates {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Work Order Completion Updates</label>
-    <loops>
-        <name>Loop_Through_Service_Appointments</name>
-        <label>Loop Through Service Appointments</label>
-        <locationX>50</locationX>
-        <locationY>839</locationY>
-        <collectionReference>Get_Service_Appointments</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Assign_Service_Appointment_Variables</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>Update_Service_Appointments</targetReference>
-        </noMoreValuesConnector>
-    </loops>
+    <label>Work Order Completion/Cancellation/Fitting Complete Updates</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -126,14 +185,13 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>Get_Service_Appointments</name>
-        <label>Get Service Appointments</label>
-        <locationX>182</locationX>
-        <locationY>623</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <recordUpdates>
+        <name>Cancel_Service_Appointments</name>
+        <label>Cancel Service Appointments</label>
+        <locationX>1370</locationX>
+        <locationY>947</locationY>
         <connector>
-            <targetReference>Service_Appointments_Found</targetReference>
+            <targetReference>Update_Service_Resource_Conversations</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -144,84 +202,219 @@
             </value>
         </filters>
         <filters>
-            <field>Status</field>
+            <field>StatusCategory</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Completed</stringValue>
             </value>
         </filters>
         <filters>
-            <field>Status</field>
+            <field>StatusCategory</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Canceled</stringValue>
             </value>
         </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>ServiceAppointment</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Update_Service_Appointments</name>
-        <label>Update Service Appointments</label>
-        <locationX>50</locationX>
-        <locationY>1139</locationY>
-        <inputReference>ServiceAppointmentRecordCollectionVariable</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Update_Work_Order</name>
-        <label>Update Work Order</label>
-        <locationX>314</locationX>
-        <locationY>431</locationY>
-        <connector>
-            <targetReference>Get_Service_Appointments</targetReference>
-        </connector>
         <inputAssignments>
-            <field>Completion_Date__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDateTime</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Update_Work_Order_Jeopardy</name>
-        <label>Update Work Order</label>
-        <locationX>50</locationX>
-        <locationY>431</locationY>
-        <connector>
-            <targetReference>Get_Service_Appointments</targetReference>
-        </connector>
-        <inputAssignments>
-            <field>Completion_Date__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDateTime</elementReference>
-            </value>
+            <field>FSL__InJeopardyReason__c</field>
         </inputAssignments>
         <inputAssignments>
-            <field>In_Jeopardy_Reason__c</field>
-        </inputAssignments>
-        <inputAssignments>
-            <field>In_Jeopardy__c</field>
+            <field>FSL__InJeopardy__c</field>
             <value>
                 <booleanValue>false</booleanValue>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </inputAssignments>
+        <object>ServiceAppointment</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Complete_Observation_Fitting</name>
+        <label>Complete Observation Fitting</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Work_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Observation Fitting</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ParentWorkOrderId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StatusCategory</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StatusCategory</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StatusCategory</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Fitting Complete</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Complete_Service_Appointments</name>
+        <label>Complete Service Appointments</label>
+        <locationX>1106</locationX>
+        <locationY>947</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentRecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StatusCategory</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StatusCategory</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FSL__InJeopardyReason__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FSL__InJeopardy__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>ServiceAppointment</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Case_Status</name>
+        <label>Update Case Status</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Device Use / Consumption</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Case</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Service_Resource_Conversations</name>
+        <label>Update Service Resource Conversations</label>
+        <locationX>1370</locationX>
+        <locationY>1055</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Work_Order__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Service No Longer Available</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Service_Resource_Conversation__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Status_WIP_State</name>
+        <label>Update Case Status &amp; WIP State</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Device Use / Consumption</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WIP_State__c</field>
+            <value>
+                <stringValue>41 Confirmation Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Case</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Work_Order</name>
+        <label>Update Work Order</label>
+        <locationX>1106</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Completion_or_Cancellation</targetReference>
+        </connector>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>584</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>WO_In_Jeopardy</targetReference>
+            <targetReference>Assess_Work_Type_and_Status</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
-        <filterLogic>and</filterLogic>
+        <filterLogic>or</filterLogic>
         <filters>
             <field>Status</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Canceled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fitting Complete</stringValue>
             </value>
         </filters>
         <object>WorkOrder</object>

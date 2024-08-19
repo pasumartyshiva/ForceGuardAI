@@ -6,11 +6,17 @@
     <label>Facility</label>
     <lookupFilter>
         <active>true</active>
-        <errorMessage>Please select Facility Account</errorMessage>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <errorMessage>Please select Facility or Hospital Account</errorMessage>
         <filterItems>
             <field>Account.RecordTypeId</field>
             <operation>equals</operation>
             <value>Facility</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Hospital</value>
         </filterItems>
         <isOptional>false</isOptional>
     </lookupFilter>

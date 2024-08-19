@@ -40,8 +40,9 @@ public without sharing class WorkOrderTriggerHandler {
                             }
                         }
                     }
-                    newWorkOrder.Requires_Fit_By__c = Datetime.newInstanceGmt(convertedDate.addDays(daysToAdd), Time.newInstance(18,0,0,0));
+                    newWorkOrder.Requires_Fit_By__c = Datetime.newInstanceGmt(convertedDate.addDays(daysToAdd), Time.newInstance(19,0,0,0));
                     newWorkOrder.Due_Date__c = newWorkOrder.Requires_Fit_By__c;
+                    newWorkOrder.Anticipated_Discharge_Date__c = newWorkOrder.Requires_Fit_By__c;
                 }
             }
         }

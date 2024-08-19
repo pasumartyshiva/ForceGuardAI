@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Patient_Pay__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE (Service_Type__c ,
+&quot;MCT&quot; , 2450,
+&quot;CEM&quot; , 735,
+&quot;HFMS&quot; , 4010,
+&quot;HST&quot;,670,
+null)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Patient Pay</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
